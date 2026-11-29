@@ -2907,6 +2907,167 @@ html:has(#prayer) {
 }
 /* === end the app page === */
 
+/* === the Spanish beta strip and notice (SpanishBeta) ===
+   The iPhone app's SpanishBetaStrip and SpanishBetaSheet: a 44px strip on
+   black under the header with a gold hairline, ES · BETA in gilt, the
+   line, a caret and the X; the notice a sheet of the night with its
+   words, two rows and the gold button. The strip is chrome, held at its
+   size whatever the text size (px, as the app holds it at Large); its
+   label is 12px, the site's floor, where the app's is 10pt. */
+@layer components {
+  .es-beta-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 0 0 16px;
+    background: var(--color-night-deep);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gilt) 35%, transparent);
+  }
+
+  .es-beta-strip[hidden] {
+    display: none;
+  }
+
+  .es-beta-strip__open {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-block: 4px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .es-beta-strip__label {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--color-gilt);
+  }
+
+  .es-beta-strip__line {
+    /* Whole, as the app keeps it: one line on a 375 phone, two on the
+       narrowest rather than cut. */
+    min-width: 0;
+    font-family: var(--font-garamond);
+    font-size: 14px;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--color-ink-light) 92%, transparent);
+  }
+
+  .es-beta-strip__caret {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-left: -4px;
+    color: var(--color-gilt);
+  }
+
+  .es-beta-strip__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .es-beta-strip__open:focus-visible,
+  .es-beta-strip__close:focus-visible {
+    outline: 2px solid var(--color-gilt);
+    outline-offset: -2px;
+  }
+
+  .es-beta-notice {
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 1.75rem 0 1.5rem;
+    overflow-y: auto;
+    border: 1px solid color-mix(in srgb, var(--color-gilt) 25%, transparent);
+    border-radius: 1.5rem;
+    background: var(--color-night-raised);
+    color: var(--color-ink-light);
+  }
+
+  .es-beta-notice::backdrop {
+    background: color-mix(in srgb, var(--color-night-deep) 80%, transparent);
+  }
+
+  .es-beta-notice__kicker,
+  .es-beta-notice__title,
+  .es-beta-notice__words,
+  .es-beta-notice form,
+  .es-beta-notice__foot {
+    padding: 0 1.5rem;
+  }
+
+  .es-beta-notice__title {
+    margin: 0.5rem 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .es-beta-notice__words p {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--color-ink-light) 92%, transparent);
+  }
+
+  .es-beta-notice__rows {
+    margin: 1.125rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink-muted) 20%, transparent);
+  }
+
+  .es-beta-notice__row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: 1.0625rem;
+    color: var(--color-ink-light);
+  }
+
+  .es-beta-notice__row > span:nth-child(2) {
+    flex: 1;
+  }
+
+  .es-beta-notice__row > span:first-child {
+    color: var(--color-gilt);
+  }
+
+  .es-beta-notice__row > span:last-child {
+    color: var(--color-ink-muted);
+  }
+
+  .es-beta-notice__row:hover,
+  .es-beta-notice__row:focus-visible {
+    background: color-mix(in srgb, var(--color-gilt) 8%, transparent);
+  }
+
+  .es-beta-notice__done {
+    width: 100%;
+    margin-top: 1.375rem;
+  }
+
+  .es-beta-notice__foot {
+    margin: 0.75rem 0 0;
+    font-style: italic;
+    font-size: 0.9375rem;
+    text-align: center;
+    color: var(--color-ink-muted);
+  }
+}
+/* === end the Spanish beta strip and notice === */
+
 /* === the Prayer Book (/prayers) ===
    The Prayers pages as the app's Prayers tab draws them: the search
    field, the shelves of square painted cards (PrayersSquareCard), a
