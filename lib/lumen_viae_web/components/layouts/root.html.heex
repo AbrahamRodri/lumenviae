@@ -70,6 +70,13 @@
       current_path={@conn.request_path}
     />
 
+    <%!-- Spanish is a beta, translated with AI: the app's strip and notice,
+          on a Spanish page only. See SpanishBeta and spanish_beta.js. --%>
+    <LumenViaeWeb.Components.SpanishBeta.notice
+      :if={assigns[:html_lang] == "es"}
+      request_path={@conn.request_path}
+    />
+
     <%!-- The page's one <main>. A page template must not render another;
           tabindex lets the skip link move focus here in every browser. --%>
     <main id="main-content" tabindex="-1" class="site-main">

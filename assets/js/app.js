@@ -27,6 +27,7 @@ import Hooks from "./hooks"
 import {initSiteNav} from "./site_nav"
 import {initChantSession} from "./chant_session"
 import {initChantMiniPlayer} from "./chant_mini_player"
+import {initSpanishBeta} from "./spanish_beta"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
@@ -54,6 +55,10 @@ initSiteNav()
 // chant goes on singing across live navigation. See chant_session.js.
 initChantSession()
 initChantMiniPlayer()
+
+// The Spanish beta strip and notice, on a Spanish page only. See
+// spanish_beta.js; registered after the <html lang> listener above.
+initSpanishBeta()
 
 // connect if there are any LiveViews on the page
 liveSocket.connect()

@@ -842,6 +842,8 @@ starts from the defaults. The one thing the server writes is a completion.
 | Spiritual Reading: the place in a book and the chapters read | `lv:spiritual-reading:<book id>`, holding `{edition, chapter, paragraph, read, at}` (the chapter's index from 0, the paragraph from 1 or 0 for the top, `read` a list of chapter indexes) | the `SpiritualReadingPlace` hook |
 | Spiritual Reading: where the voice stopped in a book's recording | `lv:spiritual-reading-listening:<book id>`, holding `{track, seconds, at}` (the LibriVox track's id) | the `BookPlayer` hook |
 | Spiritual Reading: the speed chosen for a book's recording | `lv:spiritual-reading-rate:<book id>` | `BookPlayer` |
+| Spanish beta strip: the day it was last closed (it comes back the next calendar day) | `spanishBeta.stripClosedOn`, `yyyy-mm-dd` in the visitor's calendar | `spanish_beta.js` |
+| Spanish beta notice already seen | `spanishBeta.sheetSeen` | `spanish_beta.js` |
 
 Details worth knowing:
 
@@ -881,6 +883,12 @@ phone each) and the closing call.
 - `?lang=es` is the page in Spanish, linked from nowhere yet and marked
   `noindex` until it is. Its words need a native reader's check before a
   link to it ships.
+- A Spanish page (one that sets `html_lang` to "es", today only
+  `?lang=es`) carries the app's Spanish beta strip under the header and,
+  the first time, its fuller notice, in the app's approved words
+  (`LumenViaeWeb.Components.SpanishBeta`, `spanish_beta.js`, lumenviae-app
+  #146). The strip closes until the next calendar day; a live navigation
+  to an English page hides it.
 - `og-app-midnight.jpg` (1200x630) is the link preview: the player, Home and the prayer book in Midnight.
 - The download button is Apple's own badge, kept as downloaded. Every
   download link is the App Store listing, and
