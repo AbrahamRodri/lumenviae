@@ -524,7 +524,7 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
       {"S. Bibianæ Virginis et Martyris", "III. classis", "Feria IV infra Hebd I Adventus",
        "Lesser Feast"},
       {"Sabbato infra Hebd I Adventus", "III. classis", "S. Sabbæ Abbatis", "Advent Weekday"},
-      {"Dominica II Adventus", "I. classis", nil, "Great Feast"},
+      {"Dominica II Adventus", "I. classis", nil, "Sunday"},
       {"In Conceptione Immaculata Beatæ Mariæ Virginis", "I. classis",
        "Feria III infra Hebd II Adventus", "Great Feast"},
       {"Feria IV Quattuor Temporum Adventus", "II. classis", "S. Eusebii Episcopi et Martyris",
@@ -544,13 +544,13 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
        "Lenten Weekday"},
       {"Sabbato infra Hebd III in Quadr", "III. classis", "Ss. Perpetuæ et Felicitatis Martyrum",
        "Lenten Weekday"},
-      {"Dominica IV in Quadr", "I. classis", nil, "Great Feast"},
+      {"Dominica IV in Quadr", "I. classis", nil, "Sunday"},
       {"Feria Tertia infra Hebd Passionis", "III. classis", nil, "Lenten Weekday"},
       {"Sabbato infra Hebd Passionis", "III. classis", nil, "Lenten Weekday"},
       {"S. Joseph Sponsi B.M.V. Confessoris", "I. classis", "Feria Sexta infra Hebd Passionis",
        "Great Feast"},
       # Holy Week and the Easter Octave, March and April 2027
-      {"Dominica II Passionis seu in Palmis", "I. classis", nil, "Great Feast"},
+      {"Dominica II Passionis seu in Palmis", "I. classis", nil, "Sunday"},
       {"Feria Secunda Hebdomadæ Sanctæ", "I. classis", nil, "Lenten Weekday"},
       {"Feria Quarta Hebdomadæ Sanctæ", "I. classis", nil, "Lenten Weekday"},
       {"Feria Quinta in Cena Domini", "I. classis", "In Annuntiatione Beatæ Mariæ Virginis",
@@ -560,7 +560,7 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
       {"Dominica Resurrectionis", "I. classis", nil, "Great Feast"},
       {"Die II infra octavam Paschæ", "Dies Octavæ I. classis", nil, nil},
       {"Sabbato in Albis", "Dies Octavæ I. classis", nil, nil},
-      {"Dominica in Albis in Octava Paschæ", "I. classis", nil, "Great Feast"},
+      {"Dominica in Albis in Octava Paschæ", "I. classis", nil, "Sunday"},
       {"Feria Tertia infra Hebd I post Octavam Paschæ", "IV. classis", nil, "Weekday"},
       {"Sanctæ Mariæ Sabbato", "IV. classis", nil, "Weekday"},
       {"S. Hermenegildi Martyris", "III. classis",
@@ -573,6 +573,46 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
     test "the class in plain words through Advent, Lent, Holy Week and Easter, as iOS says it" do
       for {title, rank, season, plain} <- @season_days do
         assert {title, DayRank.plain(rank, title, season)} == {title, plain}
+      end
+    end
+
+    # A Sunday of the season is a Sunday, not a feast, whatever its class;
+    # a feast that takes the Sunday keeps its own words (product-pm, 29
+    # Nov 2026). The Missal's English titles and numbers, as Missale Meum
+    # sends them, and the Office's Latin.
+    test "a Sunday of the season says Sunday, a feast on a Sunday keeps its class" do
+      for {rank, title, plain} <- [
+            {1, "I Sunday of Advent", "Sunday"},
+            {1, "III Sunday of Lent", "Sunday"},
+            {1, "Palm Sunday", "Sunday"},
+            {1, "Low Sunday", "Sunday"},
+            {2, "Septuagesima Sunday", "Sunday"},
+            {2, "II Sunday after Easter", "Sunday"},
+            {2, "Sunday after the Ascension", "Sunday"},
+            {2, "XX Sunday after Pentecost", "Sunday"},
+            {1, "Trinity Sunday", "Great Feast"},
+            {1, "Easter Sunday", "Great Feast"},
+            {1, "Pentecost Sunday", "Great Feast"},
+            {1, "Christ the King", "Great Feast"},
+            {2, "The Holy Family: Jesus, Mary & Joseph", "Feast"},
+            {3, "Feria II after the I Sunday of Lent", "Lenten Weekday"},
+            {3, "Saturday after I Sunday of Advent", "Advent Weekday"},
+            {4, "Feria II after the XX Sunday after Pentecost", "Weekday"}
+          ] do
+        assert {title, DayRank.plain_missal(rank, title)} == {title, plain}
+      end
+
+      assert DayRank.plain_missal(nil, "I Sunday of Advent") == "Sunday"
+
+      for {title, plain} <- [
+            {"Dominica I Adventus", "Sunday"},
+            {"Dominica X Post Pentecosten", "Sunday"},
+            {"Dominica Resurrectionis", "Great Feast"},
+            {"Dominica Pentecostes", "Great Feast"},
+            {"Dominica Sanctissimæ Trinitatis", "Great Feast"},
+            {"D.N. Jesu Christi Regis", "Great Feast"}
+          ] do
+        assert {title, DayRank.plain("I. classis", title)} == {title, plain}
       end
     end
 

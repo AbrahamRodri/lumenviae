@@ -3,7 +3,8 @@ defmodule LumenViaeWeb.Live.Hours.DayRank do
   A day's class, read off the engine's own wording ("I. classis",
   "III. classis", none for a feria) and said in plain words, as the iOS
   app's `OfficeRank` and `DayRank` say it: Great Feast, Feast, Lesser
-  Feast, Weekday (Advent Weekday, Lenten Weekday). The engine answers in
+  Feast, Weekday (Advent Weekday, Lenten Weekday), and Sunday for a Sunday
+  of the season, whatever its class. The engine answers in
   Latin, and Latin belongs in the prayer text, not in the chrome above it.
 
   The app reads the plain words off the Missal's English title ("Saturday
@@ -65,6 +66,7 @@ defmodule LumenViaeWeb.Live.Hours.DayRank do
     words = String.downcase("#{title} #{season}")
 
     cond do
+      sunday?(title) -> "Sunday"
       weekday?(title, rank) -> weekday(words)
       number == 1 -> "Great Feast"
       number == 2 -> "Feast"
@@ -85,7 +87,11 @@ defmodule LumenViaeWeb.Live.Hours.DayRank do
   def plain_missal(rank, title, season) when is_integer(rank), do: plain(rank, title, season)
 
   def plain_missal(_no_rank, title, season) do
-    if weekday?(title, nil), do: weekday(String.downcase("#{title} #{season}"))
+    cond do
+      sunday?(title) -> "Sunday"
+      weekday?(title, nil) -> weekday(String.downcase("#{title} #{season}"))
+      true -> nil
+    end
   end
 
   @doc "A day's plain class from an Office day or hour map."
@@ -107,6 +113,28 @@ defmodule LumenViaeWeb.Live.Hours.DayRank do
       4 -> :fourth
       nil -> nil
     end
+  end
+
+  # A Sunday of the season by its own title, in the Missal's English ("I
+  # Sunday of Advent", "Palm Sunday", "Sunday after the Ascension") or the
+  # Office's Latin ("Dominica II Adventus", "Dominica in Albis"): a
+  # first-class Sunday is not a feast. A feast that takes the Sunday keeps
+  # its own words: Easter, Pentecost and Trinity Sunday by name, Christ
+  # the King and the Holy Family by not being titled a Sunday. A feria
+  # "after the I Sunday of Lent" is not one.
+  @sunday ~r/^(?:(?:[ivx]+|septuagesima|sexagesima|quinquagesima|passion|palm|low) )?sunday\b|^dominica\b/u
+  @sunday_feasts [
+    "easter sunday",
+    "pentecost sunday",
+    "trinity",
+    "resurrectionis",
+    "pentecostes",
+    "trinitatis"
+  ]
+
+  defp sunday?(title) do
+    t = String.downcase(title || "")
+    Regex.match?(@sunday, t) and not String.contains?(t, @sunday_feasts)
   end
 
   # A feria by its title, or a weekday named for its week; the days of an
