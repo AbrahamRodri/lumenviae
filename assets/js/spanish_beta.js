@@ -53,7 +53,8 @@ export function initSpanishBeta() {
   }
 
   // After app.js has set <html lang> for the page a live navigation
-  // reached (an English page hides the strip, back to Spanish shows it)
-  window.addEventListener("phx:page-loading-stop", refresh)
+  // reached (an English page hides the strip, back to Spanish shows it).
+  // This starts before that listener is added, so wait a tick for it.
+  window.addEventListener("phx:page-loading-stop", () => setTimeout(refresh, 0))
   refresh()
 }
