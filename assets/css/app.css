@@ -2984,10 +2984,15 @@ html:has(#prayer) {
   }
 
   .es-beta-notice {
-    width: min(32rem, calc(100% - 2rem));
-    max-height: calc(100% - 2rem);
+    /* Margins and gutters held in px, so the words keep their column on
+       a small phone at large text. */
+    /* The browser's own dialog limit is in em, so it grows with the
+       text: replaced. */
+    width: min(32rem, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100% - 24px);
     margin: auto;
-    padding: 1.75rem 0 1.5rem;
+    padding: 28px 0 24px;
     overflow-y: auto;
     border: 1px solid color-mix(in srgb, var(--color-gilt) 25%, transparent);
     border-radius: 1.5rem;
@@ -3004,7 +3009,7 @@ html:has(#prayer) {
   .es-beta-notice__words,
   .es-beta-notice form,
   .es-beta-notice__foot {
-    padding: 0 1.5rem;
+    padding: 0 20px;
   }
 
   .es-beta-notice__title {
@@ -3029,9 +3034,9 @@ html:has(#prayer) {
   .es-beta-notice__row {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
+    gap: 14px;
     min-height: 3.25rem;
-    padding: 0 1.5rem;
+    padding: 0 20px;
     font-size: 1.0625rem;
     color: var(--color-ink-light);
   }
@@ -3056,6 +3061,10 @@ html:has(#prayer) {
   .es-beta-notice__done {
     width: 100%;
     margin-top: 1.375rem;
+    padding-inline: 12px;
+    /* Grows with the text up to where ENTENDIDO still fits a 320 phone */
+    font-size: min(0.8125rem, 19px);
+    letter-spacing: 0.12em;
   }
 
   .es-beta-notice__foot {

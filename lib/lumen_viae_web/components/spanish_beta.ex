@@ -96,18 +96,18 @@ defmodule LumenViaeWeb.Components.SpanishBeta do
         <li>
           <%!-- "Report a mistake" --%>
           <a href={@report_href} class="es-beta-notice__row">
-            <span class="hero-chat-bubble-oval-left size-5" aria-hidden="true" />
+            <span class="hero-chat-bubble-oval-left size-[20px]" aria-hidden="true" />
             <span>Reportar un error</span>
-            <span class="hero-chevron-right-mini size-4" aria-hidden="true" />
+            <span class="hero-chevron-right-mini size-[16px]" aria-hidden="true" />
           </a>
         </li>
         <li>
           <%!-- "Use the app in English": on the website, this page in
                 English --%>
           <a href={@english_href} class="es-beta-notice__row" data-role="es-beta-english">
-            <span class="hero-globe-alt size-5" aria-hidden="true" />
+            <span class="hero-globe-alt size-[20px]" aria-hidden="true" />
             <span>Usar la app en inglés</span>
-            <span class="hero-chevron-right-mini size-4" aria-hidden="true" />
+            <span class="hero-chevron-right-mini size-[16px]" aria-hidden="true" />
           </a>
         </li>
       </ul>

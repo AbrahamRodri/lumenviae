@@ -29,6 +29,12 @@ import {initChantSession} from "./chant_session"
 import {initChantMiniPlayer} from "./chant_mini_player"
 import {initSpanishBeta} from "./spanish_beta"
 
+// The Spanish beta strip and notice, on a Spanish page only, started
+// first so they show even where LiveView cannot start (site storage
+// blocked). See spanish_beta.js; it reads <html lang> a tick after the
+// page-loading-stop listener below has set it.
+initSpanishBeta()
+
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
@@ -56,9 +62,6 @@ initSiteNav()
 initChantSession()
 initChantMiniPlayer()
 
-// The Spanish beta strip and notice, on a Spanish page only. See
-// spanish_beta.js; registered after the <html lang> listener above.
-initSpanishBeta()
 
 // connect if there are any LiveViews on the page
 liveSocket.connect()
