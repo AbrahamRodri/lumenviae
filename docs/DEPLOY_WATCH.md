@@ -1,7 +1,8 @@
 # Watching a deploy
 
-Every merge to `main` deploys to production (docs/CI.md). Work ships in
-batches, and each batch is watched until it is known not to be broken
+Production is deployed by hand: "Run workflow" on `main` in the Actions tab,
+or `gh workflow run ci.yml --ref main` (docs/CI.md). A merge alone deploys
+nothing, so several merges can go out in one deploy. Work ships in batches, and each batch is watched until it is known not to be broken
 before the next one starts.
 
 ## What production must do
@@ -139,14 +140,14 @@ Fix forward when the cause is clear and small: the fix goes through the
 same PR, CI and deploy as anything else. Otherwise roll back at once.
 
 **Roll back by reverting the merge on `main`.** The revert is the new tip,
-and CI deploys it like any other commit (docs/CI.md, "The deploy only ever
+and the next deploy run ships it like any other commit (docs/CI.md, "The deploy only ever
 moves forward").
 
 1. Find the last good merge: `git log --first-parent --oneline origin/main`;
    the one before the batch's merge commit.
 2. Revert the batch's merge commit on a branch and open a PR:
    `git revert -m 1 <merge sha>`.
-3. Run CI on the branch, merge it, and watch that deploy too.
+3. Run CI on the branch, merge it, run the deploy, and watch it too.
 
 A revert does not undo a migration. If the batch migrated the database,
 check the revert still runs against the new schema before merging it; if it

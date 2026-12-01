@@ -205,7 +205,7 @@ Working on the code:
 - **[PUBLIC_SITE.md](docs/PUBLIC_SITE.md)** - The public pages, the prayer page's link, where each setting is kept, the browser smoke test, and the archived pages
 - **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** - The Ash domains, who may do what, background jobs, the web layer, components, design tokens and the admin console
 - **[USAGE_RULES.md](docs/USAGE_RULES.md)** - The Ash packages' own guidance, generated from the dependencies
-- **[CI.md](docs/CI.md)** - What CI checks, and how a merge to `main` deploys
+- **[CI.md](docs/CI.md)** - What CI checks, and and how a deploy of `main` is run by hand
 - **[DEV_TOOLS.md](docs/DEV_TOOLS.md)** - Tidewave, LiveDebugger and the Ecto Stats page, for development
 - **[CLAUDE.md](CLAUDE.md)** - Instructions for AI assistants working on this codebase
 

@@ -1,9 +1,17 @@
 # CI and the deploy gate
 
-Every push to `main` runs `.github/workflows/ci.yml`. A push that passes the
-blocking checks then deploys to the Droplet from the same run and checks production
-with `bin/post-deploy-check`. Nothing else deploys: there is no second
-workflow to race it.
+Every push to `main` runs the checks in `.github/workflows/ci.yml` and
+deploys nothing. **Deploying is by hand**, so several merges can go out
+together: "Run workflow" on `main` from the Actions tab, or
+
+```sh
+gh workflow run ci.yml --ref main
+```
+
+That run checks the tip of `main` again and, if the blocking checks pass,
+deploys it to the Droplet from the same run and checks production with
+`bin/post-deploy-check`. Nothing else deploys: there is no second workflow
+to race it. Merged work is not live until someone runs the deploy.
 
 On a pull request CI runs **once per batch**: while the PR is a draft every
 job is skipped, and the checks run when it is marked ready for review, then
@@ -19,7 +27,7 @@ After the deploy, watch production as docs/DEPLOY_WATCH.md says.
 
 ## What runs
 
-| Job | PR (ready, not draft) | Push to main | Gates the deploy | Catches |
+| Job | PR (ready, not draft) | Push to main, and the deploy run | Gates the deploy | Catches |
 | --- | --- | --- | --- | --- |
 | Test | yes | yes | yes | Compile warnings, `mix.lock` drift or unused entries, resources out of step with migrations and snapshots, any failing test (including the GraphQL schema pin and the architecture rules) |
 | Assets build | yes | yes | yes | A broken Tailwind or esbuild build |
@@ -50,13 +58,13 @@ should not wait on it. To make it a condition, add `audit` to `needs` on the
 ### The deploy only ever moves forward
 
 Every deploy runs `/app/bin/migrate` first (`docker compose run --rm app /app/bin/migrate`).
-Re-running an older run of `main` would therefore deploy its commit over a
+Re-running an older deploy run would therefore deploy its commit over a
 newer one, after the newer one's migrations had already run. So the deploy job
 starts with `.github/scripts/is-main-tip.sh`, which compares the run's commit
 with the tip of `main` on GitHub. If they differ it logs a notice, "Not
 deploying <sha>: main is now at <tip>", skips the deploy steps and the job still
-shows green. If the tip cannot be read it fails and nothing deploys. The
-newer run owns the deploy.
+shows green. If the tip cannot be read it fails and nothing deploys. Run the
+deploy again to ship the newer tip.
 
 Every action is pinned to a full commit SHA with its version in a comment.
 
@@ -119,16 +127,16 @@ log, `mix test --seed <n>`.
 
 - A flaky or infrastructure failure on a pull request's run: open the run
   and choose "Re-run failed jobs".
-- A flaky failure on a run for `main`: re-run it only while that run's commit
-  is still the tip of `main`. Then "Re-run failed jobs" re-evaluates `deploy`,
-  and a retry that passes deploys without a new commit. If `main` has moved
-  on, the re-run still passes its checks but `deploy` logs "Not deploying" and
-  does nothing, by design: the newer commit's run owns the deploy.
+- A flaky failure on a deploy run: while its commit is still the tip of
+  `main`, "Re-run failed jobs" re-evaluates `deploy`, and a retry that passes
+  deploys without a new commit. If `main` has moved on, the re-run passes its
+  checks but `deploy` logs "Not deploying" and does nothing, by design: start
+  a new deploy run instead.
 - A deploy that failed after the checks passed (a Droplet or GHCR outage, say): the same
   rule. While the commit is the tip, "Re-run failed jobs" re-runs only
-  `deploy`. Once `main` has moved, merge or re-run the newer commit instead.
-- To redeploy an older commit on purpose, revert on `main`: the revert is the
-  new tip and deploys like any other commit.
+  `deploy`; otherwise start a new deploy run.
+- To redeploy an older commit on purpose, revert on `main` and run the
+  deploy: the revert is the new tip.
 - Stale cache suspected: Actions, Caches, delete the entry beginning `mix-`,
   then re-run. The next run rebuilds it.
 
@@ -169,7 +177,7 @@ dependencies (the Ash and Phoenix families grouped, minor and patch only) and
 for GitHub Actions, including the local `setup-elixir` action. Actions are
 pinned to a commit SHA with a `# vX.Y.Z` comment, and Dependabot updates both
 together, so review its action PRs like any dependency change. They open ready
-for review, so their CI runs at once, as before. Merging one to `main` deploys it, like any other merge.
+for review, so their CI runs at once, as before. Merging one to `main` ships with the next deploy, like any other merge.
 
 ## Not done yet
 

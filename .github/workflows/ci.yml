@@ -1,7 +1,10 @@
 # CI, and the deploy that waits for it. See docs/CI.md.
 #
-# A push to main runs every check and then, only if the blocking ones pass,
-# deploys to the Droplet and checks production (bin/post-deploy-check). A pull
+# A push to main runs every check, and deploys nothing. Deploying is by hand:
+# "Run workflow" on main from the Actions tab (or `gh workflow run ci.yml
+# --ref main`) runs every check on the tip of main and then, only if the
+# blocking ones pass, deploys it to the Droplet and checks production
+# (bin/post-deploy-check). So several merges can go out together. A pull
 # request runs them once it is ready for review, and again on each push
 # after that; while it is a draft every job is skipped, so a batch built up
 # as a draft costs one run, when it is marked ready. Branch protection reads
@@ -23,9 +26,10 @@ permissions:
   contents: read
 
 # A new run on a branch supersedes the old one. Never cancel on main: the run
-# being cancelled could be the one in the middle of a deploy.
+# being cancelled could be the one in the middle of a deploy. Pushes and
+# deploys queue apart, so a merge landing while a deploy waits never drops it.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
@@ -219,12 +223,13 @@ jobs:
             echo "- low confidence: $(jq '.findings.low_confidence | length' sobelow.json)"
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Only a push to main deploys, and only after test, assets and the release
-  # build pass. If any fails this job is skipped, so a red build cannot be
+  # Only a run started by hand on main deploys (workflow_dispatch), and only
+  # after test, assets and the release build pass. A merge to main deploys
+  # nothing, so a batch of merges goes out in one deploy. If any fails this job is skipped, so a red build cannot be
   # deployed by this workflow. The VM's SSH secrets are read here and nowhere
   # else.
   #
-  # Re-running an older run of main must not put its commit over a newer one,
+  # Re-running an older deploy run must not put its commit over a newer one,
   # so the job deploys only if its commit is still the tip of main; otherwise
   # it logs why and does nothing (see .github/scripts/is-main-tip.sh).
   #
@@ -239,7 +244,7 @@ jobs:
   deploy-vm:
     name: Deploy to the VM
     needs: [test, assets, docker]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HOSTING == 'vm'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.HOSTING == 'vm'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency: deploy-group
