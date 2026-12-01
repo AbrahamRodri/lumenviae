@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0A0A15" />
+    <title>Lumen Viae</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="preload"
+      href="/fonts/eb-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/cinzel-latin.woff2") format("woff2"); }
+      @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 500 600; font-display: swap; src: url("/fonts/eb-garamond-latin.woff2") format("woff2"); }
+      @font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-italic-latin.woff2") format("woff2"); }
+
+      :root {
+        --night: #0A0A15; --night-deep: #050509; --night-raised: #151521; --night-elevated: #1E1E2E;
+        --ink: #F6F1E4; --muted: #8B8BA5; --gilt: #E3BC5B; --gilt-light: #F3D89A;
+        --line: #8C753F; --hair: rgba(227,188,91,.18);
+        --display: "Cinzel", "Times New Roman", serif;
+        --body: "EB Garamond", "Times New Roman", serif;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { background: var(--night); -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 20px; line-height: 1.6;
+        background: linear-gradient(180deg, var(--night-deep) 0, var(--night) 20rem, var(--night) calc(100% - 16rem), var(--night-deep) 100%);
+        min-height: 100vh;
+        padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .wrap { max-width: 34rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+      /* The papercut, drawn as a mask so it takes the page's own light */
+      .crib-frame { position: relative; margin: 0 auto; }
+      .crib {
+        -webkit-mask: url("/images/advent/crib.png") center / contain no-repeat;
+                mask: url("/images/advent/crib.png") center / contain no-repeat;
+        background: linear-gradient(180deg, var(--gilt-light) 0%, var(--ink) 48%, var(--ink) 100%);
+        aspect-ratio: 560 / 948; width: 100%;
+      }
+      .crib-frame::before { content: ""; position: absolute; left: 46%; top: 34%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(243,216,154,.28), rgba(243,216,154,0)); pointer-events: none; }
+      .crib-frame::after { content: ""; position: absolute; inset: auto 0 0 0; height: 18%; background: linear-gradient(180deg, rgba(10,10,21,0), var(--night)); pointer-events: none; }
+
+      /* Gate: the papercut and the password, nothing else */
+      .gate { padding-block: 40px 72px; }
+      .gate-inner { max-width: 20rem; margin: 0 auto; display: grid; gap: 28px; }
+      .gate .crib-frame { width: min(52vw, 13rem); }
+      .gate form { display: grid; gap: 12px; }
+      .gate input {
+        font: 500 20px var(--body); color: var(--ink); background: var(--night-raised); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; min-height: 50px; letter-spacing: .1em; text-align: center; width: 100%;
+      }
+      .gate input::placeholder { color: var(--muted); letter-spacing: .04em; font-style: italic; }
+      .gate input:focus { outline: 2px solid var(--gilt); outline-offset: 2px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .err { color: #D07A6E; font-size: 16px; min-height: 1.4em; margin: 0; text-align: center; }
+      .btn-gold { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--night); background: linear-gradient(90deg, var(--gilt), var(--gilt-light)); border: 0; border-radius: 999px; min-height: 50px; cursor: pointer; box-shadow: 0 0 28px rgba(227,188,91,.22); }
+      .btn-gold:focus-visible { outline: 2px solid var(--gilt-light); outline-offset: 3px; }
+
+      /* The day */
+      .day { padding-block: 24px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+      .day .crib-frame { width: min(62vw, 15rem); }
+      .entry { margin-top: 28px; }
+      .entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+      .entry h1 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 5.6vw, 27px); line-height: 1.25; margin: 0; color: var(--ink); }
+      .entry .date { color: var(--gilt); }
+      .entry p { margin: 0; }
+      .entry .practice { font-size: 21px; line-height: 1.6; }
+      .entry .prayer { margin-top: 18px; padding-left: 1.4em; font-style: italic; color: var(--gilt-light); font-size: 21px; line-height: 1.55; }
+      .fade { animation: fade .4s ease-out; }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+
+      .cal-btn {
+        flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 11px;
+        font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gilt);
+        background: none; border: 1px solid rgba(227,188,91,.35); border-radius: 999px; cursor: pointer;
+      }
+      .cal-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+      .cal-btn:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
+
+      .foot { margin-top: auto; padding-top: 72px; text-align: center; font-size: 16px; color: var(--muted); font-style: italic; }
+
+      /* Calendar sheet */
+      .scrim { position: fixed; inset: 0; background: rgba(5,5,9,.66); z-index: 40; }
+      .sheet {
+        position: fixed; z-index: 41; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 26rem);
+        background: var(--night-raised); border: 1px solid rgba(227,188,91,.28); border-bottom: 0; border-radius: 20px 20px 0 0;
+        padding: 18px max(18px, env(safe-area-inset-left, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-right, 0px));
+      }
+      @media (min-width: 640px) { .sheet { bottom: auto; top: 50%; transform: translate(-50%, -50%); border-bottom: 1px solid rgba(227,188,91,.28); border-radius: 20px; } }
+      .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+      .sheet-head h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: .12em; color: var(--ink); }
+      .close { font-family: var(--display); font-size: 12px; letter-spacing: .2em; color: var(--gilt); background: none; border: 0; min-height: 44px; padding: 0 4px; cursor: pointer; }
+      .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+      .grid .wd { font-family: var(--display); font-size: 12px; color: var(--muted); padding-bottom: 6px; }
+      .grid button, .grid span.cell { aspect-ratio: 1; min-height: 40px; display: grid; place-items: center; border-radius: 50%; font: 500 18px var(--body); }
+      .grid span.cell { color: rgba(139,139,165,.35); }
+      .grid button { background: none; border: 1px solid transparent; color: var(--ink); cursor: pointer; }
+      .grid button:hover { background: var(--night-elevated); }
+      .grid button.is-today { border-color: var(--gilt); }
+      .grid button.is-shown { background: var(--gilt); color: var(--night); }
+      .grid button:focus-visible { outline: 2px solid var(--gilt); outline-offset: 1px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="gate wrap" id="gate">
+        <div class="gate-inner">
+          <div class="crib-frame">
+            <div
+              class="crib"
+              role="img"
+              aria-label="A papercut of the Nativity: the Holy Family in a snowy stable under the star, between two fir trees"
+            >
+            </div>
+          </div>
+          <form id="gate-form" novalidate>
+            <label for="pw" class="sr-only">Password</label>
+            <input
+              id="pw"
+              name="pw"
+              type="password"
+              placeholder="Password"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+            <p class="err" id="err" role="alert" aria-live="polite"></p>
+            <button class="btn-gold" type="submit">Enter</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="day wrap" id="page" hidden>
+        <div class="crib-frame">
+          <div
+            class="crib"
+            role="img"
+            aria-label="A papercut of the Nativity: the Holy Family in a snowy stable under the star, between two fir trees"
+          >
+          </div>
+        </div>
+        <article
+          :for={d <- @days}
+          class="entry"
+          id={"day-#{d.day}"}
+          data-day={d.day}
+          data-title={d.title}
+          hidden
+        >
+          <div class="entry-head">
+            <h1><span class="date">Dec. {d.day}:</span> {d.title}</h1>
+            <button class="cal-btn" type="button" aria-haspopup="dialog" data-open-cal>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 9.5h17M8 3v4M16 3v4" />
+              </svg>
+              December
+            </button>
+          </div>
+          <p class="practice">{d.practice}</p>
+          <p class="prayer">{d.prayer}</p>
+        </article>
+        <footer class="foot">Written by a Carmelite nun</footer>
+      </section>
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <div
+      class="sheet"
+      id="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cal-title"
+      hidden
+    >
+      <div class="sheet-head">
+        <h2 id="cal-title">December</h2>
+        <button class="close" id="close-cal" type="button">CLOSE</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "lv-advent-crib";
+        var store = {
+          get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+          set: function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+        };
+        var $ = function (id) { return document.getElementById(id); };
+
+        // Today, by the reader's own clock. Before December the page opens on
+        // the 1st; after the 24th, on the 24th.
+        var now = new Date();
+        var year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+        var today = now.getMonth() === 11 ? now.getDate() : 0;
+        var home = today < 1 ? 1 : today > 24 ? 24 : today;
+        var shown = home;
+        var opener = null;
+
+        function render() {
+          for (var n = 1; n <= 24; n++) $("day-" + n).hidden = n !== shown;
+          var e = $("day-" + shown);
+          e.classList.remove("fade"); void e.offsetWidth; e.classList.add("fade");
+        }
+
+        function buildCalendar() {
+          var g = $("grid"); g.innerHTML = "";
+          ["S", "M", "T", "W", "T", "F", "S"].forEach(function (w) {
+            var s = document.createElement("span"); s.className = "wd"; s.textContent = w;
+            s.setAttribute("aria-hidden", "true"); g.appendChild(s);
+          });
+          var lead = new Date(year, 11, 1).getDay();
+          for (var i = 0; i < lead; i++) g.appendChild(document.createElement("span"));
+          for (var n = 1; n <= 31; n++) {
+            if (n > 24) {
+              var s = document.createElement("span"); s.className = "cell"; s.textContent = n;
+              s.setAttribute("aria-hidden", "true"); g.appendChild(s); continue;
+            }
+            var b = document.createElement("button"); b.type = "button"; b.textContent = n;
+            if (n === today) b.classList.add("is-today");
+            if (n === shown) { b.classList.add("is-shown"); b.setAttribute("aria-current", "date"); }
+            b.setAttribute("aria-label", "December " + n + ", " + $("day-" + n).dataset.title + (n === today ? ", today" : ""));
+            b.onclick = (function (day) { return function () { shown = day; render(); closeCal(); }; })(n);
+            g.appendChild(b);
+          }
+        }
+
+        function openCal(ev) {
+          opener = ev.currentTarget;
+          buildCalendar();
+          $("scrim").hidden = false; $("sheet").hidden = false;
+          var cur = document.querySelector("#grid .is-shown"); if (cur) cur.focus();
+        }
+        function closeCal() {
+          $("scrim").hidden = true; $("sheet").hidden = true;
+          var btn = document.querySelector("#day-" + shown + " [data-open-cal]");
+          (btn || opener) && (btn || opener).focus();
+        }
+
+        function showPage() {
+          $("gate").hidden = true; $("page").hidden = false;
+          shown = home; render(); window.scrollTo(0, 0);
+        }
+
+        $("gate-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var v = $("pw").value.trim().toLowerCase();
+          if (v === "ols") { store.set(); showPage(); }
+          else $("err").textContent = v ? "That isn't the password." : "Enter the password.";
+        });
+        document.querySelectorAll("[data-open-cal]").forEach(function (b) { b.onclick = openCal; });
+        $("close-cal").onclick = closeCal;
+        $("scrim").onclick = closeCal;
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !$("sheet").hidden) closeCal();
+        });
+
+        if (store.get() === "1") showPage();
+      })();
+    </script>
+  </body>
+</html>
