@@ -43,7 +43,7 @@ defmodule LumenViaeWeb.Live.Hours.Hour do
       CanonicalHours.fetch(slug) ||
         raise LumenViaeWeb.NotFoundError, message: "unknown hour: #{slug}"
 
-    title = "#{hour.plain} (#{hour.label}), #{CanonicalHours.long_date(date)}"
+    title = "#{hour.plain}, #{CanonicalHours.long_date(date)}"
 
     {:ok,
      socket

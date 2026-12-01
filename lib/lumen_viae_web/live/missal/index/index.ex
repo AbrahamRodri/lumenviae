@@ -31,7 +31,7 @@ defmodule LumenViaeWeb.Live.Missal.Index do
   day's own texts (`LumenViaeWeb.Live.Missal.Ordinary`), the Order of
   Mass fetched alongside the day (`LumenViae.Office.fetch_order_of_mass/0`,
   cached as its own page's is). The app's Contents choice, Today's texts
-  only or Whole Mass, and its Sung Mass switch, here Spoken or Sung, stand
+  only or Whole Mass, and its High Mass switch, here Low or High, stand
   under the language; they are this browser's own (the `MissalReading`
   hook keeps them in localStorage, never on the server). Until the Order
   of Mass has come the day waits for it; without it the day's texts stand

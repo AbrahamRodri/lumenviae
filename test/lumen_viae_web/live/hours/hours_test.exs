@@ -235,7 +235,7 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
 
       {:ok, view, html} = live(conn, "/hours/1953-08-24/laudes")
 
-      assert html =~ ~r{<h1[^>]*>\s*Dawn Prayer}
+      assert html =~ ~r{<h1[^>]*>\s*Lauds}
       assert html =~ "Monday, 24 August 1953"
 
       render_async(view, 2000)
@@ -337,7 +337,7 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
       render_async(view, 2000)
 
       refute has_element?(view, "[data-role=previous-hour]")
-      assert has_element?(view, "[data-role=next-hour]", "Dawn Prayer")
+      assert has_element?(view, "[data-role=next-hour]", "Lauds")
     end
 
     test "an engine that cannot be reached is said, with Try again", %{conn: conn} do
@@ -345,7 +345,7 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
       {:ok, view, _html} = live(conn, "/hours/1953-08-30/vesperae")
       render_async(view, 2000)
 
-      assert has_element?(view, "[data-role=hour-failed]", "Evening Prayer could not be reached")
+      assert has_element?(view, "[data-role=hour-failed]", "Vespers could not be reached")
 
       stub_page("vesperae_2026-08-24.html")
       # A fresh cache stands for the minute's outage hold having passed.

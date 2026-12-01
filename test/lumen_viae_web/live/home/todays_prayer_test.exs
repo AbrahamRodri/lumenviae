@@ -135,7 +135,7 @@ defmodule LumenViaeWeb.Live.Home.TodaysPrayerTest do
     test "the Hours of Prayer: the hour now and until when" do
       row = TodaysPrayer.office(~N[2026-11-02 10:15:00])
 
-      assert row.subtitle == "Mid-Morning Prayer (Terce)"
+      assert row.subtitle == "Terce"
       assert row.fact == "Now · until noon"
       assert row.mark == :lit_hour
       assert row.path == "/hours"

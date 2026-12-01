@@ -4762,13 +4762,6 @@ html:has(#prayer) {
     }
   }
 
-  .hours-now__label {
-    font-family: var(--font-garamond);
-    font-style: italic;
-    font-size: 1.125rem;
-    color: rgba(246, 241, 228, 0.6);
-  }
-
   .hours-day-line {
     margin-top: 0.75rem;
     font-family: var(--font-display);
@@ -4873,14 +4866,6 @@ html:has(#prayer) {
 
   .hours-row:hover .hours-row__name {
     color: var(--color-gilt-light);
-  }
-
-  .hours-row__label {
-    display: block;
-    font-family: var(--font-garamond);
-    font-style: italic;
-    font-size: 0.9375rem;
-    color: var(--color-ink-muted);
   }
 
   .hours-row__now {

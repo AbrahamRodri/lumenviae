@@ -150,12 +150,12 @@
         :if={@whole?}
         class="prayers-language missal-choice missal-choice--short"
         role="group"
-        aria-label="Sung Mass"
+        aria-label="High or Low Mass"
         aria-describedby="missal-sung-detail"
         data-role="sung"
       >
         <button
-          :for={{value, label} <- [{"false", "Spoken"}, {"true", "Sung"}]}
+          :for={{value, label} <- [{"false", "Low"}, {"true", "High"}]}
           type="button"
           phx-click="set_sung"
           phx-value-sung={value}
@@ -168,7 +168,7 @@
       </div>
     </div>
     <p :if={@whole?} id="missal-sung-detail" class="missal-choices__note" data-role="sung-detail">
-      Sung: adds the sprinkling with holy water and the incense; the prayers after Mass belong to the spoken Mass.
+      High: adds the sprinkling with holy water and the incense; the prayers after Mass belong to Low Mass.
     </p>
 
     <details

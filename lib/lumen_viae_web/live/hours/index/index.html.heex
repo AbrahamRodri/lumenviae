@@ -32,7 +32,6 @@
           {CanonicalHours.long_date(@date)}
         </p>
         <h2 class="hours-now__title">{@present.plain}</h2>
-        <p class="hours-now__label">{@present.label}</p>
         <.link
           navigate={CanonicalHours.hour_path(@date, @present.slug)}
           class="btn-gold mt-4"
@@ -117,7 +116,6 @@
               <span class={["hours-bead", "hours-bead--#{hour.slug}"]} aria-hidden="true"></span>
               <span class="flex-1 min-w-0">
                 <span class="hours-row__name">{hour.plain}</span>
-                <span class="hours-row__label">{hour.label}</span>
               </span>
               <span
                 :if={@today? and hour.slug == @present.slug}
