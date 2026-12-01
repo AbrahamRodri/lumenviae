@@ -128,6 +128,10 @@ defmodule LumenViaeWeb.Router do
       get path, RedirectController, :home
     end
 
+    # A private Advent devotion behind a soft password. Its own whole page:
+    # no header, no footer, not in the menu or sitemap.xml. See AdventHTML.
+    get "/advent", AdventController, :show
+
     live_session :public do
       # Home page - today's mysteries and every category
       live "/", Live.Home.Index
