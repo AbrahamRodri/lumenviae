@@ -45,8 +45,8 @@ The deploy lives in `.github/workflows/ci.yml`. The repository variable
 
 - unset: `deploy`, to Fly, as before the move (it can no longer work:
   Fly's database is gone);
-- `vm`: `deploy-vm`, which builds the release image from main's commit,
-  pushes it to GHCR, copies the pinned Office engine image into our own
+- `vm`: `deploy-vm`, which takes the release image the `docker` job built
+  from main's commit and pushed to GHCR (docs/CI.md, "A fast deploy"), copies the pinned Office engine image into our own
   GHCR copy if it is not there yet (docs/OFFICE_API.md, "Updating the
   engine"), and over SSH (user `deploy`, folder
   `/srv/lumenviae`) migrates and restarts the stack with

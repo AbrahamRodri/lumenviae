@@ -34,8 +34,8 @@ Everything is in `deploy/vm/` and is copied unchanged apart from names:
 | `systemd/` | `backup@.timer` (nightly, 03:30 UTC), `restore-test@.timer` (Sundays, 04:30 UTC) and `system-check@.timer` (every 15 minutes), one instance per folder under `/srv` |
 
 The CI side is the `deploy-vm` job in `.github/workflows/ci.yml`. It runs
-only when the repository variable `HOSTING` is `vm`: it builds the release
-image, pushes it to GHCR, copies `deploy/vm/` (compose file, Caddyfile, `bin/`, `systemd/`) to the server, migrates and
+only when the repository variable `HOSTING` is `vm`: it takes the release
+image the `docker` job built and pushed to GHCR for the commit, copies `deploy/vm/` (compose file, Caddyfile, `bin/`, `systemd/`) to the server, migrates and
 restarts the stack, and runs the post-deploy checks. With `HOSTING` unset,
 deploys go where they went before.
 

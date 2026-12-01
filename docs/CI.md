@@ -8,8 +8,10 @@ together: "Run workflow" on `main` from the Actions tab, or
 gh workflow run ci.yml --ref main
 ```
 
-That run checks the tip of `main` again and, if the blocking checks pass,
-deploys it to the Droplet from the same run and checks production with
+That run deploys the tip of `main` once the blocking checks pass. If that
+commit already passed them in its own push run, and the image that run
+built is in GHCR, it skips them and deploys at once (see "A fast deploy",
+below); otherwise it runs them first. Either way it deploys it to the Droplet from the same run and checks production with
 `bin/post-deploy-check`. Nothing else deploys: there is no second workflow
 to race it. Merged work is not live until someone runs the deploy.
 
@@ -54,6 +56,32 @@ The audit is left out of `needs` on purpose. Advisory databases change daily,
 so that check can turn red with no change of ours, and an unrelated hotfix
 should not wait on it. To make it a condition, add `audit` to `needs` on the
 `deploy-vm` job.
+
+### A fast deploy
+
+A deploy run used to take about eight minutes: every check again, the
+release built once by the `docker` job and a second time by `deploy-vm`,
+then the restart and the production checks. Now:
+
+- **The release is built once.** On `main` (a merge, or a deploy run that
+  has to check) the `docker` job pushes the image it built to
+  `ghcr.io/abrahamrodri/lumenviae:<sha>`, and `deploy-vm` deploys that
+  image. It builds nothing; if the image is missing it stops before
+  touching the VM. Pull requests push nothing.
+- **A commit is checked once.** On a deploy run the first job, `Already
+  checked?` (`preflight`, `.github/scripts/already-checked.sh`), looks for
+  the commit's push run. If its latest attempt passed `Test`, `Assets
+  build` and `Release build (docker)` and its image is in GHCR, every check
+  job is skipped and `deploy-vm` goes straight to the VM: about two
+  minutes, most of it the restart and the production checks. If the push
+  run is still running, failed, or cannot be read, the deploy run checks
+  and builds everything itself, as before (about four and a half minutes
+  now, with the second build gone).
+
+So the quickest deploy is the one started after the latest merge's CI has
+gone green. The tip check, the migrations and both production checks are
+unchanged. Each merge to `main` now leaves an image in GHCR; GHCR keeps
+them until they are deleted from the package's page.
 
 ### The deploy only ever moves forward
 
