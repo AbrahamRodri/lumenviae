@@ -82,11 +82,10 @@
       @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
 
       .cal-btn {
-        flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 11px;
-        font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gilt);
-        background: none; border: 1px solid rgba(227,188,91,.35); border-radius: 999px; cursor: pointer;
+        flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--gilt);
+        background: none; border: 1px solid rgba(227,188,91,.35); border-radius: 50%; cursor: pointer;
       }
-      .cal-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+      .cal-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.4; }
       .cal-btn:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
 
       .foot { margin-top: auto; padding-top: 72px; text-align: center; font-size: 16px; color: var(--muted); font-style: italic; }
@@ -162,11 +161,16 @@
         >
           <div class="entry-head">
             <h1><span class="date">Dec. {d.day}:</span> {d.title}</h1>
-            <button class="cal-btn" type="button" aria-haspopup="dialog" data-open-cal>
+            <button
+              class="cal-btn"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label="Calendar"
+              data-open-cal
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 9.5h17M8 3v4M16 3v4" />
               </svg>
-              December
             </button>
           </div>
           <p class="practice">{d.practice}</p>
