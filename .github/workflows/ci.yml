@@ -36,11 +36,41 @@ env:
   MIX_ENV: test
 
 jobs:
+  # Only on a deploy run. If this commit already passed the blocking checks in
+  # its push-to-main run, and that run's release image is in GHCR, the deploy
+  # skips every check and uploads that image instead of building it again
+  # (.github/scripts/already-checked.sh). Otherwise checked is false and the
+  # run checks and builds everything, as before. On every other event this is
+  # skipped and changes nothing.
+  preflight:
+    name: Already checked?
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+    outputs:
+      checked: ${{ steps.checked.outputs.checked }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Did this commit pass its push run?
+        id: checked
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          .github/scripts/already-checked.sh "$GITHUB_SHA" "ghcr.io/abrahamrodri/lumenviae:$GITHUB_SHA"
+          docker logout ghcr.io
+
   # Blocking. Compiles clean, matches its migrations, and passes the suite
   # (which includes the GraphQL schema pin and the architecture rules).
   test:
     name: Test
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
@@ -85,7 +115,8 @@ jobs:
   # deploy.
   assets:
     name: Assets build
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -104,7 +135,8 @@ jobs:
   # unrelated hotfix. Dependabot's PRs are how a finding gets fixed.
   audit:
     name: Dependency audit
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -152,9 +184,13 @@ jobs:
   # PR for a prod-only break instead of the deploy.
   docker:
     name: Release build (docker)
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Base images come from mirror.gcr.io, not Docker Hub: anonymous pulls
@@ -178,12 +214,27 @@ jobs:
           echo "registry=$registry" >> "$GITHUB_OUTPUT"
       - name: Build the image from the Dockerfile
         run: docker build --progress=plain --build-arg REGISTRY=${{ steps.registry.outputs.registry }} --tag lumen-viae-ci .
+      # On main (a merge, or a deploy run that had to check) the image just
+      # built is the release: it goes to GHCR under its commit, so the deploy
+      # uploads this build instead of making a second one. Pull requests push
+      # nothing.
+      - name: Push the release image
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ghcr.io/abrahamrodri/lumenviae:${{ github.sha }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag lumen-viae-ci "$IMAGE"
+          docker push "$IMAGE"
+          docker logout ghcr.io
 
   # Report only. These never fail the run and are not conditions of the
   # deploy; the counts land in each job's summary.
   credo:
     name: Credo (report only)
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true
@@ -204,7 +255,8 @@ jobs:
 
   sobelow:
     name: Sobelow (report only)
-    if: github.event.pull_request.draft != true
+    needs: preflight
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.preflight.outputs.checked != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true
@@ -224,7 +276,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Only a run started by hand on main deploys (workflow_dispatch), and only
-  # after test, assets and the release build pass. A merge to main deploys
+  # after test, assets and the release build pass, in this run or, for the
+  # same commit, in its push run (see preflight). A merge to main deploys
   # nothing, so a batch of merges goes out in one deploy. If any fails this job is skipped, so a red build cannot be
   # deployed by this workflow. The VM's SSH secrets are read here and nowhere
   # else.
@@ -238,13 +291,20 @@ jobs:
   # unset nothing deploys. The Fly deploy job and the root fly.toml were
   # removed on 23 Nov 2026 (Abraham: "Remove them"), after Fly's database was
   # destroyed; Fly keeps only the proxy in deploy/fly-proxy, deployed by hand.
-  # Builds the release image from this commit, pushes it to GHCR, and on the
-  # VM migrates and restarts the stack with RELEASE_COMMIT set, then checks
+  # Takes the release image the Release build job pushed to GHCR for this
+  # commit (never building it again), and on the VM migrates and restarts the stack with RELEASE_COMMIT set, then checks
   # production.
   deploy-vm:
     name: Deploy to the VM
-    needs: [test, assets, docker]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.HOSTING == 'vm'
+    needs: [preflight, test, assets, docker]
+    # Either this run passed test, assets and docker itself, or the preflight
+    # found that the same commit had passed them in its push run (and the
+    # three were skipped for it). Anything else, and nothing deploys.
+    if: >-
+      ${{ !cancelled()
+      && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.HOSTING == 'vm'
+      && (needs.preflight.outputs.checked == 'true'
+          || (needs.test.result == 'success' && needs.assets.result == 'success' && needs.docker.result == 'success')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency: deploy-group
@@ -258,14 +318,21 @@ jobs:
       - name: Is this commit still the tip of main?
         id: tip
         run: .github/scripts/is-main-tip.sh "$GITHUB_SHA"
-      - name: Build and push the release image
+      # The image is the one the Release build job made and pushed, in this
+      # run or in the commit's push run; nothing is built here. If it is
+      # missing, stop before the VM is touched.
+      - name: The release image is in GHCR
         if: steps.tip.outputs.is_tip == 'true'
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker build --progress=plain --build-arg REGISTRY=mirror.gcr.io --tag "$IMAGE" .
-          docker push "$IMAGE"
+          if ! docker buildx imagetools inspect "$IMAGE" >/dev/null; then
+            echo "::error::$IMAGE is not in GHCR; the Release build job should have pushed it. Not deploying."
+            exit 1
+          fi
+          docker logout ghcr.io
+          echo "Deploying $IMAGE"
       # The Office engine runs from our own GHCR copy of upstream's image
       # (deploy/vm/compose.yml), because upstream deletes old digests. The
       # first deploy after a pin change copies the image there, digest
