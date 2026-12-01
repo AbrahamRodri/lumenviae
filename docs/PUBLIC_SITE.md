@@ -594,7 +594,7 @@ let into their places among the day's own texts, after iOS's
 (`LumenViaeWeb.Live.Missal.Ordinary`). Under the language stand the
 app's two other choices from its Text options sheet, in the same pill:
 Contents, TODAY'S TEXTS ONLY or WHOLE MASS, and, with the Whole Mass,
-SPOKEN or SUNG (the app's Sung Mass switch), with the app's line for it
+LOW or HIGH (the app's High Mass switch; never Spoken or Sung, Abraham, 1 December 2026), with the app's line for it
 beneath. Both are this browser's own: the `MissalReading` hook keeps them
 in localStorage (`lv:missal-reading`) and hands them back on connect;
 nothing is kept on the server or written into the link.

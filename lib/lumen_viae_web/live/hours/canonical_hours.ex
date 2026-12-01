@@ -2,9 +2,10 @@ defmodule LumenViaeWeb.Live.Hours.CanonicalHours do
   @moduledoc """
   The eight hours of the Roman Office as the Hours of Prayer pages name and
   order them, the iOS app's `CanonicalHour` (and the Android app's
-  `domain/OfficeHours.kt`) line for line: the hour said plainly ("Dawn
-  Prayer") over its Church name ("Lauds"), the clock hour its time begins
-  at, the painting it hangs and the colour of its time of day.
+  `domain/CanonicalHour.kt`) line for line: the hour by its Church name
+  alone ("Lauds"; `plain` and `label` are the same word since Abraham, 1
+  December 2026: "just the latin for the divine office leave out the
+  english"), the clock hour its time begins at, the painting it hangs and the colour of its time of day.
 
   Bundled rather than read from `LumenViae.Office.vocabulary/0`, as the
   app bundles them: the landing's ledger renders before anything is
@@ -21,14 +22,14 @@ defmodule LumenViaeWeb.Live.Hours.CanonicalHours do
   @hours [
     %{
       slug: "matutinum",
-      plain: "Night Vigil",
+      plain: "Matins",
       label: "Matins",
       begins: 0,
       painting: {"sorrowful_agony", 0.5, 0.3}
     },
     %{
       slug: "laudes",
-      plain: "Dawn Prayer",
+      plain: "Lauds",
       label: "Lauds",
       begins: 5,
       painting: {"glorious_resurrection", 0.5, 0.2}
@@ -37,42 +38,42 @@ defmodule LumenViaeWeb.Live.Hours.CanonicalHours do
     # have; its fallback, as on iOS, is the Presentation.
     %{
       slug: "prima",
-      plain: "Early Morning Prayer",
+      plain: "Prime",
       label: "Prime",
       begins: 7,
       painting: {"joyful_presentation", 0.5, 0.3}
     },
     %{
       slug: "tertia",
-      plain: "Mid-Morning Prayer",
+      plain: "Terce",
       label: "Terce",
       begins: 9,
       painting: {"glorious_pentecost", 0.5, 0.3}
     },
     %{
       slug: "sexta",
-      plain: "Midday Prayer",
+      plain: "Sext",
       label: "Sext",
       begins: 12,
       painting: {"sorrowful_crucifixion", 0.5, 0.15}
     },
     %{
       slug: "nona",
-      plain: "Mid-Afternoon Prayer",
+      plain: "Nones",
       label: "Nones",
       begins: 14,
       painting: {"seven_sorrows_descent", 0.5, 0.3}
     },
     %{
       slug: "vesperae",
-      plain: "Evening Prayer",
+      plain: "Vespers",
       label: "Vespers",
       begins: 16,
       painting: {"joyful_visitation", 0.5, 0.3}
     },
     %{
       slug: "completorium",
-      plain: "Bedtime Prayer",
+      plain: "Compline",
       label: "Compline",
       begins: 19,
       painting: {"joyful_presentation", 0.5, 0.5}
@@ -132,7 +133,7 @@ defmodule LumenViaeWeb.Live.Hours.CanonicalHours do
   def clock_word(12), do: "noon"
   def clock_word(hour), do: Enum.at(@clock_words, rem(hour, 12))
 
-  @doc "\"End of Dawn Prayer\", the scribe's close under a finished hour."
+  @doc "\"End of Lauds\", the scribe's close under a finished hour."
   def explicit(%{plain: plain}), do: "End of " <> plain
 
   @doc "The one line naming where the texts come from, the app's `OfficeCredit`."

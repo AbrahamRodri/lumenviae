@@ -251,10 +251,10 @@ defmodule LumenViaeWeb.Live.Home.TodaysPrayer do
       "/hours",
       @office_painting,
       "Hours of Prayer",
-      "#{present.plain} (#{present.label})",
+      present.plain,
       fact: "Now · " <> lapses,
       mark: :lit_hour,
-      spoken: "Hours of Prayer, #{present.plain}, #{present.label}, the hour now, #{lapses}"
+      spoken: "Hours of Prayer, #{present.plain}, the hour now, #{lapses}"
     )
   end
 

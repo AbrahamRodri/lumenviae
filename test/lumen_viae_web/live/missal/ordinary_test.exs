@@ -3,7 +3,7 @@ defmodule LumenViaeWeb.Live.Missal.OrdinaryTest do
   The Daily Missal read with the Ordinary, as the iOS app's
   `MissalOrderData` reads it: where each part of the Order of Mass stands
   among the day's own texts, the parts the day and a sung Mass decide,
-  and the page's Contents and Spoken or Sung choices.
+  and the page's Contents and Low or High Mass choices.
   """
   use LumenViaeWeb.ConnCase, async: true
 
@@ -256,7 +256,7 @@ defmodule LumenViaeWeb.Live.Missal.OrdinaryTest do
       render_async(view, 2000)
 
       assert has_element?(view, "[data-role=contents] [aria-pressed=true]", "Whole Mass")
-      assert has_element?(view, "[data-role=sung] [aria-pressed=true]", "Spoken")
+      assert has_element?(view, "[data-role=sung] [aria-pressed=true]", "Low")
       assert has_element?(view, "[data-role=rail] a", "At the Foot of the Altar")
       assert has_element?(view, "[data-role=rail] a", "Lord, Have Mercy")
       assert has_element?(view, "[data-role=rail] a", "Eucharistic Prayer")
@@ -286,12 +286,12 @@ defmodule LumenViaeWeb.Live.Missal.OrdinaryTest do
       assert has_element?(view, "[data-role=rail] a", "Lord, Have Mercy")
     end
 
-    test "a sung Mass adds the incense and leaves out the prayers after Mass", %{conn: conn} do
+    test "a High Mass adds the incense and leaves out the prayers after Mass", %{conn: conn} do
       stub_missal()
       {:ok, view, _html} = live(conn, "/missal/2026-11-04")
       render_async(view, 2000)
 
-      view |> element("[data-role=sung] button", "Sung") |> render_click()
+      view |> element("[data-role=sung] button", "High") |> render_click()
       assert_push_event(view, "store_missal_reading", %{contents: "whole", sung: true})
       assert has_element?(view, "[data-role=rail] a", "Incensing")
       refute has_element?(view, "[data-role=rail] a", "Prayers after Mass")
