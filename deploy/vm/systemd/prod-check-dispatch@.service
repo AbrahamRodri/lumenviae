@@ -1,0 +1,13 @@
+# Starts the production check on GitHub for the stack in /srv/%i
+# (deploy/vm/bin/prod-check-dispatch). Installed once: docs/DEPLOY_WATCH.md,
+# "Every hour, unattended".
+[Unit]
+Description=Start the production check of /srv/%i on GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+WorkingDirectory=/srv/%i
+ExecStart=/srv/%i/bin/prod-check-dispatch
