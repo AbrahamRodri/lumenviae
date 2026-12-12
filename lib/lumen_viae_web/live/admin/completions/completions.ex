@@ -28,16 +28,10 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
 
   alias LumenViae.CentralTime
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.CompletionForms
+  alias LumenViaeWeb.Live.Admin.Period
 
-  @periods [
-    {"Today", "1"},
-    {"7 days", "7"},
-    {"30 days", "30"},
-    {"90 days", "90"},
-    {"A year", "365"},
-    {"All time", "all"}
-  ]
-  @default_period "30"
+  @default_period Period.default()
   @filter_keys ~w(days set source country aloud)
 
   # Everything is read once the socket connects, not on the first (dead)
@@ -58,7 +52,7 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
      socket
      |> assign(:page_title, "Completions")
      |> assign(:set_options, sets)
-     |> assign(:period_options, @periods)
+     |> assign(:period_options, Period.options())
      |> assign(:report, nil)}
   end
 
@@ -83,7 +77,7 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
 
   defp report(params, actor) do
     Rosary.completion_report(
-      days(params),
+      Period.days(params["days"]),
       %{
         set_id: integer(params["set"]),
         source: blank_to_nil(params["source"]),
@@ -92,13 +86,6 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
       },
       actor: actor
     )
-  end
-
-  defp days(params) do
-    case Map.get(params, "days", @default_period) do
-      "all" -> nil
-      value -> String.to_integer(value)
-    end
   end
 
   @sources ~w(web ios android other)
@@ -118,7 +105,7 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
 
   def clean(_params), do: %{}
 
-  defp valid?("days", value), do: Enum.any?(@periods, fn {_label, v} -> v == value end)
+  defp valid?("days", value), do: Period.valid?(value)
   defp valid?("set", value), do: integer(value) != nil
   defp valid?("source", value), do: value in @sources
   defp valid?("country", value), do: value =~ ~r/\A[A-Z]{2}\z/
@@ -150,10 +137,7 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
     do: Enum.any?(~w(set source country aloud), &(params[&1] not in [nil, ""]))
 
   @doc "The period, as the page's subtitle says it."
-  def period_label(params) do
-    value = Map.get(params, "days", @default_period)
-    Enum.find_value(@periods, "30 days", fn {label, v} -> v == value && label end)
-  end
+  def period_label(params), do: Period.label(params["days"])
 
   @doc """
   Completions per day over the period, to one place. Today counts only as
@@ -198,6 +182,13 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
   def aloud_value("Prayed aloud"), do: "true"
   def aloud_value("Read silently"), do: "false"
   def aloud_value(_not_reported), do: nil
+
+  @doc "Rosaries by form, most prayed first, for a bar list."
+  def form_rows(forms) do
+    forms
+    |> Enum.map(fn {form, count} -> %{label: CompletionForms.label(form), count: count} end)
+    |> Enum.sort_by(&{-&1.count, &1.label})
+  end
 
   def zone, do: CentralTime.abbreviation(DateTime.utc_now())
 

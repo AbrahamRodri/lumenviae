@@ -47,6 +47,12 @@ lib/lumen_viae/
 │   ├── author.ex              resource, table authors
 │   ├── completion.ex          resource, table rosary_completions
 │   ├── completion/            how a completion is stamped, which app sent it, and the visible-set check
+│   ├── devotion_tally.ex      resource, table devotion_tallies: a day's count of one devotion in the apps
+│   ├── page_view_tally.ex     resource, table page_view_tallies: a day's count of one website page
+│   ├── page_view_tally/       buffer.ex: the counts held until written; origin.ex: what is kept of a referrer and tags
+│   ├── completion_forms.ex    value module: the forms of the Rosary a completion can record
+│   ├── devotion_events.ex     value module: the devotions the apps may count
+│   ├── app_version.ex         value module: what an app's version may look like
 │   ├── narration_voice.ex     resource with no table: the configured voices, for GraphQL
 │   ├── spoken_rosary.ex       resource with no table: the spoken Rosary manifest, for GraphQL
 │   ├── rosary_content.ex      resource with no table: the Rosary's words as one document, for the APIs
@@ -195,8 +201,8 @@ can express: signing narration URLs, the artwork a set actually shows
   allowed by name, the dev-only `Ash.Resource.put_metadata` in
   `plugs/require_admin.ex` and the `Ash.Resource.Info` reads with which
   `json_api/open_api.ex` corrects the generated OpenAPI document;
-- anything but the Repo module, `release.ex`, the two completion tallies
-  inside the resource, the Office and Ops domains and
+- anything but the Repo module, `release.ex`, the domain's grouped counts
+  (the files under "Reporting" below), the Office and Ops domains and
   `curation/audio_jobs.ex` uses `Repo.`, `Ecto.Query` or imports Ecto, or
   `audio_jobs.ex` queries anything but `Oban.Job`;
 - a resource composes with a hand-written join instead of a relationship;
@@ -233,6 +239,8 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | Mystery, Author, CategoryCard | read (a painting is served only once published) |
 | NarrationVoice, SpokenRosary, RosaryContent, RosaryScript, PrayerBook, ChantLibrary | the reads the APIs make: `:offered` and `:retired`, `:for_voice`, `:current`, `:expand`. Their primary reads are AshAdmin's |
 | Completion | `:record` and `:record_from_app` only, never read; the place lookup job may `:read` and `:add_place`, and its hourly sweep `:awaiting_place` (see below) |
+| DevotionTally | `:count_from_app` only, never read |
+| PageViewTally | nothing; its buffer writes with authorization off (see below) |
 | Office.Breviary | its generic actions |
 | Ops.Maintenance | nothing; its acts are an admin's (`test/lumen_viae/ops/ops_test.exs`) |
 | RemovedArtwork | nothing; the console's Images screen alone |
@@ -241,7 +249,8 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | OauthClient, OauthAuthorizationCode, OauthRefreshToken, OauthConsent | nothing, and nothing for an admin either: AshAuthentication's OAuth server alone (see "The Accounts domain") |
 | the PaperTrail version resources | nothing |
 
-Every write other than recording a completion is admin only. The public
+Every write other than recording a completion and counting a devotion is
+admin only. The public
 actions (`MeditationSet.:visible` and the rest) still filter as they did,
 so the policy and the action agree, and a policy is the second filter, not
 the only one.
@@ -275,7 +284,11 @@ comment giving the reason: mix tasks, `LumenViae.Release` and
 database); the narration jobs (`Curation.Jobs.NarrateMeditation`), which
 finish a recording that an admin or an operator was authorized to ask for
 when they enqueued it, and run after that person has gone; the
-`visible?` aggregates above; and the dev
+`visible?` aggregates above; the page view buffer
+(`PageViewTally.Buffer`), which adds up counts this server made itself, has
+nobody behind it, and runs an action no API exposes; `DevotionTally.AddOne`,
+which asks how many versions a day's count already has and tells the caller
+nothing; and the dev
 sign-in in `Plugs.RequireAdmin`, which has no actor yet because signing one
 in is the point. Anywhere else, pass the actor. Curation services take
 `actor:` or `authorize?:` from their caller and thread it; they never decide
@@ -391,7 +404,7 @@ What the domain returns and each surface says about it:
 - `/api/v2` answers `429` with `rate_limited`, a JSON:API error (the
   `AshJsonApi.ToJsonApiError` impl in `LumenViae.Limits`), and the same
   `Retry-After` (the router's `before_dispatch` puts `Plugs.RetryAfter` on
-  the completion route alone, because the time left is the completion
+  the completion and event routes alone, because the time left is the completion
   window's and a route with another window would be told the wrong time).
 - The prayer page ignores the result, as it ignores any other, and still
   sends the reader on.
@@ -403,6 +416,13 @@ before the action is called. `/api/v2` has no guard of its own, so
 its first step. Either way a crawler never spends a budget: the limit
 counts in a `before_transaction` hook, which an invalid changeset never
 reaches.
+
+**Two more budgets work the same way.** Counting a devotion
+(`DevotionTally.:count_from_app`) has the same change with its own limit, 120
+an hour per address (`Limits.devotion_event/1`), and the same 429 and
+`Retry-After`. A page view is counted at most 300 times an hour per address
+(`Limits.page_view/1`, asked by `Rosary.count_page_view/2`); past that the
+page is served and simply not counted, so nothing is refused.
 
 The counters are Hammer's ETS backend, fixed window, **per machine**.
 Production runs two, so each holds its own counters and the real ceiling is
@@ -518,7 +538,10 @@ which Ash does not have, so they are generic actions on `Completion`
 (`:daily_counts`, `:place_counts`, and `:report_counts` for the
 Completions screen) whose implementations (`completion/daily_counts.ex`,
 `completion/place_counts.ex`, `completion/report_counts.ex`) run grouped
-Ecto queries over that one table. That is the one sanctioned Ecto use in
+Ecto queries over that one table. The Analytics screen's three are the same
+kind: `Completion`'s `:form_counts` (`completion/form_counts.ex`),
+`DevotionTally`'s `:event_counts` (`devotion_tally/event_counts.ex`) and
+`PageViewTally`'s `:view_report` (`page_view_tally/view_report.ex`). That is the one sanctioned Ecto use in
 the domain: single-table, behind an action and its policies, never a
 join, and the architecture test names the files. The completions table
 is the one that grows with traffic, so no console page reads its rows
@@ -538,8 +561,9 @@ order, which matches insertion order in a test and drifts in production.
 
 `LumenViae.Rosary.Categories`, `LumenViae.Rosary.Labels`,
 `LumenViae.Rosary.Artwork`, `LumenViae.Rosary.Voices`,
-`LumenViae.Rosary.PrayerAudio`, `LumenViae.Rosary.Content` and
-`LumenViae.Rosary.Library` hold
+`LumenViae.Rosary.PrayerAudio`, `LumenViae.Rosary.Content`,
+`LumenViae.Rosary.Library`, `LumenViae.Rosary.CompletionForms`,
+`LumenViae.Rosary.DevotionEvents` and `LumenViae.Rosary.AppVersion` hold
 controlled vocabulary, fixed content and the pure
 calculations that go with it: no state, no queries, no resource. Any layer
 may call them directly, including templates. They are the single source
@@ -747,6 +771,12 @@ A list lives a month. The tests namespace the table per test
 recording itself streams in the visitor's browser from the Internet
 Archive (the `BookPlayer` hook); the site's Content-Security-Policy
 (`base-uri` and `frame-ancestors` only) does not limit media.
+
+`PageViewTally.Buffer` is a supervised process that adds up the website's
+page views and writes them every ten seconds. It starts after the Repo and
+before the endpoint (`Rosary.page_view_buffer/0`), so a stop writes what it
+holds while the Repo is still up. The tests never let it write by itself
+(`:page_view_flush_interval`); they call `Rosary.flush_page_views/0`.
 
 `LumenViae.Hammer` sits alongside them. It is a supervised ETS counter
 (Hammer's) with no domain knowledge, which AshRateLimiter spends through
@@ -1151,7 +1181,7 @@ LiveViews are grouped by **area of the site**, not by resource:
 | `live/spiritual_reading/` | Spiritual Reading, the app's shelf of public-domain books: the shelf (`index/`), a book's page (`book/`) and a chapter read in place (`chapter/`), the covers drawn by `cover.ex` and the loading and unavailable states by `states.ex`. `shelf.ex` is the shelf as the pages read it (the runs under parts, a row's numeral and title, the short place on Continue, the kicker, the footnote markers, over `Rosary.get_spiritual_reading!/1` and `Rosary.read_spiritual_book!/2`); presentation only. A book the server does not hold yet is fetched after the page connects (`start_async`). The place and the chapters read are the browser's, kept by the `SpiritualReadingPlace` hook, never sent. The LibriVox recording (`Rosary.read_spiritual_recording!/2`) is drawn by `player.ex` (the mini player and the player) with Hear this read on a chapter and the listen chips on a book's rows, and played by the `BookPlayer` hook in the browser; where the voice stopped and the speed are the browser's. Their CSS is the `sr-*` and `bp-*` classes over True Devotion's `td-*` |
 | `live/privacy_policy/` | the privacy policy the App Store listing links to |
 | `live/meditations/` | admin CRUD for meditations and sets |
-| `live/admin/` | admin dashboard, login, CSV import, spoken Rosary coverage, system, admins, completions |
+| `live/admin/` | admin dashboard, login, CSV import, spoken Rosary coverage, system, admins, completions, analytics; `period.ex` is the periods the last two share |
 
 The public site is the Rosary, the Consecration, the Prayer Book, the
 Chant Library, Hours of Prayer, the Daily Missal, True Devotion, Explore
@@ -1293,9 +1323,10 @@ swipes into moves through the Rosary.
 
 ### Completions
 
-A completion is recorded only when the reader presses Complete on a set's
-page. A Rosary prayed without a set records none, because a completion
-belongs to a meditation set; see `docs/UPCOMING_FEATURES.md`.
+A completion is recorded only when the reader presses Complete, on a set's
+page or on a category's own (`/mysteries/:category/pray`), whose completion
+has a form and a category in place of a set; see
+`docs/COMPLETION_ANALYTICS.md`.
 
 ### Checking a public page in a browser
 
@@ -1674,9 +1705,17 @@ domain".
 
 **The Completions screen** (`/admin/completions`) is where the dashboard's
 completion figures lead: a period, the filters (set, surface, country,
-aloud) in the query string, and the breakdowns by day, set, place, surface,
-language and hour, every bar narrowing the page. It is one read,
+aloud) in the query string, and the breakdowns by day, set, form, place,
+surface, language and hour, every bar narrowing the page. It is one read,
 `Rosary.completion_report/3` over `Completion`'s `:report` action.
+
+**The Analytics screen** (`/admin/analytics`) is everything that is counted,
+side by side over one period: Rosaries by form and surface, the apps' other
+devotions, and the website's page views by page, referring site and
+campaign. It is three admin-only reads, `Rosary.count_rosaries_by_form!/2`,
+`Rosary.count_devotions_by_event!/2` and `Rosary.page_view_report!/2`, each
+taking a number of days or `nil`, so anything else built for admins can call
+the same ones. docs/COMPLETION_ANALYTICS.md says what each count means.
 
 **Phoenix LiveDashboard** is at `/admin/live`, behind the console's guard
 like Oban Web, in every environment: processes, ETS, ports, and the metrics
@@ -1723,7 +1762,7 @@ list, which is presentation filtering in the sense described above.
 
 ### Completions are recorded on a press, never on a view
 
-`Rosary.record_completion/2` is called from exactly two places: the
+`Rosary.record_completion/3` is called from exactly two places: the
 `"complete"` event in `live/pray/index.ex`, fired by the button at the end of
 the last mystery, and the iOS app's `POST /api/completions`; GraphQL's
 `recordCompletion` and `POST /api/v2/completions` are the same write
@@ -1731,6 +1770,18 @@ through the resource's own action. It
 used to fire when the last mystery came into view, which anything crawling
 the site got for free - so the analytics counted crawlers as people who had
 prayed a Rosary. Do not reattach it to navigation.
+
+### Page views are counted on the server, as totals
+
+`LumenViaeWeb.PageViews` is a plug in the `:browser` pipeline for full page
+loads and the public live session's `on_mount` for links inside the site,
+which make no request. The hook must count only a socket opened by
+navigating (`_live_referer`, with `_mounts` of zero): a full load connects a
+socket as well, so counting every connected mount would count each page
+twice, and each reconnect again. It hands `Rosary.count_page_view/2` the
+route's template, and nothing about the visitor is kept. Do not add a column
+that tells one visitor from another: that is the promise the privacy policy
+makes.
 
 ### What a completion records about where it came from
 

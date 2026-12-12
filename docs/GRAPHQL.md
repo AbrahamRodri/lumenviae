@@ -111,7 +111,7 @@ address prefix and place, archive state, raw artwork columns, the audio
 filename, narration markup) and the resources (Narration, Author). A
 Completion is reachable only as `recordCompletion`'s answer, and the test
 pins its fields to exactly the three the REST response has, and the
-mutation's inputs to exactly two.
+mutation's inputs to exactly five.
 
 Every query reads through an action that already returns only what the
 public may see (`MeditationSet.:visible`, which leaves out a set holding an
@@ -333,7 +333,11 @@ mutation {
 ```
 
 The GraphQL twin of `POST /api/completions`, and the API's one write. The
-client says which set and whether it was prayed aloud, and nothing else:
+client says which set and whether it was prayed aloud, and may add `form`,
+`category` and `appVersion`; with a form other than `meditation_set` the set
+may be left out, and `meditationSetId` is then null in the result
+(docs/COMPLETION_ANALYTICS.md, "The forms of the Rosary"). Nothing else is
+the client's to say:
 the source is `android` when the user agent names Android and `ios`
 otherwise (`Completion.AppSource`), the time is the server's, and the
 address comes from the connection (never from the query), truncated before it is
