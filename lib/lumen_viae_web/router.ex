@@ -297,6 +297,11 @@ defmodule LumenViaeWeb.Router do
       live "/images", Live.Admin.Images
       live "/images/paintings/new", Live.Admin.Images.New
       live "/images/paintings/:id", Live.Admin.Images.Painting
+
+      # The Prayer Book: prayers, topics, orders, songs to Mary, novenas
+      live "/prayer-book", Live.Admin.PrayerBook
+      live "/prayer-book/:kind/new", Live.Admin.PrayerBook.Entry
+      live "/prayer-book/:kind/:id", Live.Admin.PrayerBook.Entry
     end
   end
 

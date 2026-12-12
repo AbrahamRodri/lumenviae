@@ -496,6 +496,99 @@ defmodule LumenViae.Rosary do
       annotations destructive_hint: true
     end
 
+    tool :list_book_prayers, LumenViae.Rosary.BookPrayer, :in_order do
+      description "Lists or searches the Prayer Book's prayers, without their words. Filter by key (the id the apps use, such as memorare), title or english (contains). read_book_prayer gives the words."
+      select [:id, :key, :title, :latin_title, :origin, :search_words]
+      filterable_fields [:id, :key, :title, :latin_title, :english]
+      annotations read_only_hint: true
+    end
+
+    tool :read_book_prayer, LumenViae.Rosary.BookPrayer, :in_order do
+      description "Reads one prayer of the Prayer Book whole, English and Latin."
+      get_by :id
+      annotations read_only_hint: true
+    end
+
+    tool :create_book_prayer, LumenViae.Rosary.BookPrayer, :create do
+      description "Adds a prayer to the Prayer Book. Nobody sees it until a topic or an order names it (arrange_book_prayer, update_book_order). The words must be verbatim from a public-domain or approved source. Latin, when given, pairs with the English line for line. The key can never be changed."
+      annotations destructive_hint: false
+    end
+
+    tool :update_book_prayer, LumenViae.Rosary.BookPrayer, :update do
+      description "Changes a prayer of the Prayer Book. Only the fields given change, and the apps and the website show it at once. A recording and the Spanish keep the old words. A novena's words are changed with reword_novena_part instead."
+      annotations destructive_hint: true
+    end
+
+    tool :list_book_topics, LumenViae.Rosary.BookChapter, :in_order do
+      description "Lists the Prayer Book's topics (Confession, Our Lady), each with its sections and the keys of the prayers under them."
+      filterable_fields [:id, :key, :title, :topic]
+      annotations read_only_hint: true
+    end
+
+    tool :update_book_topic, LumenViae.Rosary.BookChapter, :update do
+      description "Changes a topic's names, note, search words or sections. sections replaces them all, so read the topic first. To add or take out one prayer use arrange_book_prayer."
+      annotations destructive_hint: true
+    end
+
+    tool :arrange_book_prayer, LumenViae.Rosary.BookChapter, :arrange do
+      description "Puts a prayer (prayer_id is its key) last under one section of a topic, named by the section's title; without a section, takes it out of the topic. id is the topic's, from list_book_topics."
+      annotations destructive_hint: true
+    end
+
+    tool :list_book_orders, LumenViae.Rosary.BookOrder, :in_order do
+      description "Lists the orders of prayer (Morning Prayers, Before Mass), each with the keys of its prayers in the order they are said."
+      filterable_fields [:id, :key, :title]
+      annotations read_only_hint: true
+    end
+
+    tool :create_book_order, LumenViae.Rosary.BookOrder, :create do
+      description "Adds an order of prayer. prayer_ids are prayers' keys, in the order they are said. The key can never be changed."
+      annotations destructive_hint: false
+    end
+
+    tool :update_book_order, LumenViae.Rosary.BookOrder, :update do
+      description "Changes an order of prayer. Only the fields given change; prayer_ids replaces the whole list."
+      annotations destructive_hint: true
+    end
+
+    tool :list_marian_songs, LumenViae.Rosary.BookAntiphon, :in_order do
+      description "Lists the four songs to Mary that close the day, each with its season."
+      annotations read_only_hint: true
+    end
+
+    tool :update_marian_song, LumenViae.Rosary.BookAntiphon, :update do
+      description "Changes what a song to Mary or its season is called. Its words are a prayer's: update_book_prayer."
+      annotations destructive_hint: true
+    end
+
+    tool :list_novenas, LumenViae.Rosary.BookNovena, :in_order do
+      description "Lists the novenas, without their days."
+      select [:id, :key, :title, :detail, :prayer_id, :chapter_id, :feast, :chant_ids]
+      filterable_fields [:id, :key, :title]
+      annotations read_only_hint: true
+    end
+
+    tool :read_novena, LumenViae.Rosary.BookNovena, :in_order do
+      description "Reads one novena whole, every day and its parts."
+      get_by :id
+      annotations read_only_hint: true
+    end
+
+    tool :create_novena, LumenViae.Rosary.BookNovena, :create do
+      description "Adds a novena. First add its twin prayer (create_book_prayer), holding the words of every day, and put it in the novena's topic: every part's text must stand in the twin word for word. prayer_id is the twin's key, chapter_id the topic's. Days are numbered from 1."
+      annotations destructive_hint: false
+    end
+
+    tool :update_novena, LumenViae.Rosary.BookNovena, :update do
+      description "Changes a novena. Only the fields given change; days replaces every day, so read it first. When words are added or taken away, give twin_english, the twin prayer's whole new text. To reword what is there use reword_novena_part."
+      annotations destructive_hint: true
+    end
+
+    tool :reword_novena_part, LumenViae.Rosary.BookNovena, :reword_part do
+      description "Changes one part's words, by its part id (in read_novena), on every day that says them and in the twin prayer."
+      annotations destructive_hint: true
+    end
+
     tool :list_removed_artwork, LumenViae.Rosary.RemovedArtwork, :newest_first do
       description "Lists the paintings taken down and not put back, newest first."
       select [:id, :kind, :record_id, :label, :removed_by, :inserted_at]

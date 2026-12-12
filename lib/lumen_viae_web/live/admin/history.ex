@@ -1,9 +1,8 @@
 defmodule LumenViaeWeb.Live.Admin.History do
   @moduledoc """
   What an edit page needs for its History panel
-  (`LumenViaeWeb.Components.History`), so the four pages that show one -
-  meditation, set, mystery, author - hold the same few lines rather than
-  the same logic four times.
+  (`LumenViaeWeb.Components.History`), so the pages that show one hold the same few lines
+  rather than the same logic each.
 
       socket |> History.assign_history(record)
 
