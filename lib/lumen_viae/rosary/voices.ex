@@ -27,7 +27,7 @@ defmodule LumenViae.Rosary.Voices do
     * `replaced_by` - for a hidden voice, the voice a client asking for it
       by slug hears instead (`resolve/1`)
     * `rosary_audio_from` - clip kinds (`:prayer`, `:announcement`,
-      `:verse`, `:book`) this voice has not recorded for the spoken Rosary,
+      `:verse`, `:book`, `:reading`) this voice has not recorded for the spoken Rosary,
       each mapped to the slug of the voice whose recordings stand in. See
       `LumenViae.Rosary.PrayerAudio.served_voice/2`.
 

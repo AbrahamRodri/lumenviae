@@ -20,8 +20,11 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
   ## Options
 
     * `:voices` - slugs of the voices to record (default: every configured
-      voice)
-    * `:kinds` - any of `:prayer`, `:announcement`, `:verse` (default: all)
+      voice, each leaving out the kinds it borrows from another voice in
+      its `rosary_audio_from`; a voice named here records every kind
+      asked for, borrowed or not, which is how a borrow is replaced)
+    * `:kinds` - any of `:prayer`, `:announcement`, `:verse`, `:book`,
+      `:reading` (default: the spoken Rosary's three)
     * `:force` - record and replace clips that already exist
     * `:dry_run` - say what would be recorded and how many characters it
       would cost, without enqueueing anything, calling ElevenLabs or
@@ -59,7 +62,13 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
     case resolve_voices(Keyword.get(opts, :voices)) do
       {:ok, voices} ->
         clips = PrayerAudio.clips(Keyword.get(opts, :kinds))
-        work = for voice <- voices, clip <- clips, do: {voice, clip}
+        named? = Keyword.get(opts, :voices) not in [nil, []]
+
+        work =
+          for voice <- voices,
+              clip <- clips,
+              named? or PrayerAudio.served_voice(voice, clip) == voice,
+              do: {voice, clip}
         total = length(work)
         progress.({:started, total})
 

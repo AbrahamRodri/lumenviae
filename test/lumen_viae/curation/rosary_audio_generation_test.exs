@@ -96,6 +96,26 @@ defmodule LumenViae.Curation.RosaryAudioGenerationTest do
     end
   end
 
+  test "every voice leaves out what it borrows, unless it is named" do
+    put_env(:lumen_viae, :narration_voices, [
+      %{slug: "frederick", name: "Male", eleven_labs_voice_id: "fr", default: true},
+      %{
+        slug: "female",
+        name: "Female",
+        eleven_labs_voice_id: "f",
+        rosary_audio_from: %{reading: "frederick"}
+      }
+    ])
+
+    everyone = RosaryAudioGeneration.run(kinds: [:reading], dry_run: true, force: true)
+    assert length(everyone) == length(PrayerAudio.readings())
+    assert Enum.all?(everyone, fn {:ok, message} -> message =~ "frederick reading day_" end)
+
+    named = RosaryAudioGeneration.run(voices: ["female"], kinds: [:reading], dry_run: true, force: true)
+    assert length(named) == length(PrayerAudio.readings())
+    refute_received {:tts_text, _}
+  end
+
   test "an unknown voice fails before anything is spent" do
     assert [{:error, message}] = RosaryAudioGeneration.run(voices: ["tenor"])
     assert message =~ "tenor"

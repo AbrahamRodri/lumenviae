@@ -18,7 +18,7 @@ defmodule LumenViaeWeb.API.RosaryAudioController do
   action_fallback LumenViaeWeb.API.FallbackController
 
   @doc """
-  `GET /api/rosary/audio[?voice=<slug>][&include=prayers,announcements,verses]`
+  `GET /api/rosary/audio[?voice=<slug>][&include=prayers,announcements,verses,book,consecration]`
 
   Without `voice` the default voice is served; an unknown slug is a 400,
   as it is for meditation narration. `include` narrows the manifest to the

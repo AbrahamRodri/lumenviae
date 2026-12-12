@@ -5,7 +5,8 @@ defmodule LumenViaeWeb.API.RosaryAudioJSON do
   Grouped the way the app looks clips up while it prays: prayers by prayer
   id, announcements by `"<category>_<order>"`, verses by the same key as
   a list in bead order, and the Prayer Book's prayers (`book`) by the
-  book's prayer ids. A kind left out by `include` is absent rather
+  book's prayer ids, and the Consecration's readings (`consecration`) by
+  day number, each day's a list in reading order. A kind left out by `include` is absent rather
   than empty, so an empty map always means "nothing recorded", never
   "not asked for".
   """
@@ -37,6 +38,16 @@ defmodule LumenViaeWeb.API.RosaryAudioJSON do
         end)
         |> put_group(groups, :book, :book, fn items ->
           Map.new(items, &{&1.clip.name, file(&1)})
+        end)
+        |> put_group(groups, :reading, :consecration, fn items ->
+          items
+          |> Enum.group_by(&Integer.to_string(&1.clip.day))
+          |> Map.new(fn {day, readings} ->
+            {day,
+             readings
+             |> Enum.sort_by(& &1.clip.order)
+             |> Enum.map(&Map.merge(file(&1), %{order: &1.clip.order, title: &1.clip.title}))}
+          end)
         end)
     }
   end
