@@ -1,0 +1,125 @@
+<.admin_page
+  active="images"
+  title="Images"
+  subtitle="Every painting the server serves. Remove one that does not belong: it goes under Removed at the foot, and Restore puts it back."
+  flash={@flash}
+>
+  <div class="flex flex-wrap items-center gap-2 mb-5">
+    <.link
+      patch="/admin/images"
+      class={["admin-btn", if(@kind == nil, do: "admin-btn-primary", else: "admin-btn-secondary")]}
+    >
+      All {length(@paintings)}
+    </.link>
+    <.link
+      :for={{kind, name} <- @kinds}
+      patch={"/admin/images?kind=#{kind}"}
+      class={[
+        "admin-btn",
+        if(@kind == kind, do: "admin-btn-primary", else: "admin-btn-secondary")
+      ]}
+    >
+      {name} {count(@paintings, kind)}
+    </.link>
+  </div>
+
+  <.empty_state :if={shown(@paintings, @kind) == []}>
+    No paintings here.
+  </.empty_state>
+
+  <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+    <article
+      :for={painting <- shown(@paintings, @kind)}
+      id={"painting-#{painting.kind}-#{painting.id}"}
+      class="bg-admin-surface border border-admin-hairline rounded-lg overflow-hidden flex flex-col"
+    >
+      <a href={painting.url} target="_blank" rel="noopener" class="block bg-admin-sunken">
+        <img
+          src={painting.thumb_url}
+          alt={painting.record.image_alt || ""}
+          loading="lazy"
+          class="w-full aspect-[4/5] object-cover"
+          style={focus(painting.record)}
+        />
+      </a>
+      <div class="p-3 flex flex-col gap-1.5 flex-1">
+        <div class="flex flex-wrap items-center gap-1">
+          <.admin_badge tone="gray">{kind_name(painting.kind)}</.admin_badge>
+          <.category_badge :if={painting.category} category={painting.category} />
+          <.admin_badge
+            :if={not painting.served?}
+            tone="amber"
+            title="Missing alt text or a licence, so the apps do not show it yet"
+          >
+            Not served
+          </.admin_badge>
+        </div>
+        <p class="font-medium text-admin-ink text-sm leading-snug">{painting.label}</p>
+        <p :if={credit(painting.record) != ""} class="text-admin-ink-soft text-xs leading-snug">
+          {credit(painting.record)}
+        </p>
+        <p class="text-admin-ink-faint text-xs leading-snug">{where_shown(painting)}</p>
+        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+          <.link navigate={edit_path(painting)} class="admin-btn admin-btn-ghost">Edit</.link>
+          <button
+            type="button"
+            phx-click="remove"
+            phx-value-kind={painting.kind}
+            phx-value-id={painting.id}
+            data-confirm={"Take down the painting on #{painting.label}? It will show #{fallback(painting.kind)} instead. You can restore it from Removed."}
+            class="admin-btn admin-btn-danger"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <.panel
+    id="removed"
+    title="Removed"
+    description={
+      if @removed == [],
+        do: "Nothing taken down. A painting you remove is kept here, and can be put back.",
+        else:
+          "#{length(@removed)} taken down. The files are kept, so Restore puts each back as it was."
+    }
+    class="mt-8"
+  >
+    <div
+      :if={@removed != []}
+      class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6"
+    >
+      <article
+        :for={removed <- @removed}
+        id={"removed-#{removed.id}"}
+        class="border border-admin-hairline rounded-lg overflow-hidden flex flex-col"
+      >
+        <img
+          src={removed_thumb(removed)}
+          alt=""
+          loading="lazy"
+          class="w-full aspect-[4/5] object-cover opacity-70"
+        />
+        <div class="p-3 flex flex-col gap-1 flex-1">
+          <.admin_badge tone="gray">{kind_name(removed.kind)}</.admin_badge>
+          <p class="font-medium text-admin-ink text-sm leading-snug">{removed.label}</p>
+          <p class="text-admin-ink-faint text-xs">
+            {removed_when(removed)}{if removed.removed_by, do: " · #{removed.removed_by}"}
+          </p>
+          <div class="mt-auto pt-2">
+            <button
+              type="button"
+              phx-click="restore"
+              phx-value-id={removed.id}
+              class="admin-btn admin-btn-secondary"
+            >
+              Restore
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </.panel>
+</.admin_page>

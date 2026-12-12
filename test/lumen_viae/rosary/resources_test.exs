@@ -18,14 +18,16 @@ defmodule LumenViae.Rosary.ResourcesTest do
     MeditationSet,
     Mystery,
     Narration,
+    RemovedArtwork,
     SetMembership
   }
 
   @resources [Mystery, Meditation, MeditationSet, SetMembership, Completion, Author, Narration]
 
   # A category card is served only inside the content document's
-  # `categories` section, so it has no GraphQL type or route of its own.
-  @table_backed @resources ++ [CategoryCard]
+  # `categories` section, so it has no GraphQL type or route of its own;
+  # a removed painting is the console's alone.
+  @table_backed @resources ++ [CategoryCard, RemovedArtwork]
 
   defp mystery_fixture(attrs \\ %{}) do
     {:ok, mystery} =
@@ -77,7 +79,7 @@ defmodule LumenViae.Rosary.ResourcesTest do
     # Only the table-backed resources: the domain also holds resources with
     # no data layer (the GraphQL API's narration voices and spoken Rosary),
     # which map no table.
-    test "registers all eight table-backed resources" do
+    test "registers all nine table-backed resources" do
       # The paper trail's version resources have tables too; they are the
       # content resources' shadows, not resources of their own.
       table_backed =

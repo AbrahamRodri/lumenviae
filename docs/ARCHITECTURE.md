@@ -235,6 +235,7 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | Completion | `:record` and `:record_from_app` only, never read; the place lookup job may `:read` and `:add_place`, and its hourly sweep `:awaiting_place` (see below) |
 | Office.Breviary | its generic actions |
 | Ops.Maintenance | nothing; its acts are an admin's (`test/lumen_viae/ops/ops_test.exs`) |
+| RemovedArtwork | nothing; the console's Images screen alone |
 | Admin, Token | nothing; AshAuthentication's own sign-in reads bypass |
 | the PaperTrail version resources | nothing |
 
@@ -1631,6 +1632,18 @@ recorded or not and when, and any recording queued or running, following
 the audio jobs live. Record queues a missing voice and Record again is a
 confirmed, paid second take, both through `Curation.AudioRegeneration` as
 the signed-in admin. A recording reads the saved text.
+
+**The Images screen** (`/admin/images`) is every painting the server
+serves on one page (`Rosary.paintings_in_use/1`): each set's, each
+author's portrait, each mystery's and each category card, with where it
+shows, filtered by kind. Remove takes one down through
+`RemovedArtwork`'s `:remove`, which, in one transaction, clears the
+record's key and measurements (the fragment's `:remove_artwork`; the
+credit stays) and keeps them in `removed_artworks`. Removed, at the foot,
+lists those, and Restore writes the key back through `:record_artwork`.
+Nothing is deleted from S3, so a removal can always be undone; the
+clients fall back as for a record that never had a painting. The
+paintings the apps and the site bundle are files, not here.
 
 **The Admins screen** (`/admin/admins`) is described under "The Accounts
 domain".

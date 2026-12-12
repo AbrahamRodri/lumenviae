@@ -264,6 +264,9 @@ defmodule LumenViaeWeb.Router do
       live "/mysteries/new", Live.Mysteries.New
       live "/mysteries/:id/edit", Live.Mysteries.Edit
       live "/mysteries/cards/:slug", Live.Mysteries.Card
+
+      # Every painting served, to look through and take down
+      live "/images", Live.Admin.Images
     end
   end
 
