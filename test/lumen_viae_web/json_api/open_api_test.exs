@@ -60,6 +60,7 @@ defmodule LumenViaeWeb.JsonApi.OpenApiTest do
     {"get", "/api/v2/voices/retired", "listRetiredVoices"},
     {"post", "/api/v2/completions", "recordCompletion"},
     {"post", "/api/v2/completions/check", "checkCompletion"},
+    {"post", "/api/v2/events", "countDevotion"},
     {"post", "/api/v2/meditations/audio", "getMeditationAudio"}
   ]
 
@@ -292,6 +293,19 @@ defmodule LumenViaeWeb.JsonApi.OpenApiTest do
              "meditation_set_id",
              "prayed_aloud"
            ]
+  end
+
+  test "counting a devotion takes the event and the app version, and shows no count" do
+    body =
+      document()["paths"]["/api/v2/events"]["post"]["requestBody"]["content"][
+        "application/vnd.api+json"
+      ]["schema"]
+
+    attributes = body["properties"]["data"]["properties"]["attributes"]
+
+    assert Enum.sort(Map.keys(attributes["properties"])) == ["app_version", "event"]
+    assert attributes["required"] == ["event"]
+    assert Map.keys(schemas()["event"]["properties"]["attributes"]["properties"]) == ["event"]
   end
 
   test "claims no authentication the API does not have" do

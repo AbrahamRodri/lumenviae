@@ -44,6 +44,9 @@ defmodule LumenViaeWeb.Router do
     plug :put_root_layout, html: {LumenViaeWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers, %{"content-security-policy-report-only" => @csp_report_only}
+    # Counts the page once it has been answered. The console is left out by
+    # the plug itself.
+    plug LumenViaeWeb.PageViews
   end
 
   pipeline :api do
@@ -132,7 +135,9 @@ defmodule LumenViaeWeb.Router do
     # no header, no footer, not in the menu or sitemap.xml. See AdventHTML.
     get "/advent", AdventController, :show
 
-    live_session :public do
+    # The hook counts a page reached by a link inside the site, which never
+    # goes through the pipeline above.
+    live_session :public, on_mount: LumenViaeWeb.PageViews do
       # Home page - today's mysteries and every category
       live "/", Live.Home.Index
 

@@ -15,14 +15,15 @@ defmodule LumenViae.Rosary.Completion.FormCounts do
   import Ecto.Query
 
   alias LumenViae.Repo
+  alias LumenViae.Rosary
   alias LumenViae.Rosary.Completion
 
   @impl true
   def run(input, _opts, _context) do
-    %{time_zone: zone} = input.arguments
+    zone = Rosary.reporting_time_zone()
 
     days =
-      from(c in since(input.arguments[:since]),
+      from(c in since(input.arguments[:days]),
         select: %{
           form: c.form,
           source: c.source,
@@ -47,5 +48,9 @@ defmodule LumenViae.Rosary.Completion.FormCounts do
   end
 
   defp since(nil), do: from(c in Completion)
-  defp since(since), do: from(c in Completion, where: c.completed_at >= ^since)
+
+  defp since(days) do
+    since = Rosary.period(days).since
+    from(c in Completion, where: c.completed_at >= ^since)
+  end
 end

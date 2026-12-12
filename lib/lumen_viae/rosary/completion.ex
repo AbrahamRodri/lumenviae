@@ -287,10 +287,9 @@ defmodule LumenViae.Rosary.Completion do
     end
 
     action :form_counts, {:array, :map} do
-      description "Rosaries per day, form and surface since a moment (or ever), days in the given zone: one entry per combination that was prayed, for the console's Analytics screen."
+      description "Rosaries finished per day, form and surface over the last `days` days (all time when left out), today included: `[%{date:, form:, source:, count:}]`, oldest day first, with no entry for a combination nobody prayed."
 
-      argument :since, :utc_datetime
-      argument :time_zone, :string, allow_nil?: false
+      argument :days, :integer, constraints: [min: 1]
 
       run LumenViae.Rosary.Completion.FormCounts
     end

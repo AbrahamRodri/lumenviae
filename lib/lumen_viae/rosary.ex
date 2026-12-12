@@ -290,7 +290,14 @@ defmodule LumenViae.Rosary do
         end
       end
 
-      # The one write, through the same action as GraphQL's
+      # Adds one to a day's count of a devotion, and keeps nothing else.
+      base_route "/events", LumenViae.Rosary.DevotionTally do
+        post :count_from_app do
+          name "countDevotion"
+        end
+      end
+
+      # A finished Rosary, through the same action as GraphQL's
       # recordCompletion, so the same stamp and checks apply.
       base_route "/completions", LumenViae.Rosary.Completion do
         post :record_from_app do
@@ -442,7 +449,26 @@ defmodule LumenViae.Rosary do
         args: [:meditation_set_id, :meditation_id, :order]
     end
 
-    resource LumenViae.Rosary.Completion
+    resource LumenViae.Rosary.Completion do
+      define :count_rosaries_by_form,
+        action: :form_counts,
+        args: [{:optional, :days}],
+        functions: @read
+    end
+
+    resource LumenViae.Rosary.DevotionTally do
+      define :count_devotions_by_event,
+        action: :event_counts,
+        args: [{:optional, :days}],
+        functions: @read
+    end
+
+    resource LumenViae.Rosary.PageViewTally do
+      define :page_view_report,
+        action: :view_report,
+        args: [{:optional, :days}],
+        functions: @read
+    end
 
     resource LumenViae.Rosary.Author do
       define :list_authors, action: :alphabetical, functions: @read
@@ -526,12 +552,15 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.Author
   alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
+  alias LumenViae.Limits
   alias LumenViae.Rosary.Completion
   alias LumenViae.Rosary.CompletionForms
   alias LumenViae.Rosary.MeditationSet
   alias LumenViae.Rosary.Meditation
   alias LumenViae.Rosary.Mystery
   alias LumenViae.Rosary.Narration
+  alias LumenViae.Rosary.PageViewTally.Buffer
+  alias LumenViae.Rosary.PageViewTally.Origin
   alias LumenViae.Rosary.SetMembership
   alias LumenViae.Rosary.Voices
   alias LumenViae.Images.Variants
@@ -1784,6 +1813,44 @@ defmodule LumenViae.Rosary do
   defp dense_days(counted, %{first: first, last: last}) do
     Enum.map(Date.range(first, last), &%{date: &1, count: Map.get(counted, &1, 0)})
   end
+
+  ## Page views
+
+  @doc """
+  Counts one view of the website page at `path`, a route's template
+  (`/mysteries/:category`). Returns `:ok` at once: the count is held in
+  memory and written a few seconds later (`PageViewTally.Buffer`).
+
+  `view` takes `:referrer` (the `Referer` header), `:params` (the page's
+  query, for its campaign tags), `:own_hosts` (hosts that are not a
+  referrer) and `:ip`, which is used for the hourly limit and never kept.
+  """
+  def count_page_view(path, view) when is_binary(path) and is_map(view) do
+    if within_page_view_limit?(view[:ip]) do
+      view[:referrer]
+      |> Origin.new(view[:params] || %{}, view[:own_hosts] || [])
+      |> Map.merge(%{day: CentralTime.today(), path: path})
+      |> Buffer.count()
+    end
+
+    :ok
+  end
+
+  defp within_page_view_limit?(ip) when is_binary(ip) do
+    limit = Limits.page_view(ip)
+    match?({:allow, _count}, Limits.Backend.hit(limit[:key], limit[:per], limit[:limit]))
+  end
+
+  defp within_page_view_limit?(_no_address), do: true
+
+  @doc """
+  Writes the page views counted so far, rather than waiting for the next
+  few seconds' write. Returns how many, or `{:error, reason}`.
+  """
+  def flush_page_views, do: Buffer.flush()
+
+  @doc "The page view buffer's child spec, for the supervision tree."
+  def page_view_buffer, do: {Buffer, []}
 
   ## History
   #

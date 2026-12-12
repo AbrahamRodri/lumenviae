@@ -50,7 +50,8 @@ defmodule LumenViae.Rosary.ContextRulesTest do
     mystery meditation meditation_set set_membership completion author
     narration narration_voice spoken_rosary category_card rosary_content
     rosary_script prayer_book chant_library consecration true_devotion carlo_acutis
-    marian_library spiritual_reading removed_artwork
+    marian_library spiritual_reading removed_artwork devotion_tally
+    page_view_tally
   )
 
   # The resources AshPaperTrail versions. Each has a generated
@@ -63,6 +64,7 @@ defmodule LumenViae.Rosary.ContextRulesTest do
   # modules").
   @value_modules ~w(
     categories labels artwork voices prayer_audio content library completion_forms
+    devotion_events
   )
 
   defp module_name(name), do: "LumenViae.Rosary." <> Macro.camelize(name)
@@ -315,7 +317,9 @@ defmodule LumenViae.Rosary.ContextRulesTest do
     "#{@domain_root}/completion/daily_counts.ex",
     "#{@domain_root}/completion/form_counts.ex",
     "#{@domain_root}/completion/report_counts.ex",
-    "#{@domain_root}/completion/place_counts.ex"
+    "#{@domain_root}/completion/place_counts.ex",
+    "#{@domain_root}/devotion_tally/event_counts.ex",
+    "#{@domain_root}/page_view_tally/view_report.ex"
   ]
 
   test "rule 3: nothing touches the Repo or Ecto.Query for Rosary data" do

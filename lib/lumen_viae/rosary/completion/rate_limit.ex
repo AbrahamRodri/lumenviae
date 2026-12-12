@@ -7,6 +7,9 @@ defmodule LumenViae.Rosary.Completion.RateLimit do
   GraphQL all spend one budget per address whatever surface they come in by,
   and a surface added later gets the limit by calling the action.
 
+  `LumenViae.Rosary.DevotionTally` runs it too, with `limit:
+  :devotion_event`, a budget of its own.
+
   It is AshRateLimiter's own change, applied with the numbers
   `LumenViae.Limits` reads from the environment when the action runs. The
   `rate_limit` section of the resource is not used because it takes literals,
@@ -44,12 +47,15 @@ defmodule LumenViae.Rosary.Completion.RateLimit do
   alias LumenViae.Limits
 
   @impl true
-  def change(changeset, _opts, context) do
+  def init(opts), do: {:ok, Keyword.put_new(opts, :limit, :completion)}
+
+  @impl true
+  def change(changeset, opts, context) do
     case changeset.context[:client_ip] do
       ip when is_binary(ip) ->
         {change, opts} =
-          ip
-          |> Limits.completion()
+          opts[:limit]
+          |> Limits.for_address(ip)
           |> Keyword.put(:on, :before_transaction)
           |> AshRateLimiter.BuiltinChanges.rate_limit()
 

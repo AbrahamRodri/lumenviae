@@ -1266,6 +1266,40 @@
         },
         "type": "array"
       },
+      "event": {
+        "description": "A \"Resource object\" representing a event",
+        "properties": {
+          "attributes": {
+            "description": "An attributes object for a event",
+            "properties": {
+              "event": {
+                "description": "Field included by default.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "relationships": {
+            "description": "A relationships object for a event",
+            "properties": {},
+            "type": "object"
+          },
+          "type": {
+            "enum": [
+              "event"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
       "included_base": {
         "discriminator": {
           "mapping": {
@@ -6549,6 +6583,105 @@
         },
         "tags": [
           "consecration"
+        ]
+      }
+    },
+    "/api/v2/events": {
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Adds one to today's count of a devotion, reported by an app over the public API. The client says which devotion and its app version, and nothing else. Nothing is kept about the request but the count.",
+        "operationId": "countDevotion",
+        "parameters": [
+          {
+            "description": "Comma separated fields of event: event",
+            "explode": false,
+            "in": "query",
+            "name": "fields[event]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "attributes": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "app_version": {
+                            "description": "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "event": {
+                            "description": "The devotion: `prayer_book_prayer_prayed`, `prayer_book_order_prayed`, `novena_day_prayed`, `consecration_day_completed`, `chant_played`, `missal_day_opened`, `office_hour_opened`, `reading_chapter_finished`. Any other is refused with a 422.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "event"
+                        ],
+                        "type": "object"
+                      },
+                      "relationships": {
+                        "additionalProperties": false,
+                        "properties": {},
+                        "type": "object"
+                      },
+                      "type": {
+                        "enum": [
+                          "event"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "description": "Request body for the countDevotion operation on event resource",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/event"
+                    },
+                    "meta": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "$ref": "#/components/responses/errors"
+          }
+        },
+        "tags": [
+          "event"
         ]
       }
     },
