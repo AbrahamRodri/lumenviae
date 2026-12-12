@@ -4,11 +4,11 @@ defmodule LumenViaeWeb.Live.Prayers.BookTest do
   app ranks it, the topics a search names, a prayer's home chapter and
   the season's song to Mary.
   """
-  use ExUnit.Case, async: true
+  use LumenViae.DataCase, async: true
 
   alias LumenViaeWeb.Live.Prayers.Book
 
-  setup_all do
+  setup do
     %{book: Book.load(nil)}
   end
 

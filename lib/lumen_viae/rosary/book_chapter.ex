@@ -43,10 +43,10 @@ defmodule LumenViae.Rosary.BookChapter do
       argument :section, :string,
         description: "The sub-heading's title. Left out, the prayer is taken out of the topic."
 
-      change LumenViae.Rosary.BookChapter.Arrange
+      change LumenViae.Rosary.BookChapter.Arrange, only_when_valid?: true
     end
 
-    create :ship do
+    create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields]
     end

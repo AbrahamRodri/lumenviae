@@ -4,13 +4,13 @@ defmodule LumenViaeWeb.Live.Chants.LibraryTest do
   paintings, the rows' second lines and the search, over the library in
   `priv/library/chant_library.json`.
   """
-  use ExUnit.Case, async: true
+  use LumenViae.DataCase, async: true
 
   alias LumenViaeWeb.Components.MysteryPainting
   alias LumenViaeWeb.Live.Chants.Library
   alias LumenViaeWeb.Live.Prayers.Book
 
-  setup_all do
+  setup do
     library = Library.load(nil)
     %{library: library, names: Library.prayer_names(Book.load(nil))}
   end

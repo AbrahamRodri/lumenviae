@@ -10,7 +10,7 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
   The edition's row is locked first, so two admins' writes are checked one
   after the other, each against the other's result.
 
-  Two actions skip it: `:ship`, which fills an empty book a row at a time
+  Two actions skip it: `:bring_in`, which fills an empty book a row at a time
   (`PrayerBook.Book.open/1` checks the result), and a prayer's
   `:follow_novena`, run inside the novena's own write.
   """
@@ -20,7 +20,7 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
   alias LumenViae.Rosary.LibraryEdition
   alias LumenViae.Rosary.PrayerBook.Book
 
-  @unchecked [:ship, :follow_novena]
+  @unchecked [:bring_in, :follow_novena]
 
   @impl true
   def change(%{action: %{name: name}} = changeset, _opts, _context) when name in @unchecked,

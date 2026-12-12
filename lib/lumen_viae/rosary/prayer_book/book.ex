@@ -215,7 +215,7 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
 
     for {name, resource, _type, key} <- @sections,
         {entry, position} <- Enum.with_index(sections[name], 1) do
-      accepted = resource |> Ash.Resource.Info.action(:ship) |> Map.fetch!(:accept)
+      accepted = resource |> Ash.Resource.Info.action(:bring_in) |> Map.fetch!(:accept)
 
       params =
         entry
@@ -223,7 +223,7 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
         |> Map.put("position", position)
         |> Map.take(Enum.map(accepted, &to_string/1))
 
-      resource |> Ash.Changeset.for_create(:ship, params, opts) |> Ash.create!()
+      resource |> Ash.Changeset.for_create(:bring_in, params, opts) |> Ash.create!()
     end
 
     case version(read(opts)) do

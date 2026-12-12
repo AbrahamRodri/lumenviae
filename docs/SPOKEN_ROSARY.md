@@ -380,7 +380,9 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   longer receive timeout, e.g.
   `mix run -e 'Application.put_env(:lumen_viae, :eleven_labs_req_options, receive_timeout: 300_000); LumenViae.Curation.RosaryAudioGeneration.run(kinds: [:book])'`.
 - **A changed prayer** is re-exported in the app, copied here, and
-  recorded before deploying, as with the Rosary's prayers.
+  recorded before deploying, as with the Rosary's prayers. A prayer
+  reworded in the console is served at once and is spoken with its old
+  words until this is done; its page there says so.
 
 ---
 

@@ -22,6 +22,10 @@ defmodule LumenViae.Rosary do
     * `LumenViae.Rosary.Completion`
     * `LumenViae.Rosary.CategoryCard`
     * `LumenViae.Rosary.Painting` and `LumenViae.Rosary.PaintingAssignment`
+    * `LumenViae.Rosary.BookPrayer`, `LumenViae.Rosary.BookChapter`,
+      `LumenViae.Rosary.BookOrder`, `LumenViae.Rosary.BookAntiphon` and
+      `LumenViae.Rosary.BookNovena`, the Prayer Book's entries, and
+      `LumenViae.Rosary.LibraryEdition`, its version and date
     * `LumenViae.Rosary.RemovedArtwork`
     * `LumenViae.Rosary.DevotionTally`
     * `LumenViae.Rosary.PageViewTally`
@@ -339,7 +343,7 @@ defmodule LumenViae.Rosary do
   end
 
   # The version resources of Mystery, Meditation, MeditationSet, Author,
-  # Painting and PaintingAssignment
+  # Painting, PaintingAssignment and the Prayer Book's entries
   # belong to the domain too, so AshAdmin can browse them. They have no
   # GraphQL type and no code interface: a version is read by an admin
   # looking for what changed, not by a client.

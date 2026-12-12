@@ -8,6 +8,10 @@ defmodule LumenViae.Rosary.Library do
   `GET /api/v2/spiritual-reading` serve, and
   what the apps keep an offline copy of.
 
+  The Prayer Book here is the one that shipped. Once it has been brought
+  into the database it is edited there, and `LumenViae.Rosary.PrayerBook.Book`
+  is the book as it stands; this module's then changes nothing served.
+
   A value module. The content is seven files in `priv/library/`, read when
   this module compiles, so a new or corrected prayer or chant is a deploy
   rather than an edit in the admin: no query, no state.

@@ -76,11 +76,11 @@ defmodule LumenViae.Rosary.BookNovena do
       argument :text, :string, allow_nil?: false, description: "Its words, whole."
       argument :title, :string, description: "Its heading. Left out, the heading stays."
       argument :source, :string, description: "Where the words come from. Left out, it stays."
-      change LumenViae.Rosary.BookNovena.RewordPart
+      change LumenViae.Rosary.BookNovena.RewordPart, only_when_valid?: true
       change KeepTwin
     end
 
-    create :ship do
+    create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields ++ [:prayer_id, :painting, :art]]
     end

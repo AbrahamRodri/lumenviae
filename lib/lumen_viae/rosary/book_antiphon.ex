@@ -29,7 +29,7 @@ defmodule LumenViae.Rosary.BookAntiphon do
       require_atomic? false
     end
 
-    create :ship do
+    create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields ++ [:begins]]
     end
