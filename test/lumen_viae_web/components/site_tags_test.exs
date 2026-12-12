@@ -23,6 +23,13 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
     configure(cloudflare_token: "cf-token", ga_id: "G-TEST", clarity_id: "clarity-test")
   end
 
+  defp assert_untagged(conn, path) do
+    body = conn |> get(path) |> html_response(200)
+
+    for host <- @hosts, do: refute(body =~ host, "#{path} names #{host}")
+    refute body =~ "site-consent", "#{path} has the banner"
+  end
+
   defp doc(conn, path), do: conn |> get(path) |> html_response(200) |> Floki.parse_document!()
 
   test "with nothing configured a page carries no tag, banner or footer link", %{conn: conn} do
@@ -79,12 +86,17 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
       assert Floki.attribute(doc, "body", "data-clarity-mask") == ["true"]
     end
 
-    test "the sign-in page, the console and the Advent pages carry none of it", %{conn: conn} do
-      for path <- ["/admin/login", "/admin", "/admin/data", "/admin/live", "/advent"] do
-        body = conn |> get(path) |> Map.fetch!(:resp_body)
+    test "the sign-in page and the Advent pages carry none of it", %{conn: conn} do
+      for path <- ["/admin/login", "/advent"], do: assert_untagged(conn, path)
+    end
 
-        for host <- @hosts, do: refute(body =~ host, "#{path} names #{host}")
-        refute body =~ "site-consent"
+    # /admin/data and /admin/live bring a library's own layout. /admin/jobs
+    # does too, but cannot open here: no Oban runs in tests.
+    test "the console, signed in, carries none of it", %{conn: conn} do
+      conn = LumenViae.Test.Admins.log_in_admin(conn)
+
+      for path <- ["/admin", "/admin/analytics", "/admin/data", "/admin/live/home"] do
+        assert_untagged(conn, path)
       end
     end
 

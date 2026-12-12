@@ -51,6 +51,14 @@ function plainAddress(href) {
   return url.origin + url.pathname + (query ? `?${query}` : "")
 }
 
+// Where the visitor came from. The console and the Advent pages carry no
+// tag, and their addresses are not told to Google either.
+function cameFrom() {
+  const from = plainAddress(document.referrer)
+  const path = from.startsWith(location.origin) ? new URL(from).pathname : ""
+  return /^\/(admin|advent)(\/|$)/.test(path) ? "" : from
+}
+
 function loadScript(src) {
   const script = document.createElement("script")
   script.async = true
@@ -71,7 +79,7 @@ function loadGoogle(id) {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: plainAddress(location.href),
-    page_referrer: plainAddress(document.referrer),
+    page_referrer: cameFrom(),
   })
   window.gtag("js", new Date())
   window.gtag("config", id)
@@ -92,7 +100,7 @@ function countPage() {
   const page = {
     page_title: document.title,
     page_location: plainAddress(location.href),
-    page_referrer: lastPage || plainAddress(document.referrer),
+    page_referrer: lastPage || cameFrom(),
   }
   lastPage = page.page_location
   window.gtag("set", page)
@@ -147,14 +155,13 @@ function apply(choice) {
 function paint() {
   const waiting = !!document.querySelector("[data-hides-chant-player]")
   const shows = opener !== null || (readChoice() === null && !waiting)
-  if (el.hidden !== shows) return
-  el.hidden = !shows
   if (shows) {
     const line = el.querySelector("[data-role=consent-choice]")
     const choice = readChoice()
     line.hidden = choice === null
     line.textContent = `Your answer now: ${choice === "granted" ? "Accept" : "Decline"}.`
   }
+  el.hidden = !shows
   document.documentElement.toggleAttribute("data-site-consent", shows)
 }
 

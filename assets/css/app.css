@@ -11814,6 +11814,13 @@ html:has(#prayer) {
     bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
+  /* Above the Spiritual Reading player too, and over its open panel: the
+     answer is always in reach, to take a yes back most of all */
+  html[data-book-player] .site .site-consent {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    z-index: 41;
+  }
+
   html[data-site-consent] {
     scroll-padding-bottom: calc(var(--site-consent-height, 0px) + 1.5rem);
   }
@@ -11822,7 +11829,8 @@ html:has(#prayer) {
     padding-bottom: calc(var(--site-consent-height, 0px) + 1.5rem + env(safe-area-inset-bottom));
   }
 
-  html[data-site-consent][data-chant-mini] .site:not(:has([data-hides-chant-player])) .site-footer {
+  html[data-site-consent][data-chant-mini] .site:not(:has([data-hides-chant-player])) .site-footer,
+  html[data-site-consent][data-book-player] .site .site-footer {
     padding-bottom: calc(var(--site-consent-height, 0px) + 6.25rem + env(safe-area-inset-bottom));
   }
 

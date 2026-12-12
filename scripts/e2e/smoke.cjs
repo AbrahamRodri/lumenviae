@@ -1276,6 +1276,24 @@ async function checkConsent(browser, vp) {
   }
   check((await views()).join(" ") === `${BASE_URL}/mysteries/joyful/pray`, `${label}: beads are no pages, and the address is plain`, (await views()).join(" "));
 
+  // A yes taken back: the cookies go (the vendors' scripts are stubs here,
+  // so theirs are set by hand), the page starts again, and nothing loads
+  await page.goto(BASE_URL);
+  await settle(page);
+  await page.evaluate(() => ["_ga", "_ga_TEST", "_clck", "_clsk"].forEach((name) => (document.cookie = `${name}=1; path=/`)));
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  check(/Accept/.test(await banner.locator("[data-role=consent-choice]").innerText()), `${label}: Cookie settings says the answer now`);
+  await page.evaluate(() => (window.beforeReload = true));
+  await banner.getByRole("button", { name: "Decline" }).click();
+  check(await eventually(() => page.evaluate(() => !window.beforeReload).catch(() => false)), `${label}: taking a yes back starts the page again`);
+  await settle(page);
+  tags.length = 0;
+  const left = (await context.cookies()).map((c) => c.name).filter((name) => /^_(ga|cl)/.test(name));
+  check(left.length === 0, `${label}: and clears their cookies`, left.join(" "));
+  await page.goto(`${BASE_URL}/mysteries`);
+  await settle(page);
+  check(!asked(), `${label}: and nothing loads after it`, tags.join(" "));
+
   check(errors.length === 0, `${label}: no console errors`, errors.join(" | "));
   await context.close();
 }
