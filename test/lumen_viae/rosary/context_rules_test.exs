@@ -50,18 +50,19 @@ defmodule LumenViae.Rosary.ContextRulesTest do
     mystery meditation meditation_set set_membership completion author
     narration narration_voice spoken_rosary category_card rosary_content
     rosary_script prayer_book chant_library consecration true_devotion carlo_acutis
-    marian_library spiritual_reading removed_artwork
+    marian_library spiritual_reading removed_artwork painting painting_assignment
+    painting_library
   )
 
   # The resources AshPaperTrail versions. Each has a generated
   # `<Resource>.Version` resource, which rule 1 catches as a module beneath
   # its parent.
-  @versioned ~w(author meditation meditation_set mystery)
+  @versioned ~w(author meditation meditation_set mystery painting painting_assignment)
 
   # Value modules hold shared vocabulary and pure calculation, not state or
   # queries, so any layer may call them (see docs/ARCHITECTURE.md, "Value
   # modules").
-  @value_modules ~w(categories labels artwork voices prayer_audio content library)
+  @value_modules ~w(categories labels artwork voices prayer_audio content library painting_subjects)
 
   defp module_name(name), do: "LumenViae.Rosary." <> Macro.camelize(name)
 

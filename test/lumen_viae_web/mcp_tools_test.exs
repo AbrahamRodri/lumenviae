@@ -58,12 +58,13 @@ defmodule LumenViaeWeb.McpToolsTest do
 
   describe "the list" do
     @expected ~w(
-      add_meditation_to_set archive_meditations arrange_set check_import completions_summary
-      create_author create_meditation create_mystery create_set import_meditations list_authors
-      list_meditations list_mysteries list_paintings list_removed_artwork list_sets
-      needs_attention read_history read_meditation read_set record_meditation recording_progress
-      relabel_sets remove_artwork restore_artwork restore_version spoken_rosary_coverage
-      unarchive_meditations update_author update_meditation update_mystery update_set
+      add_meditation_to_set archive_meditations arrange_set assign_painting check_import
+      completions_summary create_author create_meditation create_mystery create_set
+      import_meditations list_authors list_library_paintings list_meditations list_mysteries
+      list_paintings list_removed_artwork list_sets needs_attention read_history read_meditation
+      read_set record_meditation recording_progress relabel_sets remove_artwork restore_artwork
+      restore_version spoken_rosary_coverage unarchive_meditations unassign_painting
+      update_author update_meditation update_mystery update_painting update_set
     )
 
     test "names every tool, each described", %{token: token} do
@@ -389,6 +390,36 @@ defmodule LumenViaeWeb.McpToolsTest do
       assert {:ok, []} = Mcp.call_tool(token, "list_paintings")
       assert {:ok, _} = Mcp.call_tool(token, "restore_artwork", %{id: removed})
       assert {:ok, [_back]} = Mcp.call_tool(token, "list_paintings")
+    end
+
+    test "one of the apps' paintings is described, shown with a prayer and taken off it", %{
+      token: token
+    } do
+      {:ok, painting} = Rosary.create_painting(%{name: "mcp_#{unique()}"}, actor: admin())
+
+      assert {:ok, %{}} =
+               Mcp.call_tool(token, "update_painting", %{
+                 id: painting.id,
+                 input: %{image_alt: "A saint.", image_license: "cc0"}
+               })
+
+      assert Rosary.get_painting!(painting.id, actor: admin()).image_alt == "A saint."
+
+      assert {:ok, %{"id" => assignment}} =
+               Mcp.call_tool(token, "assign_painting", %{
+                 input: %{subject: "prayer:memorare", painting_name: painting.name}
+               })
+
+      assert {:ok, [%{"assignments" => [%{"subject" => "prayer:memorare"}]}]} =
+               Mcp.call_tool(token, "list_library_paintings")
+
+      assert {:ok, [_assigned]} =
+               Mcp.call_tool(token, "read_history", %{
+                 input: %{kind: "painting_assignment", record_id: assignment}
+               })
+
+      assert {:ok, _} = Mcp.call_tool(token, "unassign_painting", %{id: assignment})
+      assert Rosary.list_painting_assignments!(actor: admin()) == []
     end
   end
 

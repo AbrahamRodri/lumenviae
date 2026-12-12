@@ -3,7 +3,7 @@ defmodule LumenViae.Curation.ArtworkVariants do
   Makes the display variants of paintings uploaded before they existed, or
   whose variants could not all be made at upload.
 
-  For every set, author, mystery and category card with a stored painting
+  For every set, author, mystery, category card and library painting with a stored painting
   whose `image_variant_widths` is not yet every width
   `LumenViae.Images.Variants.widths_for/1` gives its original, it
   downloads the original, makes and stores the variants through
@@ -103,7 +103,9 @@ defmodule LumenViae.Curation.ArtworkVariants do
       {"author", Rosary.list_authors!(ash_opts), &Rosary.record_author_artwork_variants/3},
       {"mystery", Rosary.list_mysteries!(ash_opts), &Rosary.record_mystery_artwork_variants/3},
       {"category card", Rosary.list_category_cards!(ash_opts),
-       &Rosary.record_category_card_artwork_variants/3}
+       &Rosary.record_category_card_artwork_variants/3},
+      {"painting", Rosary.list_library_paintings!(ash_opts),
+       &Rosary.record_painting_artwork_variants/3}
     ]
     |> Enum.flat_map(fn {kind, records, record_fun} ->
       records

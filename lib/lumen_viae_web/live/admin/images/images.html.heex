@@ -4,16 +4,34 @@
   subtitle="Every painting the server serves. Remove one that does not belong: it goes under Removed at the foot, and Restore puts it back."
   flash={@flash}
 >
+  <:actions>
+    <.link navigate="/admin/images/paintings/new" class="admin-btn admin-btn-primary">
+      Add a painting
+    </.link>
+  </:actions>
+
+  <form id="image-search" phx-change="search" phx-submit="search" class="mb-4 max-w-md">
+    <input
+      type="search"
+      name="q"
+      value={@q}
+      phx-debounce="200"
+      placeholder="Search by name, painter or where it shows"
+      aria-label="Search the paintings"
+      class="admin-input"
+    />
+  </form>
+
   <div class="flex flex-wrap items-center gap-2 mb-5">
     <.link
-      patch="/admin/images"
+      patch={list_path(nil, @q)}
       class={["admin-btn", if(@kind == nil, do: "admin-btn-primary", else: "admin-btn-secondary")]}
     >
       All {length(@paintings)}
     </.link>
     <.link
       :for={{kind, name} <- @kinds}
-      patch={"/admin/images?kind=#{kind}"}
+      patch={list_path(kind, @q)}
       class={[
         "admin-btn",
         if(@kind == kind, do: "admin-btn-primary", else: "admin-btn-secondary")
@@ -23,13 +41,31 @@
     </.link>
   </div>
 
-  <.empty_state :if={shown(@paintings, @kind) == []}>
+  <.panel
+    :if={@without_picture != [] and @kind in [nil, "painting"]}
+    id="without-picture"
+    title="Waiting for a picture"
+    description="In the library by name, with nothing uploaded: the apps show the one they carry."
+    class="mb-5"
+  >
+    <div class="flex flex-wrap gap-2">
+      <.link
+        :for={painting <- @without_picture}
+        navigate={"/admin/images/paintings/#{painting.id}"}
+        class="admin-btn admin-btn-secondary"
+      >
+        {painting.name}
+      </.link>
+    </div>
+  </.panel>
+
+  <.empty_state :if={shown(@paintings, @kind, @q) == []}>
     No paintings here.
   </.empty_state>
 
   <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
     <article
-      :for={painting <- shown(@paintings, @kind)}
+      :for={painting <- shown(@paintings, @kind, @q)}
       id={"painting-#{painting.kind}-#{painting.id}"}
       class="bg-admin-surface border border-admin-hairline rounded-lg overflow-hidden flex flex-col"
     >

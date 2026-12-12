@@ -20,22 +20,27 @@ defmodule LumenViae.Rosary do
     * `LumenViae.Rosary.Narration`
     * `LumenViae.Rosary.Author`
     * `LumenViae.Rosary.Completion`
+    * `LumenViae.Rosary.CategoryCard`
+    * `LumenViae.Rosary.Painting` and `LumenViae.Rosary.PaintingAssignment`
+    * `LumenViae.Rosary.RemovedArtwork`
 
-  plus eleven with no table, `LumenViae.Rosary.NarrationVoice`,
+  plus twelve with no table, `LumenViae.Rosary.NarrationVoice`,
   `LumenViae.Rosary.SpokenRosary`, `LumenViae.Rosary.RosaryContent`,
   `LumenViae.Rosary.RosaryScript`, `LumenViae.Rosary.PrayerBook`,
   `LumenViae.Rosary.ChantLibrary`, `LumenViae.Rosary.Consecration`,
   `LumenViae.Rosary.TrueDevotion`, `LumenViae.Rosary.CarloAcutis`,
-  `LumenViae.Rosary.MarianLibrary` and `LumenViae.Rosary.SpiritualReading`,
-  which give the APIs the configured voices, the spoken Rosary, the
+  `LumenViae.Rosary.MarianLibrary`, `LumenViae.Rosary.SpiritualReading` and
+  `LumenViae.Rosary.PaintingLibrary`, which give the APIs the configured voices, the spoken Rosary, the
   Rosary's words, one Rosary's script, the Prayer Book, the Chant Library,
   the 33-day Consecration, the book True Devotion, St. Carlo Acutis's page,
-  the Marian Library and the Spiritual Reading catalogue.
+  the Marian Library, the Spiritual Reading catalogue and the apps'
+  paintings.
 
   Nothing outside `lib/lumen_viae/rosary/` names a resource, calls `Ash`
   on one, or touches the Repo for Rosary data; `test/lumen_viae/rosary/context_rules_test.exs`
   fails the build if something does. The value modules (`Categories`,
-  `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`) hold vocabulary and pure
+  `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`,
+  `PaintingSubjects`) hold vocabulary and pure
   calculation and may be called from any layer.
 
   ## What is a function here, and what is an action
@@ -99,6 +104,7 @@ defmodule LumenViae.Rosary do
       read_one LumenViae.Rosary.MarianLibrary, :marian_library, :current, allow_nil?: false
 
       read_one LumenViae.Rosary.SpiritualReading, :spiritual_reading, :current, allow_nil?: false
+      read_one LumenViae.Rosary.PaintingLibrary, :painting_library, :current, allow_nil?: false
       action LumenViae.Rosary.Meditation, :meditation_audio, :audio_for
 
       # The sets the public may see. Both read through :visible, so a set
@@ -291,6 +297,16 @@ defmodule LumenViae.Rosary do
         end
       end
 
+      # The apps' paintings and what each is shown with, kept offline the
+      # same way: the sections come when named in fields[painting_library]=.
+      base_route "/paintings", LumenViae.Rosary.PaintingLibrary do
+        get :current do
+          route "/"
+          name "getPaintings"
+          derive_sort? false
+        end
+      end
+
       # The one write, through the same action as GraphQL's
       # recordCompletion, so the same stamp and checks apply.
       base_route "/completions", LumenViae.Rosary.Completion do
@@ -313,7 +329,8 @@ defmodule LumenViae.Rosary do
     show?(true)
   end
 
-  # The version resources of Mystery, Meditation, MeditationSet and Author
+  # The version resources of Mystery, Meditation, MeditationSet, Author,
+  # Painting and PaintingAssignment
   # belong to the domain too, so AshAdmin can browse them. They have no
   # GraphQL type and no code interface: a version is read by an admin
   # looking for what changed, not by a client.
@@ -444,7 +461,29 @@ defmodule LumenViae.Rosary do
     end
 
     tool :remove_artwork, LumenViae.Rosary.RemovedArtwork, :remove do
-      description "Takes a record's painting down and keeps it, so restore_artwork can put it back. kind is meditation_set, author, mystery or category_card; record_id is that record's id (both are in list_paintings)."
+      description "Takes a record's painting down and keeps it, so restore_artwork can put it back. kind is meditation_set, author, mystery, category_card or painting; record_id is that record's id (both are in list_paintings)."
+      annotations destructive_hint: true
+    end
+
+    tool :list_library_paintings, LumenViae.Rosary.Painting, :by_name do
+      description "Lists or searches the apps' own paintings by name (joyful_annunciation), with the credit of each and what it is shown with. `artwork` is null for one not served: it has no picture, no alt text or no licence."
+      load [:artwork, :assignments]
+      filterable_fields [:id, :name]
+      annotations read_only_hint: true
+    end
+
+    tool :update_painting, LumenViae.Rosary.Painting, :update do
+      description "Changes one of the apps' paintings: its alt text, title, artist, year, licence, source or focal point. Only the fields given change. A new picture is uploaded on the Images page."
+      annotations destructive_hint: true
+    end
+
+    tool :assign_painting, LumenViae.Rosary.PaintingAssignment, :assign do
+      description "Shows a prayer, topic, order, hour, novena, antiphon, chant, chant_group, mystery or category with one of the apps' paintings, in place of the one it had. subject is <kind>:<id> (prayer:memorare, topic:penance, mystery:joyful_1); painting_name is in list_library_paintings. focal_x and focal_y go together, and frame it for this place only."
+      annotations destructive_hint: true
+    end
+
+    tool :unassign_painting, LumenViae.Rosary.PaintingAssignment, :destroy do
+      description "Takes a painting off a subject, by the assignment's id (in list_library_paintings). The app then shows the one it carries."
       annotations destructive_hint: true
     end
 
@@ -485,6 +524,26 @@ defmodule LumenViae.Rosary do
       define :update_category_card_artwork, action: :record_artwork
       define :update_category_card_artwork_metadata, action: :update_artwork_metadata
       define :record_category_card_artwork_variants, action: :record_artwork_variants
+    end
+
+    # The apps' paintings by name, and what each is shown with.
+    resource LumenViae.Rosary.Painting do
+      define :list_library_paintings, action: :by_name, functions: @read
+      define :get_painting, action: :read, get_by: [:id]
+      define :get_painting_by_name, action: :read, get_by: [:name], not_found_error?: false
+      define :create_painting, action: :create
+      define :update_painting, action: :update
+      define :delete_painting, action: :destroy, default_options: [return_destroyed?: true]
+      define :update_painting_artwork, action: :record_artwork
+      define :record_painting_artwork_variants, action: :record_artwork_variants
+    end
+
+    resource LumenViae.Rosary.PaintingAssignment do
+      define :list_painting_assignments, action: :by_subject, functions: @read
+      define :get_painting_assignment, action: :read, get_by: [:id]
+      define :assign_painting, action: :assign
+      define :update_painting_assignment, action: :update
+      define :unassign_painting, action: :destroy, default_options: [return_destroyed?: true]
     end
 
     resource LumenViae.Rosary.Meditation do
@@ -624,6 +683,10 @@ defmodule LumenViae.Rosary do
     resource LumenViae.Rosary.CarloAcutis
     resource LumenViae.Rosary.MarianLibrary
 
+    resource LumenViae.Rosary.PaintingLibrary do
+      define :get_painting_library, action: :current, functions: @read
+    end
+
     resource LumenViae.Rosary.SpiritualReading do
       # The website's Spiritual Reading pages: the catalogue (`load:
       # [:books]`), and a book's text fetched from Gutenberg and cut, with
@@ -653,6 +716,8 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.Meditation
   alias LumenViae.Rosary.Mystery
   alias LumenViae.Rosary.Narration
+  alias LumenViae.Rosary.Painting
+  alias LumenViae.Rosary.PaintingAssignment
   alias LumenViae.Rosary.SetMembership
   alias LumenViae.Rosary.Voices
   alias LumenViae.Images.Variants
@@ -1142,10 +1207,12 @@ defmodule LumenViae.Rosary do
   @doc """
   Every painting the server serves, for the console's Images screen: each
   meditation set's, each author's portrait, each mystery's and each
-  category card's, as long as it has one. A list of maps, sets first and
-  then authors, mysteries and cards, each in the order its own list keeps:
+  category card's, and each painting of the apps' library, as long as it
+  has one. A list of maps, sets first and then authors, mysteries, cards and
+  the library, each in the order its own list keeps:
 
-    * `:kind` - `"meditation_set"`, `"author"`, `"mystery"` or `"category_card"`
+    * `:kind` - `"meditation_set"`, `"author"`, `"mystery"`,
+      `"category_card"` or `"painting"`
     * `:id`, `:label`, `:category` (nil for an author)
     * `:record` - the record, for its credit and focal point
     * `:url` and `:thumb_url` - the original, and the narrowest variant
@@ -1153,6 +1220,7 @@ defmodule LumenViae.Rosary do
     * `:served?` - published (alt text and a licence), so the apps show it
     * `:visible?` - for a set, whether the public sees the set at all
     * `:set_count` - for an author, how many sets name them
+    * `:subjects` - for a painting of the library, what it is shown with
   """
   def paintings_in_use(opts \\ []) do
     counts = meditation_set_counts_by_author(opts)
@@ -1181,7 +1249,14 @@ defmodule LumenViae.Rosary do
         painting("category_card", card, label, card.slug)
       end
 
-    sets ++ authors ++ mysteries ++ cards
+    library =
+      for row <- list_library_paintings!(Keyword.put(opts, :load, [:assignments])),
+          has_painting?(row) do
+        painting("painting", row, row.name, nil)
+        |> Map.put(:subjects, Enum.map(row.assignments, & &1.subject))
+      end
+
+    sets ++ authors ++ mysteries ++ cards ++ library
   end
 
   defp has_painting?(%{image_key: key}), do: is_binary(key) and key != ""
@@ -1983,19 +2058,20 @@ defmodule LumenViae.Rosary do
 
   ## History
   #
-  # Every change to a mystery, meditation, set or author is a version row
+  # Every change to a mystery, meditation, set, author, painting or painting
+  # assignment is a version row
   # (AshPaperTrail), holding the whole record as it stood after the change.
   # These are the console's way in to them: a record's versions, newest
   # first, and putting one back.
 
-  @versioned [Mystery, Meditation, MeditationSet, Author]
+  @versioned [Mystery, Meditation, MeditationSet, Author, Painting, PaintingAssignment]
 
   # A meditation edited every day for a year is still one panel, not a
   # page of its own.
   @history_limit 50
 
   @doc """
-  The versions of `record` (a mystery, meditation, set or author), newest
+  The versions of `record` (one of the resources above), newest
   first, at most #{@history_limit}, as
   `[%{id, action, type, at, by, snapshot}]`: the action's name and type, when,
   the email of the admin who made it (`nil` for an operator's shell or a

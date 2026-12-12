@@ -39,7 +39,11 @@ defmodule LumenViae.Curation.ArtworkUpload do
   @min_short_side 1200
   @max_long_side 4000
 
-  @type scope :: :set | :meditation | :author | :mystery | :category_card
+  # A painting an app already carries is served as the app has it, however
+  # small: the size rule is for new uploads (`:carried_by_app`).
+  @scopes [:set, :meditation, :author, :mystery, :category_card, :painting]
+
+  @type scope :: :set | :meditation | :author | :mystery | :category_card | :painting
 
   @doc """
   Validates and uploads a painting, returning the fields the schema's
@@ -52,7 +56,7 @@ defmodule LumenViae.Curation.ArtworkUpload do
   `{:error, message}` with a message written for the curator looking at the
   admin form, not for a log.
   """
-  @spec upload(binary, scope, pos_integer) :: {:ok, map} | {:error, String.t()}
+  @spec upload(binary, scope, pos_integer | String.t()) :: {:ok, map} | {:error, String.t()}
   def upload(binary, scope, id) do
     with {:ok, %{key: key, info: info}} <- prepare(binary, scope, id) do
       case S3.upload_public(binary, key) do
@@ -108,16 +112,20 @@ defmodule LumenViae.Curation.ArtworkUpload do
   Public so the rules and the naming can be tested and previewed without a
   network round trip, since the key is the cache-invalidation contract and
   is otherwise only observable on a successful upload.
+
+  `id` is the record's id, or a library painting's name. With
+  `carried_by_app: true` the pixel sizes are not judged: the painting is one
+  the apps already ship, and serving it as it is changes nothing they show.
   """
-  @spec prepare(binary, scope, pos_integer) ::
+  @spec prepare(binary, scope, pos_integer | String.t(), keyword) ::
           {:ok, %{key: String.t(), info: Inspector.info()}} | {:error, String.t()}
-  def prepare(binary, scope, id)
-      when is_binary(binary) and scope in [:set, :meditation, :author, :mystery, :category_card] do
+  def prepare(binary, scope, id, opts \\ [])
+      when is_binary(binary) and scope in @scopes do
     with :ok <- check_size(binary),
          {:ok, info} <- read_header(binary),
          :ok <- check_format(info),
          :ok <- check_colour(info),
-         :ok <- check_dimensions(info) do
+         :ok <- if(opts[:carried_by_app], do: :ok, else: check_dimensions(info)) do
       {:ok, %{key: key(binary, scope, id), info: info}}
     end
   end
@@ -214,6 +222,7 @@ defmodule LumenViae.Curation.ArtworkUpload do
   defp prefix(:author), do: "authors"
   defp prefix(:mystery), do: "mysteries"
   defp prefix(:category_card), do: "category_cards"
+  defp prefix(:painting), do: "paintings"
 
   defp managed_fields(key, info, variant_widths) do
     %{
