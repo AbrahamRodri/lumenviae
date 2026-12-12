@@ -16,7 +16,8 @@ defmodule LumenViaeWeb.PageViews do
       counts only a socket the browser says it opened by navigating
       (`_live_referer`), and only its first mount (`_mounts` of zero).
       Moving within a page (a patch: the next bead of a Rosary) is not a
-      view.
+      view. A navigation whose answer is lost on the way is tried again by the
+      browser, and counts twice; that is rare and accepted.
 
   Not counted: the console, a crawler (`LumenViae.BotDetection`), a `HEAD`
   (`note_head/2`, since `Plug.Head` makes one look like a `GET`), and a
@@ -33,6 +34,8 @@ defmodule LumenViaeWeb.PageViews do
     ]
 
   import Plug.Conn
+
+  require Logger
 
   alias LumenViae.BotDetection
   alias LumenViae.Rosary
@@ -113,7 +116,17 @@ defmodule LumenViaeWeb.PageViews do
 
   defp navigated?(_params), do: false
 
+  # The page matters more than its count: this runs while the answer is being
+  # sent, where an error would turn a good page into a 500.
   defp count(view) do
+    count!(view)
+  rescue
+    exception ->
+      Logger.warning("Page view not counted: #{Exception.message(exception)}")
+      :ok
+  end
+
+  defp count!(view) do
     with false <- BotDetection.bot?(view.user_agent),
          path when is_binary(path) <- template(view) do
       Rosary.count_page_view(path, %{

@@ -84,6 +84,12 @@ completion. Send a string: v2 and GraphQL refuse a JSON number. An app must
 never put anything in it but the version it ships with, the same for every
 install.
 
+**Rolling back past this.** A release from before December 2026 cannot show a
+completion without a set: its dashboard and Completions screen crash while
+one is in the list, though the public site and the APIs are unaffected. The
+migration's `down` is refused by Postgres while such rows exist. Fix
+forward, or first delete the rows where `meditation_set_id` is null.
+
 ---
 
 ## The iOS app
