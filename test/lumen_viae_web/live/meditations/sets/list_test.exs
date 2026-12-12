@@ -99,6 +99,33 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.ListTest do
     refute html =~ "Serving Set"
   end
 
+  test "shows labels by the app's names, and filters on the stored ones", %{conn: conn} do
+    create_set(%{name: "Vision Set", labels: ["Contemplative"]})
+    create_set(%{name: "Plain Set", labels: ["Saints"]})
+
+    {:ok, view, html} = live(conn, "/admin/meditation-sets")
+    assert html =~ "Inside the Scene"
+    refute html =~ ">Contemplative<"
+
+    for {stored, shown} <- [
+          {"Considerations", "Reflections"},
+          {"Contemplative", "Inside the Scene"},
+          {"Scriptural", "Gospel"}
+        ] do
+      assert has_element?(view, ~s(select[name="label"] option[value="#{stored}"]), shown)
+    end
+
+    view |> form("#sets-filters", %{"label" => "Contemplative"}) |> render_change()
+    assert assert_patch(view) =~ "label=Contemplative"
+    assert render(view) =~ "Vision Set"
+    refute render(view) =~ "Plain Set"
+
+    # The search finds a label by the name on the screen.
+    {:ok, _view, html} = live(conn, "/admin/meditation-sets?q=inside the scene")
+    assert html =~ "Vision Set"
+    refute html =~ "Plain Set"
+  end
+
   test "visibility filter separates hidden sets", %{conn: conn} do
     mystery = create_mystery()
     hidden_set = create_empty_set(%{name: "Hidden Set"})

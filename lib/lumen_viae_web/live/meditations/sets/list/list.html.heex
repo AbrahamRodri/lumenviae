@@ -67,7 +67,9 @@
           label="Label"
           value={@filters.label}
           prompt="All"
-          options={[{"No labels", "none"}] ++ Enum.map(@label_vocabulary, &{&1, &1})}
+          options={
+            [{"No labels", "none"}] ++ Enum.map(@label_vocabulary, &{Labels.display_name(&1), &1})
+          }
         />
         <.filter_select
           name="visibility"

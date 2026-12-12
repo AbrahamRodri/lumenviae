@@ -39,6 +39,22 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSectionTest do
     assert add_buttons == ["Intentions", "Scriptural"]
   end
 
+  test "shows the app's names and keeps the stored labels as the values" do
+    html = render_section(["Contemplative"], ["Contemplative", "Considerations", "Scriptural"])
+    {:ok, doc} = Floki.parse_document(html)
+
+    assert html =~ "Inside the Scene"
+    assert Floki.text(doc) =~ "Reflections"
+    assert Floki.text(doc) =~ "Gospel"
+    refute Floki.text(doc) =~ ~r/Contemplative|Considerations|Scriptural/
+
+    assert Floki.attribute(doc, "button[phx-click=remove_label]", "phx-value-label") ==
+             ["Contemplative"]
+
+    assert Floki.attribute(doc, "button[phx-click=add_label]", "phx-value-label") ==
+             ["Considerations", "Scriptural"]
+  end
+
   test "disables adding once the maximum is reached" do
     html =
       render_section(

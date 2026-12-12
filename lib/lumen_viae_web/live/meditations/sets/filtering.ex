@@ -32,10 +32,12 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Filtering do
       back on), "unpublishable" (a painting that is not being served for
       want of a description or a licence), or "served"
     * `:query` - case-insensitive match against name, description, and labels
+      (the stored label or the name shown for it)
   """
 
   alias LumenViae.Rosary
   alias LumenViae.Rosary.Categories
+  alias LumenViae.Rosary.Labels
 
   def filter_sets(sets, filters, context \\ %{}) do
     hidden_ids = Map.get(context, :hidden_ids, MapSet.new())
@@ -169,8 +171,13 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Filtering do
       matches?(set.name, downcased_query) ||
         matches?(set.description, downcased_query) ||
         matches?(set.author, downcased_query) ||
-        Enum.any?(set.labels, &matches?(&1, downcased_query))
+        Enum.any?(set.labels, &matches_label?(&1, downcased_query))
     end)
+  end
+
+  # By the name the list shows as well as the stored one.
+  defp matches_label?(label, query) do
+    matches?(label, query) || matches?(Labels.display_name(label), query)
   end
 
   defp matches?(nil, _query), do: false

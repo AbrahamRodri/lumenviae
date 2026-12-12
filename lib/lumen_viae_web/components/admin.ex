@@ -63,7 +63,9 @@ defmodule LumenViaeWeb.Components.Admin do
     %{label: "Admins", path: "/admin/admins", key: "admins", icon: "hero-users"},
     # Oban Web, which draws its own page, so this item is never the active
     # one.
-    %{label: "Jobs", path: "/admin/jobs", key: "jobs", icon: "hero-queue-list"}
+    %{label: "Jobs", path: "/admin/jobs", key: "jobs", icon: "hero-queue-list"},
+    # AshAdmin, a page of its own like Oban Web.
+    %{label: "Data", path: "/admin/data", key: "data", icon: "hero-circle-stack"}
   ]
 
   @doc """

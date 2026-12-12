@@ -5,11 +5,14 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
   Shows the set's labels in priority order with move/remove controls, plus
   the remaining vocabulary as add buttons. Changes persist immediately; the
   parent Edit LiveView handles the `add_label`, `remove_label`, and
-  `move_label` events.
+  `move_label` events. A label is shown by its `Labels.display_name/1`; the
+  events carry the stored one.
   """
   use Phoenix.Component
 
   import LumenViaeWeb.Components.Admin
+
+  alias LumenViae.Rosary.Labels
 
   attr :labels, :list, required: true
   attr :vocabulary, :list, required: true
@@ -37,7 +40,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
         >
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-admin-ink-faint text-xs w-4 text-right shrink-0">{index + 1}</span>
-            <span class="font-medium text-admin-ink">{label}</span>
+            <span class="font-medium text-admin-ink">{Labels.display_name(label)}</span>
             <.admin_badge :if={index == 0} tone="gold">Primary group</.admin_badge>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -48,7 +51,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
               phx-value-direction="up"
               disabled={index == 0}
               class="admin-btn admin-btn-secondary"
-              aria-label={"Move #{label} up"}
+              aria-label={"Move #{Labels.display_name(label)} up"}
             >
               <span class="hero-arrow-up size-3.5" aria-hidden="true" />
             </button>
@@ -59,7 +62,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
               phx-value-direction="down"
               disabled={index == length(@labels) - 1}
               class="admin-btn admin-btn-secondary"
-              aria-label={"Move #{label} down"}
+              aria-label={"Move #{Labels.display_name(label)} down"}
             >
               <span class="hero-arrow-down size-3.5" aria-hidden="true" />
             </button>
@@ -68,7 +71,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
               phx-click="remove_label"
               phx-value-label={label}
               class="admin-btn admin-btn-danger"
-              aria-label={"Remove #{label}"}
+              aria-label={"Remove #{Labels.display_name(label)}"}
             >
               <span class="hero-x-mark size-3.5" aria-hidden="true" />
             </button>
@@ -92,7 +95,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.LabelsSection do
             disabled={@at_max}
             class="admin-btn admin-btn-secondary"
           >
-            <span class="hero-plus size-3.5" aria-hidden="true" />{label}
+            <span class="hero-plus size-3.5" aria-hidden="true" />{Labels.display_name(label)}
           </button>
         </div>
 
