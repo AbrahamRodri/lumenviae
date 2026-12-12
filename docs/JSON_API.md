@@ -57,7 +57,8 @@ involved.
 | `GET /office/vocabulary`, `GET /office/calendar/:year/:month`, `GET /office/days/:date`, `GET /office/days/:date/hours`, `GET /office/days/:date/hours/:hour` | `Office.Breviary`'s actions | The Divine Office, as GraphQL's `office*` queries and v1's `/api/office` serve it. See "The Divine Office". |
 | `POST /meditations/audio` | `Meditation.:audio_for` | Fresh narration URLs for up to 200 meditations, in the order asked. |
 | `POST /completions` | `Completion.:record_from_app` | Records a finished Rosary. |
-| `POST /completions/check` | `Completion.:check_record_from_app` | The same checks, nothing recorded: for the production feature check. See "Recording a completion". |
+| `POST /events` | `DevotionTally.:count_from_app` | Adds one to the day's count of a devotion. See "Counting a devotion". |
+| `POST /completions/check` | `Completion.:check_record_from_app` | The same checks for a set's Rosary, nothing recorded: for the production feature check. See "Recording a completion". |
 
 ## Conventions
 
@@ -156,9 +157,10 @@ title, detail, source}]}`, with the HTTP status of the first:
 | Status | `code` | Meaning |
 | --- | --- | --- |
 | 400 | `invalid_argument`, `invalid_body`, `required`, `invalid_field`, `invalid_includes` | A value or a request the API rejected. `source.pointer` names the input when there is one (`/data/attributes/meditation_set_id`). |
-| 403 | `automated_client` | `POST /completions` only: the user agent names a crawler. Drop it; do not retry. |
+| 403 | `automated_client` | `POST /completions` and `POST /events` only: the user agent names a crawler. Drop it; do not retry. |
 | 404 | `not_found` | No such set, or one the public may not see. |
-| 429 | `rate_limited` | `POST /completions` only: too many completions from this address this hour (an IPv6 caller counts by its /64), counted with v1, GraphQL and the website. Carries `Retry-After`, in whole seconds, until the hour ends. Drop it, or retry after that. |
+| 429 | `rate_limited` | `POST /completions` only: too many completions from this address this hour (an IPv6 caller counts by its /64), counted with v1, GraphQL and the website. Carries `Retry-After`, in whole seconds, until the hour ends. Drop it, or retry after that. `POST /events` answers the same on a budget of its own. |
+| 422 | `unknown_event` | `POST /events` only: the event is not one of the list. Drop it. |
 | 503 | `audio_unavailable` | Recordings exist but could not be signed: the server's storage credentials are missing or broken. Retry later. |
 | 503 | `office_unavailable` | `/office` only: the Divine Office engine could not be reached. Retry later. |
 
@@ -1550,13 +1552,29 @@ POST /api/v2/completions
 answers `201` with the completion's `id`, `completed_at` and
 `meditation_set_id`, the three fields `POST /api/completions` answers.
 
+Three more attributes are optional: `form` (`meditation_set`, the default;
+`scriptural`, `no_meditation`, `seven_sorrows`, `guided`), `category` (a
+category slug) and `app_version` (`"4.3"`). With any form but
+`meditation_set` the set may be left out, and is then null in the answer:
+
+```
+{"data": {"type": "completion", "attributes": {"form": "scriptural", "category": "joyful", "prayed_aloud": false, "app_version": "4.3"}}}
+```
+
+Without a set or such a form the answer is `400 required` on
+`meditation_set_id`, and an unknown `form` or `category` is `400
+invalid_argument`. A category sent with a set is ignored, since the set has
+its own, and an `app_version` whose text is not one is recorded as none (it
+is a string; a JSON number is a 400).
+docs/COMPLETION_ANALYTICS.md says what each form is.
+
 It runs `Completion`'s `:record_from_app`, the action GraphQL's
 `recordCompletion` runs, so the server does the rest: the source is
 `android` when the user agent names Android and `ios` otherwise
 (`Completion.AppSource`), the moment is the server's, and the address is read from the
 connection (`LumenViaeWeb.Graphql.PutRequestContext` puts it in the action
 context for this pipeline too), truncated before it is stored. A client
-cannot name any of them; an attribute other than the two is a 400. A set
+cannot name any of them; an attribute other than the five is a 400. A set
 the public cannot see is refused exactly like one that does not exist
 (`invalid_argument` on `meditation_set_id`).
 
@@ -1588,6 +1606,29 @@ hourly limit. It exists for `bin/prod-feature-check`, which must not
 record a Rosary nobody prayed; the apps never call it.
 
 A client must not send its HTTP library's default user agent (OkHttp's `okhttp/<version>` is refused as scripted): the Android app sends `LumenViae-Android/<versionName> (Android <release>; <model>)`, from which the server records the completion as Android's (docs/COMPLETION_ANALYTICS.md).
+
+## Counting a devotion
+
+```
+POST /api/v2/events
+{"data": {"type": "event", "attributes": {"event": "chant_played", "app_version": "4.3"}}}
+```
+
+adds one to today's count of that devotion and answers `201` with the
+`event`. `app_version` is optional. The events are
+`prayer_book_prayer_prayed`, `prayer_book_order_prayed`,
+`novena_day_prayed`, `consecration_day_completed`, `chant_played`,
+`missal_day_opened`, `office_hour_opened` and `reading_chapter_finished`;
+any other is `422 unknown_event` on `event`, and none at all `400
+required`.
+
+What is kept is a number per day, event, surface and app version: no
+address, place, time or identifier. The resource's `id` in the answer is the
+day's shared count, not the caller's; ignore it. The surface is read from the
+user agent as a completion's is, and the same clients are refused (`403
+automated_client`). The limit is 120 an hour per address, separate from the
+completions': `429 rate_limited` with `Retry-After`. Send it and forget it: a
+refusal is dropped, never queued. GraphQL and v1 have no such route.
 
 ## What is exposed, and authorization
 

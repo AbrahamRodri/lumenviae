@@ -47,6 +47,10 @@ defmodule LumenViae.Application do
       # the configured queues. After the Repo, which it needs, and before
       # the endpoint, so a request can enqueue as soon as it can be served.
       {Oban, oban_config()},
+      # Counts page views in memory and writes them every few seconds. After
+      # the Repo and before the endpoint, so that a stop closes the endpoint
+      # first and the last views are written while the Repo is still up.
+      LumenViae.Rosary.page_view_buffer(),
       # Start to serve requests, typically the last entry
       LumenViaeWeb.Endpoint
     ]

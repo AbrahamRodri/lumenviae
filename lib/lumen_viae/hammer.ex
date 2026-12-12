@@ -2,9 +2,10 @@ defmodule LumenViae.Hammer do
   @moduledoc """
   The counters behind every rate limit in the application: Hammer's ETS
   backend, with its fixed-window algorithm. AshRateLimiter reaches it through
-  `LumenViae.Limits.Backend`, which the completion resource names as
-  its `backend` and the sign-in throttle (`LumenViaeWeb.Plugs.ThrottleSignIn`)
-  calls directly. Nothing else touches the counters.
+  `LumenViae.Limits.Backend`, which the completion and devotion tally
+  resources name as their `backend`, and which the sign-in throttle
+  (`LumenViaeWeb.Plugs.ThrottleSignIn`) and the page view count
+  (`LumenViae.Rosary.count_page_view/2`) call directly. Nothing else touches the counters.
 
   This is deliberately the smallest thing that works, and it is per-machine
   rather than shared. Production runs one machine, so the ceiling is the

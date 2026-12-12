@@ -79,12 +79,18 @@ defmodule LumenViaeWeb.Graphql.SchemaTest do
     assert fields == @completion_fields
   end
 
-  test "recordCompletion takes the set and whether it was prayed aloud, nothing else" do
+  test "recordCompletion takes how it was prayed and the app version, nothing else" do
     [_, body] = Regex.run(~r/^input RecordCompletionInput \{(.*?)^\}/ms, sdl())
 
     inputs = Regex.scan(~r/^  ([a-zA-Z0-9]+):/m, body, capture: :all_but_first) |> List.flatten()
 
-    assert Enum.sort(inputs) == ["meditationSetId", "prayedAloud"]
+    assert Enum.sort(inputs) == [
+             "appVersion",
+             "category",
+             "form",
+             "meditationSetId",
+             "prayedAloud"
+           ]
   end
 
   test "the only writes are the ones allowed" do

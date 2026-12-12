@@ -1,7 +1,7 @@
 defmodule LumenViae.Rosary.Completion.ReportCounts do
   @moduledoc """
   The console's Completions screen, counted by Postgres in grouped queries
-  rather than by reading the matching rows: how many, by day, set, surface,
+  rather than by reading the matching rows: how many, by day, set, form, surface,
   aloud, country, city and hour, for completions since a moment (or ever)
   narrowed by any of set, surface, country and prayed aloud.
 
@@ -62,15 +62,21 @@ defmodule LumenViae.Rosary.Completion.ReportCounts do
          )
          |> Repo.all()
          |> Map.new(),
-       # By id only: the domain names them (no join here).
+       # By id only: the domain names them (no join here). A Rosary prayed
+       # without a set is in `forms`, not here.
        sets:
          from(c in matching,
+           where: not is_nil(c.meditation_set_id),
            group_by: c.meditation_set_id,
            select: {{c.meditation_set_id}, count()}
          )
          |> Repo.all()
          |> ranked()
          |> Enum.map(fn {{id}, count} -> %{set_id: id, count: count} end),
+       forms:
+         from(c in matching, group_by: c.form, select: {c.form, count()})
+         |> Repo.all()
+         |> Map.new(),
        sources:
          from(c in matching, group_by: c.source, select: {c.source, count()})
          |> Repo.all()

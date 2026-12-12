@@ -48,6 +48,12 @@ defmodule LumenViaeWeb.Components.Admin do
       icon: "hero-chart-bar"
     },
     %{
+      label: "Analytics",
+      path: "/admin/analytics",
+      key: "analytics",
+      icon: "hero-presentation-chart-line"
+    },
+    %{
       label: "Spoken Rosary",
       path: "/admin/rosary-audio",
       key: "rosary_audio",
@@ -73,6 +79,7 @@ defmodule LumenViaeWeb.Components.Admin do
 
   `active` marks the current section: one of "dashboard", "meditations",
   "sets", "authors", "mysteries", "images", "rosary_audio", "import", "completions",
+  "analytics",
   "system", "admins".
   """
   attr :active, :string, required: true
@@ -582,6 +589,7 @@ defmodule LumenViaeWeb.Components.Admin do
   """
   attr :series, :list, required: true
   attr :height, :integer, default: 72
+  attr :noun, :string, default: "completions"
 
   def day_chart(assigns) do
     counts = Enum.map(assigns.series, & &1.count)
@@ -598,7 +606,7 @@ defmodule LumenViaeWeb.Components.Admin do
         class="w-full block"
         style={"height: #{@height}px"}
         role="img"
-        aria-label={"#{@total} completions over the last #{length(@series)} days"}
+        aria-label={"#{@total} #{@noun} over the last #{length(@series)} days"}
       >
         <g :for={{point, index} <- Enum.with_index(@series)}>
           <title>{Calendar.strftime(point.date, "%b %-d")}: {point.count}</title>

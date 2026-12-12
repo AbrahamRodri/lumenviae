@@ -379,8 +379,7 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   # The one place a completion is recorded. Pressing this is a deliberate
   # act at the end of the Rosary; arriving at the end is not, and counting
   # arrivals meant every crawler that walked the set left a prayed Rosary
-  # behind it. A Rosary prayed without a set records nothing: a completion
-  # belongs to a set.
+  # behind it.
   #
   # Only at the end: the button is not offered before then, so a complete
   # from anywhere else is not a reader finishing the Rosary.
@@ -761,21 +760,30 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   # page says a Rosary was not counted. With no address to key on the limit
   # cannot apply, and the completion is allowed; that is the
   # disconnected-mount case and a handful of proxies, not an open door.
-  defp maybe_record_completion(%{assigns: %{set: nil}}), do: :ok
-
   defp maybe_record_completion(socket) do
-    context = socket.assigns.completion_context
+    %{completion_context: context, set: set, category: category, form: form} = socket.assigns
 
     if context.bot? do
       :ok
     else
-      context = %{context | prayed_aloud: socket.assigns.spoken_script != []}
+      context =
+        Map.merge(context, %{
+          prayed_aloud: socket.assigns.spoken_script != [],
+          form: completion_form(form, set, category),
+          category: category
+        })
 
-      Rosary.record_completion(socket.assigns.set.id, context,
-        actor: socket.assigns.current_admin
-      )
+      Rosary.record_completion(set && set.id, context, actor: socket.assigns.current_admin)
 
       :ok
     end
   end
+
+  # The page's form as the completion figures name it
+  # (LumenViae.Rosary.CompletionForms). The chaplet without a set is counted
+  # as the chaplet, with its verses or without them.
+  defp completion_form(_form, nil, "seven_sorrows"), do: "seven_sorrows"
+  defp completion_form("meditation", _set, _category), do: "meditation_set"
+  defp completion_form("scriptural", _set, _category), do: "scriptural"
+  defp completion_form("holy", _set, _category), do: "no_meditation"
 end

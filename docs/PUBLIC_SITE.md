@@ -817,7 +817,8 @@ note in a sheet.
 
 Nothing about a visitor is kept on the server. Every setting is the URL or
 this browser's `localStorage`, and a browser that refuses storage simply
-starts from the defaults. The one thing the server writes is a completion.
+starts from the defaults. All the server writes is a completion, and a
+daily count of page views that says nothing about who opened them.
 
 | Setting | Where | Written by |
 | --- | --- | --- |
@@ -897,12 +898,21 @@ phone each) and the closing call.
 
 ## Completions
 
-A completion is recorded only when the reader presses Complete on a set's
-prayer page. Reaching the last bead records nothing.
+A completion is recorded only when the reader presses Complete on a prayer
+page. Reaching the last bead records nothing.
 
-A Rosary prayed without a set (`/mysteries/:category/pray`) records no
-completion, because a completion belongs to a meditation set. The days in a
-row still count, in the browser. See `docs/UPCOMING_FEATURES.md`.
+A Rosary prayed without a set (`/mysteries/:category/pray`) is recorded with
+its category and its form, `scriptural` or `no_meditation`, or
+`seven_sorrows` for the chaplet. See `docs/COMPLETION_ANALYTICS.md`.
+
+## Page views
+
+Every public page is counted when it is opened, by a full load or by a link
+inside the site: the route, the day, the referring site's host and the
+link's `utm_` tags, as totals. A page in the `:browser` pipeline and the
+`:public` live session needs nothing more to be counted. No script and no
+cookie is involved. See "Page views" in `docs/COMPLETION_ANALYTICS.md`,
+which also says how to tag a link.
 
 ## Meta tags and images
 
