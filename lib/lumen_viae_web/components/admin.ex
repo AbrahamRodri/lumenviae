@@ -40,6 +40,7 @@ defmodule LumenViaeWeb.Components.Admin do
     },
     %{label: "Authors", path: "/admin/authors", key: "authors", icon: "hero-user-circle"},
     %{label: "Mysteries", path: "/admin/mysteries", key: "mysteries", icon: "hero-sparkles"},
+    %{label: "Images", path: "/admin/images", key: "images", icon: "hero-photo"},
     %{
       label: "Completions",
       path: "/admin/completions",
@@ -71,7 +72,7 @@ defmodule LumenViaeWeb.Components.Admin do
   console canvas.
 
   `active` marks the current section: one of "dashboard", "meditations",
-  "sets", "authors", "mysteries", "rosary_audio", "import", "completions",
+  "sets", "authors", "mysteries", "images", "rosary_audio", "import", "completions",
   "system", "admins".
   """
   attr :active, :string, required: true

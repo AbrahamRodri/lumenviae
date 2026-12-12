@@ -22,6 +22,8 @@ defmodule LumenViae.Rosary.Artwork.Fragment do
       plus any metadata supplied in the same breath.
     * `:update_artwork_metadata` records what the curator typed. The key
       and the dimensions are not among its inputs at any price.
+    * `:remove_artwork` takes the painting down, keeping the credit; only
+      `LumenViae.Rosary.RemovedArtwork` runs it, and keeps what it clears.
     * `:record_artwork_variants` records variants made later for the
       painting already stored (the backfill), and is refused if the key
       it was made from is no longer the record's.
@@ -52,6 +54,20 @@ defmodule LumenViae.Rosary.Artwork.Fragment do
     update :update_artwork_metadata do
       description "Records the artwork details a curator typed. Cannot touch the key or the dimensions."
       accept Artwork.editable_fields()
+    end
+
+    update :remove_artwork do
+      description "Takes the painting down: the key and its measurements are cleared, the credit kept. The objects stay in S3, so it can be put back."
+
+      # Run only through `LumenViae.Rosary.RemovedArtwork`'s `:remove`,
+      # which keeps what this clears, so the console can restore it.
+      accept []
+
+      change set_attribute(:image_key, nil)
+      change set_attribute(:image_width, nil)
+      change set_attribute(:image_height, nil)
+      change set_attribute(:image_updated_at, nil)
+      change set_attribute(:image_variant_widths, [])
     end
 
     update :record_artwork_variants do
