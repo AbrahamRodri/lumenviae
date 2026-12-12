@@ -32,8 +32,8 @@ defmodule LumenViae.Rosary do
   `LumenViae.Rosary.ChantLibrary`, `LumenViae.Rosary.Consecration`,
   `LumenViae.Rosary.TrueDevotion`, `LumenViae.Rosary.CarloAcutis`,
   `LumenViae.Rosary.MarianLibrary`, `LumenViae.Rosary.SpiritualReading` and
-  `LumenViae.Rosary.PaintingLibrary`, which give the APIs the configured voices, the spoken Rosary, the
-  Rosary's words, one Rosary's script, the Prayer Book, the Chant Library,
+  `LumenViae.Rosary.PaintingLibrary`, which give the APIs the configured
+  voices, the spoken Rosary, the Rosary's words, one Rosary's script, the Prayer Book, the Chant Library,
   the 33-day Consecration, the book True Devotion, St. Carlo Acutis's page,
   the Marian Library, the Spiritual Reading catalogue and the apps'
   paintings.
@@ -43,8 +43,7 @@ defmodule LumenViae.Rosary do
   fails the build if something does. The value modules (`Categories`,
   `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`,
   `CompletionForms`, `DevotionEvents`, `AppVersion`, `PaintingSubjects`) hold
-  vocabulary and pure
-  calculation and may be called from any layer.
+  vocabulary and pure calculation and may be called from any layer.
 
   ## What is a function here, and what is an action
 

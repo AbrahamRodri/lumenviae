@@ -3,8 +3,8 @@ defmodule LumenViae.Curation.ArtworkVariants do
   Makes the display variants of paintings uploaded before they existed, or
   whose variants could not all be made at upload.
 
-  For every set, author, mystery, category card and library painting with a stored painting
-  whose `image_variant_widths` is not yet every width
+  For every set, author, mystery, category card and library painting with
+  a stored painting whose `image_variant_widths` is not yet every width
   `LumenViae.Images.Variants.widths_for/1` gives its original, it
   downloads the original, makes and stores the variants through
   `LumenViae.Curation.ArtworkUpload.store_variants/2`, and records the

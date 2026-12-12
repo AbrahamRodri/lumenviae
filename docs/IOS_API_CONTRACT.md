@@ -436,6 +436,13 @@ English. Additive: a build that does not name it gets nothing new. Also on 15 No
 gained an optional `short_credit`, the Spanish short credit for under the
 title (the full `origin` at the foot), as the English prayer's.
 
+From 4.5 the app reads `GET /api/v2/paintings` (docs/JSON_API.md,
+"Paintings"): every painting by the name of the copy it carries, and what
+each is shown with. It asks for the bare `version` first and the document
+only when that moved, keeps the files on the device, and shows its own copy
+of anything not listed. So a painting's `name` and the subject kinds may
+never be renamed, and an empty library is a valid answer.
+
 No shipped build calls `GET /api/v2/spiritual-reading`: the Spiritual
 Reading catalogue is compiled into the app (`Data/LibraryCatalog.swift`).
 On 14 Nov 2026 the api's catalogue gained `archive_recording` for The

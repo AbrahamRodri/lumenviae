@@ -222,13 +222,19 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   the app and every section of the Rosary's content name one
 - `category_cards` - A category card's own painting, for a category whose
   card is not one of its mysteries' paintings (the Seven Sorrows' Pieta)
+- `paintings` - The paintings the apps show, by the name of the copy the
+  iOS app carries; the name never changes
+- `painting_assignments` - Which painting a prayer, topic, order, hour,
+  novena, antiphon, chant, mystery or category is shown with
+  (`LumenViae.Rosary.PaintingSubjects`). Both are served at
+  `/api/v2/paintings`
 - `meditations` - Individual meditations tied to mysteries
 - `meditation_sets` - Curated collections of meditations
 - `meditation_set_meditations` - Join table with ordering
 - `meditation_narrations` - One row per (meditation, voice) recording and
   its S3 key; `meditations.audio_url` is the recording's filename
-- `image_variant_widths` on `authors`, `category_cards`, `meditation_sets`
-  and `mysteries` - the WebP widths stored beside an uploaded image; pages
+- `image_variant_widths` on `authors`, `category_cards`, `meditation_sets`,
+  `mysteries` and `paintings` - the WebP widths stored beside an uploaded image; pages
   offer only those, so an image without variants shows its original
 - `rosary_completions` - Completion analytics, including the form of the
   Rosary (its set is null for one prayed without a set), approximate
@@ -241,8 +247,8 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   devotions and of the website's page views. Counts only: never add a
   column that could tell one person from another
 - `meditations_versions`, `meditation_sets_versions`, `mysteries_versions`,
-  `authors_versions` - AshPaperTrail's snapshot of every change to those
-  four resources, named by the action that made it
+  `authors_versions`, `paintings_versions`, `painting_assignments_versions` -
+  AshPaperTrail's snapshot of every change to those six resources, named by the action that made it
 
 Every table is reached through `LumenViae.Rosary`. The category vocabulary
 lives in `LumenViae.Rosary.Categories` and the set label vocabulary in
