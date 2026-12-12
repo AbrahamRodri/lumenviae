@@ -122,6 +122,8 @@ config :lumen_viae, :narration_voices, [
   # v4 on 2026-09-29, which is why the model can be eleven_v4 here: a
   # spoken-Rosary file's name hashes the voice's model and settings
   # (PrayerAudio.filename/2), so the v3 files stay in the bucket unused.
+  # The Consecration's readings are Frederick's alone (Dec 2026): she reads
+  # them in his voice until she records her own.
   %{
     slug: "female",
     name: "Female",
@@ -129,6 +131,7 @@ config :lumen_viae, :narration_voices, [
     eleven_labs_voice_id: "Z3R5wn05IrDiVCyEkUrK",
     model_id: "eleven_v4",
     voice_settings: %{stability: 0.5, similarity_boost: 0.75},
+    rosary_audio_from: %{reading: "frederick"},
     default: false
   },
   # Marc Aurele, the original narrator. Retired from the pickers in favor of

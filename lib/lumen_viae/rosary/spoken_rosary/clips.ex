@@ -1,7 +1,8 @@
 defmodule LumenViae.Rosary.SpokenRosary.Clips do
   @moduledoc """
   Signs one kind of the spoken Rosary's clips for a voice and shapes them
-  for GraphQL: prayers and the Prayer Book by prayer id, announcements by
+  for GraphQL: prayers and the Prayer Book by prayer id, the Consecration's
+  readings by day and order, announcements by
   mystery, verses grouped by mystery in bead order. The same clips, keys
   and files as `GET /api/rosary/audio`, following a voice's borrowed
   recordings (`PrayerAudio.served_key/2`).
@@ -100,6 +101,19 @@ defmodule LumenViae.Rosary.SpokenRosary.Clips do
               lines: lines(voice, clip)
             }
           end)
+      }
+    end)
+  end
+
+  defp shape(:reading, signed, voice) do
+    Enum.map(signed, fn {clip, file, audio} ->
+      %Types.ConsecrationReadingClip{
+        day: clip.day,
+        order: clip.order,
+        title: clip.title,
+        file: file,
+        audio: audio,
+        lines: lines(voice, clip)
       }
     end)
   end

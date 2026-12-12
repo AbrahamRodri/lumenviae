@@ -240,4 +240,48 @@ defmodule LumenViae.Rosary.PrayerAudioTest do
                ~r|^voices/female/rosary/books/sub_tuum-[0-9a-f]{10}\.mp3$|
     end
   end
+
+  describe "the Consecration's readings" do
+    test "one clip per reading of every day, keyed by day and order" do
+      readings = PrayerAudio.readings()
+
+      assert length(readings) > 60
+      assert Enum.uniq_by(readings, & &1.name) == readings
+      assert Enum.all?(readings, &(&1.kind == :reading and &1.text != ""))
+      assert readings |> Enum.map(& &1.day) |> Enum.uniq() == Enum.to_list(1..34)
+
+      first = hd(readings)
+      assert %{name: "day_01_1", day: 1, order: 1} = first
+    end
+
+    test "is served only when asked for, so the Rosary's catalogue is unchanged" do
+      refute Enum.any?(PrayerAudio.clips(), &(&1.kind == :reading))
+      assert Enum.all?(PrayerAudio.clips([:reading]), &(&1.kind == :reading))
+      assert PrayerAudio.kinds()["consecration"] == :reading
+    end
+
+    test "speech says the heading as a sentence and leaves an editor's note unsaid" do
+      with_heading =
+        Enum.find(PrayerAudio.readings(), &String.starts_with?(&1.text, "# "))
+
+      speech = PrayerAudio.speech_text(with_heading)
+      refute speech =~ "#"
+      assert [heading | _] = String.split(speech, "\n\n")
+      assert heading =~ ~r/[.!?:]$/
+
+      for clip <- PrayerAudio.readings() do
+        refute PrayerAudio.speech_text(clip) =~ ~r/[\[\]<>{}#]/, "#{clip.name} carries markup"
+      end
+
+      last_day = Enum.filter(PrayerAudio.readings(), &(&1.day == 34))
+      refute Enum.any?(last_day, &(PrayerAudio.speech_text(&1) =~ "Read again from day"))
+    end
+
+    test "is stored under the voice, in its own folder" do
+      clip = hd(PrayerAudio.readings())
+
+      assert PrayerAudio.s3_key(@voice, clip) =~
+               ~r|^voices/female/rosary/readings/day_01_1-[0-9a-f]{10}\.mp3$|
+    end
+  end
 end

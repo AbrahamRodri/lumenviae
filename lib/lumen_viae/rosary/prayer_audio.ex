@@ -33,6 +33,13 @@ defmodule LumenViae.Rosary.PrayerAudio do
       Rosary's own prayers are not in it: the book plays the `:prayer`
       recordings for those. Served only when asked for (`include=book`),
       so the spoken Rosary's manifest and its `version` are as they were.
+    * `:reading` - the 33-day Consecration's readings, one clip per reading
+      of each day (`priv/library/consecration.json`, the document
+      `GET /api/v2/consecration` serves), keyed `day_<NN>_<order>`. The
+      reading's `# heading` is said as its first sentence; a bracketed
+      editor's note ("[Read again from day 27.]") is left unsaid. A
+      reading reworded in the document is a new file name, as a prayer is.
+      Served only when asked for (`include=consecration`), like the book.
 
   ## The words are the server's
 
@@ -86,16 +93,18 @@ defmodule LumenViae.Rosary.PrayerAudio do
   defmodule Clip do
     @moduledoc "One recording of the spoken Rosary. See `LumenViae.Rosary.PrayerAudio`."
     @enforce_keys [:kind, :name, :text]
-    defstruct [:kind, :name, :text, :mystery, :bead, :reference, :title]
+    defstruct [:kind, :name, :text, :mystery, :bead, :reference, :title, :day, :order]
 
     @type t :: %__MODULE__{
-            kind: :prayer | :announcement | :verse | :book,
+            kind: :prayer | :announcement | :verse | :book | :reading,
             name: String.t(),
             text: String.t(),
             mystery: String.t() | nil,
             bead: pos_integer | nil,
             reference: String.t() | nil,
-            title: String.t() | nil
+            title: String.t() | nil,
+            day: pos_integer | nil,
+            order: pos_integer | nil
           }
   end
 
@@ -136,6 +145,17 @@ defmodule LumenViae.Rosary.PrayerAudio do
   @external_resource @book_path
 
   @book @book_path |> File.read!() |> Jason.decode!() |> Map.fetch!("prayers")
+
+  # The Consecration's days, read from the library document itself, so the
+  # words recorded are the words `GET /api/v2/consecration` serves.
+  @consecration_path Path.join([:code.priv_dir(:lumen_viae), "library", "consecration.json"])
+  @external_resource @consecration_path
+
+  @consecration_days @consecration_path
+                     |> File.read!()
+                     |> Jason.decode!()
+                     |> Map.fetch!("days")
+                     |> Enum.sort_by(& &1["number"])
 
   # The mystery names exactly as the app's MysteryData carries them, in
   # order within each category.
@@ -256,10 +276,33 @@ defmodule LumenViae.Rosary.PrayerAudio do
   end
 
   @doc """
-  The spoken Rosary's clips, or only the kinds named. The Prayer Book's
-  are not the Rosary's and are left out unless named.
+  The Consecration's readings, one clip each, in day then reading order.
   """
-  @spec clips([:prayer | :announcement | :verse | :book] | nil) :: [Clip.t()]
+  @spec readings() :: [Clip.t()]
+  def readings do
+    for %{"number" => day} = entry <- @consecration_days,
+        %{"order" => order, "text" => text} = reading <-
+          Enum.sort_by(entry["readings"] || [], & &1["order"]) do
+      %Clip{
+        kind: :reading,
+        name: reading_name(day, order),
+        day: day,
+        order: order,
+        title: reading["title"],
+        text: String.trim(text)
+      }
+    end
+  end
+
+  defp reading_name(day, order),
+    do: "day_#{day |> Integer.to_string() |> String.pad_leading(2, "0")}_#{order}"
+
+  @doc """
+  The spoken Rosary's clips, or only the kinds named. The Prayer Book's
+  and the Consecration's are not the Rosary's and are left out unless
+  named.
+  """
+  @spec clips([:prayer | :announcement | :verse | :book | :reading] | nil) :: [Clip.t()]
   def clips(kinds \\ nil)
   def clips(nil), do: prayers() ++ announcements() ++ verses()
 
@@ -269,6 +312,7 @@ defmodule LumenViae.Rosary.PrayerAudio do
       :announcement -> announcements()
       :verse -> verses()
       :book -> book()
+      :reading -> readings()
     end)
   end
 
@@ -281,7 +325,8 @@ defmodule LumenViae.Rosary.PrayerAudio do
       "prayers" => :prayer,
       "announcements" => :announcement,
       "verses" => :verse,
-      "book" => :book
+      "book" => :book,
+      "consecration" => :reading
     }
 
   @doc """
@@ -456,11 +501,34 @@ defmodule LumenViae.Rosary.PrayerAudio do
     end)
   end
 
+  def speech_text(%Clip{kind: :reading, text: text}) do
+    # A reading keeps its paragraphs apart, as a book prayer keeps its
+    # stanzas; its heading is said as a sentence of its own, and a
+    # bracketed editor's note to the reader is not said at all.
+    text
+    |> String.split(~r/\n\s*\n/, trim: true)
+    |> Enum.map(fn paragraph ->
+      paragraph |> String.split("\n", trim: true) |> Enum.map_join(" ", &String.trim/1)
+    end)
+    |> Enum.reject(&String.match?(&1, ~r/^\[[^\]]*\]$/))
+    |> Enum.map(&String.replace(&1, ~r/\[[^\]]*\]/, ""))
+    |> Enum.map(fn
+      "#" <> heading -> heading |> String.trim_leading("#") |> String.trim() |> end_sentence()
+      paragraph -> String.trim(paragraph)
+    end)
+    |> Enum.reject(&(&1 == ""))
+    |> Enum.join("\n\n")
+  end
+
   def speech_text(%Clip{text: text}) do
     text
     |> String.replace(~r/\[([^\]]*)\]/, "\\1")
     |> String.split("\n", trim: true)
     |> Enum.map_join(" ", &String.trim/1)
+  end
+
+  defp end_sentence(heading) do
+    if String.match?(heading, ~r/[.!?:]$/u), do: heading, else: heading <> "."
   end
 
   @doc """

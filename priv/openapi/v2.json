@@ -5591,6 +5591,75 @@
                 },
                 "type": "array"
               },
+              "consecration": {
+                "description": "The 33-day Consecration's readings read aloud, in day then reading order. Recorded in the male voice; every voice is served those recordings.",
+                "items": {
+                  "properties": {
+                    "audio": {
+                      "properties": {
+                        "expires_at": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "expires_at"
+                      ],
+                      "type": "object"
+                    },
+                    "day": {
+                      "type": "integer"
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "lines": {
+                      "items": {
+                        "properties": {
+                          "end": {
+                            "format": "float",
+                            "type": "number"
+                          },
+                          "start": {
+                            "format": "float",
+                            "type": "number"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "start",
+                          "end"
+                        ],
+                        "type": "object"
+                      },
+                      "nullable": true,
+                      "type": "array"
+                    },
+                    "order": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "day",
+                    "order",
+                    "file",
+                    "audio"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
               "expires_at": {
                 "description": "The earliest moment any URL in this response stops working. Field included by default.",
                 "format": "date-time",
@@ -7654,7 +7723,7 @@
         "operationId": "getRosaryAudio",
         "parameters": [
           {
-            "description": "Comma separated fields of spoken_rosary: announcements, book, expires_at, prayers, verses, version",
+            "description": "Comma separated fields of spoken_rosary: announcements, book, consecration, expires_at, prayers, verses, version",
             "explode": false,
             "in": "query",
             "name": "fields[spoken_rosary]",

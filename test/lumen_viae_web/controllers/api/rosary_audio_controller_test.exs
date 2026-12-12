@@ -179,6 +179,31 @@ defmodule LumenViaeWeb.API.RosaryAudioControllerTest do
     refute Map.has_key?(full, "book")
   end
 
+  test "?include=consecration serves the Consecration's readings, by day in order",
+       %{conn: conn} do
+    full = manifest(conn, "?voice=male")
+    data = manifest(conn, "?include=consecration&voice=male")
+
+    assert map_size(data["consecration"]) == 34
+
+    assert [%{"order" => 1, "title" => _, "file" => file, "audio_url" => url} | _] =
+             data["consecration"]["1"]
+
+    assert file =~ ~r/^day_01_1-[0-9a-f]{10}\.mp3$/
+    assert url =~ "voices/male/rosary/readings/"
+
+    assert data["consecration"] |> Map.values() |> List.flatten() |> length() ==
+             length(PrayerAudio.readings())
+
+    for {_day, readings} <- data["consecration"] do
+      assert Enum.map(readings, & &1["order"]) == Enum.sort(Enum.map(readings, & &1["order"]))
+    end
+
+    refute Map.has_key?(data, "prayers")
+    refute Map.has_key?(full, "consecration")
+    assert data["version"] == full["version"]
+  end
+
   # R7: the app retries with the default voice on 400 and only on 400.
   test "an unknown voice is a 400 naming it", %{conn: conn} do
     body = conn |> get("/api/rosary/audio?voice=tenor") |> json_response(400)

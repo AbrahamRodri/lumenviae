@@ -228,7 +228,7 @@ mix lumen_viae.generate_rosary_audio
 ```
 
 Options: `--voice SLUG` and `--kind KIND` (each repeatable; `prayers`,
-`announcements`, `verses` or `book`), `--force`, and `--concurrency N`
+`announcements`, `verses`, `book` or `consecration`), `--force`, and `--concurrency N`
 (recordings at once, default 3). A run skips every clip already at its
 key, so an interrupted run is simply run again. It needs
 `ELEVEN_LABS_API_KEY` and AWS credentials (`./dev.sh` loads both locally).
@@ -381,6 +381,39 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   `mix run -e 'Application.put_env(:lumen_viae, :eleven_labs_req_options, receive_timeout: 300_000); LumenViae.Curation.RosaryAudioGeneration.run(kinds: [:book])'`.
 - **A changed prayer** is re-exported in the app, copied here, and
   recorded before deploying, as with the Rosary's prayers.
+
+---
+
+## The Consecration's readings
+
+The 33-day Consecration's readings (the Imitation, True Devotion, the
+Douay-Rheims and the rest, 68 readings over 34 days) are a fifth kind of
+clip, `reading`, recorded by Frederick alone (Dec 2026):
+`voices/frederick/rosary/readings/day_<NN>_<order>-<hash>.mp3`.
+
+- **The words** are `priv/library/consecration.json`'s, the document
+  `GET /api/v2/consecration` serves, so what is heard is what is on the
+  page. A reading's `# heading` is said as its first sentence; a bracketed
+  editor's note to the reader ("[Read again from day 27.]") is not said.
+  A reading reworded in the document is a new file name, to record before
+  deploying, as a prayer is.
+- **Every voice is served Frederick's**: Arabella borrows them
+  (`rosary_audio_from: %{reading: "frederick"}`), and the retired male
+  voice resolves to Frederick.
+- **Served** only when asked for: `GET /api/rosary/audio?include=consecration`
+  (by day number, each day a list in reading order, with `order` and
+  `title`), and `/api/v2/rosary-audio`'s `consecration` field
+  (`fields[spoken_rosary]=consecration`: a flat list with `day`, `order`,
+  `title`, `file`, `audio` and `lines`). The manifest's `version` is the
+  spoken Rosary's alone; a reading's `file` is its cache key.
+- **Recorded** with `mix lumen_viae.generate_rosary_audio --kind consecration`
+  (dry-run first; about 115,000 characters). A run over every voice leaves
+  out each kind a voice borrows, so this records Frederick's alone; naming
+  `--voice female` would record Arabella's own.
+- **Lines** come later from `scripts/rosary_lines.py`, as the other kinds'
+  do; until then a reading is untimed and the apps light nothing.
+- **Not yet played**: the iOS and Android day pages do not read these
+  yet.
 
 ---
 

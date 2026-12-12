@@ -17,6 +17,7 @@ defmodule Mix.Tasks.LumenViae.GenerateRosaryAudio do
       mix lumen_viae.generate_rosary_audio
       mix lumen_viae.generate_rosary_audio --voice female --kind prayers
       mix lumen_viae.generate_rosary_audio --kind announcements --force
+      mix lumen_viae.generate_rosary_audio --kind consecration --dry-run
 
   **Always dry-run first.** The dry run lists every clip a real run would
   record and totals the characters it would send to ElevenLabs.
@@ -28,9 +29,12 @@ defmodule Mix.Tasks.LumenViae.GenerateRosaryAudio do
 
   ## Options
 
-    * `--voice SLUG` - only this voice (repeatable); default every voice
-    * `--kind KIND` - `prayers`, `announcements` or `verses` (repeatable);
-      default all three
+    * `--voice SLUG` - only this voice (repeatable); default every voice,
+      each leaving out the kinds it borrows from another voice
+      (`rosary_audio_from`). A voice named here records what it borrows too.
+    * `--kind KIND` - `prayers`, `announcements`, `verses`, `book` or
+      `consecration` (the Consecration's readings) (repeatable); default
+      the first three
     * `--force` - re-record clips that already exist
     * `--concurrency N` - clips recorded at once on this machine (default 3)
     * `--dry-run` - nothing enqueued, no ElevenLabs calls and no uploads
