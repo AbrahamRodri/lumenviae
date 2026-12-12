@@ -455,6 +455,14 @@ defmodule LumenViae.Rosary do
       define :record_author_artwork_variants, action: :record_artwork_variants
     end
 
+    # The console's Images screen: a painting taken down is kept here, so
+    # it can be put back.
+    resource LumenViae.Rosary.RemovedArtwork do
+      define :list_removed_artwork, action: :newest_first, functions: @read
+      define :remove_artwork, action: :remove, args: [:kind, :record_id]
+      define :restore_artwork, action: :restore
+    end
+
     resource LumenViae.Rosary.Narration
 
     # No tables: the APIs' view of the narration voices, the spoken Rosary
@@ -516,6 +524,7 @@ defmodule LumenViae.Rosary do
   alias LumenViae.AshOpts
   alias LumenViae.Rosary.Artwork
   alias LumenViae.Rosary.Author
+  alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
   alias LumenViae.Rosary.Completion
   alias LumenViae.Rosary.MeditationSet
@@ -1007,6 +1016,74 @@ defmodule LumenViae.Rosary do
   end
 
   def artwork_variant_urls(_record), do: []
+
+  @doc """
+  Every painting the server serves, for the console's Images screen: each
+  meditation set's, each author's portrait, each mystery's and each
+  category card's, as long as it has one. A list of maps, sets first and
+  then authors, mysteries and cards, each in the order its own list keeps:
+
+    * `:kind` - `"meditation_set"`, `"author"`, `"mystery"` or `"category_card"`
+    * `:id`, `:label`, `:category` (nil for an author)
+    * `:record` - the record, for its credit and focal point
+    * `:url` and `:thumb_url` - the original, and the narrowest variant
+      (the original where there is none)
+    * `:served?` - published (alt text and a licence), so the apps show it
+    * `:visible?` - for a set, whether the public sees the set at all
+    * `:set_count` - for an author, how many sets name them
+  """
+  def paintings_in_use(opts \\ []) do
+    counts = meditation_set_counts_by_author(opts)
+
+    sets =
+      for set <- list_meditation_sets!(Keyword.put(opts, :load, [:visible?])),
+          has_painting?(set) do
+        painting("meditation_set", set, set.name, set.category)
+        |> Map.put(:visible?, set.visible?)
+      end
+
+    authors =
+      for author <- list_authors!(opts), has_painting?(author) do
+        painting("author", author, author.name, nil)
+        |> Map.put(:set_count, Map.get(counts, author.id, 0))
+      end
+
+    mysteries =
+      for mystery <- list_mysteries!(opts), has_painting?(mystery) do
+        painting("mystery", mystery, mystery.name, mystery.category)
+      end
+
+    cards =
+      for card <- list_category_cards!(opts), has_painting?(card) do
+        label = Categories.label(card.slug) <> " card"
+        painting("category_card", card, label, card.slug)
+      end
+
+    sets ++ authors ++ mysteries ++ cards
+  end
+
+  defp has_painting?(%{image_key: key}), do: is_binary(key) and key != ""
+
+  defp painting(kind, record, label, category) do
+    url = artwork_url(record)
+
+    thumb =
+      case artwork_variant_urls(record) do
+        [{_width, smallest} | _] -> smallest
+        [] -> url
+      end
+
+    %{
+      kind: kind,
+      id: record.id,
+      label: label,
+      category: category,
+      record: record,
+      url: url,
+      thumb_url: thumb,
+      served?: Artwork.publishable?(record)
+    }
+  end
 
   @doc """
   A category's card, created the first time it is needed: the console
