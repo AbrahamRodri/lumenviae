@@ -27,7 +27,7 @@ defmodule LumenViae.Rosary.VoicesConfigTest do
     slugs = Enum.map(@voices, & &1.slug)
 
     for v <- @voices, {kind, from} <- Map.get(v, :rosary_audio_from, %{}) do
-      assert kind in [:prayer, :announcement, :verse, :book]
+      assert kind in [:prayer, :announcement, :verse, :book, :reading]
       assert from in slugs
       refute from == v.slug
     end
@@ -42,5 +42,10 @@ defmodule LumenViae.Rosary.VoicesConfigTest do
 
   test "Frederick has his own spoken Rosary and borrows only the Prayer Book" do
     assert %{rosary_audio_from: %{book: "female"}} = voice("frederick")
+  end
+
+  test "the Consecration's readings are Frederick's, and Arabella is served his" do
+    refute Map.has_key?(voice("frederick").rosary_audio_from, :reading)
+    assert %{rosary_audio_from: %{reading: "frederick"}} = voice("female")
   end
 end

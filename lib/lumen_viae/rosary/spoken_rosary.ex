@@ -120,5 +120,15 @@ defmodule LumenViae.Rosary.SpokenRosary do
       constraints nil_items?: false
       description "The Prayer Book's prayers."
     end
+
+    calculate :consecration,
+              {:array, Types.ConsecrationReadingClip},
+              {Clips, kind: :reading} do
+      allow_nil? false
+      public? true
+      constraints nil_items?: false
+
+      description "The 33-day Consecration's readings read aloud, in day then reading order. Recorded in the male voice; every voice is served those recordings."
+    end
   end
 end

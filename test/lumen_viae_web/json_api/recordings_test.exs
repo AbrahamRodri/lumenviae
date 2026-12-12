@@ -59,6 +59,27 @@ defmodule LumenViaeWeb.JsonApi.RecordingsTest do
     ])
   end
 
+  defp production_line_up_reading_from_frederick do
+    put_env([
+      {:lumen_viae, :narration_voices,
+       [
+         %{
+           slug: "frederick",
+           name: "Male",
+           eleven_labs_voice_id: "fr",
+           model_id: "eleven_v4",
+           default: true
+         },
+         %{
+           slug: "female",
+           name: "Female",
+           eleven_labs_voice_id: "f",
+           rosary_audio_from: %{reading: "frederick"}
+         }
+       ]}
+    ])
+  end
+
   defp data(conn, path), do: conn |> get_v2(path) |> v2_response(200) |> Map.fetch!("data")
 
   describe "mysteries" do
@@ -157,6 +178,38 @@ defmodule LumenViaeWeb.JsonApi.RecordingsTest do
       for clip <- pack["prayers"] do
         assert clip["audio"]["url"] =~ "X-Amz-Signature="
         assert clip["audio"]["expires_at"] =~ @expiry
+      end
+    end
+
+    test "serves the Consecration's readings as GET /api/rosary/audio does, in Frederick's voice for every voice",
+         %{conn: conn} do
+      production_line_up_reading_from_frederick()
+
+      for voice <- ["frederick", "female"] do
+        pack =
+          data(conn, "/rosary-audio?voice=#{voice}&fields[spoken_rosary]=version,consecration")[
+            "attributes"
+          ]
+
+        rest =
+          conn
+          |> get("/api/rosary/audio?voice=#{voice}&include=consecration")
+          |> json_response(200)
+          |> Map.fetch!("data")
+
+        assert length(pack["consecration"]) == length(PrayerAudio.readings())
+
+        assert Enum.map(pack["consecration"], &{&1["day"], &1["order"], &1["file"]}) ==
+                 rest["consecration"]
+                 |> Enum.flat_map(fn {day, readings} ->
+                   Enum.map(readings, &{String.to_integer(day), &1["order"], &1["file"]})
+                 end)
+                 |> Enum.sort()
+
+        assert Enum.all?(
+                 pack["consecration"],
+                 &(&1["audio"]["url"] =~ "voices/frederick/rosary/readings/")
+               )
       end
     end
 
