@@ -63,14 +63,13 @@ defmodule LumenViae.Rosary.RemovedArtwork do
       description "Takes a record's painting down and keeps what it showed, so it can be put back."
       accept []
 
-      argument :kind, :string do
-        allow_nil? false
-        constraints one_of: Map.keys(@kinds)
-      end
+      argument :kind, :string, allow_nil?: false
 
       argument :record_id, :integer do
         allow_nil? false
       end
+
+      validate one_of(:kind, Map.keys(@kinds)), message: "is not a kind of record with a painting"
 
       change LumenViae.Rosary.RemovedArtwork.TakeDown
     end

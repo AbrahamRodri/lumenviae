@@ -524,6 +524,7 @@ defmodule LumenViae.Rosary do
   alias LumenViae.AshOpts
   alias LumenViae.Rosary.Artwork
   alias LumenViae.Rosary.Author
+  alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
   alias LumenViae.Rosary.Completion
   alias LumenViae.Rosary.MeditationSet
@@ -1054,7 +1055,7 @@ defmodule LumenViae.Rosary do
 
     cards =
       for card <- list_category_cards!(opts), has_painting?(card) do
-        label = LumenViae.Rosary.Categories.label(card.slug) <> " card"
+        label = Categories.label(card.slug) <> " card"
         painting("category_card", card, label, card.slug)
       end
 

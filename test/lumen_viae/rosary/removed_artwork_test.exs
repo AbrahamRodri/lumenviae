@@ -37,7 +37,10 @@ defmodule LumenViae.Rosary.RemovedArtworkTest do
   test "removing clears the painting and keeps its credit, and restoring puts it back" do
     set = set_with_painting()
 
-    assert Enum.any?(Rosary.paintings_in_use(actor: admin()), &(&1.kind == "meditation_set" and &1.id == set.id))
+    assert Enum.any?(
+             Rosary.paintings_in_use(actor: admin()),
+             &(&1.kind == "meditation_set" and &1.id == set.id)
+           )
 
     {:ok, removed} = Rosary.remove_artwork("meditation_set", set.id, actor: admin())
 
@@ -52,8 +55,13 @@ defmodule LumenViae.Rosary.RemovedArtworkTest do
     assert taken_down.image_variant_widths == []
     assert taken_down.image_artist == "Raphael"
 
-    refute Enum.any?(Rosary.paintings_in_use(actor: admin()), &(&1.kind == "meditation_set" and &1.id == set.id))
-    assert Enum.map(Rosary.list_removed_artwork!(actor: admin()), & &1.id) |> Enum.member?(removed.id)
+    refute Enum.any?(
+             Rosary.paintings_in_use(actor: admin()),
+             &(&1.kind == "meditation_set" and &1.id == set.id)
+           )
+
+    assert Enum.map(Rosary.list_removed_artwork!(actor: admin()), & &1.id)
+           |> Enum.member?(removed.id)
 
     assert :ok = Rosary.restore_artwork(removed, actor: admin())
 

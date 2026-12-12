@@ -14,7 +14,10 @@
     <.link
       :for={{kind, name} <- @kinds}
       patch={"/admin/images?kind=#{kind}"}
-      class={["admin-btn", if(@kind == kind, do: "admin-btn-primary", else: "admin-btn-secondary")]}
+      class={[
+        "admin-btn",
+        if(@kind == kind, do: "admin-btn-primary", else: "admin-btn-secondary")
+      ]}
     >
       {name} {count(@paintings, kind)}
     </.link>

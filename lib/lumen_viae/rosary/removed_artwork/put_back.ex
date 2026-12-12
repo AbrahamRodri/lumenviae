@@ -27,8 +27,11 @@ defmodule LumenViae.Rosary.RemovedArtwork.PutBack do
            Ash.update(record, Map.take(removed, @kept), [action: :record_artwork] ++ opts) do
       changeset
     else
-      {:ok, nil} -> Ash.Changeset.add_error(changeset, message: "#{removed.label} no longer exists")
-      {:error, error} -> Ash.Changeset.add_error(changeset, error)
+      {:ok, nil} ->
+        Ash.Changeset.add_error(changeset, message: "#{removed.label} no longer exists")
+
+      {:error, error} ->
+        Ash.Changeset.add_error(changeset, error)
     end
   end
 end

@@ -97,8 +97,11 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   @doc false
   def kind_name(kind) do
     case List.keyfind(@kinds, kind, 0) do
-      {^kind, name} -> name |> String.trim_trailing("s") |> String.replace("Author portrait", "Portrait")
-      nil -> kind
+      {^kind, name} ->
+        name |> String.trim_trailing("s") |> String.replace("Author portrait", "Portrait")
+
+      nil ->
+        kind
     end
   end
 
@@ -109,7 +112,8 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   def where_shown(%{kind: "meditation_set"}), do: "A hidden set: the public does not see it yet"
 
   def where_shown(%{kind: "author", set_count: n}),
-    do: "Stands in for the painting of #{n} #{if n == 1, do: "set", else: "sets"} without one of their own"
+    do:
+      "Stands in for the painting of #{n} #{if n == 1, do: "set", else: "sets"} without one of their own"
 
   def where_shown(%{kind: "mystery"}), do: "The mystery's painting in the content document"
   def where_shown(%{kind: "category_card"}), do: "The category's card on Home"
@@ -127,7 +131,8 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   end
 
   @doc "The crop's focus, as CSS."
-  def focus(record), do: "object-position: #{record.image_focal_x * 100}% #{record.image_focal_y * 100}%"
+  def focus(record),
+    do: "object-position: #{record.image_focal_x * 100}% #{record.image_focal_y * 100}%"
 
   @doc "The console page that edits the record."
   def edit_path(%{kind: "meditation_set", id: id}), do: "/admin/meditation-sets/#{id}/edit"

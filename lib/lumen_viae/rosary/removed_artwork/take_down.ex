@@ -6,7 +6,7 @@ defmodule LumenViae.Rosary.RemovedArtwork.TakeDown do
   """
   use Ash.Resource.Change
 
-  alias LumenViae.Rosary.RemovedArtwork
+  alias LumenViae.Rosary.{Categories, RemovedArtwork}
 
   @kept [:image_key, :image_width, :image_height, :image_updated_at, :image_variant_widths]
 
@@ -28,18 +28,27 @@ defmodule LumenViae.Rosary.RemovedArtwork.TakeDown do
            Ash.get(RemovedArtwork.resource_for(kind), id, [not_found_error?: false] ++ opts),
          key when is_binary(key) and key != "" <- record.image_key,
          {:ok, _record} <- Ash.update(record, %{}, [action: :remove_artwork] ++ opts) do
-      Enum.reduce(@kept, Ash.Changeset.force_change_attribute(changeset, :label, label(kind, record)), fn field, cs ->
-        Ash.Changeset.force_change_attribute(cs, field, Map.get(record, field))
-      end)
+      Enum.reduce(
+        @kept,
+        Ash.Changeset.force_change_attribute(changeset, :label, label(kind, record)),
+        fn field, cs ->
+          Ash.Changeset.force_change_attribute(cs, field, Map.get(record, field))
+        end
+      )
     else
-      {:ok, nil} -> Ash.Changeset.add_error(changeset, field: :record_id, message: "does not exist")
-      {:error, error} -> Ash.Changeset.add_error(changeset, error)
-      _no_painting -> Ash.Changeset.add_error(changeset, field: :record_id, message: "has no painting")
+      {:ok, nil} ->
+        Ash.Changeset.add_error(changeset, field: :record_id, message: "does not exist")
+
+      {:error, error} ->
+        Ash.Changeset.add_error(changeset, error)
+
+      _no_painting ->
+        Ash.Changeset.add_error(changeset, field: :record_id, message: "has no painting")
     end
   end
 
   defp label("category_card", card),
-    do: LumenViae.Rosary.Categories.label(card.slug) <> " card"
+    do: Categories.label(card.slug) <> " card"
 
   defp label(_kind, record), do: record.name
 
