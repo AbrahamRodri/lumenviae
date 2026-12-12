@@ -61,18 +61,21 @@ defmodule LumenViaeWeb.TestTrafficTest do
       assert views() == 1
     end
 
-    test "?lv_test=1 marks the browser from that page on, and ?lv_test=0 unmarks it",
+    test "?lv_test=1 marks the browser and ?lv_test=0 unmarks it, each leaving the address",
          %{conn: conn} do
-      marked = get(conn, "/?lv_test=1")
+      marked = get(conn, "/prayers?lv_test=1&q=ave+maria")
+      assert redirected_to(marked) == "/prayers?q=ave+maria"
       assert %{value: "1", max_age: age} = marked.resp_cookies["lv_test"]
       assert age > 300 * 24 * 60 * 60
 
-      marked = marked |> recycle() |> get("/mysteries")
+      marked = marked |> recycle() |> put_req_header("user-agent", @browser) |> get("/mysteries")
+      assert html_response(marked, 200)
       assert views() == 0
 
-      unmarked = marked |> recycle() |> get("/?lv_test=0")
+      unmarked = marked |> recycle() |> get("/mysteries?lv_test=0")
+      assert redirected_to(unmarked) == "/mysteries"
       unmarked |> recycle() |> put_req_header("user-agent", @browser) |> get("/mysteries")
-      assert views() == 2
+      assert views() == 1
     end
 
     test "through a link inside the site is not counted either", %{conn: conn} do

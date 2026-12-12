@@ -8,7 +8,8 @@ defmodule LumenViaeWeb.TestTraffic do
 
     * the header `x-lumenviae-test: 1`, for a script or an app;
     * the cookie `lv_test=1`, for a browser. Opening any page with
-      `?lv_test=1` sets it for a year, and `?lv_test=0` takes it away.
+      `?lv_test=1` sets it for a year, and `?lv_test=0` takes it away; both
+      then open the page at its plain address.
 
   A test is answered exactly as a visitor is, the same pages and the same
   `201`, and leaves nothing in the figures: no page view, no completion, no
@@ -28,29 +29,41 @@ defmodule LumenViaeWeb.TestTraffic do
 
   @header "x-lumenviae-test"
   @name "lv_test"
-  @year 365 * 24 * 60 * 60
+  @cookie [max_age: 365 * 24 * 60 * 60, same_site: "Lax"]
 
   @impl true
   def init(opts), do: opts
 
   @impl true
   def call(conn, _opts) do
-    conn = conn |> fetch_query_params() |> keep_cookie()
+    conn = fetch_query_params(conn)
 
+    case conn.query_params do
+      %{@name => "1"} -> conn |> put_resp_cookie(@name, "1", @cookie) |> without_marker()
+      %{@name => "0"} -> conn |> delete_resp_cookie(@name, @cookie) |> without_marker()
+      _other -> put_answer(conn)
+    end
+  end
+
+  defp put_answer(conn) do
     if test?(conn),
       do: put_session(conn, :test_traffic, true),
       else: delete_session(conn, :test_traffic)
   end
 
-  # Plug puts the new value among this request's cookies too, so the page
-  # that turns it on is not counted itself.
-  defp keep_cookie(%{query_params: %{@name => "1"}} = conn),
-    do: put_resp_cookie(conn, @name, "1", max_age: @year, same_site: "Lax")
+  # The same page without the marker in its address: copied and shared, it
+  # would mark everybody who opened it.
+  defp without_marker(conn) do
+    path = "/" <> Enum.join(conn.path_info, "/")
 
-  defp keep_cookie(%{query_params: %{@name => "0"}} = conn),
-    do: delete_resp_cookie(conn, @name, same_site: "Lax")
+    to =
+      case Map.delete(conn.query_params, @name) do
+        none when none == %{} -> path
+        params -> path <> "?" <> Plug.Conn.Query.encode(params)
+      end
 
-  defp keep_cookie(conn), do: conn
+    conn |> Phoenix.Controller.redirect(to: to) |> halt()
+  end
 
   @doc "Whether a request says it is a test."
   def test?(%Plug.Conn{} = conn) do

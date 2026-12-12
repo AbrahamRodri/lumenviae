@@ -576,10 +576,12 @@ defmodule LumenViae.Release do
 
       /app/bin/lumen_viae rpc 'LumenViae.Release.scripted_counts()'
 
-  It finds what neither app nor the website sent (the surface `other`).
+  It finds what did not say it was either app or the website (the surface
+  `other`): scripts, and any real client with an agent we do not know.
   `prefixes: ["203.0.113.0"]` adds the completions from a network you know
   runs tests, the real ones from there included. Read the list first; then
-  the same call with `delete: true` deletes it, for good. Page views are not
+  the same call with `delete: true` looks again and deletes all it finds,
+  for good. Page views are not
   listed: see `LumenViae.Rosary.ScriptedCounts`.
   """
   def scripted_counts(opts \\ []) do
@@ -607,7 +609,9 @@ defmodule LumenViae.Release do
         LumenViae.Rosary.delete_scripted_counts(found, @operator)
         IO.puts("Deleted.")
       else
-        IO.puts("Nothing deleted. To delete exactly this, add delete: true.")
+        IO.puts(
+          "Nothing deleted. With delete: true, the same search runs again and deletes what it finds."
+        )
       end
 
       :ok

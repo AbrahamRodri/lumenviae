@@ -63,7 +63,6 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
 
       conn |> put_req_header("x-lumenviae-test", "1") |> assert_untagged("/")
       conn |> put_req_cookie("lv_test", "1") |> assert_untagged("/mysteries")
-      assert_untagged(conn, "/?lv_test=1")
     end
 
     test "a server opened at this machine's own address gets none of it", %{conn: conn} do

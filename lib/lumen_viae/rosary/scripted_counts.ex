@@ -6,8 +6,10 @@ defmodule LumenViae.Rosary.ScriptedCounts do
 
   No row keeps a user agent, so only what a row does say can be asked:
 
-    * a completion or a devotion whose surface is `"other"`: it was sent by
-      neither app nor the website;
+    * a completion or a devotion whose surface is `"other"`: its user agent
+      was neither app's. Most are scripts; a real client with no agent, or
+      one we do not know, is among them, so read the list. v1's route always
+      stores `"ios"`, so a script that used it is not;
     * a completion from one of the `prefixes` named (`"203.0.113.0"`), the
       stored network prefix of a place known to run tests. It takes the
       real prayers from there with it, so it is never assumed.

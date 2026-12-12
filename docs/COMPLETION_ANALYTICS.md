@@ -474,7 +474,8 @@ To say it is a test:
   user agent it would really have: a program's agent is refused first, test
   or not, so a wrong one still shows;
 - **a browser** opens any page with `?lv_test=1`. That sets the cookie
-  `lv_test=1` for a year; `?lv_test=0` removes it. The site's owner can do
+  `lv_test=1` for a year and opens the page at its plain address, so the
+  marker is never shared with a link; `?lv_test=0` removes it. The site's owner can do
   the same to leave their own visits out. Claude in somebody's real Chrome
   must: nothing else tells it from them.
 
@@ -496,8 +497,9 @@ an iPhone's.
 
 No row keeps a user agent, so an old test is only found by what its row
 says. `LumenViae.Release.scripted_counts/1` lists the completions and
-devotion counts that came from neither app nor the website (the surface
-`other`), and, with `prefixes:`, the completions of a network you name. It
+devotion counts whose user agent was neither app's (the surface `other`:
+mostly scripts, but a real client without an agent too, so read the list;
+a script that used v1's route is stored as `ios` and is not in it), and, with `prefixes:`, the completions of a network you name. It
 deletes nothing until the same call carries `delete: true`, and then for
 good. Run it on the Droplet as docs/PROD_ACCESS.md shows:
 

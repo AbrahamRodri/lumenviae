@@ -65,7 +65,7 @@ defmodule LumenViae.BotDetection do
     curl wget python-requests python-urllib scrapy httpx aiohttp
     go-http-client java/ okhttp libwww-perl node-fetch axios got/ postmanruntime
     insomnia httpie undici headless phantomjs puppeteer playwright selenium
-    cypress electron/
+    cypress
     slackbot twitterbot telegrambot discordbot whatsapp linkedinbot embedly
   )
 
