@@ -57,7 +57,7 @@
       </li>
     </ul>
 
-    <.form for={@assignment_form} id="assignment-form" phx-submit="assign">
+    <.form for={@assignment_form} id="assignment-form" class="mt-5" phx-submit="assign">
       <div class="space-y-4">
         <.field label="Show it with" required errors={@assignment_form[:subject].errors}>
           <select name={@assignment_form[:subject].name} required class="admin-input">
