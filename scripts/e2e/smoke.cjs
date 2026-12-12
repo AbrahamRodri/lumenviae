@@ -1202,12 +1202,82 @@ async function freshPage(browser, vp, errors) {
       document.head.appendChild(style);
     });
   });
+  // Where the server has the analytics tags on, nothing a test does may
+  // reach them: every request is answered here, and noted.
+  const tags = [];
+  await context.route(
+    (url) => /(^|\.)(googletagmanager\.com|google-analytics\.com|clarity\.ms|cloudflareinsights\.com|c\.bing\.com)$/.test(url.hostname),
+    (route) => {
+      tags.push(new URL(route.request().url()).hostname);
+      return route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+    }
+  );
   const page = await context.newPage();
   page.on("console", (msg) => {
     if (msg.type() === "error") errors.push(`${msg.text()} @ ${msg.location().url}`);
   });
   page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
-  return { context, page };
+  return { context, page, tags };
+}
+
+// The cookie banner (SiteTags), only where the server has Google Analytics
+// or Clarity on: neither is asked for before an answer or after Decline,
+// Accept asks for both, one page view is sent a page and none a bead, and
+// Cookie settings opens the banner again.
+async function checkConsent(browser, vp) {
+  const label = `${vp.name} cookie choice`;
+  console.log(label);
+  const errors = [];
+  const { context, page, tags } = await freshPage(browser, vp, errors);
+  const asked = () => tags.some((host) => /google|clarity/.test(host));
+  const views = () =>
+    page.evaluate(() => (window.dataLayer || []).filter((c) => c[0] === "event" && c[1] === "page_view").map((c) => c[2].page_location));
+
+  await page.goto(BASE_URL);
+  await settle(page);
+  const banner = page.locator("#site-consent");
+  if ((await banner.count()) === 0) {
+    console.log("  skip  the server has no analytics ids set (see README.md)");
+    await context.close();
+    return;
+  }
+
+  check(await banner.isVisible(), `${label}: the banner shows`);
+  const sizes = await banner.locator("button").evaluateAll((all) => all.map((b) => [b.offsetWidth, b.offsetHeight]));
+  check(sizes.length === 2 && sizes[0][0] === sizes[1][0] && sizes.every(([, h]) => h >= 44), `${label}: two equal buttons, 44px tall`, JSON.stringify(sizes));
+  await noHorizontalScroll(page, label);
+  await page.screenshot({ path: path.join(OUT_DIR, `${vp.name}-consent.png`) });
+  check(!asked(), `${label}: nothing loads before an answer`, tags.join(" "));
+
+  await banner.getByRole("button", { name: "Decline" }).click();
+  await page.reload();
+  await settle(page);
+  check(!asked() && !(await banner.isVisible()), `${label}: Decline is kept, and nothing loads`, tags.join(" "));
+
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  check(await banner.isVisible(), `${label}: Cookie settings opens the banner`);
+  await banner.getByRole("button", { name: "Accept" }).click();
+  check(await eventually(async () => asked()), `${label}: Accept loads them`);
+  check((await views()).length === 1, `${label}: Accept counts the page open`, (await views()).join(" "));
+
+  await page.locator('footer a[href="/mysteries"]').click();
+  await page.waitForURL("**/mysteries");
+  check(await eventually(async () => (await views()).length === 2), `${label}: a link counts one page`, (await views()).join(" "));
+  await page.waitForTimeout(1000);
+  await page.goBack();
+  check(await eventually(async () => (await views()).length === 3), `${label}: Back counts one page`, (await views()).join(" "));
+
+  await page.goto(`${BASE_URL}/mysteries/joyful/pray?form=scriptural`);
+  await settle(page);
+  await connected(page);
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForTimeout(400);
+  }
+  check((await views()).join(" ") === `${BASE_URL}/mysteries/joyful/pray`, `${label}: beads are no pages, and the address is plain`, (await views()).join(" "));
+
+  check(errors.length === 0, `${label}: no console errors`, errors.join(" | "));
+  await context.close();
 }
 
 const PRAY_LINK = 'a[href^="/meditation-sets/"][href*="/pray"]';
@@ -1470,6 +1540,7 @@ async function checkCompletion(browser, vp) {
     await checkRedirects(page, vp);
     await context.close();
 
+    await checkConsent(browser, vp);
     await checkCategoryChoices(browser, vp);
     await checkPrayerScreen(browser, vp);
     await checkScriptural(browser, vp);

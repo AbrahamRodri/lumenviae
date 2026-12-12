@@ -143,6 +143,10 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   request's address with nobody prompted for anything. See
   docs/COMPLETION_ANALYTICS.md, and edit the privacy policy in the same
   change as any code that widens what is collected
+- Three analytics tags on the public website only: Cloudflare Web Analytics
+  always, Google Analytics and Microsoft Clarity only after the visitor
+  accepts the cookie banner (`LumenViaeWeb.Components.SiteTags`). See
+  "Analytics tags" in docs/PUBLIC_SITE.md
 - The public website is the Rosary, the Prayer Book, Hours of Prayer, the Daily Missal, True Devotion, Explore and Spiritual Reading: home (today's mysteries and
   today's sets), `/mysteries` (the mysteries in Scripture), each category
   page with "Your Rosary Today" (the voice choice), the

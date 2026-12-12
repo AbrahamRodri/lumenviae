@@ -28,6 +28,7 @@ import {initSiteNav} from "./site_nav"
 import {initChantSession} from "./chant_session"
 import {initChantMiniPlayer} from "./chant_mini_player"
 import {initSpanishBeta} from "./spanish_beta"
+import {initSiteTags} from "./site_tags"
 
 // The Spanish beta strip and notice, on a Spanish page only, started
 // first so they show even where LiveView cannot start (site storage
@@ -62,6 +63,9 @@ initSiteNav()
 initChantSession()
 initChantMiniPlayer()
 
+// Google Analytics and Microsoft Clarity, only after the visitor accepts.
+// See site_tags.js.
+initSiteTags()
 
 // connect if there are any LiveViews on the page
 liveSocket.connect()

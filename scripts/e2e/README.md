@@ -96,6 +96,14 @@ At 320x568 (narrow), 390x844 (mobile) and 1280x800 (desktop) it:
   Today's Mass, the Hours of Prayer's hour now), follows each row's link to its page, then
   keeps a plan begun four days ago in localStorage and checks the
   Consecration's row opens Day 5, marked prayed;
+- where the server has Google Analytics or Clarity on, checks the cookie
+  banner: nothing of theirs is asked for before an answer or after
+  Decline, Cookie settings opens it again, Accept loads them, and a page
+  view is sent for a page, a link and Back but not for a bead. Start the
+  server with `GA_MEASUREMENT_ID=G-TEST CLARITY_PROJECT_ID=test
+  CLOUDFLARE_ANALYTICS_TOKEN=test` to run it; without them it says "skip".
+  Every request to those companies is answered by the test, so nothing
+  reaches them;
 - jumps to the last prayer (`mystery=closing&step=999`), presses Complete and checks the completion
   screen shows (once, at the mobile width);
 - saves a full-page screenshot of the main pages to `scripts/e2e/out/`

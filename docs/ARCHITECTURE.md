@@ -1366,6 +1366,7 @@ called bare (`<.nav />`); the rest are called by their full module name.
 | `Components.WoodcutPlate` | a public-domain woodcut or engraving for one mystery, from `priv/static/images/woodcuts/manifest.json`; no longer shown on any page or preview | no, imported where used |
 | `Components.MetaTags` | the description, canonical link, link previews and structured data a page put in `LumenViaeWeb.PageMeta` | no, used by the root layout |
 | `Components.ChantMiniPlayer` | what the Chant Library is singing, at the foot of every public page, with the site's one chant `<audio>`; filled in by `assets/js/chant_mini_player.js` | no, used by the root layout |
+| `Components.SiteTags` | Cloudflare Web Analytics, and the consent banner Google Analytics and Microsoft Clarity wait behind; run by `assets/js/site_tags.js`. Public pages only. See "Analytics tags" in `docs/PUBLIC_SITE.md` | no, used by the root layout |
 | `LumenViaeWeb.Layouts` | root and app layouts | aliased |
 
 The flash has two looks: the console's by default, and the public site's

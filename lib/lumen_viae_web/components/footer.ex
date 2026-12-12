@@ -8,6 +8,10 @@ defmodule LumenViaeWeb.Components.Footer do
   use Phoenix.Component
   import LumenViaeWeb.CoreComponents, only: [logo: 1]
 
+  attr :cookie_settings, :boolean,
+    default: false,
+    doc: "whether to offer Cookie settings, which opens the consent banner (SiteTags)"
+
   @doc """
   Renders the site footer.
   """
@@ -30,6 +34,11 @@ defmodule LumenViaeWeb.Components.Footer do
             <li><.footer_link navigate="/app">The App</.footer_link></li>
             <li><.footer_link navigate="/privacy-policy">Privacy</.footer_link></li>
             <li><.footer_link navigate="/credits">Credits</.footer_link></li>
+            <li :if={@cookie_settings}>
+              <button type="button" data-role="cookie-settings" class={link_class()}>
+                Cookie settings
+              </button>
+            </li>
           </ul>
         </nav>
 
@@ -48,12 +57,13 @@ defmodule LumenViaeWeb.Components.Footer do
 
   defp footer_link(assigns) do
     ~H"""
-    <.link
-      navigate={@navigate}
-      class="inline-flex items-center min-h-11 px-2 font-garamond text-lg text-ink-light underline-offset-4 decoration-gilt hover:text-gilt hover:underline transition-colors"
-    >
+    <.link navigate={@navigate} class={link_class()}>
       {render_slot(@inner_block)}
     </.link>
     """
+  end
+
+  defp link_class do
+    "inline-flex items-center min-h-11 px-2 font-garamond text-lg text-ink-light underline-offset-4 decoration-gilt hover:text-gilt hover:underline transition-colors"
   end
 end

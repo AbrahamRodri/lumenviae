@@ -7,8 +7,11 @@ page views ("Page views").
 
 **The rule for all of it: count prayers, never people.** There is no
 account, device, install or session identifier, rotated or otherwise, no
-analytics cookie, and no full network address stored. Nobody else's
-analytics code runs anywhere.
+analytics cookie of ours, and no full network address stored. The apps run
+nobody else's analytics code. The website carries three tags of other
+companies beside these counts, two of them only with the visitor's consent:
+see "Analytics tags" in `docs/PUBLIC_SITE.md`. None of them touches what is
+described here.
 
 Nothing here prompts anyone for anything. There is no location permission
 dialog, no Core Location, and no tracking prompt, on any surface.
