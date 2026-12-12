@@ -197,6 +197,23 @@ defmodule LumenViae.Rosary.Meditation do
       change LumenViae.Rosary.Meditation.ResetStaleAnnotations
     end
 
+    # The two writes the MCP server offers (docs/MCP.md): the same rules as
+    # :create and :update, without the recordings' file names and narration
+    # marks, which are the pipeline's to write.
+    create :write_text do
+      description "Adds a meditation: its words and where they are from."
+      accept [:title, :content, :author, :source, :mystery_id]
+      validate LumenViae.Rosary.Meditation.NoNarrationMarkup
+    end
+
+    update :edit_text do
+      description "Changes a meditation's words or where they are from."
+      accept [:title, :content, :author, :source, :mystery_id]
+      require_atomic? false
+      validate LumenViae.Rosary.Meditation.NoNarrationMarkup
+      change LumenViae.Rosary.Meditation.ResetStaleAnnotations
+    end
+
     update :archive do
       description "Archives a meditation without deleting it. It stays fully editable in the admin, but it leaves every public surface, and any set containing it is hidden from public listings and the API."
       accept []

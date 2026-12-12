@@ -202,6 +202,10 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   serves, with an OpenAPI document committed as `priv/openapi/v2.json`
   for generating the app's Swift client; see docs/JSON_API.md. Any change
   to what it exposes is a diff in that file
+- An MCP server at `/mcp` for an admin's own Claude (AshAi, OAuth sign-in
+  with the console's password), doing what the console does through the same
+  actions, as that admin; see docs/MCP.md. A new console capability gets a
+  tool there too
 - The pre-Vatican II Divine Office under `/api/office`, assembled by the
   open-source Divinum Officium engine and cached - see docs/OFFICE_API.md
   and the Office domain section of docs/ARCHITECTURE.md
@@ -230,6 +234,9 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   Rosary (its set is null for one prayed without a set), approximate
   location, surface (web, iOS or Android) and a truncated IP prefix. The full
   address is never stored
+- `oauth_clients`, `oauth_authorization_codes`, `oauth_refresh_tokens`,
+  `oauth_consents` - who has connected to the MCP server, reached only
+  through `LumenViae.Accounts`
 - `devotion_tallies`, `page_view_tallies` - Daily counts of the apps' other
   devotions and of the website's page views. Counts only: never add a
   column that could tell one person from another

@@ -1,5 +1,7 @@
 [
   import_deps: [
+    :ash_ai,
+    :ash_authentication_oauth2_server,
     :ash_graphql,
     :ash_json_api,
     :ash_paper_trail,

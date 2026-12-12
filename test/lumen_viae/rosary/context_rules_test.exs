@@ -160,13 +160,15 @@ defmodule LumenViae.Rosary.ContextRulesTest do
   # The Office check's scanner: every Office module a source names.
   defp office_modules_named(source), do: modules_named_under(source, "LumenViae.Office")
 
-  # The Accounts check's scanner: the two Accounts resources, and the
+  # The Accounts check's scanner: the Accounts resources, and the
   # modules beneath them, that a source names. `Accounts.Checks.ActorIsAdmin`
   # is not a resource, and every resource's policies name it.
   defp accounts_resources_named(source) do
     for module <- modules_named_under(source, "LumenViae.Accounts"),
         Enum.any?(
-          ["LumenViae.Accounts.Admin", "LumenViae.Accounts.Token"],
+          ~w(LumenViae.Accounts.Admin LumenViae.Accounts.Token LumenViae.Accounts.OauthClient
+             LumenViae.Accounts.OauthAuthorizationCode LumenViae.Accounts.OauthRefreshToken
+             LumenViae.Accounts.OauthConsent),
           &beneath?(module, &1)
         ),
         do: module

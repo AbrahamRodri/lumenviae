@@ -171,6 +171,7 @@ defmodule LumenViae.Accounts.Admin do
       change LumenViae.Accounts.Admin.ConfirmActorPassword
       change {AshAuthentication.Strategy.Password.HashPasswordChange, strategy_name: :password}
       change AshAuthentication.AddOn.LogOutEverywhere.OnPasswordChange
+      change LumenViae.Accounts.Admin.DisconnectClients
     end
 
     update :change_password do
@@ -199,6 +200,7 @@ defmodule LumenViae.Accounts.Admin do
       change LumenViae.Accounts.Admin.ConfirmActorPassword
       change {AshAuthentication.Strategy.Password.HashPasswordChange, strategy_name: :password}
       change AshAuthentication.AddOn.LogOutEverywhere.OnPasswordChange
+      change LumenViae.Accounts.Admin.DisconnectClients
     end
 
     update :set_password do
@@ -218,6 +220,7 @@ defmodule LumenViae.Accounts.Admin do
       # `where: changing(:hashed_password)`, which is decided before the
       # hash above is set, so on its own it never revokes anything.
       change AshAuthentication.AddOn.LogOutEverywhere.OnPasswordChange
+      change LumenViae.Accounts.Admin.DisconnectClients
     end
   end
 

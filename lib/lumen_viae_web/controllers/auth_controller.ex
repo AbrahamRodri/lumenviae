@@ -22,12 +22,21 @@ defmodule LumenViaeWeb.AuthController do
 
   @impl AshAuthentication.Phoenix.Controller
   def success(conn, _activity, admin, _token) do
+    return_to = return_to(get_session(conn, :return_to))
+
     conn
+    |> delete_session(:return_to)
     |> store_in_session(admin)
     |> put_session(:live_socket_id, AdminSockets.id(admin))
     |> put_flash(:info, "Signed in")
-    |> redirect(to: "/admin")
+    |> redirect(to: return_to)
   end
+
+  # An admin sent here from connecting Claude goes back to approve it. The
+  # OAuth server is the only thing that asks for a return, so its page is
+  # the only place one may lead.
+  defp return_to("/oauth/authorize?" <> _query = path), do: path
+  defp return_to(_none), do: "/admin"
 
   # Says nothing about which half was wrong, so the form cannot be used to
   # find out who has an account. A failure that was not about the

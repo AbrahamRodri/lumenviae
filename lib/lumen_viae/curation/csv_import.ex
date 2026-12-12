@@ -65,6 +65,10 @@ defmodule LumenViae.Curation.CsvImport do
   ## Options
 
     * `:skip_audio` - ignore audio_filename columns; no ElevenLabs/S3 calls
+    * `:keep_audio_filenames` - with `:skip_audio`, still keep each row's
+      audio_filename on its meditation, so it can be recorded later
+    * `:all_or_nothing` - stop at the first row that does not go through
+      whole and undo the rest: the results are then that one failure
     * `:voices` - slugs of the voices to record (default: every configured
       voice)
     * `:dry_run` - validate rows without writing to the database or
@@ -138,9 +142,44 @@ defmodule LumenViae.Curation.CsvImport do
         [{:error, message}]
 
       {:ok, headers, rows} ->
-        process_rows(headers, rows, AudioJobs.with_batch(opts))
+        opts = AudioJobs.with_batch(opts)
+
+        if opts[:all_or_nothing],
+          do: process_all_or_none(headers, rows, opts),
+          else: process_rows(headers, rows, opts)
     end
   end
+
+  # A write the database refuses ends the transaction on the spot, without
+  # coming back through the row it belonged to, so the row is noted as it
+  # starts for the message to name.
+  defp process_all_or_none(headers, rows, opts) do
+    at_row = :counters.new(1, [])
+
+    progress = fn event ->
+      with {:row_started, index, _total, _name} <- event, do: :counters.put(at_row, 1, index)
+      notify(opts, event)
+    end
+
+    answer =
+      Rosary.all_or_nothing(fn ->
+        results = process_rows(headers, rows, Keyword.put(opts, :progress, progress))
+
+        case List.last(results) do
+          {failed, message} when failed != :ok -> {:error, message}
+          _every_row_went_through -> {:ok, results}
+        end
+      end)
+
+    case answer do
+      {:ok, results} -> results
+      {:error, error} -> [{:error, "row #{:counters.get(at_row, 1)}: #{undone_by(error)}"}]
+    end
+  end
+
+  # A row's own message comes back wrapped by the transaction.
+  defp undone_by(%{error: message}) when is_binary(message), do: message
+  defp undone_by(error), do: changeset_errors(error)
 
   ## Preview (validation without writes)
 
@@ -502,7 +541,8 @@ defmodule LumenViae.Curation.CsvImport do
       |> duplicate_audio_filenames()
 
     {results, _sets_cache} =
-      Enum.map_reduce(indexed_rows, %{}, fn {index, row_map, structure_errors}, sets_cache ->
+      Enum.reduce_while(indexed_rows, {[], %{}}, fn {index, row_map, structure_errors},
+                                                    {results, sets_cache} ->
         description = Map.get(row_map, "mystery_name") || "row #{index}"
         notify(opts, {:row_started, index, total, description})
 
@@ -516,10 +556,11 @@ defmodule LumenViae.Curation.CsvImport do
           end
 
         notify(opts, {:row_finished, index, total, result})
-        {result, sets_cache}
+        stop? = opts[:all_or_nothing] && elem(result, 0) != :ok
+        {if(stop?, do: :halt, else: :cont), {[result | results], sets_cache}}
       end)
 
-    results
+    Enum.reverse(results)
   end
 
   defp normalize_row(row_map) do
@@ -546,7 +587,10 @@ defmodule LumenViae.Curation.CsvImport do
         # every voice fails can still be recorded later, and so the next
         # import sees the filename as taken.
         "narration_filename" =>
-          if(opts[:skip_audio], do: nil, else: Map.get(row_map, "audio_filename"))
+          if(opts[:skip_audio] && !opts[:keep_audio_filenames],
+            do: nil,
+            else: Map.get(row_map, "audio_filename")
+          )
       }
 
       if opts[:dry_run] do
