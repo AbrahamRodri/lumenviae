@@ -17,6 +17,10 @@ defmodule LumenViaeWeb.JsonApi.OpenApi do
       rule the unversioned API lives by (docs/IOS_API_CONTRACT.md): adding
       a key must never break a build already installed. Request bodies stay
       closed, because the server does refuse a key it does not take.
+    * **A request body is required.** Generated as optional once no one
+      attribute is required, though a write with no body is always refused
+      or meaningless, and a generated client would make it an optional
+      argument.
     * **Null is `nullable`.** The document declares OpenAPI 3.0 but spells
       an optional value as `anyOf: [{type: null}, ...]`, which is 3.1, and
       which the generator cannot parse in a 3.0 document at all.
@@ -126,6 +130,7 @@ defmodule LumenViaeWeb.JsonApi.OpenApi do
           item
           |> map_operations(&drop_unused_include/1)
           |> map_operations(&drop_hidden_inputs/1)
+          |> map_operations(&require_body/1)
           |> map_operations(&limit_lists(&1, routes))
 
         {path, describe_types(item, schemas)}
@@ -163,6 +168,13 @@ defmodule LumenViaeWeb.JsonApi.OpenApi do
     hidden = Map.get(@hidden_inputs, id, [])
     %{operation | parameters: Enum.reject(operation.parameters, &(to_string(&1.name) in hidden))}
   end
+
+  # A POST with an empty body is never what a client means, though AshJsonApi
+  # calls the body optional as soon as none of its attributes is required.
+  defp require_body(%Operation{requestBody: %{required: false} = body} = operation),
+    do: %{operation | requestBody: %{body | required: true}}
+
+  defp require_body(operation), do: operation
 
   # A request body's list argument says how many items it takes.
   defp limit_lists(%Operation{requestBody: %{content: content} = body} = operation, routes) do

@@ -28,6 +28,7 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
 
   alias LumenViae.CentralTime
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.CompletionForms
 
   @periods [
     {"Today", "1"},
@@ -198,6 +199,13 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
   def aloud_value("Prayed aloud"), do: "true"
   def aloud_value("Read silently"), do: "false"
   def aloud_value(_not_reported), do: nil
+
+  @doc "Rosaries by form, most prayed first, for a bar list."
+  def form_rows(forms) do
+    forms
+    |> Enum.map(fn {form, count} -> %{label: CompletionForms.label(form), count: count} end)
+    |> Enum.sort_by(&{-&1.count, &1.label})
+  end
 
   def zone, do: CentralTime.abbreviation(DateTime.utc_now())
 

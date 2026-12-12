@@ -2489,14 +2489,25 @@ type RecordCompletionResult {
 }
 
 input RecordCompletionInput {
-  meditationSetId: ID!
+  "The meditation set prayed. Required unless `form` names another form."
+  meditationSetId: ID
+
+  "How it was prayed: `meditation_set`, `scriptural`, `no_meditation`, `seven_sorrows`, `guided`. Left out, `meditation_set`."
+  form: String
+
+  "The mysteries prayed: `joyful`, `sorrowful`, `glorious`, `luminous`, `seven_sorrows`. For a Rosary without a set."
+  category: String
+
+  "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped."
+  appVersion: String
+
   prayedAloud: Boolean
 }
 
 type Completion {
   id: ID!
   completedAt: DateTime!
-  meditationSetId: ID!
+  meditationSetId: ID
 }
 
 type SetMembership {
@@ -2720,8 +2731,8 @@ type RootQueryType {
 }
 
 type RootMutationType {
-  "Records a finished Rosary reported by the app over the public write API. The client says which set and whether it was prayed aloud, and nothing else: the surface is always the app, and the set must be one the public can see."
-  recordCompletion(input: RecordCompletionInput!): RecordCompletionResult!
+  "Records a finished Rosary reported by the app over the public write API. The client says how it was prayed - the form, its meditation set or mysteries, whether aloud - and its app version, and nothing else: the surface is read from the request, and a set must be one the public can see."
+  recordCompletion(input: RecordCompletionInput): RecordCompletionResult!
 }
 
 """

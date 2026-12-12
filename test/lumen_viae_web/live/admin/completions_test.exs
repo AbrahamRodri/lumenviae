@@ -27,6 +27,28 @@ defmodule LumenViaeWeb.Live.Admin.CompletionsTest do
     {:ok, _} = Rosary.record_completion(set.id, context)
   end
 
+  test "a Rosary without a set is counted by its form and named by it", %{conn: conn} do
+    set = create_set("Report beside a form #{System.unique_integer([:positive])}")
+    complete(set, %{source: "web"})
+
+    {:ok, _} =
+      Rosary.record_completion(nil, %{form: "guided", category: "luminous", source: "ios"})
+
+    report = Rosary.completion_report(7, %{}, actor: admin())
+    assert report.total == 2
+    assert [%{count: 1}] = report.sets
+    assert report.forms == %{"meditation_set" => 1, "guided" => 1}
+
+    assert [%{set_name: "Guided Rosary", category: "luminous"}, _] =
+             Rosary.get_recent_completions(2, actor: admin())
+
+    {:ok, _view, html} = live(conn, "/admin/completions")
+    assert html =~ "Guided Rosary"
+
+    {:ok, _view, html} = live(conn, "/admin")
+    assert html =~ "Guided Rosary"
+  end
+
   test "the report counts, ranks and narrows" do
     joyful = create_set("Report Joyful #{System.unique_integer([:positive])}")
     other = create_set("Report Other #{System.unique_integer([:positive])}")

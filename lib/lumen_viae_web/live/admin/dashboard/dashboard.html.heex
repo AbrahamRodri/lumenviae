@@ -222,7 +222,7 @@
                 <thead>
                   <tr>
                     <th>When</th>
-                    <th>Set</th>
+                    <th>Rosary</th>
                     <th>Category</th>
                     <th>From</th>
                     <th>How</th>
@@ -234,7 +234,9 @@
                       {format_time(completion.completed_at)}
                     </td>
                     <td class="font-medium text-admin-ink">{completion.set_name}</td>
-                    <td><.category_badge category={completion.category} /></td>
+                    <td>
+                      <.category_badge :if={completion.category} category={completion.category} />
+                    </td>
                     <td class="text-admin-ink-faint">{place(completion)}</td>
                     <td class="text-admin-ink-faint whitespace-nowrap">
                       {source_label(completion.source)}

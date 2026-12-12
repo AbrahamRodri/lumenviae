@@ -61,7 +61,9 @@ defmodule LumenViae.Rosary.ContextRulesTest do
   # Value modules hold shared vocabulary and pure calculation, not state or
   # queries, so any layer may call them (see docs/ARCHITECTURE.md, "Value
   # modules").
-  @value_modules ~w(categories labels artwork voices prayer_audio content library)
+  @value_modules ~w(
+    categories labels artwork voices prayer_audio content library completion_forms
+  )
 
   defp module_name(name), do: "LumenViae.Rosary." <> Macro.camelize(name)
 
@@ -311,6 +313,7 @@ defmodule LumenViae.Rosary.ContextRulesTest do
   # generic actions and their policies. They may use Ecto, never a join.
   @grouped_queries [
     "#{@domain_root}/completion/daily_counts.ex",
+    "#{@domain_root}/completion/form_counts.ex",
     "#{@domain_root}/completion/report_counts.ex",
     "#{@domain_root}/completion/place_counts.ex"
   ]

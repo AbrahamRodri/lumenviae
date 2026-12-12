@@ -527,6 +527,7 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
   alias LumenViae.Rosary.Completion
+  alias LumenViae.Rosary.CompletionForms
   alias LumenViae.Rosary.MeditationSet
   alias LumenViae.Rosary.Meditation
   alias LumenViae.Rosary.Mystery
@@ -1444,12 +1445,19 @@ defmodule LumenViae.Rosary do
   end
 
   @doc """
-  Records that somebody finished praying a set.
+  Records that somebody finished a Rosary: with the meditation set
+  `meditation_set_id`, or without one (`nil`) when `context` names another
+  form.
 
-  `context` describes where the completion came from and is entirely
-  optional - a completion with an empty context is still a completion, and
-  every field below can be missing:
+  `context` describes how it was prayed and where the completion came from,
+  and is entirely optional for a set - a completion with an empty context is
+  still a completion, and every field below can be missing:
 
+    * `:form` - how it was prayed, one of
+      `LumenViae.Rosary.CompletionForms.slugs/0`; a meditation set when
+      missing
+    * `:category` - which mysteries, for a Rosary without a set
+    * `:app_version` - the app's version, when an app reported it
     * `:ip` - the caller's address, used to look up a rough place and then
       truncated before it is stored. Never written down in full.
     * `:source` - `"web"`, `"ios"` or `"android"`
@@ -1462,7 +1470,7 @@ defmodule LumenViae.Rosary do
   `LumenViae.Rosary.Completion.Stamp` for why, on both counts.
 
   Returns `{:ok, completion}` or `{:error, error}`: an `Ash.Error.Invalid`
-  for a set that does not exist or a value that does not fit, and an
+  for a set that does not exist or is missing, or a value that does not fit, and an
   `Ash.Error.Forbidden` holding an `AshRateLimiter.LimitExceeded` when the
   address in `context[:ip]` has recorded too many completions this hour
   (`LumenViae.Limits.exceeded/1` finds it). The limit is on the action, so
@@ -1475,6 +1483,9 @@ defmodule LumenViae.Rosary do
       :record,
       %{
         meditation_set_id: meditation_set_id,
+        form: context[:form],
+        category: context[:category],
+        app_version: context[:app_version],
         source: context[:source],
         time_zone: context[:time_zone],
         locale: context[:locale],
@@ -1544,8 +1555,8 @@ defmodule LumenViae.Rosary do
     |> Enum.map(fn completion ->
       %{
         id: completion.id,
-        set_name: completion.meditation_set.name,
-        category: completion.meditation_set.category,
+        set_name: completion_title(completion),
+        category: completion_category(completion),
         completed_at: completion.completed_at,
         city: completion.city,
         region: completion.region,
@@ -1555,6 +1566,20 @@ defmodule LumenViae.Rosary do
       }
     end)
   end
+
+  @doc """
+  What the console calls a completion read with its `meditation_set`: the
+  set's name, or the form for a Rosary prayed without a set.
+  """
+  def completion_title(%{meditation_set: %{name: name}}), do: name
+  def completion_title(%{form: form}), do: CompletionForms.label(form)
+
+  @doc """
+  The mysteries a completion read with its `meditation_set` was of: the
+  set's category, or the one the client named. `nil` when neither says.
+  """
+  def completion_category(%{meditation_set: %{category: category}}), do: category
+  def completion_category(%{category: category}), do: category
 
   @doc """
   Where the last `days` of Rosaries were prayed from, and on what.
@@ -1669,7 +1694,7 @@ defmodule LumenViae.Rosary do
   `filters` takes `:set_id`, `:source`, `:country_code` and `:prayed_aloud`;
   a missing or nil one does not narrow.
 
-  Returns `%{total, period_total, located, elapsed_days, by_day, sets,
+  Returns `%{total, period_total, located, elapsed_days, by_day, sets, forms,
   sources, prayed_aloud, countries, country_options, cities, hours,
   recent}`:
 
@@ -1679,6 +1704,8 @@ defmodule LumenViae.Rosary do
     * `by_day` - a dense daily series, as `completions_by_day/2`, for a
       period of a year or less; `nil` for all time
     * `sets` - `[%{set_id, set_name, category, count}]`, most prayed first
+    * `forms` - frequencies by form; `sets` counts only the Rosaries
+      prayed with a set, so the two need not add up to the same total
     * `sources`, `prayed_aloud` - frequencies, `nil` for not recorded
     * `countries`, `cities` - as `completion_locations/2`
     * `country_options` - the countries with every filter but the country

@@ -848,6 +848,7 @@
               },
               "meditation_set_id": {
                 "description": "Field included by default.",
+                "nullable": true,
                 "type": "integer"
               }
             },
@@ -6311,7 +6312,7 @@
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Records a finished Rosary reported by the app over the public write API. The client says which set and whether it was prayed aloud, and nothing else: the surface is always the app, and the set must be one the public can see.",
+        "description": "Records a finished Rosary reported by the app over the public write API. The client says how it was prayed - the form, its meditation set or mysteries, whether aloud - and its app version, and nothing else: the surface is read from the request, and a set must be one the public can see.",
         "operationId": "recordCompletion",
         "parameters": [
           {
@@ -6338,7 +6339,24 @@
                       "attributes": {
                         "additionalProperties": false,
                         "properties": {
+                          "app_version": {
+                            "description": "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "category": {
+                            "description": "The mysteries prayed: `joyful`, `sorrowful`, `glorious`, `luminous`, `seven_sorrows`. For a Rosary without a set.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "form": {
+                            "description": "How it was prayed: `meditation_set`, `scriptural`, `no_meditation`, `seven_sorrows`, `guided`. Left out, `meditation_set`.",
+                            "nullable": true,
+                            "type": "string"
+                          },
                           "meditation_set_id": {
+                            "description": "The meditation set prayed. Required unless `form` names another form.",
+                            "nullable": true,
                             "type": "integer"
                           },
                           "prayed_aloud": {
@@ -6346,9 +6364,6 @@
                             "type": "boolean"
                           }
                         },
-                        "required": [
-                          "meditation_set_id"
-                        ],
                         "type": "object"
                       },
                       "relationships": {

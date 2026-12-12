@@ -1,7 +1,9 @@
 defmodule LumenViae.Rosary.Completion do
   @moduledoc """
-  A record that someone finished praying a meditation set, with the
-  approximate place and the surface it was prayed from. Analytics only.
+  A record that someone finished praying a Rosary, in any of its forms
+  (`LumenViae.Rosary.CompletionForms`), with the approximate place and the
+  surface it was prayed from. Analytics only. Only a Rosary prayed with a
+  meditation set has to have one; the other forms may have none.
 
   ## What is deliberately not here
 
@@ -14,6 +16,9 @@ defmodule LumenViae.Rosary.Completion do
   `ip_prefix` is a truncated network prefix, never a full address - see
   `LumenViae.Services.Geolocation.anonymize/1`. It is coarse enough that it cannot
   single out a household and specific enough to tell two cities apart.
+
+  `app_version` is the app's release number, the same for everybody on that
+  release.
 
   `prayed_aloud` says whether the spoken Rosary was on. It is `nil` when
   the client did not say, which is every row from before it existed.
@@ -34,8 +39,7 @@ defmodule LumenViae.Rosary.Completion do
 
   `:record` is the server-side write, used by the website and the REST
   controller, which say what surface they are. `:record_from_app` is the
-  public write: the client names the set and whether it prayed aloud, and
-  nothing else. Which app it is, iOS or Android, is read from the request's
+  public write: the client says how it was prayed, and nothing else. Which app it is, iOS or Android, is read from the request's
   user agent; see `LumenViae.Rosary.Completion.AppSource`. Neither takes the address or the moment as an input; see
   `LumenViae.Rosary.Completion.Stamp`.
 
@@ -52,12 +56,15 @@ defmodule LumenViae.Rosary.Completion do
     authorizers: [Ash.Policy.Authorizer],
     extensions: [AshGraphql.Resource, AshRateLimiter, AshOban, AshJsonApi.Resource]
 
+  alias LumenViae.Rosary.Categories
   alias LumenViae.Rosary.Completion.AppSource
+  alias LumenViae.Rosary.Completion.HowPrayed
   alias LumenViae.Rosary.Completion.LookUpPlace
   alias LumenViae.Rosary.Completion.NotAutomated
   alias LumenViae.Rosary.Completion.RateLimit
   alias LumenViae.Rosary.Completion.SetIsVisible
   alias LumenViae.Rosary.Completion.Stamp
+  alias LumenViae.Rosary.CompletionForms
 
   @sources ~w(web ios android other)
 
@@ -73,7 +80,7 @@ defmodule LumenViae.Rosary.Completion do
     type :completion
     relationships []
     attribute_types meditation_set_id: :id
-    argument_input_types record_from_app: [meditation_set_id: non_null(:id)]
+    argument_input_types record_from_app: [meditation_set_id: :id]
     derive_filter? false
     derive_sort? false
   end
@@ -97,7 +104,10 @@ defmodule LumenViae.Rosary.Completion do
                     country_code: :string,
                     source: :string,
                     time_zone: :string,
-                    locale: :string
+                    locale: :string,
+                    form: :string,
+                    category: :string,
+                    app_version: :string
 
     migration_defaults inserted_at: "nil"
 
@@ -276,33 +286,53 @@ defmodule LumenViae.Rosary.Completion do
       prepare fn query, _context -> Ash.Query.limit(query, query.arguments.limit) end
     end
 
+    action :form_counts, {:array, :map} do
+      description "Rosaries per day, form and surface since a moment (or ever), days in the given zone: one entry per combination that was prayed, for the console's Analytics screen."
+
+      argument :since, :utc_datetime
+      argument :time_zone, :string, allow_nil?: false
+
+      run LumenViae.Rosary.Completion.FormCounts
+    end
+
     create :record do
-      description "Records that somebody finished praying a set, from the website or the REST API. The surface, the timezone and the locale are whatever the server-side caller reports; the moment and the address are taken by the action itself."
+      description "Records that somebody finished a Rosary, from the website or the REST API. The surface, the timezone and the locale are whatever the server-side caller reports; the moment and the address are taken by the action itself."
       primary? true
 
-      argument :meditation_set_id, :integer do
-        allow_nil? false
-      end
-
+      argument :meditation_set_id, :integer
+      argument :form, :string
+      argument :category, :string
+      argument :app_version, :string
       argument :source, :string
       argument :time_zone, :string
       argument :locale, :string
       argument :prayed_aloud, :boolean
 
-      change set_attribute(:meditation_set_id, arg(:meditation_set_id))
+      change HowPrayed
       change set_attribute(:source, arg(:source))
       change set_attribute(:time_zone, arg(:time_zone))
       change set_attribute(:locale, arg(:locale))
-      change set_attribute(:prayed_aloud, arg(:prayed_aloud))
       change RateLimit
       change Stamp
     end
 
     create :record_from_app do
-      description "Records a finished Rosary reported by the app over the public write API. The client says which set and whether it was prayed aloud, and nothing else: the surface is always the app, and the set must be one the public can see."
+      description "Records a finished Rosary reported by the app over the public write API. The client says how it was prayed - the form, its meditation set or mysteries, whether aloud - and its app version, and nothing else: the surface is read from the request, and a set must be one the public can see."
 
       argument :meditation_set_id, :integer do
-        allow_nil? false
+        description "The meditation set prayed. Required unless `form` names another form."
+      end
+
+      argument :form, :string do
+        description "How it was prayed: #{Enum.map_join(CompletionForms.slugs(), ", ", &"`#{&1}`")}. Left out, `#{CompletionForms.default()}`."
+      end
+
+      argument :category, :string do
+        description "The mysteries prayed: #{Enum.map_join(Categories.slugs(), ", ", &"`#{&1}`")}. For a Rosary without a set."
+      end
+
+      argument :app_version, :string do
+        description "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped."
       end
 
       argument :prayed_aloud, :boolean
@@ -310,10 +340,8 @@ defmodule LumenViae.Rosary.Completion do
       # Before anything else, so a crawler is refused before it costs a
       # query or counts against anything.
       validate NotAutomated
-      change set_attribute(:meditation_set_id, arg(:meditation_set_id))
-      change set_attribute(:prayed_aloud, arg(:prayed_aloud))
-      # Which app, iOS or Android, from the user agent. The description above
-      # is left as it was so the API snapshots do not change.
+      change HowPrayed
+      # Which app, iOS or Android, from the user agent.
       change AppSource
       change RateLimit
 
@@ -377,6 +405,14 @@ defmodule LumenViae.Rosary.Completion do
 
   validations do
     validate one_of(:source, @sources), where: [changing(:source)], message: "is invalid"
+
+    validate one_of(:form, CompletionForms.slugs()),
+      where: [changing(:form)],
+      message: "is not a form of the Rosary this API knows"
+
+    validate one_of(:category, Categories.slugs()),
+      where: [changing(:category)],
+      message: "is not a category"
   end
 
   attributes do
@@ -427,13 +463,32 @@ defmodule LumenViae.Rosary.Completion do
 
     attribute :prayed_aloud, :boolean
 
+    # How it was prayed (LumenViae.Rosary.CompletionForms). The database
+    # default matters as well as Ash's: the release being replaced keeps
+    # inserting rows without this column while a deploy rolls.
+    attribute :form, :string do
+      allow_nil? false
+      default CompletionForms.default()
+      constraints max_length: 32, trim?: false
+    end
+
+    # Which mysteries, for a Rosary without a set. A set has its own
+    # category, so this is nil on every row that carries one.
+    attribute :category, :string do
+      constraints max_length: 32, trim?: false
+    end
+
+    # LumenViae.Rosary.AppVersion's shape, or nil.
+    attribute :app_version, :string do
+      constraints max_length: 32, trim?: false
+    end
+
     create_timestamp :inserted_at, type: :naive_datetime
   end
 
   relationships do
     belongs_to :meditation_set, LumenViae.Rosary.MeditationSet do
       attribute_type :integer
-      allow_nil? false
       attribute_public? true
     end
   end
