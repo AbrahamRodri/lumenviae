@@ -98,9 +98,43 @@ Each run then pings the healthchecks.io check "lumenviae prod"
 (`HC_PROD_PING_URL`): its plain URL on success, `/fail` with the output on
 a failure. Hourly is free: the repository is public, and GitHub-hosted
 runners are unmetered for public repositories (a run takes about 15
-seconds). GitHub delays scheduled runs by up to an hour at busy times, and
-pauses a public repository's schedules after 60 days with no commits;
-both show as missed pings.
+seconds).
+
+GitHub's schedule alone is not enough. It delays scheduled runs at busy
+times and skips many outright: from 23 November to 11 December 2026 the
+hourly schedule started a run only about every 10 hours (4 to 27 hours
+apart), every run succeeded, and every gap was a "lumenviae prod" down
+email while the site was answering. It also pauses a public repository's
+schedules after 60 days with no commits. So the Droplet starts the
+workflow by hand every hour, at 47 minutes past
+(`deploy/vm/bin/prod-check-dispatch`, `systemd/prod-check-dispatch@.timer`);
+a run started that way starts at once, and still runs on GitHub's runners,
+from outside the server. The schedule at :17 stays as a fallback. If the
+Droplet is down, nothing starts the check and its missing pings say so,
+beside "lumenviae system".
+
+### Installing the hourly start
+
+Once, as Abraham's own user on the Droplet, after the deploy that brings
+`bin/prod-check-dispatch` and its units. First, in GitHub (Settings,
+Developer settings, Fine-grained tokens), a token for this repository only
+with the permission "Actions: Read and write" and nothing else; it goes in
+1Password beside the other server secrets.
+
+```
+sudo -u deploy install -m 600 /dev/null /srv/lumenviae/prod-check-dispatch.env
+sudoedit -u deploy /srv/lumenviae/prod-check-dispatch.env   # GH_DISPATCH_TOKEN=<the token>
+sudo sh -c 'cp /srv/lumenviae/systemd/prod-check-dispatch@.* /etc/systemd/system/'
+sudo systemctl daemon-reload
+sudo systemctl enable --now prod-check-dispatch@lumenviae.timer
+sudo systemctl start prod-check-dispatch@lumenviae.service
+journalctl -u prod-check-dispatch@lumenviae -n 5    # ends "prod-check-dispatch: started the production check on ..."
+```
+
+The Actions tab then shows a run started by hand. Once a few hours of runs
+have come in on the hour, set the "lumenviae prod" check's grace back to 1
+hour on healthchecks.io (the table below), so a real failure emails within
+two hours.
 
 ## The watch: 15 to 30 minutes
 
@@ -177,7 +211,7 @@ noticed as surely as one that fails.
 | --- | --- | --- | --- |
 | lumenviae backup | `deploy/vm/bin/backup`, nightly at about 03:30 UTC (`BACKUP_PING_URL`) | 1 day, 2 hours | the night's `pg_dump` did not reach R2 whole: the database, R2, the token or the timer |
 | lumenviae restore test | `deploy/vm/bin/restore-test`, Sundays at about 04:30 UTC (`RESTORE_TEST_PING_URL`) | 7 days, 6 hours | the newest dump does not restore, or restores with another schema than the live one |
-| lumenviae prod | `.github/workflows/prod-check.yml`, hourly (`HC_PROD_PING_URL`) | 1 hour, 1 hour | a feature the apps use fails from outside, as the apps call it: the site, the API, the Office, the R2 files |
+| lumenviae prod | `.github/workflows/prod-check.yml`, started hourly by `deploy/vm/bin/prod-check-dispatch` on the Droplet, GitHub's schedule as a fallback (`HC_PROD_PING_URL`) | 1 hour, 1 hour | a feature the apps use fails from outside, as the apps call it: the site, the API, the Office, the R2 files |
 | lumenviae system | `deploy/vm/bin/system-check`, every 15 minutes (`HC_SYSTEM_PING_URL`) | 15 minutes, 15 minutes | the server itself: disk on `/` at 80% or more, memory and swap under 10% free, a container of app, db, office or caddy not running, `/healthz` not answering on the machine; and, by its missing pings, the server down |
 
 Each deploy to the VM ends by removing old release images, keeping the
@@ -201,9 +235,11 @@ dump (nightly, kept 30 days); everything else comes from this repository.
    `deploy/vm/cloud-init.yaml` as user data. If DigitalOcean's weekly
    Droplet backup is newer than the trouble, create the Droplet from that
    backup instead: it already holds `.env`, `backup.env`,
-   `system-check.env` and Caddy's certificates, so skip to step 5.
+   `system-check.env`, `prod-check-dispatch.env` and Caddy's certificates,
+   so skip to step 5.
 2. **The secrets**, as `deploy` in `/srv/lumenviae`: `.env` (names in
-   `env.example`), `backup.env` and `system-check.env`, each mode 600,
+   `env.example`), `backup.env`, `system-check.env` and
+   `prod-check-dispatch.env`, each mode 600,
    from 1Password.
 3. **CI's address:** the repository secrets `VM_HOST` and
    `VM_SSH_KNOWN_HOSTS` (`ssh-keyscan <new ip>`), then re-run main's
@@ -217,7 +253,7 @@ dump (nightly, kept 30 days); everything else comes from this repository.
    Caddy gets its certificates by DNS-01 before the switch, so HTTPS works
    at once.
 6. **The timers** (docs/HOSTING_RECIPE.md, "Setting up a server",
-   step 5, and "Installing the system check" below), then `bin/prod-feature-check` from anywhere.
+   step 5, "Installing the system check" below and "Installing the hourly start" above), then `bin/prod-feature-check` from anywhere.
 
 About 45 minutes to an hour, most of it the Droplet's first boot
 (cloud-init: about 10 minutes), gathering the secrets, and the deploy

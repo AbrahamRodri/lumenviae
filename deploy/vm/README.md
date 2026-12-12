@@ -28,6 +28,11 @@ was destroyed on 23 Nov 2026.
 - `bin/system-check`, `systemd/system-check@.*`, `system-check.env.example`:
   the server checked every 15 minutes (disk, memory, containers, `/healthz`),
   pinging healthchecks.io (docs/DEPLOY_WATCH.md, "Watch and rollback").
+- `bin/prod-check-dispatch`, `systemd/prod-check-dispatch@.*`,
+  `prod-check-dispatch.env.example`: starts the production check
+  (`.github/workflows/prod-check.yml`) on GitHub every hour, because
+  GitHub's own schedule skips most of its runs (docs/DEPLOY_WATCH.md,
+  "Every hour, unattended").
 - `bin/write-status`: each of those three timers writes what it found to
   `status/<name>.json` (ok, when, a short detail; disk and memory for the
   system check). compose.yml mounts `status/` read-only into the app as

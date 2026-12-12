@@ -31,7 +31,8 @@ Everything is in `deploy/vm/` and is copied unchanged apart from names:
 | `bin/restore-test` | Restores the newest dump into a scratch database, checks its `schema_migrations` against the live one, prints the biggest tables, drops it |
 | `bin/prune-images` | Run by each deploy after its checks pass: removes the app's old release images (keeping the running one and the two newest others), dangling layers and the build cache; `--dry-run` lists them |
 | `bin/system-check`, `system-check.env.example` | Every 15 minutes: disk, memory and swap, the stack's containers and `/healthz` on the machine; pings a healthchecks.io check, at `/fail` with the reasons when something is wrong |
-| `systemd/` | `backup@.timer` (nightly, 03:30 UTC), `restore-test@.timer` (Sundays, 04:30 UTC) and `system-check@.timer` (every 15 minutes), one instance per folder under `/srv` |
+| `bin/prod-check-dispatch`, `prod-check-dispatch.env.example` | Every hour: starts the repository's production-check workflow on GitHub by hand, since GitHub's own schedule skips most runs; needs a fine-grained token with "Actions: Read and write" on that repository only |
+| `systemd/` | `backup@.timer` (nightly, 03:30 UTC), `restore-test@.timer` (Sundays, 04:30 UTC), `system-check@.timer` (every 15 minutes) and `prod-check-dispatch@.timer` (hourly, at :47), one instance per folder under `/srv` |
 
 The CI side is the `deploy-vm` job in `.github/workflows/ci.yml`. It runs
 only when the repository variable `HOSTING` is `vm`: it takes the release

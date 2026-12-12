@@ -1,0 +1,12 @@
+# Every hour at 47 minutes past, away from the workflow's own :17 schedule,
+# so a scheduled run that does start fills the half hour between.
+[Unit]
+Description=Start the production check of /srv/%i every hour
+
+[Timer]
+OnCalendar=*-*-* *:47:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
