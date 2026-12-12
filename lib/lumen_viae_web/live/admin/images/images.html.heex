@@ -59,13 +59,13 @@
     </div>
   </.panel>
 
-  <.empty_state :if={shown(@paintings, @kind, @q) == []}>
+  <.empty_state :if={shown(@paintings, @kind, @q, @subject_labels) == []}>
     No paintings here.
   </.empty_state>
 
   <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
     <article
-      :for={painting <- shown(@paintings, @kind, @q)}
+      :for={painting <- shown(@paintings, @kind, @q, @subject_labels)}
       id={"painting-#{painting.kind}-#{painting.id}"}
       class="bg-admin-surface border border-admin-hairline rounded-lg overflow-hidden flex flex-col"
     >
@@ -94,7 +94,9 @@
         <p :if={credit(painting.record) != ""} class="text-admin-ink-soft text-xs leading-snug">
           {credit(painting.record)}
         </p>
-        <p class="text-admin-ink-faint text-xs leading-snug">{where_shown(painting)}</p>
+        <p class="text-admin-ink-faint text-xs leading-snug">
+          {where_shown(painting, @subject_labels)}
+        </p>
         <div class="mt-auto pt-2 flex items-center justify-between gap-2">
           <.link navigate={edit_path(painting)} class="admin-btn admin-btn-ghost">Edit</.link>
           <button

@@ -14,8 +14,13 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
     `LumenViae.Rosary.Content.prayers("es")`'s, so the two documents never
     disagree. The file may not hold those ids.
 
+  Both are checked here against the book its own file holds
+  (`LumenViae.Rosary.Library`). The English is edited in the console after
+  that, so `prayers/1`, `novenas/1` and `chapters/1` take the book as it
+  stands and give only the Spanish that still fits it.
+
   A prayer in neither keeps its English: it has no translation. The file
-  also holds the chapters' Spanish names (`chapters/0`) and the novenas'.
+  also holds the chapters' Spanish names (`chapters/1`) and the novenas'.
   Nothing here is narrated: the spoken Prayer Book says the English.
 
   The file is dated and pinned in
@@ -40,7 +45,8 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
                        "priv/library/es/prayer_book.json needs a top-level \"updated_at\", an ISO 8601 UTC timestamp"
                end)
 
-  @book_ids Enum.map(Library.served(:prayer_book, "prayers"), & &1.id)
+  @book_prayers Library.served(:prayer_book, "prayers")
+  @book_ids Enum.map(@book_prayers, & &1.id)
 
   # The English twins whose origin is a credit owed (BookPrayer.origin_credit):
   # their Spanish foot credits someone too.
@@ -254,19 +260,33 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
   @doc """
   Every chapter that has Spanish, in the book's order, each `%{id:, title:,
   topic:, note:, section_titles:, search_words:}`, `section_titles` one per
-  section in the order of the chapter's `sections`.
+  section in the order of the chapter's `sections`. A section named since
+  keeps its English name, and a note is given only where the English has one.
   """
-  @spec chapters() :: [map]
-  def chapters do
-    for chapter <- @book_chapters, spanish = @file_chapters[chapter.id] do
+  @spec chapters([struct]) :: [map]
+  def chapters(chapters \\ @book_chapters) do
+    for chapter <- chapters, spanish = @file_chapters[chapter.id] do
       %{
         id: chapter.id,
         title: spanish["title"],
         topic: spanish["topic"],
-        note: spanish["note"],
-        section_titles: spanish["section_titles"],
+        note: chapter.note && spanish["note"],
+        section_titles: section_titles(chapter, spanish["section_titles"]),
         search_words: spanish["search_words"]
       }
+    end
+  end
+
+  # By the English title each translates. A section only renamed, where none
+  # was added, moved or taken away, keeps the Spanish it had.
+  defp section_titles(%{id: id, sections: sections}, spanish) do
+    shipped = Enum.find(@book_chapters, &(&1.id == id)).sections
+    by_title = shipped |> Enum.map(& &1.title) |> Enum.zip(spanish) |> Map.new()
+    kept = Enum.count(sections, &is_map_key(by_title, &1.title))
+    renamed? = length(sections) == length(shipped) and kept == length(sections) - 1
+
+    for {section, index} <- Enum.with_index(sections) do
+      by_title[section.title] || (renamed? && Enum.at(spanish, index)) || section.title
     end
   end
 
@@ -275,11 +295,14 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
   `%{id:, title:, list_title:, detail:, note:, origin:, search_words:,
   day_titles:, ai_translated:, parts:}`, its parts `%{id:, title:, text:,
   ai_translated:}` in the order the novena first says them. A novena or a
-  part is `ai_translated` only where the file marks it `true`.
+  part is `ai_translated` only where the file marks it `true`. A novena
+  whose number of days has changed since reads in English.
   """
-  @spec novenas() :: [map]
-  def novenas do
-    for novena <- @book_novenas, spanish = @file_novenas[novena.id] do
+  @spec novenas([struct]) :: [map]
+  def novenas(novenas \\ @book_novenas) do
+    for novena <- novenas,
+        spanish = @file_novenas[novena.id],
+        length(spanish["day_titles"]) == novena.length do
       parts = spanish["parts"] || %{}
 
       %{
@@ -316,11 +339,11 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
   where it comes from, `foot_credit:` the line the page's foot shows where
   that origin credits someone, and `short_credit:` where the origin names an author.
   """
-  @spec prayers() :: [map]
-  def prayers do
+  @spec prayers([struct]) :: [map]
+  def prayers(prayers \\ @book_prayers) do
     rosary = Map.new(Content.prayers("es"), &{&1["id"], &1})
 
-    for id <- @book_ids, spanish = spanish(id, rosary), do: spanish
+    for %{id: id} <- prayers, spanish = spanish(id, rosary), do: spanish
   end
 
   defp spanish(id, rosary) do

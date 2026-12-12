@@ -555,6 +555,46 @@ defmodule LumenViae.Rosary do
       define :unassign_painting, action: :destroy, default_options: [return_destroyed?: true]
     end
 
+    resource LumenViae.Rosary.LibraryEdition
+
+    resource LumenViae.Rosary.BookPrayer do
+      define :list_book_prayers, action: :in_order, functions: @read
+      define :get_book_prayer, action: :read, get_by: [:id]
+      define :create_book_prayer, action: :create
+      define :update_book_prayer, action: :update
+      define :delete_book_prayer, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
+    resource LumenViae.Rosary.BookChapter do
+      define :list_book_chapters, action: :in_order, functions: @read
+      define :get_book_chapter, action: :read, get_by: [:id]
+      define :update_book_chapter, action: :update
+      define :arrange_book_prayer, action: :arrange, args: [:prayer_id, {:optional, :section}]
+    end
+
+    resource LumenViae.Rosary.BookOrder do
+      define :list_book_orders, action: :in_order, functions: @read
+      define :get_book_order, action: :read, get_by: [:id]
+      define :create_book_order, action: :create
+      define :update_book_order, action: :update
+      define :delete_book_order, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
+    resource LumenViae.Rosary.BookAntiphon do
+      define :list_book_antiphons, action: :in_order, functions: @read
+      define :get_book_antiphon, action: :read, get_by: [:id]
+      define :update_book_antiphon, action: :update
+    end
+
+    resource LumenViae.Rosary.BookNovena do
+      define :list_book_novenas, action: :in_order, functions: @read
+      define :get_book_novena, action: :read, get_by: [:id]
+      define :create_book_novena, action: :create
+      define :update_book_novena, action: :update
+      define :reword_novena_part, action: :reword_part
+      define :delete_book_novena, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
     resource LumenViae.Rosary.Meditation do
       define :list_meditations, action: :detailed, functions: @read
 
@@ -737,6 +777,11 @@ defmodule LumenViae.Rosary do
   alias LumenViae.AshOpts
   alias LumenViae.Rosary.Artwork
   alias LumenViae.Rosary.Author
+  alias LumenViae.Rosary.BookAntiphon
+  alias LumenViae.Rosary.BookChapter
+  alias LumenViae.Rosary.BookNovena
+  alias LumenViae.Rosary.BookOrder
+  alias LumenViae.Rosary.BookPrayer
   alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
   alias LumenViae.Limits
@@ -750,6 +795,7 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.PageViewTally.Origin
   alias LumenViae.Rosary.Painting
   alias LumenViae.Rosary.PaintingAssignment
+  alias LumenViae.Rosary.PrayerBook.Book
   alias LumenViae.Rosary.SetMembership
   alias LumenViae.Rosary.Voices
   alias LumenViae.Images.Variants
@@ -2152,15 +2198,41 @@ defmodule LumenViae.Rosary do
   @doc "The page view buffer's child spec, for the supervision tree."
   def page_view_buffer, do: {Buffer, []}
 
+  ## The Prayer Book
+
+  @doc """
+  Whether the Prayer Book is in the database and so can be edited; until
+  then the file that ships with the server is served.
+  """
+  def prayer_book_open?(opts \\ []), do: Book.open?(AshOpts.take(opts))
+
+  @doc """
+  Brings the shipped Prayer Book into the database, once. Returns
+  `{:ok, counts}` by section, or `{:error, :already_open}`.
+  """
+  def open_prayer_book(opts \\ []), do: opts |> AshOpts.take() |> Book.open()
+
   ## History
   #
-  # Every change to a mystery, meditation, set, author, painting or painting
-  # assignment is a version row
+  # Every change to a mystery, meditation, set, author, painting, painting
+  # assignment or entry of the Prayer Book is a version row
   # (AshPaperTrail), holding the whole record as it stood after the change.
   # These are the console's way in to them: a record's versions, newest
   # first, and putting one back.
 
-  @versioned [Mystery, Meditation, MeditationSet, Author, Painting, PaintingAssignment]
+  @versioned [
+    Mystery,
+    Meditation,
+    MeditationSet,
+    Author,
+    Painting,
+    PaintingAssignment,
+    BookPrayer,
+    BookChapter,
+    BookOrder,
+    BookAntiphon,
+    BookNovena
+  ]
 
   # A meditation edited every day for a year is still one panel, not a
   # page of its own.
