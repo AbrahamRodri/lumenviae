@@ -1,9 +1,9 @@
 defmodule LumenViae.Limits.Backend do
   @moduledoc """
   AshRateLimiter's `backend` for every resource that limits an action
-  (the completion resource today): one hit against
-  `LumenViae.Hammer`'s counters. The sign-in throttle, which is a plug, calls
-  it too.
+  (completions and devotion tallies): one hit against
+  `LumenViae.Hammer`'s counters. The sign-in throttle, which is a plug, and
+  the page view count call it too.
 
   It exists because Hammer's own module declares a `hit/3` callback of its
   own, which cannot also be declared as AshRateLimiter's.

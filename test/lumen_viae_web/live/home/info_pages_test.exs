@@ -82,7 +82,7 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       {:ok, view, html} = live(conn, "/privacy-policy")
 
       assert page_title(view) =~ "Privacy Policy"
-      assert html =~ "Last updated: November 25, 2026"
+      assert html =~ "Last updated: December 12, 2026"
 
       for heading <- [
             "Information We Collect",
@@ -114,6 +114,22 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       assert html =~ "We do not attach any account, device or installation identifier"
       assert html =~ "never ask your device where it is"
       assert html =~ "ipapi.co"
+    end
+
+    # What LumenViae.Rosary.CompletionForms, DevotionTally and PageViewTally
+    # hold. A new form, event or column is a change here too.
+    test "states what else is counted, and that nobody is", %{conn: conn} do
+      {:ok, _view, html} = live(conn, "/privacy-policy")
+      html = String.replace(html, ~r/\s+/, " ")
+
+      assert html =~ "the Scriptural Rosary, the prayers alone, the Seven Sorrows chaplet"
+      assert html =~ "Counts of other devotions"
+      assert html =~ "We keep only the totals"
+      assert html =~ "Counts of website page views"
+      assert html =~ "never the full address of the page you came from"
+      assert html =~ "it uses no cookies"
+      assert html =~ "we cannot tell whether two page views were the same person"
+      refute html =~ "send nothing at all"
     end
   end
 end

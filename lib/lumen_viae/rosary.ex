@@ -1,8 +1,8 @@
 defmodule LumenViae.Rosary do
   @moduledoc """
   The Rosary domain: the single public entry point to everything about
-  mysteries, meditations, meditation sets, narrations, authors and
-  completions.
+  mysteries, meditations, meditation sets, narrations, authors,
+  completions and the other counts of what is prayed and read.
 
   Everything outside the domain - LiveViews, controllers, mix tasks, the
   release module, the curation services, the GraphQL schema - talks to
@@ -20,6 +20,8 @@ defmodule LumenViae.Rosary do
     * `LumenViae.Rosary.Narration`
     * `LumenViae.Rosary.Author`
     * `LumenViae.Rosary.Completion`
+    * `LumenViae.Rosary.DevotionTally`
+    * `LumenViae.Rosary.PageViewTally`
 
   plus eleven with no table, `LumenViae.Rosary.NarrationVoice`,
   `LumenViae.Rosary.SpokenRosary`, `LumenViae.Rosary.RosaryContent`,
@@ -35,7 +37,8 @@ defmodule LumenViae.Rosary do
   Nothing outside `lib/lumen_viae/rosary/` names a resource, calls `Ash`
   on one, or touches the Repo for Rosary data; `test/lumen_viae/rosary/context_rules_test.exs`
   fails the build if something does. The value modules (`Categories`,
-  `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`) hold vocabulary and pure
+  `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`,
+  `CompletionForms`, `DevotionEvents`, `AppVersion`) hold vocabulary and pure
   calculation and may be called from any layer.
 
   ## What is a function here, and what is an action

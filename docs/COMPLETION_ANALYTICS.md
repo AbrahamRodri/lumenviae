@@ -1,10 +1,23 @@
-# Completion analytics
+# Analytics
 
 What is recorded when somebody finishes a Rosary, where it comes from, and
-what the iOS and Android apps send.
+what the iOS and Android apps send; and the two other things that are
+counted, the apps' other devotions ("Devotion tallies") and the website's
+page views ("Page views").
+
+**The rule for all of it: count prayers, never people.** There is no
+account, device, install or session identifier, rotated or otherwise, no
+analytics cookie, and no full network address stored. Nobody else's
+analytics code runs anywhere.
 
 Nothing here prompts anyone for anything. There is no location permission
 dialog, no Core Location, and no tracking prompt, on any surface.
+
+| What | Table | One row is | Written by |
+| --- | --- | --- | --- |
+| A finished Rosary | `rosary_completions` | one Rosary | the apps and the prayer page, on Complete |
+| Another devotion | `devotion_tallies` | a day's count | the apps, `POST /api/v2/events` |
+| A website page opened | `page_view_tallies` | a day's count | the website itself |
 
 ---
 
@@ -12,7 +25,11 @@ dialog, no Core Location, and no tracking prompt, on any surface.
 
 | Column | Source | Example |
 | --- | --- | --- |
-| `meditation_set_id`, `completed_at` | The completion itself | `42`, `2026-08-22T19:11:00Z` |
+| `completed_at` | The server's clock | `2026-08-22T19:11:00Z` |
+| `form` | Reported by the client; `meditation_set` when it says nothing | `"scriptural"` |
+| `meditation_set_id` | Reported by the client; null for a Rosary prayed without a set | `42` |
+| `category` | Reported by the client, for a Rosary without a set; null with one, whose own category says it | `"joyful"` |
+| `app_version` | Reported by the app; null when it does not say | `"4.3"` |
 | `source` | The surface it was prayed on | `"web"`, `"ios"`, `"android"`, `"other"` |
 | `city`, `region`, `country`, `country_code` | Looked up from `ip_prefix` by a background job | `"Dallas"`, `"Texas"`, `"United States"`, `"US"` |
 | `ip_prefix` | The request's address, truncated | `"203.0.113.0"` |
@@ -46,12 +63,31 @@ Nothing on the row links it to any other row. There is no account, device or
 install identifier, rotated or otherwise, so two Rosaries prayed on the same
 phone cannot be told apart from two prayed by strangers.
 
+### The forms of the Rosary
+
+`LumenViae.Rosary.CompletionForms` is the list:
+
+| `form` | The Rosary prayed |
+| --- | --- |
+| `meditation_set` | With a meditation set. The default, so a client that names only a set is counted as it always was. A set is required. |
+| `scriptural` | The Scriptural Rosary: a verse before each Hail Mary |
+| `no_meditation` | The prayers alone: the apps' Audio Rosary, the website's holy form |
+| `seven_sorrows` | The Seven Sorrows chaplet prayed without a set. Its category is always `seven_sorrows`. |
+| `guided` | The first, guided Rosary |
+
+Every form but the first may leave the set out, and then says which
+mysteries with `category` (a slug of `LumenViae.Rosary.Categories`), which
+is optional. `app_version` is up to four dot-separated numbers
+(`LumenViae.Rosary.AppVersion`); anything else is recorded as no version
+rather than failing the completion, so the field cannot carry a name or an
+identifier.
+
 ---
 
 ## The iOS app
 
 `POST /api/completions` takes the set and, since 4.0, whether the spoken
-Rosary was on. That is the whole of what any build sends (see
+Rosary was on. That is the whole of what any build sends today (see
 docs/IOS_API_CONTRACT.md, section 6):
 
 ```jsonc
@@ -66,6 +102,21 @@ Content-Type: application/json
 
 Builds 1.0 to 3.0 send `meditation_set_id` alone and behave exactly as they
 always did.
+
+### What the next build may add
+
+`form`, `category` and `app_version`, all optional, and with them the
+Rosaries prayed without a set:
+
+```jsonc
+{"meditation_set_id": 42, "prayed_aloud": true, "app_version": "4.3"}
+
+{"form": "scriptural", "category": "joyful", "prayed_aloud": false, "app_version": "4.3"}
+```
+
+v1 never fails a completion over one of the three: a `form` or `category`
+it does not know is dropped. With no set and no form that can do without
+one, it answers the `400 invalid_argument` it always has.
 
 ### Two fields the server accepts and no build sends
 
@@ -95,8 +146,10 @@ two inputs the app sends, and nothing more; see docs/GRAPHQL.md.
 
 ### What the response looks like
 
-Unchanged. Still `201` with the three keys the app already decodes, so no
-`Codable` struct needs editing:
+Unchanged for a completion with a set: still `201` with the three keys the
+app already decodes. A Rosary without a set answers the same three keys
+with `meditation_set_id` null, so a build that sends one must decode that
+key as optional:
 
 ```json
 { "data": { "id": 1, "meditation_set_id": 42, "completed_at": "2026-08-22T19:11:00Z" } }
@@ -138,7 +191,8 @@ not read by any build. See "Rate limits" in
 
 The Android app calls `/api/v2` and nothing else, so it records a
 completion with `POST /api/v2/completions`, the same two attributes the
-iOS app sends (docs/JSON_API.md, "Recording a completion"):
+iOS app sends, and may add the same three (docs/JSON_API.md, "Recording a
+completion"):
 
 ```jsonc
 POST /api/v2/completions
@@ -185,7 +239,10 @@ Nothing to do. `LumenViaeWeb.Plugs.PutClientIP` reads `Fly-Client-IP` during
 the HTTP request and puts it in the session; the prayer LiveView reads it
 from there, reads the user agent from the socket, and records
 `source: "web"` when Complete is pressed, with `prayed_aloud` set from the
-page's "Pray aloud" switch. The page is rate limited like every other way in,
+page's "Pray aloud" switch. A Rosary prayed from a category without a set
+(`/mysteries/:category/pray`) is recorded with its category and its form:
+`scriptural`, or `no_meditation` for the prayers alone, or `seven_sorrows`
+for the chaplet. The page is rate limited like every other way in,
 by the action; a refused completion is simply not written, and the reader is
 sent on as usual.
 
@@ -197,7 +254,98 @@ own proxy in Chicago.
 
 ---
 
+## Devotion tallies
+
+`LumenViae.Rosary.DevotionTally` counts the apps' other devotions: one
+row per (day, event, surface, app version), and a number that goes up.
+There is no row per use, so there is no time of day, no place, no address
+and nothing that ties one use to another.
+
+```jsonc
+POST /api/v2/events
+Content-Type: application/vnd.api+json
+
+{"data": {"type": "event", "attributes": {"event": "chant_played", "app_version": "4.3"}}}
+```
+
+answers `201`. The events are `LumenViae.Rosary.DevotionEvents`:
+
+| `event` | Send it once when |
+| --- | --- |
+| `prayer_book_prayer_prayed` | a prayer of the Prayer Book is prayed |
+| `prayer_book_order_prayed` | an order of prayer is finished |
+| `novena_day_prayed` | a day of a novena is prayed |
+| `consecration_day_completed` | a day of the Consecration is completed |
+| `chant_played` | a chant is played |
+| `missal_day_opened` | a day's Mass is opened |
+| `office_hour_opened` | an hour of the Office is opened |
+| `reading_chapter_finished` | a chapter of a book is finished |
+
+An event says that, never which prayer, chant or chapter. A name not on the
+list is `422 unknown_event`; a new one is a line in the module, a line
+here, and a look at the privacy policy. The day is Central time's, the
+surface comes from the user agent exactly as a completion's does, and the
+app must send its own user agent for the same reason: a scripted one
+answers `403 automated_client`. The limit is 120 an hour per address, its
+own budget, kept in memory only; over it, `429 rate_limited` with
+`Retry-After`. Drop both, never queue or retry.
+
+The website sends none: its pages are counted below.
+
+---
+
+## Page views
+
+`LumenViae.Rosary.PageViewTally` counts the website's pages: one row per
+(day, page, referring site, `utm_source`, `utm_medium`, `utm_campaign`).
+It is first-party and server-side: no script, no cookie, nothing read from
+or written to the browser, and no address stored.
+
+What is a view, decided by `LumenViaeWeb.PageViews`:
+
+- a full load of a public page: a `GET` answered `200` with HTML, counted
+  by a plug in the `:browser` pipeline once the page has been answered;
+- a page reached by a link inside the site, which LiveView opens over its
+  socket with no request: counted by the public live session's hook, on
+  the page's first mount only.
+
+Not a view: a socket connecting after a full load, or reconnecting; a move
+within a page (the next bead); a crawler; `HEAD`; a browser fetching ahead;
+the console, the APIs and files. An address past 300 views in an hour is
+served as ever and not counted.
+
+What is kept of one:
+
+| Column | Holds |
+| --- | --- |
+| `path` | the route's template, `/mysteries/:category/pray`, never the address asked for |
+| `referrer_host` | the host alone, `reddit.com`; empty for none or for this site |
+| `utm_*` | the link's campaign tags, lower case, at most 64 letters, digits, spaces, dots, dashes and underscores; anything else, an email address included, is dropped |
+
+`PageViewTally.Buffer` holds the counts in memory and writes them every ten
+seconds, so no page waits for the database. A deploy writes what is held
+before it stops; a crash loses at most ten seconds of views. After 5,000
+different page-and-origin pairs in a day, a new one is counted against its
+page with the referrer `(other)`, so made-up tags cannot fill the table.
+
+**Tagging a link.** Add
+`?utm_source=newsletter&utm_medium=email&utm_campaign=advent-2026` to a
+link you share. Give everybody the same tag: one made for a single person
+would be the one way to single somebody out here.
+
+The figures are openings, not visitors, and cannot be made into visitors.
+
+---
+
 ## Where it shows up
+
+The **Analytics** screen (`/admin/analytics`) shows all three over one
+period: Rosaries by form and surface, and per day; devotions by event and
+surface; and the website's pages, referring sites and campaigns. Its
+figures are three admin-only actions, each one grouped in Postgres:
+`Rosary.count_rosaries_by_form!/2`, `Rosary.count_devotions_by_event!/2` and
+`Rosary.page_view_report!/2`, each taking a number of days or `nil` for all
+time.
 
 The admin dashboard, under **Where Rosaries are prayed** (countries and
 cities), **Website or app** (Website, iOS app and Android app, with the
@@ -215,8 +363,8 @@ Central calendar days from midnight, so "Last 7 days" on the dashboard and
 
 The dashboard's completion figures lead to the **Completions** screen
 (`/admin/completions`): a period, filters by set, surface, country and
-aloud in the query string, and the breakdowns by day, set, place, surface
-and hour. It counts in Postgres too (`Completion`'s grouped
+aloud in the query string, and the breakdowns by day, set, form, place,
+surface and hour. It counts in Postgres too (`Completion`'s grouped
 `:report_counts`), when its socket connects, and reads only the newest 25
 rows (`:report`) for its table. Language is not shown: no client sends
 it.
