@@ -43,6 +43,9 @@ defmodule LumenViae.Application do
       # deletes expired rows from `admin_tokens` (revocations included)
       # every twelve hours. Without it that table only grows.
       {AshAuthentication.Supervisor, otp_app: :lumen_viae},
+      # The same for the MCP server's sign-in: deletes spent codes and dead
+      # refresh tokens.
+      {AshAuthentication.Oauth2Server.Supervisor, otp_app: :lumen_viae},
       # Background jobs, with every resource's AshOban triggers added to
       # the configured queues. After the Repo, which it needs, and before
       # the endpoint, so a request can enqueue as soon as it can be served.

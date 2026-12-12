@@ -91,21 +91,8 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Filtering do
     end
   end
 
-  @doc """
-  What the app will draw for this set: `:served` when a publishable painting
-  or portrait exists, `:unpublishable` when a painting is uploaded but still
-  needs a description or a licence, `:missing` when there is nothing at all.
-
-  The set's linked author must be preloaded; `Rosary.list_meditation_sets/0`
-  does that.
-  """
-  def artwork_state(set) do
-    cond do
-      Rosary.artwork_record(set) -> :served
-      set.image_key -> :unpublishable
-      true -> :missing
-    end
-  end
+  @doc "What the app will draw for this set. See `LumenViae.Rosary.artwork_state/1`."
+  defdelegate artwork_state(set), to: Rosary
 
   defp filter_by_category(sets, nil), do: sets
 

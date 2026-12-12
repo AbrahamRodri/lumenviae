@@ -2,6 +2,7 @@ defmodule LumenViaeWeb.Router do
   use LumenViaeWeb, :router
 
   use AshAuthentication.Phoenix.Router
+  use AshAuthentication.Phoenix.Oauth2Server.Router
 
   import AshAdmin.Router
   import Oban.Web.Router
@@ -96,6 +97,27 @@ defmodule LumenViaeWeb.Router do
   # bcrypt. See Plugs.ThrottleSignIn.
   pipeline :sign_in do
     plug LumenViaeWeb.Plugs.ThrottleSignIn
+  end
+
+  # The MCP server: everything the console does, for an admin's own Claude.
+  # No request passes without an access token an admin approved, and one
+  # that does runs as that admin, so the policies and the version history
+  # see a person. Sessionless: the console's cookie opens nothing here. See
+  # docs/MCP.md.
+  pipeline :mcp do
+    plug :put_private_cache_control
+
+    plug AshAuthentication.Phoenix.Oauth2Server.BearerPlug,
+      oauth2_server: LumenViae.Accounts.OauthServer,
+      scope: "mcp"
+
+    plug LumenViaeWeb.Plugs.RequireLiveConnection
+  end
+
+  # Where Claude registers itself and trades an approval for tokens. Open
+  # to anyone by the protocol's design, so capped per address.
+  pipeline :oauth do
+    plug LumenViaeWeb.Plugs.ThrottleOauth
   end
 
   # The site, the console's login and the console are three live sessions.
@@ -310,6 +332,34 @@ defmodule LumenViaeWeb.Router do
   # SecurityTxtController.
   scope "/", LumenViaeWeb do
     get "/.well-known/security.txt", SecurityTxtController, :show
+  end
+
+  # Connecting Claude to the MCP server (docs/MCP.md): the page an admin
+  # approves it on, behind the session, then the endpoints Claude itself
+  # calls. The second takes all of /.well-known, so security.txt stays above.
+  scope "/" do
+    pipe_through [:browser, LumenViaeWeb.Plugs.ActAsAdmin]
+
+    oauth2_server_consent_routes(
+      oauth2_server: LumenViae.Accounts.OauthServer,
+      consent_view: LumenViaeWeb.OauthConsentHTML
+    )
+  end
+
+  scope "/" do
+    pipe_through :oauth
+
+    oauth2_server_protocol_routes(oauth2_server: LumenViae.Accounts.OauthServer)
+  end
+
+  scope "/mcp" do
+    pipe_through :mcp
+
+    forward "/", AshAi.Mcp.Router,
+      otp_app: :lumen_viae,
+      tools: true,
+      mcp_name: "Lumen Viae",
+      instructions: &LumenViaeWeb.Mcp.instructions/1
   end
 
   # A page of a chant's sheet music for the full score on a chant's page:

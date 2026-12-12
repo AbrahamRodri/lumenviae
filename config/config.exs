@@ -76,8 +76,19 @@ config :spark,
 
 config :lumen_viae,
   ecto_repos: [LumenViae.Repo],
-  ash_domains: [LumenViae.Accounts, LumenViae.Office, LumenViae.Ops, LumenViae.Rosary],
+  ash_domains: [
+    LumenViae.Accounts,
+    LumenViae.Console,
+    LumenViae.Office,
+    LumenViae.Ops,
+    LumenViae.Rosary
+  ],
   generators: [timestamp_type: :utc_datetime]
+
+# Where an admin's approval to use the MCP server may be sent: Claude's own
+# callback hosts, over https. The admin's own machine is always allowed, for
+# Claude Code. See LumenViae.Accounts.OauthClient.KnownRedirects.
+config :lumen_viae, :oauth_redirect_hosts, ["claude.ai", "claude.com"]
 
 # Default narration pause inserted at each paragraph break when generating
 # meditation audio (seconds; ElevenLabs caps break tags at 3s).

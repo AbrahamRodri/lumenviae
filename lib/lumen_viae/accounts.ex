@@ -6,7 +6,9 @@ defmodule LumenViae.Accounts do
   The domain's only public entry point, as `LumenViae.Rosary` is for the
   Rosary. Its resources are `LumenViae.Accounts.Admin` and
   `LumenViae.Accounts.Token`; sign-in itself is AshAuthentication's, through
-  the routes `LumenViaeWeb.Router` declares for the admin resource.
+  the routes `LumenViaeWeb.Router` declares for the admin resource. The
+  `Oauth*` resources are how an admin connects Claude to the MCP server
+  (`LumenViae.Accounts.OauthServer`, docs/MCP.md).
 
   There is no sign-up. Admins are made, and their passwords replaced, from
   the console's Admins screen (`add_admin/3`, `reset_admin_password/3`,
@@ -47,7 +49,22 @@ defmodule LumenViae.Accounts do
     resource LumenViae.Accounts.Token do
       define :list_sign_ins, action: :sign_ins
     end
+
+    # The MCP server's sign-in (LumenViae.Accounts.OauthServer). No code
+    # interface: the OAuth server alone reads and writes these.
+    resource LumenViae.Accounts.OauthClient
+    resource LumenViae.Accounts.OauthAuthorizationCode
+    resource LumenViae.Accounts.OauthRefreshToken
+    resource LumenViae.Accounts.OauthConsent
   end
+
+  require Ash.Query
+
+  alias LumenViae.Accounts.{OauthConsent, OauthRefreshToken}
+
+  # The OAuth tables' policies let in only AshAuthentication, which this
+  # context says the call belongs to.
+  @as_oauth_server [context: %{private: %{ash_authentication?: true}}]
 
   @dev_admin_email "dev-admin@lumenviae.local"
 
@@ -104,6 +121,28 @@ defmodule LumenViae.Accounts do
   # "admin?id=<uuid>", as AshAuthentication names a subject.
   defp subject_id("admin?" <> query), do: URI.decode_query(query)["id"]
   defp subject_id(_other), do: nil
+
+  @doc """
+  Whether the MCP connection an access token was issued to still stands.
+  `claims` are the token's. False once the client has disconnected, the
+  admin's password has been replaced, or a stolen refresh token was caught.
+
+  An access token is signed and good for an hour by itself, so `/mcp` asks
+  this on every request (`LumenViaeWeb.Plugs.RequireLiveConnection`). A
+  token from a client that took no refresh token has no chain to look up,
+  and stands while the admin's approval of the client does.
+  """
+  def connection_live?(%{"chain_id" => chain_id}) do
+    OauthRefreshToken
+    |> Ash.Query.filter(chain_id == ^chain_id and is_nil(revoked_at))
+    |> Ash.exists?(@as_oauth_server)
+  end
+
+  def connection_live?(%{"sub" => admin_id, "client_id" => client_id}) do
+    OauthConsent
+    |> Ash.Query.filter(user_id == ^admin_id and client_id == ^client_id)
+    |> Ash.exists?(@as_oauth_server)
+  end
 
   @doc """
   A password for a new admin or a reset: 24 random bytes, URL-safe Base64,

@@ -75,7 +75,8 @@ defmodule LumenViae.Rosary do
       AshJsonApi.Domain,
       AshPhoenix,
       AshAdmin.Domain,
-      AshPaperTrail.Domain
+      AshPaperTrail.Domain,
+      AshAi
     ]
 
   # The GraphQL API's Rosary queries. See docs/GRAPHQL.md.
@@ -312,6 +313,14 @@ defmodule LumenViae.Rosary do
     show?(true)
   end
 
+  # The version resources of Mystery, Meditation, MeditationSet and Author
+  # belong to the domain too, so AshAdmin can browse them. They have no
+  # GraphQL type and no code interface: a version is read by an admin
+  # looking for what changed, not by a client.
+  paper_trail do
+    include_versions? true
+  end
+
   # A read is defined with its raising form only (`list_mysteries!/0`), so
   # that it hands back the list itself, as these functions always have. The
   # writes keep both forms and return `{:ok, record}` or
@@ -330,12 +339,125 @@ defmodule LumenViae.Rosary do
   @prayer_order [set_memberships: [meditation: [:mystery, :narrations]]]
   @visible_set_in_prayer_order @prayer_order ++ @set_context
 
-  # The version resources of Mystery, Meditation, MeditationSet and Author
-  # belong to the domain too, so AshAdmin can browse them. They have no
-  # GraphQL type and no code interface: a version is read by an admin
-  # looking for what changed, not by a client.
-  paper_trail do
-    include_versions? true
+  # The MCP server's tools over this domain's own actions, for an admin's
+  # Claude (docs/MCP.md). Served only at /mcp, behind a sign-in, and run as
+  # the admin, so the policies and the version history apply. What spans
+  # actions (a set's order, history, imports) is in LumenViae.Console.
+  #
+  # A tool offers every input its action accepts, so a meditation is written
+  # through :write_text and :edit_text, which accept no storage pointer.
+  tools do
+    tool :list_meditations, LumenViae.Rosary.Meditation, :detailed do
+      description "Lists or searches meditations, archived ones included, oldest first, without their text. Filter by title, author, source, content (contains) or mystery_id; use read_meditation for the whole text."
+      select [:id, :title, :author, :source, :mystery_id]
+      load [:archived?, :narrated_voices, mystery: [:key]]
+      filterable_fields [:id, :title, :content, :author, :source, :mystery_id]
+      sortable_fields [:id, :title, :author]
+      annotations read_only_hint: true
+    end
+
+    tool :read_meditation, LumenViae.Rosary.Meditation, :detailed do
+      description "Reads one meditation whole: its text, its mystery, the voices that have recorded it, and the sets it is in."
+      get_by :id
+      load [:archived?, :narrated_voices, mystery: [:key], meditation_sets: [:visible?]]
+      annotations read_only_hint: true
+    end
+
+    tool :create_meditation, LumenViae.Rosary.Meditation, :write_text do
+      description "Adds a meditation to a mystery. It stays out of the site and the apps until it is in a set. The text must be verbatim from a public-domain source, with paragraph breaks. It has no recording."
+      annotations destructive_hint: false
+    end
+
+    tool :update_meditation, LumenViae.Rosary.Meditation, :edit_text do
+      description "Changes a meditation's title, text, author, source or mystery. Only the fields given change. Existing recordings keep speaking the old text until it is recorded again."
+      annotations destructive_hint: true
+    end
+
+    tool :list_sets, LumenViae.Rosary.MeditationSet, :catalogue do
+      description "Lists or searches meditation sets, hidden ones included, with how many meditations each holds. `visible?` is false for a set the public cannot see: it is empty or holds an archived meditation."
+      load [:visible?, :meditation_count, :audio_count, :archived_count, :byline_author]
+      filterable_fields [:id, :name, :category, :description, :labels, :author, :source]
+      sortable_fields [:id, :name, :category]
+      annotations read_only_hint: true
+    end
+
+    tool :read_set, LumenViae.Rosary.MeditationSet, :catalogue do
+      description "Reads one set with its meditations, whole, in the order it is prayed."
+      get_by :id
+
+      load [
+        :visible?,
+        :byline_author,
+        :byline_source,
+        :artwork,
+        set_memberships: [meditation: [:archived?, :narrated_voices]]
+      ]
+
+      annotations read_only_hint: true
+    end
+
+    tool :create_set, LumenViae.Rosary.MeditationSet, :create do
+      description "Creates an empty set, hidden until it holds a meditation (arrange_set). category is joyful, sorrowful, glorious, luminous or seven_sorrows. labels: at most 3 of Intentions, Saints, Scriptural, Contemplative, Considerations, the first being its main group."
+      annotations destructive_hint: false
+    end
+
+    tool :update_set, LumenViae.Rosary.MeditationSet, :update do
+      description "Changes a set's name, category, description, labels, author or source. Only the fields given change; labels replace the whole list. For its meditations use arrange_set, for several sets' labels relabel_sets."
+      annotations destructive_hint: true
+    end
+
+    tool :add_meditation_to_set, LumenViae.Rosary.SetMembership, :create do
+      description "Puts a meditation in a set at a free place (order 1 to 7). To move, remove or replace meditations, use arrange_set."
+      annotations destructive_hint: false
+    end
+
+    tool :list_authors, LumenViae.Rosary.Author, :alphabetical do
+      description "Lists the authors a set can be linked to (a set's author_id)."
+      load [:meditation_set_count]
+      annotations read_only_hint: true
+    end
+
+    tool :create_author, LumenViae.Rosary.Author, :create do
+      description "Adds an author a set can be linked to."
+      annotations destructive_hint: false
+    end
+
+    tool :update_author, LumenViae.Rosary.Author, :update do
+      description "Changes an author's name. The author text a set or a meditation carries itself stays as it is."
+      annotations destructive_hint: true
+    end
+
+    tool :list_mysteries, LumenViae.Rosary.Mystery, :in_prayer_order do
+      description "Lists the mysteries in prayer order, with their ids, scripture, fruit and key verse."
+      load [:key, :meditation_count]
+      annotations read_only_hint: true
+    end
+
+    tool :create_mystery, LumenViae.Rosary.Mystery, :create do
+      description "Adds a mystery to a category. Rarely right: the Rosary's mysteries are all there already."
+      annotations destructive_hint: false
+    end
+
+    tool :update_mystery, LumenViae.Rosary.Mystery, :update do
+      description "Changes a mystery's name, description, scripture, fruit or key verse. Only the fields given change."
+      annotations destructive_hint: true
+    end
+
+    tool :remove_artwork, LumenViae.Rosary.RemovedArtwork, :remove do
+      description "Takes a record's painting down and keeps it, so restore_artwork can put it back. kind is meditation_set, author, mystery or category_card; record_id is that record's id (both are in list_paintings)."
+      annotations destructive_hint: true
+    end
+
+    tool :list_removed_artwork, LumenViae.Rosary.RemovedArtwork, :newest_first do
+      description "Lists the paintings taken down and not put back, newest first."
+      select [:id, :kind, :record_id, :label, :removed_by, :inserted_at]
+      annotations read_only_hint: true
+    end
+
+    tool :restore_artwork, LumenViae.Rosary.RemovedArtwork, :restore do
+      description "Puts back a painting that was taken down, by its id in list_removed_artwork."
+      annotations destructive_hint: false
+    end
   end
 
   resources do
@@ -1123,6 +1245,22 @@ defmodule LumenViae.Rosary do
   end
 
   @doc """
+  What the app draws for a set: `:served` when a publishable painting or
+  portrait exists, `:unpublishable` when a painting is uploaded but still
+  needs a description or a licence, `:missing` when there is nothing at all.
+
+  The set's linked author must be loaded; `list_meditation_sets!/1` does
+  that.
+  """
+  def artwork_state(set) do
+    cond do
+      artwork_record(set) -> :served
+      set.image_key -> :unpublishable
+      true -> :missing
+    end
+  end
+
+  @doc """
   Fetches a set with its meditations in the order the set is prayed, which
   lives on the join row rather than on the meditations themselves. Hidden
   sets included: this is the admin's read.
@@ -1291,6 +1429,88 @@ defmodule LumenViae.Rosary do
     |> Ash.bulk_destroy!(:destroy, %{}, AshOpts.take(opts))
 
     :ok
+  end
+
+  @doc """
+  Makes a set hold exactly these meditations, prayed in this order: what is
+  missing from `meditation_ids` leaves the set, and the rest are added or
+  moved. All of it or none. Returns `{:ok, set}`, the set with its
+  meditations in their new order, or `{:error, error}`.
+  """
+  def arrange_meditation_set(set_id, meditation_ids, opts \\ []) do
+    ash_opts = AshOpts.take(opts)
+
+    all_or_nothing(SetMembership, fn ->
+      with {:ok, _set} <- get_meditation_set(set_id, ash_opts),
+           :ok <- empty_set(set_id, ash_opts),
+           {:ok, _memberships} <- fill_set(set_id, meditation_ids, ash_opts) do
+        {:ok, get_meditation_set_with_ordered_meditations!(set_id, ash_opts)}
+      end
+    end)
+  end
+
+  # The rows are replaced rather than reordered: a set holds one meditation
+  # at each place, so two cannot trade places one at a time.
+  defp empty_set(set_id, ash_opts) do
+    SetMembership
+    |> Ash.Query.for_read(:in_set, %{meditation_set_id: set_id}, ash_opts)
+    |> Ash.bulk_destroy!(:destroy, %{}, ash_opts)
+
+    :ok
+  end
+
+  defp fill_set(set_id, meditation_ids, ash_opts) do
+    meditation_ids
+    |> Enum.with_index(1)
+    |> each_ok(fn {id, order} -> add_meditation_to_set(set_id, id, order, ash_opts) end)
+  end
+
+  @doc """
+  Gives every one of these sets the same labels, replacing their own. All of
+  them or none. Returns `{:ok, sets}` or `{:error, error}`.
+  """
+  def relabel_meditation_sets(set_ids, labels, opts \\ []) do
+    update_each(MeditationSet, set_ids, opts, &get_meditation_set/2, fn set, ash_opts ->
+      update_meditation_set(set, %{labels: labels}, ash_opts)
+    end)
+  end
+
+  @doc """
+  Archives every one of these meditations, which hides each set that holds
+  one. All of them or none. Returns `{:ok, meditations}` or
+  `{:error, error}`.
+  """
+  def archive_meditations(ids, opts \\ []),
+    do: update_each(Meditation, ids, opts, &get_meditation/2, &archive_meditation/2)
+
+  @doc "Puts these archived meditations back in circulation, all or none."
+  def unarchive_meditations(ids, opts \\ []),
+    do: update_each(Meditation, ids, opts, &get_meditation/2, &unarchive_meditation/2)
+
+  defp update_each(resource, ids, opts, get, update) do
+    ash_opts = AshOpts.take(opts)
+
+    update_one = fn id ->
+      with {:ok, record} <- get.(id, ash_opts), do: update.(record, ash_opts)
+    end
+
+    all_or_nothing(resource, fn -> ids |> Enum.uniq() |> each_ok(update_one) end)
+  end
+
+  # Runs `fun` in one transaction, undone when it answers an error, and
+  # returns what it answers.
+  defp all_or_nothing(resource, fun) do
+    with {:ok, answer} <- Ash.transact(resource, fun), do: answer
+  end
+
+  # Runs `fun` on each item in turn, and stops at the first error.
+  defp each_ok(items, fun) do
+    Enum.reduce_while(items, {:ok, []}, fn item, {:ok, done} ->
+      case fun.(item) do
+        {:ok, result} -> {:cont, {:ok, done ++ [result]}}
+        {:error, error} -> {:halt, {:error, error}}
+      end
+    end)
   end
 
   @doc """

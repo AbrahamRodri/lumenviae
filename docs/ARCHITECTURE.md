@@ -236,7 +236,9 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | Office.Breviary | its generic actions |
 | Ops.Maintenance | nothing; its acts are an admin's (`test/lumen_viae/ops/ops_test.exs`) |
 | RemovedArtwork | nothing; the console's Images screen alone |
+| Console.Catalogue, Console.Recordings, Console.Reports | nothing; the MCP server's tools (docs/MCP.md) |
 | Admin, Token | nothing; AshAuthentication's own sign-in reads bypass |
+| OauthClient, OauthAuthorizationCode, OauthRefreshToken, OauthConsent | nothing, and nothing for an admin either: AshAuthentication's OAuth server alone (see "The Accounts domain") |
 | the PaperTrail version resources | nothing |
 
 Every write other than recording a completion is admin only. The public
@@ -262,6 +264,8 @@ takes a trailing `opts` and passes `actor:` or `authorize?:` through.
   nobody. GraphQL stays sessionless on purpose: reading
   the cookie on a CSRF-free JSON endpoint would make any future admin
   mutation forgeable.
+- The MCP server at `/mcp` runs as the admin whose token it was given, set
+  by AshAuthentication's `BearerPlug`, and refuses a request without one.
 - AshAdmin at `/admin/data` runs as the signed-in admin, through
   `LumenViaeWeb.AshAdminActor`, with its actor picker hidden.
 
@@ -332,6 +336,23 @@ included, since a field policy cannot cover a private attribute. The signing sec
 `TOKEN_SIGNING_SECRET` if set (at least 32 bytes), and otherwise derived
 from `SECRET_KEY_BASE` (`LumenViae.Accounts.Secrets`).
 
+The four `Oauth*` resources and `OauthServer` are how an admin connects
+Claude to the MCP server (docs/MCP.md). Their policies admit only
+AshAuthentication, which marks its calls with private context no request can
+send. The domain sends it in two places, both about ending a connection:
+`Accounts.connection_live?/1`, asked on every `/mcp` request, and
+`Admin.DisconnectClients`, which ends an admin's connections when their
+password is replaced.
+
+### The Console domain
+
+`LumenViae.Console` owns no tables. Its resources are generic actions for
+what the console does across records (a set's whole order, bulk changes,
+history, imports, recordings, reports), offered as tools at `/mcp` and run as
+the admin who asked. It calls `LumenViae.Rosary` and the curation services,
+never a resource. `Console.Attention` builds the dashboard's "Needs
+attention" rows for the dashboard and for the tool alike.
+
 ### Rate limits
 
 A limit on how often something may be done belongs to the action that does
@@ -400,6 +421,9 @@ Fly's proxy. Splitting one throttle across a plug and an action would be worse
 than either, so both budgets stay in the plug (the reasoning is in its
 moduledoc). It counts on the same `LumenViae.Hammer` table. If AshAuthentication
 ever lets a caller put context after its dispatcher, move it.
+
+`Plugs.ThrottleOauth` is the other plug, for a like reason: the endpoints
+Claude calls to connect are AshAuthentication's own router.
 
 **A new limit** is a change (create, update, destroy) or a preparation (read)
 on the action, built from `AshRateLimiter.BuiltinChanges.rate_limit/1`, with

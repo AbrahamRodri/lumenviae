@@ -20,10 +20,9 @@ defmodule LumenViaeWeb.Live.Admin.Dashboard do
   use LumenViaeWeb, :live_view
 
   alias LumenViae.CentralTime
+  alias LumenViae.Console.Attention
   alias LumenViae.Curation.RosaryAudioGeneration
-  alias LumenViae.Ops
   alias LumenViae.Rosary
-  alias LumenViae.Rosary.Artwork
   alias LumenViae.Rosary.Categories
   alias LumenViaeWeb.Live.Meditations.Sets.Filtering, as: SetFiltering
 
@@ -57,18 +56,7 @@ defmodule LumenViaeWeb.Live.Admin.Dashboard do
   # it does. A check that could not ask about every clip says so, rather
   # than looking like nothing is missing.
   def handle_async(:rosary_audio, {:ok, coverage}, socket) do
-    status =
-      if RosaryAudioGeneration.complete_coverage?(coverage) do
-        missing =
-          coverage
-          |> Enum.flat_map(fn {_voice, entries} -> entries end)
-          |> Enum.count(&(&1.status == :missing))
-
-        {:missing, missing}
-      else
-        :unchecked
-      end
-
+    status = Attention.spoken_rosary_status(coverage)
     {:noreply, socket |> assign(:rosary_audio, status) |> assign_health()}
   end
 
@@ -77,43 +65,23 @@ defmodule LumenViaeWeb.Live.Admin.Dashboard do
   end
 
   defp load(socket) do
-    sets = Rosary.list_meditation_sets!(actor: socket.assigns.current_admin)
-    hidden_ids = Rosary.hidden_meditation_set_ids(actor: socket.assigns.current_admin)
-    set_stats = Rosary.meditation_set_stats(actor: socket.assigns.current_admin)
-    mysteries = Rosary.list_mysteries!(actor: socket.assigns.current_admin)
-
-    mystery_counts =
-      Rosary.active_meditation_counts_by_mystery(actor: socket.assigns.current_admin)
-
-    authors = Rosary.list_authors!(actor: socket.assigns.current_admin)
-
-    live_sets = Enum.reject(sets, &MapSet.member?(hidden_ids, &1.id))
-    hidden_sets = Enum.filter(sets, &MapSet.member?(hidden_ids, &1.id))
-
-    content_health =
-      build_health(
-        live_sets,
-        hidden_sets,
-        set_stats,
-        mysteries,
-        mystery_counts,
-        authors,
-        socket.assigns.current_admin
-      )
+    opts = [actor: socket.assigns.current_admin]
+    snapshot = Attention.snapshot(opts)
+    %{live_sets: live_sets, hidden_sets: hidden_sets, set_stats: set_stats} = snapshot
 
     socket
-    |> assign(:content_health, content_health)
-    |> assign(:job_health, job_health(Ops.queues()))
+    |> assign(:content_health, Attention.library(snapshot, opts))
+    |> assign(:job_health, Attention.jobs())
     |> assign_health()
     |> start_rosary_audio_check()
     |> assign(:library, %{
       live_sets: length(live_sets),
-      total_sets: length(sets),
+      total_sets: length(live_sets) + length(hidden_sets),
       hidden_sets: length(hidden_sets),
       meditations: Rosary.count_meditations(actor: socket.assigns.current_admin),
       archived: Rosary.count_archived_meditations(actor: socket.assigns.current_admin),
-      mysteries: length(mysteries),
-      authors: length(authors)
+      mysteries: length(snapshot.mysteries),
+      authors: length(snapshot.authors)
     })
     |> assign(:coverage, coverage(live_sets, set_stats))
     |> assign(:completions, Rosary.completion_summary(actor: socket.assigns.current_admin))
@@ -150,198 +118,14 @@ defmodule LumenViaeWeb.Live.Admin.Dashboard do
 
   defp assign_health(socket) do
     health =
-      (rosary_audio_health(socket.assigns.rosary_audio) ++
-         socket.assigns.job_health ++ socket.assigns.content_health)
-      |> Enum.reject(&(&1.count == 0))
-      |> Enum.sort_by(&{tone_rank(&1.tone), -&1.count})
+      Attention.rank(
+        Attention.spoken_rosary(socket.assigns.rosary_audio) ++
+          socket.assigns.job_health ++ socket.assigns.content_health
+      )
 
     socket
     |> assign(:health, health)
     |> assign(:open_issues, Enum.sum(Enum.map(health, & &1.count)))
-  end
-
-  defp rosary_audio_health({:missing, count}) do
-    [
-      %{
-        count: count,
-        tone: "danger",
-        label: "Spoken Rosary clips missing",
-        description:
-          "Prayers, announcements or verses not recorded in a narration voice. " <>
-            "The app skips them, and will not pray aloud at all without a Hail Mary. " <>
-            "Ask the team to record them.",
-        link: ~p"/admin/rosary-audio?show=missing",
-        names: []
-      }
-    ]
-  end
-
-  # Counted as one issue, shown as "?": nobody knows how many are missing.
-  defp rosary_audio_health(:unchecked) do
-    [
-      %{
-        count: 1,
-        display: "?",
-        tone: "caution",
-        label: "Spoken Rosary clips: could not check",
-        description:
-          "The audio bucket did not answer for every clip, so missing clips cannot be counted. " <>
-            "System shows whether the bucket is reachable.",
-        link: ~p"/admin/rosary-audio",
-        names: []
-      }
-    ]
-  end
-
-  defp rosary_audio_health(:checking), do: []
-
-  # The background jobs that need a person: one discarded has used every
-  # attempt and will not run again on its own, so it is a danger row; one
-  # retrying will, so it is a caution. Each lands on Oban Web filtered to
-  # exactly those jobs, and /admin/system says why each failed. Completed
-  # and cancelled jobs are nobody's work and are not counted.
-  defp job_health(queues) do
-    count = fn state -> queues |> Enum.map(&Map.get(&1.counts, state, 0)) |> Enum.sum() end
-    queues_with = fn state -> for q <- queues, Map.get(q.counts, state, 0) > 0, do: q.queue end
-
-    [
-      %{
-        count: count.("discarded"),
-        tone: "danger",
-        label: "Background jobs discarded",
-        description:
-          "Used every attempt in the last seven days and will not run again on their own. " <>
-            "System shows each one's error; retry them once the cause is fixed.",
-        link: "/admin/jobs/jobs?state=discarded",
-        names: queues_with.("discarded")
-      },
-      %{
-        count: count.("retryable"),
-        tone: "caution",
-        label: "Background jobs retrying",
-        description:
-          "Failed an attempt and are waiting to try again. Worth a look if the number grows.",
-        link: "/admin/jobs/jobs?state=retryable",
-        names: queues_with.("retryable")
-      }
-    ]
-  end
-
-  # Only rows that represent work to do. Purely informational counts (how
-  # many sets are hidden, how many meditations are archived) live in the
-  # metric row instead, so that "0 issues" means the checklist is genuinely
-  # empty rather than permanently showing a number nobody can drive to zero.
-  defp build_health(live_sets, hidden_sets, set_stats, mysteries, mystery_counts, authors, actor) do
-    [
-      %{
-        count: length(Rosary.public_meditation_ids_missing_audio(actor: actor)),
-        tone: "danger",
-        label: "Meditations without narration",
-        description:
-          "Active meditations in a live set with no audio file. The app has nothing to play.",
-        link: ~p"/admin/meditations?audio=without&status=active",
-        names: []
-      },
-      %{
-        count: length(Rosary.meditation_ids_missing_a_voice(actor: actor)),
-        tone: "caution",
-        label: "Meditations missing a voice",
-        description:
-          "Have an audio file but no recording in every narration voice. " <>
-            "Ask the team to record the missing voices.",
-        link: ~p"/admin/meditations?audio=missing_voice&status=active",
-        names: []
-      },
-      %{
-        count: count_sets(live_sets, &(SetFiltering.artwork_state(&1) == :missing)),
-        tone: "caution",
-        label: "Live sets without artwork",
-        description: "No painting of their own and no linked author portrait to fall back on.",
-        link: ~p"/admin/meditation-sets?artwork=missing",
-        names: names(live_sets, &(SetFiltering.artwork_state(&1) == :missing))
-      },
-      %{
-        count: count_sets(live_sets, &(SetFiltering.artwork_state(&1) == :unpublishable)),
-        tone: "caution",
-        label: "Artwork uploaded but not served",
-        description: "A painting is saved but still needs a description and a licence.",
-        link: ~p"/admin/meditation-sets?artwork=unpublishable",
-        names: names(live_sets, &(SetFiltering.artwork_state(&1) == :unpublishable))
-      },
-      %{
-        count: count_sets(hidden_sets, &(meditation_count(&1, set_stats) == 0)),
-        tone: "caution",
-        label: "Sets with no meditations yet",
-        description: "Kept off the site and the app until they are given their first meditation.",
-        link: ~p"/admin/meditation-sets?visibility=empty",
-        names: names(hidden_sets, &(meditation_count(&1, set_stats) == 0))
-      },
-      %{
-        count: count_sets(live_sets, &partial?(&1, set_stats)),
-        tone: "caution",
-        label: "Partially filled sets",
-        description: "Live sets with the wrong meditation count for their category.",
-        link: ~p"/admin/meditation-sets?completeness=incomplete",
-        names: names(live_sets, &partial?(&1, set_stats))
-      },
-      %{
-        count: count_sets(live_sets, &(&1.labels == [])),
-        tone: "caution",
-        label: "Live sets without labels",
-        description: "The app files these under \"More\" instead of a filter chip.",
-        link: ~p"/admin/meditation-sets?label=none",
-        names: names(live_sets, &(&1.labels == []))
-      },
-      %{
-        count: count_sets(hidden_sets, &(meditation_count(&1, set_stats) > 0)),
-        tone: "caution",
-        label: "Sets hidden by an archived meditation",
-        description:
-          "Withdrawn from the site and the app because they contain an archived meditation.",
-        link: ~p"/admin/meditation-sets?visibility=archived",
-        names: names(hidden_sets, &(meditation_count(&1, set_stats) > 0))
-      },
-      %{
-        count: Rosary.count_meditations_not_in_any_set(actor: actor),
-        tone: "caution",
-        label: "Meditations in no set",
-        description: "Active meditations that never appear in the app or on the site.",
-        link: ~p"/admin/meditations?set=none",
-        names: []
-      },
-      %{
-        count: Enum.count(mysteries, &(Map.get(mystery_counts, &1.id, 0) == 0)),
-        tone: "caution",
-        label: "Mysteries without a meditation",
-        description: "Nothing has been written for these mysteries yet.",
-        link: ~p"/admin/mysteries?meditations=none",
-        names: mysteries |> Enum.filter(&(Map.get(mystery_counts, &1.id, 0) == 0)) |> names()
-      },
-      %{
-        count: Enum.count(authors, &(not Artwork.publishable?(&1))),
-        tone: "caution",
-        label: "Authors without a served portrait",
-        description: "Their sets cannot inherit a portrait until one is uploaded and described.",
-        link: ~p"/admin/authors?portrait=missing",
-        names: authors |> Enum.filter(&(not Artwork.publishable?(&1))) |> names()
-      }
-    ]
-    |> Enum.reject(&(&1.count == 0))
-    |> Enum.sort_by(&{tone_rank(&1.tone), -&1.count})
-  end
-
-  defp tone_rank("danger"), do: 0
-  defp tone_rank(_caution), do: 1
-
-  defp count_sets(sets, predicate), do: Enum.count(sets, predicate)
-  defp names(records), do: Enum.map(records, & &1.name)
-  defp names(sets, predicate), do: sets |> Enum.filter(predicate) |> names()
-
-  defp meditation_count(set, stats), do: SetFiltering.meditation_count(set, stats)
-
-  defp partial?(set, stats) do
-    count = meditation_count(set, stats)
-    count > 0 and count != Rosary.expected_meditation_count(set.category)
   end
 
   # How much finished, publishable content each category actually has. This
@@ -360,7 +144,7 @@ defmodule LumenViaeWeb.Live.Admin.Dashboard do
         complete:
           Enum.count(
             sets,
-            &(meditation_count(&1, stats) == Rosary.expected_meditation_count(slug))
+            &(SetFiltering.meditation_count(&1, stats) == Rosary.expected_meditation_count(slug))
           ),
         illustrated: Enum.count(sets, &(SetFiltering.artwork_state(&1) == :served)),
         narrated: Enum.count(sets, &fully_narrated?(&1, stats))

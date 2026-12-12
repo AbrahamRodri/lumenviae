@@ -71,7 +71,10 @@ defmodule LumenViae.MixProject do
       {:hammer, "~> 7.5"},
       # Admin accounts: email and password sign-in for the console. See
       # docs/ARCHITECTURE.md, "Who may do what".
-      {:ash_authentication, "~> 4.15"},
+      # Overridden for ash_authentication_oauth2_server, which asks for the 5.0
+      # release candidate but calls only its Secret behaviour and its policy
+      # check, both the same in 4.15. Drop the override once 5.0 is out.
+      {:ash_authentication, "~> 4.15", override: true},
       # ash_authentication 4.x pins assent below 0.3, and the fix for
       # EEF-CVE-2026-117656 is 0.3.2 (only ash_authentication 5.0, still a
       # release candidate, allows it). The app signs in by password only;
@@ -81,6 +84,11 @@ defmodule LumenViae.MixProject do
       # idna 8 fixes EEF-CVE-2026-117678 (slow rejection of over-long labels).
       {:idna, "~> 8.0", override: true},
       {:ash_authentication_phoenix, "~> 2.17"},
+      # The admin MCP server at /mcp (docs/MCP.md): AshAi serves the domain's
+      # actions as tools, and the OAuth 2.1 server is how claude.ai signs an
+      # admin in.
+      {:ash_ai, "~> 1.5"},
+      {:ash_authentication_oauth2_server, "~> 0.5.0"},
       {:bcrypt_elixir, "~> 3.3"},
       # The SAT solver Ash's policy authorizer needs.
       {:picosat_elixir, "~> 0.2"},

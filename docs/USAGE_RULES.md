@@ -26,6 +26,7 @@ Ash is an opinionated, composable framework for building applications in Elixir.
   inside the same transaction.
 - Use hooks like `Ash.Changeset.after_transaction/2`, `Ash.Changeset.before_transaction/2` to add additional logic
   outside the transaction.
+- When other resources should react to an action, and your action doesn't depend on the return value, emit a signal with `emit` in the action (with `dynamic?: true` when you emit it yourself with `Ash.Signals.emit/4`) and listen to it in those resources, instead of calling them from a hook. See the signals rules.
 - Use action arguments for inputs that need validation
 - Use preparations to modify queries before execution
 - Preparations support `where` clauses for conditional execution
@@ -168,6 +169,8 @@ end
     end
   end
   ```
+
+- **Validations that query the database** - `validate/3` runs when the changeset is built, outside the transaction. Implement `atomic/3` so the check runs in the data layer. If the check can't be an expression, use `before_action?: true`, which needs `require_atomic? false` on update and destroy actions.
 
 - **Avoid redundant validations** - Don't add validations that duplicate attribute constraints:
   ```elixir
@@ -316,6 +319,12 @@ end
 
   # Usage in resource:
   change {MyApp.Changes.ProcessOrder, []}
+  ```
+
+- **Guard external calls in the same hook phase** - `before_transaction` hooks run before `before_action` hooks, so a `before_action?: true` validation can't stop an external call in `before_transaction`. Put the guard in a `before_transaction` hook, in a change declared ahead of the call.
+  ```elixir
+  change {MyApp.Changes.EnsureCustomerActive, []}
+  change {MyApp.Changes.ReserveInventory, []}
   ```
 
 ## Atomic Changes
@@ -1279,6 +1288,9 @@ Prefer to use the `strict?` option when loading to only load necessary fields on
 ```elixir
 MyApp.Post
 |> Ash.Query.load([comments: [:title]], strict?: true)
+
+# Create, update and destroy actions accept it alongside `load` as well
+Ash.create!(MyApp.Comment, %{body: "Nice"}, load: [post: [:title]], strict?: true)
 ```
 
 ## Managing Relationships
@@ -1361,6 +1373,213 @@ MyDomain.update_post!(post, %{
 
 
 <!-- ash:relationships-end -->
+<!-- ash:signals-start -->
+## ash:signals usage
+# Signals
+
+Signals let one resource react to what happens in another without either depending on the other. A signal module declares typed signals, resources emit them from their actions, and other resources listen to them with their own actions. 
+
+## When to Use Signals
+
+- Use a signal when other resources should react to an action, and the resource taking the action shouldn't know about them. For example, awarding loyalty points when an order is placed. Prefer this to calling those resources from an `after_action` hook.
+- Don't use a signal when the action needs something back from the other resource to finish. Call that resource directly, for example through its code interface. Signals are fire and forget: the emitter gets nothing back from its listeners.
+- Use a notifier, not a signal, for "at most once" side effects after the transaction commits, like publishing to PubSub.
+- With the default delivery, listeners of `:before_action` and `:after_action` signals run as nested actions inside the emitter's transaction. A failing listener fails the emitting action and rolls it back.
+
+## Declaring Signals
+
+```elixir
+defmodule MyApp.Shop.Signals do
+  use Ash.Signals
+
+  signals do
+    signal :order_placed do
+      argument :order_id, :uuid, allow_nil?: false
+      argument :customer_id, :uuid, allow_nil?: false
+    end
+  end
+end
+```
+
+- Declare signals in a signal module, not in a resource. Emitters and listeners both depend on the signal module, and never on each other.
+- Each signal defines a struct, like `MyApp.Shop.Signals.OrderPlaced`, which is what listeners receive.
+- Every signal has a `signal_id` field, a UUIDv7 generated when it is emitted. Don't declare an argument named `signal_id`.
+- A signal's `phase` is when it is emitted: `:before_action`, `:after_action` or `:after_transaction`. It defaults to `:after_action`, which you should prefer. `:before_action` and `:after_transaction` signals make update and destroy actions non-atomic, and in bulk actions, `:after_transaction` signals are emitted once per record instead of once per batch.
+
+## Emitting Signals
+
+```elixir
+create :place do
+  accept [:customer_id, :total]
+
+  emit MyApp.Shop.Signals, :order_placed, fields: [order_id: :id]
+end
+```
+
+- Emit signals with `emit` in create, update, destroy and generic actions. An action can only emit the signals it declares with `emit`.
+- For a signal emitted in another phase than `:after_action`, pass the phase, as in `emit MyApp.Shop.Signals, :order_shipped, phase: :after_transaction`. It must match the phase the signal declares.
+- Signal fields are taken from the record's attributes of the same name. In generic actions, they are taken from the action's arguments, and `fields` takes them from the action's result.
+- Use `fields: [signal_field: :attribute]` to take signal fields from other attributes, and `values: [signal_field: value]` to set them to values or templates like `actor(:id)`, `arg(:reason)` or `previous(:status)`.
+- Use `where` to emit only in some cases: `emit MyApp.Shop.Signals, :order_status_changed, where: [changing(:status)]`.
+- `emit` runs in its place among the action's changes, and is checked at compile time.
+- An update or destroy that emits a `:before_action` or `:after_transaction` signal, or uses `previous/1`, can't be atomic and needs `require_atomic? false`. `:after_action` signals don't need it.
+- `fields` only reads attributes. When the signal needs a calculation, an aggregate, related data or any other transformation, emit it from your own code: declare it with `emit MyApp.Shop.Signals, :order_placed, dynamic?: true`, and call `Ash.Signals.emit/5` from a change during the signal's phase, or `Ash.Signals.emit_many/5` from `after_batch/3`. Emitting a signal the action doesn't declare raises an error.
+- Give dynamic emits a `description` saying when they're emitted, since the action can't show it: `emit MyApp.Shop.Signals, :order_paid, dynamic?: true, description: "When the payment covers the rest of the order's total."`
+
+## Listening to Signals
+
+```elixir
+signals_in do
+  from MyApp.Shop.Signals do
+    on :order_placed, :award_points
+    on :order_placed, :open_task, action: :create, inputs: [reference: :order_id]
+    on :order_placed, :mark_ordered, read_action: :active, get_by: [id: :customer_id]
+  end
+end
+```
+
+- Each `on` has a name, unique within the resource, and runs the action with that name unless `action` is set.
+- A **generic action** receives the signal struct as its `signal` argument. With `batch?: true`, it is called once with every signal emitted together, as its `signals` argument.
+
+  ```elixir
+  action :award_points do
+    argument :signal, MyApp.Shop.Signals.OrderPlaced, allow_nil?: false
+    run MyApp.Loyalty.AwardPoints
+  end
+  ```
+
+- A **create action** creates a record for each signal. Its inputs are taken from the signal fields of the same name, except `signal_id`. Map others with `inputs: [input: :signal_field]`.
+- An **update or destroy action** runs on the records selected for each signal by a read action, the primary read action unless `read_action` is set. Select them with `get_by: [field: :signal_field]`, `args: [read_argument: :signal_field]`, or both. If no records are selected, nothing happens. To react to only some signals, filter in the read action.
+- Create, update and destroy listeners handle the signals emitted together as bulk actions.
+- A listener's `delivery` decides how signals reach it. The default, `Ash.Signals.Delivery.Inline`, runs it immediately, during the signal's phase. Other deliveries come from extensions and implement `Ash.Signals.Delivery`, for example to run the listener in a job: `on :order_placed, :send_receipt, delivery: {SomeJobDelivery, queue: :mailers}`. Each listener chooses its own delivery, and the emitter doesn't change.
+- Run a listener in a job when it does slow work or calls external services. Keep it inline when its changes must be committed with the emitter's, or when its failure should fail the emitting action.
+- Listeners run with the emitting action's actor, tenant and `authorize?`. The listener resource's policies are checked against that actor, so write them with the emitting actor in mind.
+- A listener's return value is ignored. Don't design listeners to return something the emitter needs.
+
+## Setup
+
+- Add the `:ash_signals` compiler to the project: `compilers: [:ash_signals] ++ Mix.compilers()`. Without it, listeners are searched for every time a signal is emitted, which is much slower.
+- With the Phoenix code reloader, add `:ash_signals` to the endpoint's `reloadable_compilers` too.
+- Listeners defined after compilation, like resources defined inside tests, aren't found when signals are consolidated. If tests define listeners, set `ash: [consolidate_signals: Mix.env() != :test]` in the project config.
+- To see what emits and listens to each signal, run `mix ash.signals`, optionally with signal modules to limit it to, or `--format mermaid` for a flowchart.
+
+## Testing
+
+- Use `Ash.Signals.Test`. `assert_emits_signal/4` and `refute_emits_signal/4` run a function, check the signals it emitted, and return its result.
+- `assert_signal_emitted/4` and `refute_signal_emitted/4` check the signals emitted so far, after `setup :capture_signals`.
+- Test a listener without the action that emits its signal with `react_to_signal/4`, which delivers a signal to the listeners as if it had been emitted: `react_to_signal(MyApp.Shop.Signals, :order_placed, %{order_id: id, customer_id: customer_id}, only: MyApp.Loyalty.Account)`. Listeners receive it through their own delivery, so one that runs in a job only enqueues it; pass `inline?: true` to run them all immediately.
+
+```elixir
+import Ash.Signals.Test
+
+test "placing an order emits order_placed" do
+  order =
+    assert_emits_signal MyApp.Shop.Signals, :order_placed, %{order_id: order_id}, fn ->
+      MyApp.Shop.place_order!(customer, 100)
+    end
+
+  assert order.id == order_id
+end
+```
+
+<!-- ash:signals-end -->
+<!-- ash:temporal-start -->
+## ash:temporal usage
+# Temporal Resources
+
+Temporal resources are experimental. A temporal resource keeps every version of a record, and each version is valid for a half-open period `[from, to)`. Every read and write happens "as of" one instant. Read the "Temporal Resources" guide before working with them.
+
+## Supported Data Layers
+
+- Only `AshPostgres.DataLayer` on PostgreSQL 18+ and `Ash.DataLayer.Ets` support temporal resources. On any other data layer, a resource that declares `temporal` won't compile.
+- Manual actions skip temporal handling entirely. If you write one, you manage periods yourself.
+
+## Defining a Temporal Resource
+
+```elixir
+temporal do
+  strategy :context
+  attribute :valid_at
+  # optional: wall-clock time each version was written
+  recorded_at :recorded_at
+end
+```
+
+- You don't have to declare the period attribute. If you leave it out, `temporal` adds an `Ash.Type.Range` over `:utc_datetime_usec` with `[from, to)` bounds.
+- If you do declare it, it must be an `Ash.Type.Range` over `:utc_datetime_usec`, `:utc_datetime` or `:datetime`, with `allow_nil? false`, an inclusive lower bound and an exclusive upper bound. Ranges over dates, naive datetimes or other types are refused at compile time.
+- **Never put the period attribute in an action's `accept`**, and never set it in a change. Its value always comes from the write's `as_of`.
+- Use `mix ash.codegen` for migrations. It generates the `PRIMARY KEY (id, valid_at WITHOUT OVERLAPS)` and installs `btree_gist`. Don't write these by hand.
+
+## Reading
+
+- To read at a point in time, use `Ash.Query.as_of/2` or pass `as_of:` anywhere `tenant:` is accepted (`Ash.read`, `Ash.get`, code interfaces, `for_read`, and so on).
+- If you leave out `as_of`, the read happens now and returns exactly one row per record. It never returns the full history.
+- Every read is a single instant. A range-valued `as_of` on a read raises `Ash.Error.Query.AsOfNotAnInstant`. Don't try to fetch several versions of a record in one query.
+- `as_of` propagates like `tenant`. Loaded relationships, calculations, aggregates and nested actions all run at the same instant, so you don't need to pass it to them again.
+- In expressions, `now()`, `ago/2` and `from_now/2` mean the query's `as_of`, not the wall clock. Write `expr(expires_at > now())`, not `^DateTime.utc_now()`. Pinning the wall clock breaks time travel.
+
+```elixir
+Ash.get!(MyApp.Subscription, 1, as_of: ~U[2026-01-15 00:00:00Z])
+
+MyApp.Subscription
+|> Ash.Query.filter(plan == "gold")
+|> Ash.Query.as_of(~U[2026-01-15 00:00:00Z])
+|> Ash.read!()
+```
+
+## Writing
+
+- A write makes something true from `as_of` onward. If you don't pass `as_of`, it uses now. One instant is pinned for the whole write, and `&DateTime.utc_now/0` defaults and `set_attribute(..., &DateTime.utc_now/0)` resolve to that same instant. Back-dated writes therefore get back-dated timestamps. Use `recorded_at` if you need the actual time a version was written.
+- **Pass `as_of` as an action option** (`for_create(:create, input, as_of: ...)`, `for_update(...)`, `for_destroy(...)`). `Ash.Changeset.as_of/2` is applied too late for cascading destroys, `manage_relationship`, and identity pre-checks.
+- A **create** opens `[as_of, ∞)`. You can't create a record if any later version of it already exists.
+- An **update** splits the version valid at `as_of`. The new values run from `as_of` to wherever that version ended. To schedule a future change, write an update with a future `as_of`, not a create.
+- A **destroy** closes the version valid at `as_of` down to `[from, as_of)`. It doesn't delete history.
+- A record keeps the instant it was read or written at, and `Ash.load`/`Ash.reload` reuse it. Writes don't. An update or destroy given a record, without `as_of`, happens now, on the version valid now, even if the record is an older version. To write at the record's instant, pass `as_of: record.__metadata__.as_of`.
+- An update or destroy with no version valid at `as_of` (because the history ended, the record hasn't started yet, or `as_of` falls in a gap) fails as a stale record. To bring back a record whose history has ended, **create** it again rather than updating it.
+- On Postgres, concurrent writes to the same record are retried automatically, up to 25 conflicts, after which `AshPostgres.Temporal.WriteConflict` is raised. It's safe to retry. Under `REPEATABLE READ`/`SERIALIZABLE` you get a serialization failure instead, and retrying is up to you.
+
+## Changes, Validations and Preparations
+
+- Any change, validation or preparation that runs on a temporal resource must declare `temporal_safe?/1` returning `true`. Otherwise the action raises `Ash.Error.Framework.NotTemporalSafe`. The callback defaults to `false`.
+- Only declare a module temporal safe if it never reads the wall clock (use `now()` in expressions or the subject's `as_of` instead), has no side effects that assume the present, and does all of its reads and nested actions through Ash so `as_of` propagates.
+- The built-in changes, validations and preparations are temporal safe. These aren't, because they wrap arbitrary functions: `before_action`, `after_action`, `before_transaction`, `after_transaction`, and anonymous-function changes, validations and preparations. Move that logic into a module that declares `temporal_safe?/1`.
+- For third-party modules that you've verified are safe but that don't declare the callback, add them to `config :ash, :temporal_safe_modules, [...]`. The list is read at compile time.
+
+```elixir
+defmodule MyApp.Changes.Slugify do
+  use Ash.Resource.Change
+
+  @impl true
+  def temporal_safe?(_opts), do: true
+
+  @impl true
+  def change(changeset, _opts, _context) do
+    # ...
+  end
+end
+```
+
+## Relationships and Identities
+
+- To make a `belongs_to` point at another temporal resource for the matching period, declare `temporal_keys {:valid_at, :valid_at}`. On Postgres this produces a `PERIOD` foreign key.
+- `PERIOD` foreign keys only support `NO ACTION`, so `on_delete`/`on_update` referential actions are rejected at compile time. Cascade in the application instead, for example with `change cascade_destroy(:subscriptions)`.
+- Write identities as usual (`identity :unique_email, [:email]`). On a temporal resource they become "unique at every instant" (`UNIQUE (... WITHOUT OVERLAPS)`). Don't add the period attribute to an identity.
+
+## Authorization
+
+- Data and filter checks are evaluated as of the query's `as_of`. Actor attribute checks (`actor_attribute_equals`, `^actor(:field)`) use the actor struct exactly as you loaded it. Ash does not re-fetch the actor at the query's instant.
+- **Load the actor as of the same instant you query.** Otherwise you're authorizing historical data with the actor's current attributes.
+
+```elixir
+as_of = ~U[2026-01-15 00:00:00Z]
+actor = Ash.get!(MyApp.User, user_id, as_of: as_of)
+
+MyApp.Subscription
+|> Ash.Query.as_of(as_of)
+|> Ash.read!(actor: actor)
+```
+
+<!-- ash:temporal-end -->
 <!-- ash:testing-start -->
 ## ash:testing usage
 # Testing
@@ -1371,6 +1590,7 @@ When testing resources:
 - Test authorization policies work as expected using `Ash.can?`
 - Use `authorize?: false` in tests where authorization is not the focus
 - Write generators using `Ash.Generator`
+- Assert on emitted signals with `Ash.Signals.Test`
 - Prefer to use raising versions of functions whenever possible, as opposed to pattern matching
 
 ## Preventing Deadlocks in Concurrent Tests
@@ -1424,6 +1644,612 @@ end
 This applies to ANY field used in identity constraints, not just primary keys. Using globally unique values prevents frustrating intermittent test failures in CI environments.
 
 <!-- ash:testing-end -->
+<!-- ash_ai-start -->
+## ash_ai usage
+_Integrated LLM features for your Ash application._
+
+# Rules for working with Ash AI
+
+## Understanding Ash AI
+
+Ash AI is an extension for the Ash framework that integrates AI capabilities with Ash resources. It provides tools for vectorization, embedding generation, LLM interaction, and tooling for AI models.
+
+## Core Concepts
+
+- **Vectorization**: Convert text attributes into vector embeddings for semantic search
+- **AI Tools**: Expose Ash actions as tools for LLMs
+- **Prompt-backed Actions**: Create actions where the implementation is handled by an LLM
+- **Evaluation Actions**: Ask typed questions of System One models such as TypeSafe's Jev
+- **MCP Server**: Expose your tools to Machine Context Protocol clients
+
+## Vectorization
+
+Vectorization allows you to convert text data into embeddings that can be used for semantic search.
+
+### Setting Up Vectorization
+
+Add vectorization to a resource by including the `AshAi` extension and defining a vectorize block:
+
+```elixir
+defmodule MyApp.Artist do
+  use Ash.Resource, extensions: [AshAi]
+
+  vectorize do
+    # For creating a single vector from multiple attributes
+    full_text do
+      text(fn record ->
+        """
+        Name: #{record.name}
+        Biography: #{record.biography}
+        """
+      end)
+
+      # Optional - only rebuild embeddings when these attributes change
+      used_attributes [:name, :biography]
+    end
+
+    # Choose a strategy for updating embeddings
+    strategy :ash_oban
+
+    # Specify your embedding model implementation
+    embedding_model MyApp.OpenAiEmbeddingModel
+  end
+
+  # Rest of resource definition...
+end
+```
+
+### Embedding Models
+
+Prefer the built-in ReqLLM embedding model, which works with any provider ReqLLM supports:
+
+```elixir
+vectorize do
+  embedding_model {AshAi.EmbeddingModels.ReqLLM,
+    model: "openai:text-embedding-3-small",
+    dimensions: 1536}
+end
+```
+
+`:model` and `:dimensions` are required; `:req_opts` passes provider options and
+`:max_batch_size` (default 100) controls chunking. Provider keys come from the `:req_llm`
+config, the same as for tools and prompt-backed actions.
+
+To call a provider directly, implement the `AshAi.EmbeddingModel` behaviour yourself:
+
+```elixir
+defmodule MyApp.OpenAiEmbeddingModel do
+  use AshAi.EmbeddingModel
+
+  @impl true
+  def dimensions(_opts), do: 3072
+
+  @impl true
+  def generate(texts, _opts) do
+    api_key = System.fetch_env!("OPEN_AI_API_KEY")
+
+    headers = [
+      {"Authorization", "Bearer #{api_key}"},
+      {"Content-Type", "application/json"}
+    ]
+
+    body = %{
+      "input" => texts,
+      "model" => "text-embedding-3-large"
+    }
+
+    response =
+      Req.post!("https://api.openai.com/v1/embeddings",
+        json: body,
+        headers: headers
+      )
+
+    case response.status do
+      200 ->
+        response.body["data"]
+        |> Enum.map(fn %{"embedding" => embedding} -> embedding end)
+        |> then(&{:ok, &1})
+
+      _status ->
+        {:error, response.body}
+    end
+  end
+end
+```
+
+### Vectorization Strategies
+
+Choose the appropriate strategy based on your performance requirements:
+
+1. **`:after_action`** (default): Updates embeddings synchronously after each create and update action
+   - Simple but can make your app slow
+   - Not recommended for production use with many records
+
+2. **`:ash_oban`**: Updates embeddings asynchronously using Ash Oban
+   - Requires `ash_oban` extension
+   - Better for production use
+
+3. **`:manual`**: No automatic updates; you control when embeddings are updated
+   - Most flexible but requires you to manage when to update embeddings
+
+### Using the Vectors for Search
+
+Use vector expressions in filters and sorts:
+
+```elixir
+read :semantic_search do
+  argument :query, :string, allow_nil?: false
+
+  prepare before_action(fn query, context ->
+    case MyApp.OpenAiEmbeddingModel.generate([query.arguments.query], []) do
+      {:ok, [search_vector]} ->
+        Ash.Query.filter(
+          query,
+          vector_cosine_distance(full_text_vector, ^search_vector) < 0.5
+        )
+        |> Ash.Query.sort([
+          {
+              calc(vector_cosine_distance(
+                full_text_vector,
+                ^search_vector
+              )),
+            :asc
+          }
+        ])
+
+      {:error, error} ->
+        {:error, error}
+    end
+  end)
+end
+```
+
+### Authorization for Vectorization
+
+If you're using policies, add a bypass to allow embedding updates:
+
+```elixir
+bypass action(:ash_ai_update_embeddings) do
+  authorize_if AshAi.Checks.ActorIsAshAi
+end
+```
+
+## AI Tools
+
+Expose your Ash actions as tools for LLMs to use by configuring them in your domain:
+
+```elixir
+defmodule MyApp.Blog do
+  use Ash.Domain, extensions: [AshAi]
+
+  tools do
+    tool :read_posts, MyApp.Blog.Post, :read do
+      description "customize the tool description"
+    end
+    tool :create_post, MyApp.Blog.Post, :create
+    tool :publish_post, MyApp.Blog.Post, :publish
+    tool :read_comments, MyApp.Blog.Comment, :read
+  end
+
+  # Rest of domain definition...
+end
+```
+
+### Tool Data Access Rules
+
+Tools have different access levels for different operations:
+
+1. **Filtering/Sorting/Aggregation**: Only attributes with `public?: true` can be used
+2. **Arguments**: Only action arguments with `public?: true` are exposed to tools
+3. **Response data**: Public attributes are returned by default
+4. **Loading data**: The `load` option is used to include relationships, calculations, or additional attributes in responses (both public and private)
+
+Example:
+
+```elixir
+# Resource definition
+defmodule MyApp.Blog.Post do
+  attributes do
+    attribute :title, :string, public?: true
+    attribute :content, :string, public?: true
+    attribute :internal_notes, :string  # Default is public?: false
+    attribute :view_count, :integer, public?: true
+  end
+  
+  relationships do
+    belongs_to :author, MyApp.Accounts.User, public?: true
+  end
+end
+
+# Tool definition
+tools do
+  # Returns only public attributes (title, content, view_count)
+  tool :read_posts, MyApp.Blog.Post, :read
+  
+  # Returns public attributes plus loaded fields (including private ones)
+  tool :read_posts_with_all_details, MyApp.Blog.Post, :read do
+    load [:author, :internal_notes]
+  end
+end
+```
+
+With this configuration:
+- Tools can only filter/sort by `title`, `content`, and `view_count`
+- `internal_notes` cannot be used for filtering, sorting, or aggregation
+- `internal_notes` CAN be returned when explicitly loaded via the `load` option
+- The `author` relationship can include both public and private attributes when loaded
+
+This provides flexibility while maintaining control over data access:
+- Private data is protected from queries and operations
+- Private data can still be included in responses when explicitly loaded
+- The `load` option serves dual purposes: loading relationships/calculations and making any loaded attributes visible (including private ones)
+
+### Read Tool Results
+
+List-style read tools (no `get_by`) mirror `Ash.read/2`:
+
+- Action without pagination: returns a bare array of records, limited by `limit` (default 25) and `offset`. Note `defaults [:read]` creates a paginated action, so its tools return pages.
+- Action with `pagination offset?: true`: returns `{"results": [...], "limit": n, "offset": n, "has_more": bool, "next_offset": n | null}`.
+- Action with `pagination keyset?: true`: exposes `after`/`before` arguments instead of `offset` and returns `{"results": [...], "limit": n, "has_more": bool, "start_keyset": "...", "end_keyset": "..."}`. Pass `end_keyset` as `after` for the next page.
+- `count` (total matching records) is only included when the action's pagination has `countable: :by_default`. Otherwise use `result_type: "count"`.
+- To give an LLM pagination metadata, configure `pagination` on the read action. The raw result for paginated actions is an `Ash.Page.Offset` or `Ash.Page.Keyset` struct.
+- Actions supporting both offset and keyset pagination (including `defaults [:read]`) use keyset by default; a positive `offset` switches to offset pagination for that call.
+- `count`, `exists`, aggregate result types, and `get_by` tools return their value directly, never a page.
+
+### Using Tools with an LLM (ReqLLM)
+
+Ash AI is built on [ReqLLM](https://hexdocs.pm/req_llm). Models are referenced by
+spec string, `"provider:model"`, for example `"openai:gpt-4o"` or
+`"anthropic:claude-haiku-4-5"`. Provider keys are configured under `:req_llm`
+in `runtime.exs`:
+
+```elixir
+config :req_llm, openai_api_key: System.fetch_env!("OPENAI_API_KEY")
+config :req_llm, anthropic_api_key: System.fetch_env!("ANTHROPIC_API_KEY")
+```
+
+`AshAi.ToolLoop.run/2` runs the full model + tool loop and returns an
+`AshAi.ToolLoop.Result` with `messages`, `final_text`, `iterations`, `tool_calls_made`,
+and `usage`. `AshAi.ToolLoop.stream/2` does the same with streaming.
+
+```elixir
+messages = [ReqLLM.Context.user("List my recent posts")]
+
+{:ok, %AshAi.ToolLoop.Result{final_text: text}} =
+  AshAi.ToolLoop.run(messages,
+    model: "openai:gpt-4o",
+    otp_app: :my_app,          # discover tools from all domains in the app
+    tools: [:read_posts],      # or `true` for every exposed tool
+    actor: current_user,
+    tenant: tenant,
+    max_iterations: 10,
+    on_tool_start: fn %AshAi.ToolStartEvent{} = event -> IO.inspect(event.tool_name) end,
+    on_tool_end: fn %AshAi.ToolEndEvent{} = event -> IO.inspect(event.result) end
+  )
+```
+
+Options to know:
+
+- `otp_app:` or `actions: [{Resource, [:action]}]` decides where tools are discovered from.
+- `tools:` is `true`, `false`, or a list of tool names.
+- `system_prompt:` is `fn opts -> "..." end`, sent ahead of `messages` on every request. It is
+  not included in `Result.messages`, so pass it again when continuing from them.
+- `extra_tools:` adds arbitrary `ReqLLM.Tool`s alongside Ash tools.
+- `req_llm_opts:` passes provider options through (temperature, reasoning, and so on).
+- `req_llm:` swaps in a module implementing the ReqLLM functions, for tests.
+- `max_iterations:` defaults to 10 for the tool loop and `:infinity` for prompt actions.
+- `strict:` (default `true`) emits OpenAI strict tool schemas; set `false` for providers that reject them.
+
+To integrate with your own loop instead, `AshAi.build_tools_and_registry/1` returns
+ReqLLM tools plus the execution callbacks. `AshAi.iex_chat/1` starts an interactive chat
+in IEx for trying tools out.
+
+## Structured Outputs (Prompt-Backed Actions)
+
+Create actions whose implementation is an LLM call. The action's return type becomes the
+JSON schema for structured output, and the default prompt is derived from the action
+description and arguments. Requires the optional `req_llm` dependency.
+
+```elixir
+action :analyze_sentiment, :atom do
+  constraints one_of: [:positive, :negative]
+
+  description """
+  Analyzes the sentiment of a given piece of text to determine if it is overall positive or negative.
+  """
+
+  argument :text, :string do
+    allow_nil? false
+    description "The text for analysis"
+  end
+
+  run prompt("openai:gpt-4o",
+    # Allow the model to use all exposed tools while answering
+    tools: true,
+    # Or restrict to specific tools
+    # tools: [:list, :of, :tool, :names],
+    # Optionally provide a custom prompt template
+    # prompt: "Analyze the sentiment of the following text: <%= @input.arguments.text %>"
+  )
+end
+```
+
+### Structured Outputs with Custom Types
+
+Any Ash type works as the return type, including `Ash.TypedStruct`, embedded resources,
+and maps with `fields` constraints. Unconstrained `:map` returns use a permissive object
+schema.
+
+```elixir
+defmodule JobListing do
+  use Ash.TypedStruct
+
+  typed_struct do
+    field :title, :string, allow_nil?: false
+    field :company, :string, allow_nil?: false
+    field :location, :string
+    field :requirements, {:array, :string}
+  end
+end
+
+action :parse_raw, JobListing do
+  argument :raw_content, :string, allow_nil?: false
+
+  run prompt("openai:gpt-4o-mini",
+    prompt: "Parse this job listing into structured data: <%= @input.arguments.raw_content %>",
+    tools: false
+  )
+end
+```
+
+### Dynamic Model Configuration
+
+The model can be a function of the input and context, for per-tenant or per-request models:
+
+```elixir
+run prompt(
+  fn input, _context -> input.arguments.model || "openai:gpt-4o-mini" end,
+  tools: false
+)
+```
+
+Provider options such as temperature go through `req_llm_opts:`:
+
+```elixir
+run prompt("openai:gpt-4o", req_llm_opts: [temperature: 0.1], tools: false)
+```
+
+### Prompt Format Options
+
+The `prompt` option accepts:
+
+1. **String (EEx template)** with `@input` and `@context`:
+   `prompt: "Analyze: <%= @input.arguments.text %>"`
+2. **System/user tuple**, both templated:
+   `prompt: {"You are a sentiment analyzer", "Analyze: <%= @input.arguments.text %>"}`
+3. **`ReqLLM.Context`**, the canonical form:
+
+   ```elixir
+   import ReqLLM.Context
+
+   prompt: fn input, _ctx ->
+     ReqLLM.Context.new([
+       system("You are an OCR expert"),
+       user([
+         ReqLLM.Message.ContentPart.text("Extract the text from this image"),
+         ReqLLM.Message.ContentPart.image_url(input.arguments.image_url)
+       ])
+     ])
+   end
+   ```
+
+4. **List of messages**: `ReqLLM.Message` structs or loose `%{role: "user", content: "..."}` maps.
+   String content in statically configured lists is EEx-templated.
+5. **Function** `fn input, context -> ... end` returning any of the above. Content returned
+   from a function is used verbatim and is *not* EEx-evaluated, so user-supplied text is
+   never compiled as a template.
+
+Other prompt action options: `extra_tools:`, `max_iterations:`, `verbose?: true` for tool
+loop debug logging, `req_llm:` to inject a fake module in tests, and `transform_flow:` to
+customize the `AshAi.Actions.Prompt.FlowState` before the request.
+
+When the result's shape depends on the input, return `:term` (or an unconstrained `:map`) and
+pass `response_schema:` a JSON Schema map or `fn input, context -> schema end`. The schema
+describes the result value only (it is wrapped in the `{"result": ...}` envelope for you), and
+the output comes back as decoded JSON with string keys. For any other return type, also pass
+`cast_response: fn response, input, context -> value end` to turn the decoded result into the
+return type; its output is still cast and constraint-checked against the return type.
+
+Tool loop failures are returned as action errors rather than raised.
+
+Anthropic models can decline a request through their safety classifiers. A refused prompt
+action returns an error naming the refusal category rather than a value. To have Anthropic
+retry refused requests on another model instead, enable server-side fallbacks through
+ReqLLM:
+
+```elixir
+run prompt("anthropic:claude-opus-5",
+  req_llm_opts: [provider_options: [anthropic_fallbacks: "default"]]
+)
+```
+
+`"default"` lets Anthropic choose the fallback model by refusal category; a list such as
+`[%{model: "claude-opus-4-8"}]` names the models to try in order.
+
+### Best Practices for Prompt-Backed Actions
+
+- Write clear, detailed descriptions for the action and its arguments; they form the default prompt.
+- Use constraints (`one_of`, `fields`, `min`/`max`) to narrow outputs.
+- Keep prompts that include user input in a function, not a static EEx template.
+- Set `max_iterations` when `tools:` is enabled so a looping model cannot run forever.
+
+## Evaluation Actions (Jev and other System One models)
+
+Evaluation models such as TypeSafe's Jev do not generate text. They take a `state` and a map
+of typed questions and return one typed answer per question with probabilities and
+confidence. Use `evaluate/2` instead of `prompt/2` for these models; `prompt/2` will fail
+because the provider does not support object generation. Requires `req_llm >= 1.24` and
+`TYPESAFE_API_KEY`.
+
+The return type declares the questions and keeps the full answer:
+
+- `AshAi.Evaluate.Choice` with `of: SomeEnum` (or `:atom` with `one_of`) asks one choice
+  question and returns `value`, `probabilities`, and `confidence`. Enum value descriptions
+  become the criteria.
+- `AshAi.Evaluate.Noul` asks a yes/no question and returns only `probability`. Threshold in
+  your code; the right threshold depends on the stakes.
+- `AshAi.Evaluate.Score` with `levels: [...]` returns `value`, `level`, `probabilities`, and `confidence`.
+- `AshAi.Evaluate.Judgments` asks several questions about the same state in one request. Fields
+  typed as an enum or `:boolean` expand to Choice or Noul automatically.
+
+The action arguments are sent as the state. The action description (single answer) or each
+field's `description` (Judgments) is the question's instructions. Reference arguments with
+backticked paths such as `` `ticket` ``.
+
+```elixir
+action :triage, AshAi.Evaluate.Judgments do
+  argument :ticket, :string, allow_nil?: false
+
+  constraints fields: [
+    department: [type: MyApp.Department, description: "Which team should handle `ticket`?"],
+    urgent: [type: :boolean, description: "Does `ticket` convey urgency?"],
+    frustration: [
+      type: AshAi.Evaluate.Score,
+      constraints: [levels: ["Calm", "Frustrated but civil", "Very angry"]],
+      description: "How frustrated is the customer in `ticket`?"
+    ]
+  ]
+
+  run evaluate("typesafe:jev-latest")
+end
+```
+
+Ask every question you might need in one Judgments action; extra questions are cheap and run
+in parallel. Do not derive a Noul from a `:float` field; use `AshAi.Evaluate.Noul` explicitly.
+Evaluation actions work as tools and MCP tools like any other generic action, and their
+results serialize with probabilities and confidence intact.
+
+### Dynamic questions
+
+When the number of questions or their options depend on the input, return
+`{:array, answer_type}` and supply the questions at runtime with the `questions:` option.
+Each entry is instructions (a string, or a map/list for structured instructions) or a map
+with `:instructions` and `:criteria`. Answers come back as a list in the same order.
+
+```elixir
+action :rerank, {:array, AshAi.Evaluate.Score} do
+  argument :query, :string, allow_nil?: false
+  argument :candidates, {:array, :string}, allow_nil?: false
+  constraints items: [levels: ["Irrelevant", "Partially relevant", "Answers the query"]]
+
+  run evaluate("typesafe:jev-latest",
+    questions: fn input, _ctx ->
+      input.arguments.candidates
+      |> Enum.with_index()
+      |> Enum.map(fn {_candidate, i} -> "How well does `candidates[#{i}]` answer `query`?" end)
+    end
+  )
+end
+```
+
+Runtime `criteria` let options differ per question. A Choice with `of:` requires them to be a
+subset of its options (hierarchical classification: offer only the children of the current
+node). A Choice without `of:` returns string values. For `Judgments`, `questions:` returns a
+map of field name to question and overrides only those fields' descriptions. For a single
+answer type it overrides the action description.
+
+## Model Metadata for Prompt and Evaluate Actions
+
+Both action kinds return only the model's value by default. To also get the model that
+answered and token usage, wrap the return type in `AshAi.Actions.Result` with `of:` naming
+the real return type. The action plans against the inner type as usual.
+
+```elixir
+action :triage, AshAi.Actions.Result do
+  argument :ticket, :string, allow_nil?: false
+
+  constraints of: AshAi.Evaluate.Judgments,
+              constraints: [fields: [urgent: [type: :boolean, description: "Does `ticket` convey urgency?"]]]
+
+  run evaluate("typesafe:jev-latest")
+end
+
+%AshAi.Actions.Result{result: %{urgent: %AshAi.Evaluate.Noul{}}, model: "jev-1.13.0", usage: %{...}}
+```
+
+Use this when the program needs the metadata, for example storing the versioned Jev model
+next to a judgment so thresholds can be re-tuned when the alias moves. For logging and cost
+accounting across all calls, subscribe to ReqLLM telemetry (`[:req_llm, :token_usage]`,
+`[:req_llm, :request, :stop]`) instead of changing return types.
+
+## Model Context Protocol (MCP) Server
+
+### Development MCP Server
+
+For development environments, add the dev MCP server to your Phoenix endpoint:
+
+```elixir
+if code_reloading? do
+  socket "/phoenix/live_reload/socket", Phoenix.LiveReloader.Socket
+
+  plug AshAi.Mcp.Dev,
+    otp_app: :your_app
+
+  plug Phoenix.LiveReloader
+  plug Phoenix.CodeReloader
+end
+```
+
+To serve tools from other packages too, pass Ash domains that use the `AshAi` extension as
+`dev_tool_domains`; their `tools do` entries are added to the built-in dev tools:
+
+```elixir
+plug AshAi.Mcp.Dev,
+  otp_app: :your_app,
+  dev_tool_domains: [SomePackage.DevTools]
+```
+
+### Production MCP Server
+
+For production environments, set up authentication and add the MCP router:
+
+```elixir
+# Add api_key strategy to your auth pipeline
+pipeline :mcp do
+  plug AshAuthentication.Strategy.ApiKey.Plug,
+    resource: YourApp.Accounts.User,
+    required?: false  # Set to true if all tools require authentication
+end
+
+# In your router
+scope "/mcp" do
+  pipe_through :mcp
+
+  forward "/", AshAi.Mcp.Router,
+    tools: [
+      # List your tools here
+      :read_posts,
+      :create_post,
+      :analyze_sentiment
+    ],
+    otp_app: :my_app
+end
+```
+
+The server negotiates the protocol version with each client. Set
+`protocol_version_statement` only to force a version for a client that fails
+version negotiation: it overrides negotiation for every client.
+
+## Testing
+
+When testing AI components:
+- Mock embedding model responses for consistent test results
+- Test vector search with known embeddings
+- For prompt-backed and evaluation actions, pass `req_llm: MyApp.FakeReqLLM` to inject a module that implements `generate_object/4`, `stream_text/3`, or `evaluate/4` and returns canned results
+- Live LLM tests are tagged `:live_llm` and excluded by default
+- Verify tool access and permissions work as expected
+
+<!-- ash_ai-end -->
 <!-- ash_authentication-start -->
 ## ash_authentication usage
 _Authentication extension for the Ash Framework._
@@ -1571,7 +2397,7 @@ end
 # 4. Add sign-in action to user
 actions do
   read :sign_in_with_api_key do
-    argument :api_key, :string, allow_nil?: false
+    argument :api_key, :string, allow_nil?: false, sensitive?: true
     prepare AshAuthentication.Strategy.ApiKey.SignInPreparation
   end
 end
@@ -2075,6 +2901,248 @@ AshJsonApi supports standard JSON:API query parameters:
 - Includes: `?include=author,comments.author`
 
 <!-- ash_json_api-end -->
+<!-- ash_oban-start -->
+## ash_oban usage
+_The extension for integrating Ash resources with Oban._
+
+# Rules for working with AshOban
+
+## Understanding AshOban
+
+AshOban is a package that integrates the Ash Framework with Oban, a robust job processing system for Elixir. It enables you to define triggers that can execute background jobs based on specific conditions in your Ash resources, as well as schedule periodic actions. AshOban is particularly useful for handling asynchronous tasks, background processing, and scheduled operations in your Ash application.
+
+<!-- ash_oban-end -->
+<!-- ash_oban:best_practices-start -->
+## ash_oban:best_practices usage
+# Best Practices
+
+1. **Always define module names** - Use explicit `worker_module_name` and `scheduler_module_name` to prevent issues when refactoring.
+
+2. **Use meaningful trigger names** - Choose clear, descriptive names for your triggers that reflect their purpose.
+
+3. **Handle errors gracefully** - Use the `on_error` option to define how to handle records that fail processing repeatedly.
+
+4. **Use appropriate queues** - Organize your jobs into different queues based on priority and resource requirements.
+
+5. **Optimize read actions** - Ensure that read actions used in triggers support keyset pagination for efficient processing.
+
+6. **Design for idempotency** - Jobs should be designed to be safely retried without causing data inconsistencies.
+
+<!-- ash_oban:best_practices-end -->
+<!-- ash_oban:debugging_and_error_handling-start -->
+## ash_oban:debugging_and_error_handling usage
+# Debugging and Error Handling
+
+AshOban provides options for debugging and handling errors:
+
+```elixir
+trigger :process do
+  action :process
+  # Enable detailed debug logging for this trigger
+  debug? true
+
+  # Configure error handling
+  log_errors? true
+  log_final_error? true
+
+  # Define an action to call after the last attempt has failed
+  on_error :mark_failed
+end
+```
+
+You can also enable global debug logging:
+
+```elixir
+config :ash_oban, :debug_all_triggers?, true
+```
+
+## Snoozing and Cancelling Jobs
+
+From within any action run by a trigger or scheduled action, you can snooze or cancel the Oban job using special error types. These work from both the main action and the `on_error` action.
+
+**Snooze** — re-schedule the job after a delay without consuming a retry attempt:
+
+```elixir
+# Via add_error (idiomatic for change functions):
+Ash.Changeset.add_error(changeset, AshOban.Errors.SnoozeJob.exception(snooze_for: 60))
+
+# Via raise:
+raise AshOban.Errors.SnoozeJob, snooze_for: 60
+```
+
+**Cancel** — stop all retries and mark the job as cancelled:
+
+```elixir
+# Via add_error:
+Ash.Changeset.add_error(changeset, AshOban.Errors.CancelJob.exception(reason: :permanently_invalid))
+
+# Via raise:
+raise AshOban.Errors.CancelJob, reason: :permanently_invalid
+```
+<!-- ash_oban:debugging_and_error_handling-end -->
+<!-- ash_oban:defining_triggers-start -->
+## ash_oban:defining_triggers usage
+# Defining Triggers
+
+Triggers are the primary way to define background jobs in AshOban. They can be configured to run when certain conditions are met on your resources. They work
+by running a scheduler job on the given cron job.
+
+## Basic Trigger
+
+```elixir
+oban do
+  triggers do
+    trigger :process do
+      action :process
+      scheduler_cron "*/5 * * * *"
+      where expr(processed != true)
+      worker_read_action :read
+      worker_module_name MyApp.Workers.Process
+      scheduler_module_name MyApp.Schedulers.Process
+    end
+  end
+end
+```
+
+## Trigger Configuration Options
+
+- `action` - The action to be triggered (required)
+- `where` - The filter expression to determine if something should be triggered
+- `worker_read_action` - The read action to use when fetching individual records
+- `read_action` - The read action to use when querying records (must support keyset pagination)
+- `worker_module_name` - The module name for the generated worker (important for job stability)
+- `scheduler_module_name` - The module name for the generated scheduler
+- `max_attempts` - How many times to attempt the job (default: 1)
+- `queue` - The queue to place the worker job in (defaults to trigger name)
+- `trigger_once?` - Ensures that jobs that complete quickly aren't rescheduled (default: false)
+<!-- ash_oban:defining_triggers-end -->
+<!-- ash_oban:multi_tenancy_support-start -->
+## ash_oban:multi_tenancy_support usage
+# Multi-tenancy Support
+
+AshOban supports multi-tenancy in your Ash application:
+
+```elixir
+oban do
+  # Global tenant configuration
+  list_tenants [1, 2, 3]  # or a function that returns tenants
+
+  triggers do
+    trigger :process do
+      # Override tenants for a specific trigger
+      list_tenants fn -> [2] end
+      action :process
+    end
+  end
+end
+```
+<!-- ash_oban:multi_tenancy_support-end -->
+<!-- ash_oban:scheduled_actions-start -->
+## ash_oban:scheduled_actions usage
+# Scheduled Actions
+
+Scheduled actions allow you to run periodic tasks according to a cron schedule:
+
+```elixir
+oban do
+  scheduled_actions do
+    schedule :daily_report, "0 8 * * *" do
+      action :generate_report
+      worker_module_name MyApp.Workers.DailyReport
+    end
+  end
+end
+```
+
+## Scheduled Action Configuration Options
+
+- `cron` - The schedule in crontab notation
+- `action` - The generic or create action to call when the schedule is triggered
+- `action_input` - Inputs to supply to the action when it is called
+- `worker_module_name` - The module name for the generated worker
+- `queue` - The queue to place the job in
+- `max_attempts` - How many times to attempt the job (default: 1)
+<!-- ash_oban:scheduled_actions-end -->
+<!-- ash_oban:setting_up_ash_oban-start -->
+## ash_oban:setting_up_ash_oban usage
+# Setting Up AshOban
+
+To use AshOban with an Ash resource, add AshOban to the extensions list:
+
+```elixir
+use Ash.Resource,
+  extensions: [AshOban]
+```
+<!-- ash_oban:setting_up_ash_oban-end -->
+<!-- ash_oban:triggering_jobs_programmatically-start -->
+## ash_oban:triggering_jobs_programmatically usage
+# Triggering Jobs Programmatically
+
+You can trigger jobs programmatically using `run_oban_trigger` in your actions:
+
+```elixir
+update :process_item do
+  accept [:item_id]
+  change set_attribute(:processing, true)
+  change run_oban_trigger(:process_data)
+end
+```
+
+Or directly using the AshOban API:
+
+```elixir
+# Run a trigger for a specific record
+AshOban.run_trigger(record, :process_data)
+
+# Run a trigger for multiple records
+AshOban.run_triggers(records, :process_data)
+
+# Schedule a trigger or scheduled action
+AshOban.schedule(MyApp.Resource, :process_data, actor: current_user)
+```
+<!-- ash_oban:triggering_jobs_programmatically-end -->
+<!-- ash_oban:working_with_actors-start -->
+## ash_oban:working_with_actors usage
+# Working with Actors
+
+AshOban can persist the actor that triggered a job, making it available when the job runs:
+
+## Setting up Actor Persistence
+
+```elixir
+# Define an actor persister module
+defmodule MyApp.ObanActorPersister do
+  use AshOban.ActorPersister
+
+  # Convert the actor to a value that can be stored in the job's JSON arguments
+  @impl true
+  def store(%MyApp.Accounts.User{id: id}), do: %{"type" => "user", "id" => id}
+
+  # Convert the stored value back to an actor
+  @impl true
+  def lookup(%{"type" => "user", "id" => id}), do: MyApp.Accounts.get_user_by_id(id)
+
+  # Jobs scheduled without an actor
+  def lookup(nil), do: {:ok, nil}
+end
+
+# Configure it
+config :ash_oban, :actor_persister, MyApp.ObanActorPersister
+```
+
+## Using Actor in Triggers
+
+```elixir
+# Specify actor_persister for a specific trigger
+trigger :process do
+  action :process
+  actor_persister MyApp.ObanActorPersister
+end
+
+# Pass the actor when triggering a job
+AshOban.run_trigger(record, :process, actor: current_user)
+```
+<!-- ash_oban:working_with_actors-end -->
 <!-- ash_phoenix-start -->
 ## ash_phoenix usage
 _Utilities for integrating Ash and Phoenix_
