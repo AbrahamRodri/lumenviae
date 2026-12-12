@@ -1,0 +1,25 @@
+name: tmp schema diff
+on:
+  push:
+    branches: [claude/tmp-schema-diff]
+permissions:
+  contents: read
+jobs:
+  sdl:
+    runs-on: ubuntu-latest
+    env:
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-elixir
+      - name: Regenerate the schema snapshot
+        run: |
+          mix compile 2>&1 | tail -5
+          mix absinthe.schema.sdl --schema LumenViaeWeb.GraphqlSchema priv/graphql/schema.graphql
+          echo "=== SCHEMADIFF BEGIN ==="
+          git diff --stat priv/graphql/schema.graphql
+          git diff priv/graphql/schema.graphql
+          echo "=== SCHEMADIFF END ==="
+          echo "=== SCHEMA BEGIN ==="
+          cat priv/graphql/schema.graphql
+          echo "=== SCHEMA END ==="
