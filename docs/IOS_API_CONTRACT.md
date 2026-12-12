@@ -442,6 +442,15 @@ each is shown with. It asks for the bare `version` first and the document
 only when that moved, keeps the files on the device, and shows its own copy
 of anything not listed. So a painting's `name` and the subject kinds may
 never be renamed, and an empty library is a valid answer.
+It tells a painting it already carries by its `url`: the file's name must
+stay the first sixteen hex digits of its SHA-256, and a file that does not
+match its name is refused. A chant and a mystery are framed by the
+painting's own focal point; an assignment's `focal_x` and `focal_y` are
+read for every other kind.
+
+From 4.5 it also reads the `mysteries` of `GET /api/v2/rosary-content`, and
+lays `name`, `scripture_reference`, `description`, `fruit` and `artwork`
+over its own by `key`. Null or empty keeps the app's.
 
 No shipped build calls `GET /api/v2/spiritual-reading`: the Spiritual
 Reading catalogue is compiled into the app (`Data/LibraryCatalog.swift`).
