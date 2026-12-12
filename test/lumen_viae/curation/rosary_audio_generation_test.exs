@@ -111,7 +111,9 @@ defmodule LumenViae.Curation.RosaryAudioGenerationTest do
     assert length(everyone) == length(PrayerAudio.readings())
     assert Enum.all?(everyone, fn {:ok, message} -> message =~ "frederick reading day_" end)
 
-    named = RosaryAudioGeneration.run(voices: ["female"], kinds: [:reading], dry_run: true, force: true)
+    named =
+      RosaryAudioGeneration.run(voices: ["female"], kinds: [:reading], dry_run: true, force: true)
+
     assert length(named) == length(PrayerAudio.readings())
     refute_received {:tts_text, _}
   end

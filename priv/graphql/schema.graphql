@@ -1951,6 +1951,21 @@ type RosaryPrayer {
   aiTranslated: Boolean
 }
 
+type ConsecrationReadingClip {
+  title: String
+
+  order: Int!
+
+  "Each line of the recording's words and when it is heard, in seconds, for highlighting the line being read; null when this recording is not timed."
+  lines: [NarrationLine]
+
+  file: String!
+
+  day: Int!
+
+  audio: SignedAudio!
+}
+
 type VerseClip {
   reference: String
 
@@ -2442,6 +2457,9 @@ type SpokenRosary {
 
   "The Prayer Book's prayers."
   book: [RosaryClip!]!
+
+  "The 33-day Consecration's readings read aloud, in day then reading order. Recorded in the male voice; every voice is served those recordings."
+  consecration: [ConsecrationReadingClip!]!
 }
 
 type NarrationVoice {

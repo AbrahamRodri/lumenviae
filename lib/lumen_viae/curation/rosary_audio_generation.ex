@@ -69,6 +69,7 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
               clip <- clips,
               named? or PrayerAudio.served_voice(voice, clip) == voice,
               do: {voice, clip}
+
         total = length(work)
         progress.({:started, total})
 

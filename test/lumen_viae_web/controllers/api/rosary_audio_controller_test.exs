@@ -181,7 +181,7 @@ defmodule LumenViaeWeb.API.RosaryAudioControllerTest do
 
   test "?include=consecration serves the Consecration's readings, by day in order",
        %{conn: conn} do
-    full = manifest(conn)
+    full = manifest(conn, "?voice=male")
     data = manifest(conn, "?include=consecration&voice=male")
 
     assert map_size(data["consecration"]) == 34
