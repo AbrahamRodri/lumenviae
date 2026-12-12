@@ -138,7 +138,7 @@ defmodule LumenViaeWeb.API.CompletionFormsTest do
     end
 
     test "drops an app version that is anything but numbers and dots", %{conn: conn} do
-      for version <- ["3.1-5F2B7C1E", "1.2.3.4.5", "12345.1", "v3", ""] do
+      for version <- ["3.1-5F2B7C1E", "203.0.113.7", "12345.1", "v3", ""] do
         assert v2_stored(conn, %{form: "guided", app_version: version}).app_version == nil
       end
 

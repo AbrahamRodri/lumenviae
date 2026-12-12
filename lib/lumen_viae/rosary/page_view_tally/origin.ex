@@ -7,17 +7,22 @@ defmodule LumenViae.Rosary.PageViewTally.Origin do
   narrow shape and what does not fit is `""`, never stored in part:
 
     * **The host** is the referrer's host alone, lower case, without `www.`.
-      One of this site's own hosts is no referrer.
+      One of this site's own hosts is no referrer, and neither is a bare
+      network address, which could be somebody's home.
     * **A tag** is up to 64 lower-case letters, digits, spaces, dots,
-      dashes and underscores. An email address does not fit, so a
-      newsletter tool that puts one in a link cannot put one in the table.
+      dashes and underscores, with at most `@most_digits` digits. An email
+      address does not fit, and neither do the long ids a newsletter tool
+      can make for each reader (a UUID, a hash), so neither reaches the table.
 
   Give every reader of a campaign the same tag: a tag made for one person
   would be the one way to single somebody out here.
   """
 
-  @host ~r/\A[a-z0-9-]+(\.[a-z0-9-]+)+\z/
+  # The last label starts with a letter, which no IPv4 address's does.
+  @host ~r/\A([a-z0-9-]+\.)+[a-z][a-z0-9-]*\z/
   @tag ~r/\A[a-z0-9][a-z0-9 ._-]{0,63}\z/
+  # Enough for a date (20261212) and not for an id.
+  @most_digits 8
 
   @doc """
   The origin of a view, from the `Referer` header (or `nil`), the page's
@@ -56,7 +61,8 @@ defmodule LumenViae.Rosary.PageViewTally.Origin do
   # A tag given twice arrives as a list, and one in brackets as a map.
   defp tag(value) when is_binary(value) and byte_size(value) <= 256 do
     value = value |> String.trim() |> String.downcase()
-    if value =~ @tag, do: value, else: ""
+    digits = value |> String.replace(~r/[^0-9]/, "") |> String.length()
+    if value =~ @tag and digits <= @most_digits, do: value, else: ""
   end
 
   defp tag(_other), do: ""

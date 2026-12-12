@@ -282,7 +282,9 @@ finish a recording that an admin or an operator was authorized to ask for
 when they enqueued it, and run after that person has gone; the
 `visible?` aggregates above; the page view buffer
 (`PageViewTally.Buffer`), which adds up counts this server made itself, has
-nobody behind it, and runs an action no API exposes; and the dev
+nobody behind it, and runs an action no API exposes; `DevotionTally.AddOne`,
+which asks how many versions a day's count already has and tells the caller
+nothing; and the dev
 sign-in in `Plugs.RequireAdmin`, which has no actor yet because signing one
 in is the point. Anywhere else, pass the actor. Curation services take
 `actor:` or `authorize?:` from their caller and thread it; they never decide
@@ -381,7 +383,7 @@ What the domain returns and each surface says about it:
 - `/api/v2` answers `429` with `rate_limited`, a JSON:API error (the
   `AshJsonApi.ToJsonApiError` impl in `LumenViae.Limits`), and the same
   `Retry-After` (the router's `before_dispatch` puts `Plugs.RetryAfter` on
-  the completion route alone, because the time left is the completion
+  the completion and event routes alone, because the time left is the completion
   window's and a route with another window would be told the wrong time).
 - The prayer page ignores the result, as it ignores any other, and still
   sends the reader on.
@@ -1736,7 +1738,7 @@ list, which is presentation filtering in the sense described above.
 
 ### Completions are recorded on a press, never on a view
 
-`Rosary.record_completion/2` is called from exactly two places: the
+`Rosary.record_completion/3` is called from exactly two places: the
 `"complete"` event in `live/pray/index.ex`, fired by the button at the end of
 the last mystery, and the iOS app's `POST /api/completions`; GraphQL's
 `recordCompletion` and `POST /api/v2/completions` are the same write

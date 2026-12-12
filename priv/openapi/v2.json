@@ -6374,7 +6374,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "app_version": {
-                            "description": "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped.",
+                            "description": "The app's version, as numbers and dots (`3.1.0`). Any other text is dropped.",
                             "nullable": true,
                             "type": "string"
                           },
@@ -6618,7 +6618,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "app_version": {
-                            "description": "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped.",
+                            "description": "The app's version, as numbers and dots (`3.1.0`). Any other text is dropped.",
                             "nullable": true,
                             "type": "string"
                           },

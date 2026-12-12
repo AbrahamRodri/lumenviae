@@ -77,10 +77,12 @@ phone cannot be told apart from two prayed by strangers.
 
 Every form but the first may leave the set out, and then says which
 mysteries with `category` (a slug of `LumenViae.Rosary.Categories`), which
-is optional. `app_version` is up to four dot-separated numbers
-(`LumenViae.Rosary.AppVersion`); anything else is recorded as no version
-rather than failing the completion, so the field cannot carry a name or an
-identifier.
+is optional. `app_version` is a string of up to three short dot-separated
+numbers (`LumenViae.Rosary.AppVersion`), the store version without the build
+number; any other text is recorded as no version rather than failing the
+completion. Send a string: v2 and GraphQL refuse a JSON number. An app must
+never put anything in it but the version it ships with, the same for every
+install.
 
 ---
 
@@ -142,7 +144,7 @@ stores each string as given, bounds its length, and drops a value of the
 wrong type rather than failing the completion over it.
 
 The GraphQL mutation `recordCompletion` is the same write with the same
-two inputs the app sends, and nothing more; see docs/GRAPHQL.md.
+inputs, `time_zone` and `locale` excepted; see docs/GRAPHQL.md.
 
 ### What the response looks like
 
@@ -287,8 +289,10 @@ here, and a look at the privacy policy. The day is Central time's, the
 surface comes from the user agent exactly as a completion's does, and the
 app must send its own user agent for the same reason: a scripted one
 answers `403 automated_client`. The limit is 120 an hour per address, its
-own budget, kept in memory only; over it, `429 rate_limited` with
-`Retry-After`. Drop both, never queue or retry.
+own budget, kept in memory only and per machine; over it, `429 rate_limited` with
+`Retry-After`. Drop both, never queue or retry. After 40 versions of one
+event on one surface in a day, a new one is counted under no version, so
+made-up versions cannot fill the table.
 
 The website sends none: its pages are counted below.
 
@@ -319,14 +323,16 @@ What is kept of one:
 | Column | Holds |
 | --- | --- |
 | `path` | the route's template, `/mysteries/:category/pray`, never the address asked for |
-| `referrer_host` | the host alone, `reddit.com`; empty for none or for this site |
-| `utm_*` | the link's campaign tags, lower case, at most 64 letters, digits, spaces, dots, dashes and underscores; anything else, an email address included, is dropped |
+| `referrer_host` | the host alone, `reddit.com`; empty for none, for this site, and for a bare network address |
+| `utm_*` | the link's campaign tags, lower case, at most 64 letters, digits, spaces, dots, dashes and underscores and at most 8 digits; anything else is dropped, an email address or a per-reader id (a UUID, a hash) included |
 
 `PageViewTally.Buffer` holds the counts in memory and writes them every ten
 seconds, so no page waits for the database. A deploy writes what is held
 before it stops; a crash loses at most ten seconds of views. After 5,000
 different page-and-origin pairs in a day, a new one is counted against its
-page with the referrer `(other)`, so made-up tags cannot fill the table.
+page with the referrer `(other)`, so made-up tags cannot fill the table. That
+ceiling and the 300 an hour are each machine's own, and start again when it
+restarts.
 
 **Tagging a link.** Add
 `?utm_source=newsletter&utm_medium=email&utm_campaign=advent-2026` to a

@@ -58,7 +58,7 @@ involved.
 | `POST /meditations/audio` | `Meditation.:audio_for` | Fresh narration URLs for up to 200 meditations, in the order asked. |
 | `POST /completions` | `Completion.:record_from_app` | Records a finished Rosary. |
 | `POST /events` | `DevotionTally.:count_from_app` | Adds one to the day's count of a devotion. See "Counting a devotion". |
-| `POST /completions/check` | `Completion.:check_record_from_app` | The same checks, nothing recorded: for the production feature check. See "Recording a completion". |
+| `POST /completions/check` | `Completion.:check_record_from_app` | The same checks for a set's Rosary, nothing recorded: for the production feature check. See "Recording a completion". |
 
 ## Conventions
 
@@ -1564,7 +1564,8 @@ category slug) and `app_version` (`"4.3"`). With any form but
 Without a set or such a form the answer is `400 required` on
 `meditation_set_id`, and an unknown `form` or `category` is `400
 invalid_argument`. A category sent with a set is ignored, since the set has
-its own, and an `app_version` that is not one is recorded as none.
+its own, and an `app_version` whose text is not one is recorded as none (it
+is a string; a JSON number is a 400).
 docs/COMPLETION_ANALYTICS.md says what each form is.
 
 It runs `Completion`'s `:record_from_app`, the action GraphQL's

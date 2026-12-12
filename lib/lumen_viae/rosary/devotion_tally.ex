@@ -67,7 +67,7 @@ defmodule LumenViae.Rosary.DevotionTally do
       end
 
       argument :app_version, :string do
-        description "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped."
+        description "The app's version, as numbers and dots (`3.1.0`). Any other text is dropped."
       end
 
       # In this order, so a crawler is refused before it costs anything, and

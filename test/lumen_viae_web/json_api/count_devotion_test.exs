@@ -81,6 +81,16 @@ defmodule LumenViaeWeb.JsonApi.CountDevotionTest do
     assert [%{app_version: "", count: 1}] = tallies()
   end
 
+  test "made-up versions stop adding rows, and are still counted", %{conn: conn} do
+    for n <- 1..42, do: count(conn, %{event: "chant_played", app_version: "9.#{n}"})
+    # One already seen keeps its own row.
+    count(conn, %{event: "chant_played", app_version: "9.1"})
+
+    counts = Map.new(tallies(), &{&1.app_version, &1.count})
+    assert map_size(counts) == 41
+    assert %{"" => 2, "9.1" => 2, "9.40" => 1} = counts
+  end
+
   test "an unknown event is refused with a 422, whatever its length", %{conn: conn} do
     for event <- ["rosary_prayed", String.duplicate("x", 5_000)] do
       body = conn |> count(%{event: event}) |> v2_response(422)

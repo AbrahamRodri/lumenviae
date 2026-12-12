@@ -126,7 +126,7 @@ defmodule LumenViae.Rosary do
   # The versioned REST API at /api/v2, and the OpenAPI document generated
   # from it. The same capabilities as the GraphQL queries above, through
   # the same actions and policies: every read is one the public may make,
-  # and the one write is the app's completion. See docs/JSON_API.md.
+  # and the writes are the app's completion and devotion counts. See docs/JSON_API.md.
   json_api do
     prefix "/api/v2"
 

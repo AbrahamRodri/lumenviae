@@ -331,7 +331,7 @@ defmodule LumenViae.Rosary.Completion do
       end
 
       argument :app_version, :string do
-        description "The app's version, as numbers and dots (`3.1.0`). Anything else is dropped."
+        description "The app's version, as numbers and dots (`3.1.0`). Any other text is dropped."
       end
 
       argument :prayed_aloud, :boolean

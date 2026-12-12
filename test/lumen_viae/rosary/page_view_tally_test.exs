@@ -57,6 +57,8 @@ defmodule LumenViae.Rosary.PageViewTallyTest do
             "not a url",
             "http://",
             "https://localhost:4000/",
+            "http://203.0.113.7:8080/x",
+            "http://[2001:db8::1]/",
             "https://exa mple.com/",
             "https://<script>.com/",
             "https://" <> String.duplicate("a", 200) <> ".com/"
@@ -79,7 +81,17 @@ defmodule LumenViae.Rosary.PageViewTallyTest do
     end
 
     test "drops a tag that could be about somebody, or is not a tag" do
-      for tag <- ["jane@example.com", String.duplicate("x", 65), ["a"], %{"a" => "b"}, "<b>", ""] do
+      for tag <- [
+            "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+            "d41d8cd98f00b204e9800998ecf8427e",
+            "120210987654321000",
+            "jane@example.com",
+            String.duplicate("x", 65),
+            ["a"],
+            %{"a" => "b"},
+            "<b>",
+            ""
+          ] do
         assert Origin.new(nil, %{"utm_campaign" => tag}, @own).utm_campaign == "", inspect(tag)
       end
     end
@@ -126,6 +138,31 @@ defmodule LumenViae.Rosary.PageViewTallyTest do
       assert tallies() == []
       assert %{counts: held} = :sys.get_state(buffer)
       assert held[view()] == 2
+
+      # With the row that was refused gone, the next write goes through.
+      :sys.replace_state(buffer, &%{&1 | counts: Map.take(&1.counts, [view()])})
+      assert Buffer.flush(buffer) == 2
+      assert [%{count: 2}] = tallies()
+      assert Buffer.flush(buffer) == 0
+    end
+
+    test "writes by itself every interval, and once more when it is stopped" do
+      buffer = buffer(interval: 20)
+      Ecto.Adapters.SQL.Sandbox.allow(LumenViae.Repo, self(), buffer)
+      Buffer.count(view(), buffer)
+      assert eventually(fn -> match?([%{count: 1}], tallies()) end)
+      stop_supervised!(Buffer)
+
+      buffer = buffer(interval: :timer.minutes(5))
+      Ecto.Adapters.SQL.Sandbox.allow(LumenViae.Repo, self(), buffer)
+      count(buffer, view(), 3)
+      stop_supervised!(Buffer)
+      assert [%{count: 4}] = tallies()
+    end
+
+    defp eventually(check, tries \\ 100) do
+      check.() ||
+        (tries > 0 && Process.sleep(10) == :ok && eventually(check, tries - 1))
     end
 
     test "past the day's ceiling of origins, counts the page and not the origin" do

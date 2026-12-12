@@ -127,7 +127,7 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       assert html =~ "We keep only the totals"
       assert html =~ "Counts of website page views"
       assert html =~ "never the full address of the page you came from"
-      assert html =~ "it uses no cookies"
+      assert html =~ "no cookie is set for it"
       assert html =~ "we cannot tell whether two page views were the same person"
       refute html =~ "send nothing at all"
     end
