@@ -336,6 +336,18 @@ swallowed silently. A 429 also carries a `Retry-After` header, in whole
 seconds: an added header that no build reads (the status is all it reads),
 so nothing a build decodes changed.
 
+Optional since December 2026, sent by no build yet: `form`
+(`meditation_set`, the default; `scriptural`, `no_meditation`,
+`seven_sorrows`, `guided`), `category` (a category slug) and
+`app_version` (`"4.3"`). With any form but `meditation_set`,
+`meditation_set_id` may be left out, and only then is it null in the
+answer: a build that sends such a Rosary must decode that key as optional.
+Every shipped build names a set, so what it sends and what it reads are
+unchanged. See docs/COMPLETION_ANALYTICS.md, "The forms of the Rosary".
+
+The apps' other devotions are counted with `POST /api/v2/events`
+(docs/JSON_API.md, "Counting a devotion"), which no build calls yet.
+
 ### 7. /api/office (3.0 and later; OfficeAPIService)
 
 Routes: `GET /api/office/:date`, `/api/office/:date/:hour`,

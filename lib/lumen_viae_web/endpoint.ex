@@ -1,6 +1,8 @@
 defmodule LumenViaeWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :lumen_viae
 
+  import LumenViaeWeb.PageViews, only: [note_head: 2]
+
   # The session is stored in the cookie, signed and encrypted: it carries
   # the admin's token and the client's address, so it can be neither read
   # nor tampered with. (Encrypting it from 14 Nov 2026 signed every admin
@@ -104,6 +106,9 @@ defmodule LumenViaeWeb.Endpoint do
     json_decoder: Phoenix.json_library()
 
   plug Plug.MethodOverride
+  # Before Plug.Head, which makes a HEAD look like a GET, so that one is not
+  # counted as somebody opening a page.
+  plug :note_head
   plug Plug.Head
   plug Plug.Session, @session_options
   plug LumenViaeWeb.Router

@@ -33,7 +33,7 @@ defmodule LumenViaeWeb.JsonApi.AuthorizationTest do
     LumenViae.Test.Sets.with_meditation(set)
   end
 
-  test "the only POSTs are the completion, its check and the audio refresh, the last two writing nothing" do
+  test "the only POSTs are the completion, its check, the devotion count and the audio refresh" do
     routes =
       LumenViaeWeb.JsonApiRouter
       |> AshJsonApi.Router.formatted_routes()
@@ -44,6 +44,7 @@ defmodule LumenViaeWeb.JsonApi.AuthorizationTest do
     assert routes == [
              {:post, "/completions"},
              {:post, "/completions/check"},
+             {:post, "/events"},
              {:post, "/meditations/audio"}
            ]
   end

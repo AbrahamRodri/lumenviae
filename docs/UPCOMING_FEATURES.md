@@ -18,23 +18,7 @@ This document captures the high-level objectives and design intent for planned f
 - Offer a dedicated "Resolution Journal" view where participants can review, edit, or export their saved resolutions.
 - Persist journal entries so they can be retrieved in future sessions and linked back to the originating mysteries and meditations.
 
-## 4. Completions for a Rosary prayed without a set
-
-The prayer page can pray a category without a meditation set
-(`/mysteries/:category/pray`, as the Scriptural Rosary or with the prayers
-alone). Pressing Complete there records nothing in the completion figures,
-because a completion belongs to a meditation set: `rosary_completions` has a
-set and `Rosary.record_completion/3` takes a set id.
-
-- Decide what such a completion is counted against: a category, a form, or a
-  stand-in set.
-- Change the completion resource, its checks (`GuardCompletions`, the visible-set check)
-  and the admin figures in the same step, and edit the privacy policy if
-  anything new is collected (docs/COMPLETION_ANALYTICS.md).
-- The days-in-a-row count already includes these Rosaries, because it lives
-  in the visitor's browser and does not ask the server.
-
-## 5. Visitor Accounts
+## 4. Visitor Accounts
 
 Only one kind of account exists today: the admin who signs in to the
 console, with an email and password and no sign-up. Praying needs no account.
@@ -46,7 +30,7 @@ console, with an email and password and no sign-up. Praying needs no account.
   not have today.
 - Multi-factor authentication for the console.
 
-## 6. Hardened Administration Experience
+## 5. Hardened Administration Experience
 
 Partly shipped. In place today: every `/admin` route goes through
 `LumenViaeWeb.Plugs.RequireAdmin` behind a password session, the browser

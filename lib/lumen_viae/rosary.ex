@@ -1,8 +1,8 @@
 defmodule LumenViae.Rosary do
   @moduledoc """
   The Rosary domain: the single public entry point to everything about
-  mysteries, meditations, meditation sets, narrations, authors and
-  completions.
+  mysteries, meditations, meditation sets, narrations, authors,
+  completions and the other counts of what is prayed and read.
 
   Everything outside the domain - LiveViews, controllers, mix tasks, the
   release module, the curation services, the GraphQL schema - talks to
@@ -23,6 +23,8 @@ defmodule LumenViae.Rosary do
     * `LumenViae.Rosary.CategoryCard`
     * `LumenViae.Rosary.Painting` and `LumenViae.Rosary.PaintingAssignment`
     * `LumenViae.Rosary.RemovedArtwork`
+    * `LumenViae.Rosary.DevotionTally`
+    * `LumenViae.Rosary.PageViewTally`
 
   plus twelve with no table, `LumenViae.Rosary.NarrationVoice`,
   `LumenViae.Rosary.SpokenRosary`, `LumenViae.Rosary.RosaryContent`,
@@ -40,7 +42,8 @@ defmodule LumenViae.Rosary do
   on one, or touches the Repo for Rosary data; `test/lumen_viae/rosary/context_rules_test.exs`
   fails the build if something does. The value modules (`Categories`,
   `Labels`, `Artwork`, `Voices`, `PrayerAudio`, `Content`, `Library`,
-  `PaintingSubjects`) hold vocabulary and pure
+  `CompletionForms`, `DevotionEvents`, `AppVersion`, `PaintingSubjects`) hold
+  vocabulary and pure
   calculation and may be called from any layer.
 
   ## What is a function here, and what is an action
@@ -130,7 +133,7 @@ defmodule LumenViae.Rosary do
   # The versioned REST API at /api/v2, and the OpenAPI document generated
   # from it. The same capabilities as the GraphQL queries above, through
   # the same actions and policies: every read is one the public may make,
-  # and the one write is the app's completion. See docs/JSON_API.md.
+  # and the writes are the app's completion and devotion counts. See docs/JSON_API.md.
   json_api do
     prefix "/api/v2"
 
@@ -307,7 +310,14 @@ defmodule LumenViae.Rosary do
         end
       end
 
-      # The one write, through the same action as GraphQL's
+      # Adds one to a day's count of a devotion, and keeps nothing else.
+      base_route "/events", LumenViae.Rosary.DevotionTally do
+        post :count_from_app do
+          name "countDevotion"
+        end
+      end
+
+      # A finished Rosary, through the same action as GraphQL's
       # recordCompletion, so the same stamp and checks apply.
       base_route "/completions", LumenViae.Rosary.Completion do
         post :record_from_app do
@@ -623,7 +633,26 @@ defmodule LumenViae.Rosary do
         args: [:meditation_set_id, :meditation_id, :order]
     end
 
-    resource LumenViae.Rosary.Completion
+    resource LumenViae.Rosary.Completion do
+      define :count_rosaries_by_form,
+        action: :form_counts,
+        args: [{:optional, :days}],
+        functions: @read
+    end
+
+    resource LumenViae.Rosary.DevotionTally do
+      define :count_devotions_by_event,
+        action: :event_counts,
+        args: [{:optional, :days}],
+        functions: @read
+    end
+
+    resource LumenViae.Rosary.PageViewTally do
+      define :page_view_report,
+        action: :view_report,
+        args: [{:optional, :days}],
+        functions: @read
+    end
 
     resource LumenViae.Rosary.Author do
       define :list_authors, action: :alphabetical, functions: @read
@@ -711,11 +740,15 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.Author
   alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
+  alias LumenViae.Limits
   alias LumenViae.Rosary.Completion
+  alias LumenViae.Rosary.CompletionForms
   alias LumenViae.Rosary.MeditationSet
   alias LumenViae.Rosary.Meditation
   alias LumenViae.Rosary.Mystery
   alias LumenViae.Rosary.Narration
+  alias LumenViae.Rosary.PageViewTally.Buffer
+  alias LumenViae.Rosary.PageViewTally.Origin
   alias LumenViae.Rosary.Painting
   alias LumenViae.Rosary.PaintingAssignment
   alias LumenViae.Rosary.SetMembership
@@ -1742,12 +1775,19 @@ defmodule LumenViae.Rosary do
   end
 
   @doc """
-  Records that somebody finished praying a set.
+  Records that somebody finished a Rosary: with the meditation set
+  `meditation_set_id`, or without one (`nil`) when `context` names another
+  form.
 
-  `context` describes where the completion came from and is entirely
-  optional - a completion with an empty context is still a completion, and
-  every field below can be missing:
+  `context` describes how it was prayed and where the completion came from,
+  and is entirely optional for a set - a completion with an empty context is
+  still a completion, and every field below can be missing:
 
+    * `:form` - how it was prayed, one of
+      `LumenViae.Rosary.CompletionForms.slugs/0`; a meditation set when
+      missing
+    * `:category` - which mysteries, for a Rosary without a set
+    * `:app_version` - the app's version, when an app reported it
     * `:ip` - the caller's address, used to look up a rough place and then
       truncated before it is stored. Never written down in full.
     * `:source` - `"web"`, `"ios"` or `"android"`
@@ -1760,7 +1800,7 @@ defmodule LumenViae.Rosary do
   `LumenViae.Rosary.Completion.Stamp` for why, on both counts.
 
   Returns `{:ok, completion}` or `{:error, error}`: an `Ash.Error.Invalid`
-  for a set that does not exist or a value that does not fit, and an
+  for a set that does not exist or is missing, or a value that does not fit, and an
   `Ash.Error.Forbidden` holding an `AshRateLimiter.LimitExceeded` when the
   address in `context[:ip]` has recorded too many completions this hour
   (`LumenViae.Limits.exceeded/1` finds it). The limit is on the action, so
@@ -1773,6 +1813,9 @@ defmodule LumenViae.Rosary do
       :record,
       %{
         meditation_set_id: meditation_set_id,
+        form: context[:form],
+        category: context[:category],
+        app_version: context[:app_version],
         source: context[:source],
         time_zone: context[:time_zone],
         locale: context[:locale],
@@ -1842,8 +1885,8 @@ defmodule LumenViae.Rosary do
     |> Enum.map(fn completion ->
       %{
         id: completion.id,
-        set_name: completion.meditation_set.name,
-        category: completion.meditation_set.category,
+        set_name: completion_title(completion),
+        category: completion_category(completion),
         completed_at: completion.completed_at,
         city: completion.city,
         region: completion.region,
@@ -1853,6 +1896,20 @@ defmodule LumenViae.Rosary do
       }
     end)
   end
+
+  @doc """
+  What the console calls a completion read with its `meditation_set`: the
+  set's name, or the form for a Rosary prayed without a set.
+  """
+  def completion_title(%{meditation_set: %{name: name}}), do: name
+  def completion_title(%{form: form}), do: CompletionForms.label(form)
+
+  @doc """
+  The mysteries a completion read with its `meditation_set` was of: the
+  set's category, or the one the client named. `nil` when neither says.
+  """
+  def completion_category(%{meditation_set: %{category: category}}), do: category
+  def completion_category(%{category: category}), do: category
 
   @doc """
   Where the last `days` of Rosaries were prayed from, and on what.
@@ -1967,7 +2024,7 @@ defmodule LumenViae.Rosary do
   `filters` takes `:set_id`, `:source`, `:country_code` and `:prayed_aloud`;
   a missing or nil one does not narrow.
 
-  Returns `%{total, period_total, located, elapsed_days, by_day, sets,
+  Returns `%{total, period_total, located, elapsed_days, by_day, sets, forms,
   sources, prayed_aloud, countries, country_options, cities, hours,
   recent}`:
 
@@ -1977,6 +2034,8 @@ defmodule LumenViae.Rosary do
     * `by_day` - a dense daily series, as `completions_by_day/2`, for a
       period of a year or less; `nil` for all time
     * `sets` - `[%{set_id, set_name, category, count}]`, most prayed first
+    * `forms` - frequencies by form; `sets` counts only the Rosaries
+      prayed with a set, so the two need not add up to the same total
     * `sources`, `prayed_aloud` - frequencies, `nil` for not recorded
     * `countries`, `cities` - as `completion_locations/2`
     * `country_options` - the countries with every filter but the country
@@ -2055,6 +2114,44 @@ defmodule LumenViae.Rosary do
   defp dense_days(counted, %{first: first, last: last}) do
     Enum.map(Date.range(first, last), &%{date: &1, count: Map.get(counted, &1, 0)})
   end
+
+  ## Page views
+
+  @doc """
+  Counts one view of the website page at `path`, a route's template
+  (`/mysteries/:category`). Returns `:ok` at once: the count is held in
+  memory and written a few seconds later (`PageViewTally.Buffer`).
+
+  `view` takes `:referrer` (the `Referer` header), `:params` (the page's
+  query, for its campaign tags), `:own_hosts` (hosts that are not a
+  referrer) and `:ip`, which is used for the hourly limit and never kept.
+  """
+  def count_page_view(path, view) when is_binary(path) and is_map(view) do
+    if within_page_view_limit?(view[:ip]) do
+      view[:referrer]
+      |> Origin.new(view[:params] || %{}, view[:own_hosts] || [])
+      |> Map.merge(%{day: CentralTime.today(), path: path})
+      |> Buffer.count()
+    end
+
+    :ok
+  end
+
+  defp within_page_view_limit?(ip) when is_binary(ip) do
+    limit = Limits.page_view(ip)
+    match?({:allow, _count}, Limits.Backend.hit(limit[:key], limit[:per], limit[:limit]))
+  end
+
+  defp within_page_view_limit?(_no_address), do: true
+
+  @doc """
+  Writes the page views counted so far, rather than waiting for the next
+  few seconds' write. Returns how many, or `{:error, reason}`.
+  """
+  def flush_page_views, do: Buffer.flush()
+
+  @doc "The page view buffer's child spec, for the supervision tree."
+  def page_view_buffer, do: {Buffer, []}
 
   ## History
   #

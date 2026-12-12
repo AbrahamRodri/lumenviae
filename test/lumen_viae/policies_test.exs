@@ -18,11 +18,13 @@ defmodule LumenViae.PoliciesTest do
   alias LumenViae.Rosary.{
     Author,
     Completion,
+    DevotionTally,
     Meditation,
     MeditationSet,
     Mystery,
     Narration,
     NarrationVoice,
+    PageViewTally,
     RosaryContent,
     RosaryScript,
     SetMembership,
@@ -233,10 +235,11 @@ defmodule LumenViae.PoliciesTest do
       {SetMembership, [:create, :update, :destroy]},
       {Narration, [:record, :destroy]},
       {Author, [:create, :update, :destroy, :record_artwork, :update_artwork_metadata]},
-      {Completion, [:place, :destroy]}
+      {Completion, [:place, :destroy]},
+      {PageViewTally, [:add_views]}
     ]
 
-    test "every write but recording a completion is the console's alone" do
+    test "every write but recording a completion or a devotion is the console's alone" do
       for {resource, actions} <- @writes, action <- actions do
         refute Ash.can?({resource, action}, nil),
                "anonymous may run #{inspect(resource)}.#{action}"
@@ -257,6 +260,7 @@ defmodule LumenViae.PoliciesTest do
     test "anybody may record a completion, by either door" do
       assert Ash.can?({Completion, :record}, nil)
       assert Ash.can?({Completion, :record_from_app}, nil)
+      assert Ash.can?({DevotionTally, :count_from_app}, nil)
 
       %{visible: set} = sets()
       assert {:ok, _} = Rosary.record_completion(set.id, %{source: "web"})
@@ -275,6 +279,8 @@ defmodule LumenViae.PoliciesTest do
       # may see, quietly. Admin screens must pass their actor.
       assert_raise Ash.Error.Forbidden, fn -> Rosary.count_total_completions() end
       assert {:error, %Ash.Error.Forbidden{}} = Ash.read(Completion)
+      assert {:error, %Ash.Error.Forbidden{}} = Ash.read(DevotionTally)
+      assert {:error, %Ash.Error.Forbidden{}} = Ash.read(PageViewTally)
       assert Rosary.count_total_completions(actor: admin()) >= 1
     end
 

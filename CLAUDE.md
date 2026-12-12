@@ -151,7 +151,8 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   recording is timed, in meditation, scriptural or holy form, the prayers'
   speed, English or Latin prayers, optional closing prayers, streak
   milestones), the set-less
-  `/mysteries/:category/pray` (records no completion), the iPhone app's
+  `/mysteries/:category/pray` (its completion has a form and a category in
+  place of a set), the iPhone app's
   page at `/app` (real app screenshots; see "The app page" in
   docs/PUBLIC_SITE.md), and the privacy policy; and the Prayer Book, the
   app's Prayers tab as its first page on the web (`/prayers`, a chapter at
@@ -229,12 +230,16 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
 - `image_variant_widths` on `authors`, `category_cards`, `meditation_sets`
   and `mysteries` - the WebP widths stored beside an uploaded image; pages
   offer only those, so an image without variants shows its original
-- `rosary_completions` - Completion analytics, including approximate
+- `rosary_completions` - Completion analytics, including the form of the
+  Rosary (its set is null for one prayed without a set), approximate
   location, surface (web, iOS or Android) and a truncated IP prefix. The full
   address is never stored
 - `oauth_clients`, `oauth_authorization_codes`, `oauth_refresh_tokens`,
   `oauth_consents` - who has connected to the MCP server, reached only
   through `LumenViae.Accounts`
+- `devotion_tallies`, `page_view_tallies` - Daily counts of the apps' other
+  devotions and of the website's page views. Counts only: never add a
+  column that could tell one person from another
 - `meditations_versions`, `meditation_sets_versions`, `mysteries_versions`,
   `authors_versions` - AshPaperTrail's snapshot of every change to those
   four resources, named by the action that made it

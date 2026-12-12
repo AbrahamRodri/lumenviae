@@ -66,6 +66,46 @@ defmodule LumenViae.Limits do
     ]
   end
 
+  @devotion_events_per_hour 120
+  @devotion_event_window :timer.hours(1)
+
+  @doc """
+  The devotion limit (`POST /api/v2/events`): 120 an hour per address, its
+  own budget, so praying through a prayer book never costs a Rosary its
+  count. Far above what a household prays and far below what a script would
+  need to make the tallies meaningless. `:devotion_events_per_hour`
+  overrides it, as `:completions_per_hour` does the completions'.
+  """
+  def devotion_event(ip) when is_binary(ip) do
+    [
+      limit:
+        Application.get_env(:lumen_viae, :devotion_events_per_hour, @devotion_events_per_hour),
+      per: @devotion_event_window,
+      key: "devotion_event:" <> address(ip)
+    ]
+  end
+
+  @page_views_per_hour 300
+  @page_view_window :timer.hours(1)
+
+  @doc """
+  Page views counted from one address: 300 an hour, more than a family reads
+  and few enough that a script cannot make a page look popular. Past it the
+  page is served as ever and simply not counted. Read by
+  `LumenViae.Rosary.count_page_view/2`, in memory only.
+  """
+  def page_view(ip) when is_binary(ip) do
+    [
+      limit: Application.get_env(:lumen_viae, :page_views_per_hour, @page_views_per_hour),
+      per: @page_view_window,
+      key: "page_view:" <> address(ip)
+    ]
+  end
+
+  @doc "The per-address limit called `name`, for a caller at `ip`."
+  def for_address(:completion, ip), do: completion(ip)
+  def for_address(:devotion_event, ip), do: devotion_event(ip)
+
   @admin_confirmations 10
   @admin_confirmation_window :timer.minutes(15)
 
@@ -86,10 +126,11 @@ defmodule LumenViae.Limits do
   end
 
   @doc """
-  The window, in milliseconds, of the limit called `name`. Only the
-  completion limit has one that a response needs to say.
+  The window, in milliseconds, of the limit called `name`, for the limits
+  whose refusal says how long to wait.
   """
   def window(:completion), do: @completion_window
+  def window(:devotion_event), do: @devotion_event_window
 
   @doc """
   The address a limit counts a caller by: the whole address for IPv4, and the
@@ -134,6 +175,9 @@ defmodule LumenViae.Limits do
   """
   def message(%LimitExceeded{key: "completion:" <> _}),
     do: "Too many completions from this address"
+
+  def message(%LimitExceeded{key: "devotion_event:" <> _}),
+    do: "Too many devotions from this address"
 
   def message(%LimitExceeded{}), do: "Too many requests"
 

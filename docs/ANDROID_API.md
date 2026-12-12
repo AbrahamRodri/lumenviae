@@ -152,6 +152,7 @@ value is added to a vocabulary, never a renamed one.
 | `GET /api/v2/rosary-audio?voice=<slug>&fields[spoken_rosary]=version,expires_at,prayers,announcements,verses,book` | before a Rosary or a Prayer Book prayer is said aloud, or saved for offline | only the kinds needed (below) |
 | `GET /api/v2/office/days/<date>/hours/<hour>?version=<slug>&language=<slug>` | an hour of the Divine Office is opened | the hour's text; `/office/days/<date>`, `/office/calendar/<y>/<m>` and `/office/vocabulary` as the screen needs (docs/JSON_API.md, "The Divine Office") |
 | `POST /api/v2/completions` | a meditation set's Rosary is finished | `{"data": {"type": "completion", "attributes": {"meditation_set_id": 42, "prayed_aloud": true}}}` |
+| `POST /api/v2/events` (not yet called by the app) | another devotion is prayed, played or opened | `{"data": {"type": "event", "attributes": {"event": "chant_played", "app_version": "1.2.0"}}}` (docs/JSON_API.md, "Counting a devotion") |
 
 The sections of the content document the Rosary needs are `prayers`,
 `schedule`, `script`, `mysteries`, `categories`, `verses`, `learn`,
@@ -304,7 +305,7 @@ cache the data the app needs, never the HTTP responses.
 
 ## Recording a completion
 
-The app posts a completion **only when a meditation set's Rosary is
+Today the app posts a completion **only when a meditation set's Rosary is
 finished**, at its last bead's Amen, as the iPhone app does
 (`PrayerSessionViewModel.recordCompletion`): the set's id and whether it
 was prayed aloud as the Whole Rosary (`prayed_aloud`). The Scriptural
@@ -325,6 +326,22 @@ neither does a Rosary abandoned before its Amen.
   (docs/COMPLETION_ANALYTICS.md). Nothing identifies the person, the
   device or the installation.
 
+**What the next version may add.** The server now accepts the other
+Rosaries too, each at its Amen and under the same rules: `form`
+(`scriptural`, `no_meditation` for the Audio Rosary, `seven_sorrows` for
+the chaplet without a set, `guided` for "Your First Rosary"), the
+`category` prayed, and no `meditation_set_id`. Any completion may carry
+`app_version`, the `versionName`'s numbers. `meditation_set_id` is null in
+the answer to a Rosary without a set. A `form` or `category` the API does
+not know is `400 invalid_argument`.
+
+```json
+{"data": {"type": "completion", "attributes": {"form": "scriptural", "category": "joyful", "prayed_aloud": false, "app_version": "1.2.0"}}}
+```
+
+Other devotions are counted with `POST /api/v2/events`, once each, fire and
+forget, never retried or queued: docs/JSON_API.md, "Counting a devotion".
+
 ## Privacy
 
 The privacy policy at `www.lumenviae.org/privacy-policy` binds the
@@ -341,7 +358,10 @@ match it. It says, of the Android app:
   Android's own backup to the Google Account, if the person has it on.
 - **Reminders are scheduled on the device**, by Android. There are no push
   notifications.
-- The one thing the app sends about praying is the completion above.
+- All the app sends about praying is the completion above and, once a
+  version calls it, a count of other devotions with no more in it than the
+  event's name and the app's version. The Play Data safety answers must
+  cover both before that version ships.
 
 A change to what the Android app collects is a change to the policy
 (`lib/lumen_viae_web/live/privacy_policy/index.ex`), the Data safety

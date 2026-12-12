@@ -6,9 +6,12 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
   """
   use LumenViaeWeb.ConnCase, async: true
 
+  import Ecto.Query, only: [from: 2]
   import Phoenix.LiveViewTest
 
+  alias LumenViae.Repo
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.Completion
 
   defp create_set(category \\ "joyful", count \\ 5) do
     {:ok, set} =
@@ -37,6 +40,10 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
     end
 
     set
+  end
+
+  defp last_completion do
+    Repo.one!(from(c in Completion, order_by: [desc: c.id], limit: 1))
   end
 
   defp status(view), do: view |> element("#bead-status") |> render()
@@ -82,15 +89,26 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
       refute has_element?(view, "button[phx-value-form=meditation]")
     end
 
-    test "Complete shows the Rosary offered and records nothing, having no set",
+    test "Complete shows the Rosary offered and records its form and mysteries once",
          %{conn: conn} do
-      before = Rosary.count_total_completions(actor: admin())
-      {:ok, view, _html} = live(conn, "/mysteries/glorious/pray?mystery=closing&step=999")
+      for {path, form, category} <- [
+            {"/mysteries/glorious/pray?", "scriptural", "glorious"},
+            {"/mysteries/sorrowful/pray?form=holy&", "no_meditation", "sorrowful"},
+            {"/mysteries/seven_sorrows/pray?", "seven_sorrows", "seven_sorrows"},
+            {"/mysteries/seven_sorrows/pray?form=holy&", "seven_sorrows", "seven_sorrows"}
+          ] do
+        before = Rosary.count_total_completions(actor: admin())
+        {:ok, view, _html} = live(conn, path <> "mystery=closing&step=999")
 
-      html = view |> element("button[phx-click=complete]") |> render_click()
+        html = view |> element("button[phx-click=complete]") |> render_click()
+        assert html =~ "offered"
+        render_click(view, "complete")
 
-      assert html =~ "The Rosary is offered"
-      assert Rosary.count_total_completions(actor: admin()) == before
+        assert Rosary.count_total_completions(actor: admin()) == before + 1
+
+        assert %{form: ^form, category: ^category, meditation_set_id: nil, source: "web"} =
+                 last_completion()
+      end
     end
   end
 
@@ -104,6 +122,19 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
 
       html = view |> element("#sheet-button-read") |> render_click()
       assert html =~ "Reading 1."
+    end
+
+    test "is recorded as the Scriptural Rosary, with its set", %{conn: conn} do
+      set = create_set()
+
+      {:ok, view, _html} =
+        live(conn, "/meditation-sets/#{set.id}/pray?form=scriptural&mystery=closing&step=999")
+
+      view |> element("button[phx-click=complete]") |> render_click()
+
+      completion = last_completion()
+      assert %{form: "scriptural", category: nil} = completion
+      assert completion.meditation_set_id == set.id
     end
 
     test "choosing the form keeps the place", %{conn: conn} do
