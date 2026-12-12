@@ -254,6 +254,7 @@ defmodule LumenViaeWeb.Router do
 
       # Completions broken down by day, set, surface, place and hour
       live "/completions", Live.Admin.Completions
+      live "/analytics", Live.Admin.Analytics
 
       # Meditation Sets management
       live "/meditation-sets", Live.Meditations.Sets.List
