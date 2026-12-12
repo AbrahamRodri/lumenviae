@@ -364,7 +364,7 @@ defmodule LumenViae.Rosary do
     end
 
     tool :create_meditation, LumenViae.Rosary.Meditation, :write_text do
-      description "Adds a meditation to a mystery. It stays out of the site and the apps until it is in a set. The text must be verbatim from a public-domain source, with paragraph breaks. It has no recording."
+      description "Adds a meditation to a mystery. It stays out of the site and the apps until it is in a set. The text must be verbatim from a public-domain source, with paragraph breaks. It has no recording, and record_meditation cannot make one for it: to have a meditation recorded, import it from a CSV that gives it an audio_filename."
       annotations destructive_hint: false
     end
 
@@ -1497,9 +1497,12 @@ defmodule LumenViae.Rosary do
     all_or_nothing(resource, fn -> ids |> Enum.uniq() |> each_ok(update_one) end)
   end
 
-  # Runs `fun` in one transaction, undone when it answers an error, and
-  # returns what it answers.
-  defp all_or_nothing(resource, fun) do
+  @doc """
+  Runs `fun` in one transaction and returns what it answers, `{:ok, value}`
+  or `{:error, error}`. An error undoes every write `fun` made, so `fun`
+  must stop at its first failed one: nothing after it can succeed.
+  """
+  def all_or_nothing(resource \\ Meditation, fun) do
     with {:ok, answer} <- Ash.transact(resource, fun), do: answer
   end
 
@@ -2028,6 +2031,9 @@ defmodule LumenViae.Rosary do
   # narration annotations are the pipeline's, written for the text they
   # sit beside, and the update resets them when the text changes.
   @not_restored ~w(audio_url narration_filename tts_annotations)
+
+  @doc "The fields a version may hold that `restore_version/3` never puts back."
+  def fields_never_restored, do: @not_restored
 
   @doc """
   The fields of `record` that `restore_version/3` puts back: the ones its

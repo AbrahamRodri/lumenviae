@@ -46,7 +46,7 @@ its next call.
 | `list_mysteries`, `create_mystery`, `update_mystery` | Mysteries |
 | `list_paintings`, `remove_artwork`, `list_removed_artwork`, `restore_artwork` | The Images screen |
 | `read_history`, `restore_version` | A meditation's, set's, author's or mystery's versions |
-| `check_import`, `import_meditations` | A CSV (docs/CSV_IMPORT_GUIDE.md). Any error refuses the whole file |
+| `check_import`, `import_meditations` | A CSV (docs/CSV_IMPORT_GUIDE.md). Every row is written or none |
 | `record_meditation`, `recording_progress` | Record in one voice, and follow it |
 | `spoken_rosary_coverage` | Which spoken Rosary clips each voice has |
 | `needs_attention`, `completions_summary` | The dashboard |
@@ -59,7 +59,8 @@ to ask first.
 **Not here on purpose.** Deleting a record for good, uploading an image,
 managing admins, and the System screen's jobs stay in the console.
 
-A bulk tool changes everything it was given or nothing.
+A bulk tool changes everything it was given or nothing. A meditation can be
+recorded only if a CSV gave it an `audio_filename`, as in the console.
 
 ## Who gets in
 
@@ -70,8 +71,11 @@ There is no key to paste and no way in without an admin. Sign-in is OAuth
 1. Claude registers itself at `/oauth/register`. This is open, as the
    protocol asks, but a client may only be sent back to Claude's own hosts
    (`:oauth_redirect_hosts` in `config/config.exs`) or to the admin's own
-   machine, so nobody can pose as Claude and collect an approval. An address
-   may register 10 clients in 15 minutes.
+   machine, so nobody can pose as Claude and collect an approval. The
+   address is checked again each time approval is asked for
+   (`LumenViaeWeb.Plugs.KnownRedirect`), because the OAuth server reads a
+   local address less strictly than a browser does. A network address may
+   register 10 clients in 15 minutes.
 2. The admin signs in at `/admin/login` (the same throttle as the console)
    and approves the client at `/oauth/authorize`.
 3. Claude holds a one-hour access token and a 30-day refresh token that is

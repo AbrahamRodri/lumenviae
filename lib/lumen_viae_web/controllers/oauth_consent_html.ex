@@ -40,6 +40,10 @@ defmodule LumenViaeWeb.OauthConsentHTML do
               authors, mysteries and paintings, and start recordings, which cost money. Its changes
               are recorded as yours.
             </p>
+            <p class="text-sm text-admin-ink-soft mb-4">
+              Connect only if you just started this from your own Claude. If someone sent you here,
+              cancel.
+            </p>
 
             <dl class="text-xs text-admin-ink-soft space-y-1 mb-5">
               <div class="flex gap-2">

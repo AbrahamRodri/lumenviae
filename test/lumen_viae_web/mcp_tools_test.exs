@@ -110,6 +110,7 @@ defmodule LumenViaeWeb.McpToolsTest do
                })
 
       assert edited["by"] == to_string(admin.email)
+      refute Map.has_key?(edited["snapshot"], "narration_filename")
       assert edited["snapshot"]["title"] == "Second"
 
       assert {:ok, %{"title" => "First"}} =
@@ -254,10 +255,38 @@ defmodule LumenViaeWeb.McpToolsTest do
       assert Rosary.count_meditations(actor: admin()) == before
     end
 
+    test "a row that fails while importing undoes the rows before it", %{token: token} do
+      before = Rosary.count_meditations(actor: admin())
+      name = mystery().name
+      set = "Imported set #{unique()}"
+
+      # Both pass the check: one title is too long to store, and one place
+      # in the set is taken twice.
+      too_long = csv(name, "#{name},Words.,#{String.duplicate("a", 300)},\n")
+
+      taken_place = """
+      mystery_name,content,title,set_name,set_category,order
+      #{name},The words.,One,#{set},joyful,1
+      #{name},The words.,Two,#{set},joyful,1
+      """
+
+      for csv <- [too_long, taken_place], record <- [false, true] do
+        assert {:error, message} =
+                 Mcp.call_tool(token, "import_meditations", %{input: %{csv: csv, record: record}})
+
+        assert message =~ "nothing was imported"
+        assert message =~ "row 2"
+      end
+
+      assert Rosary.count_meditations(actor: admin()) == before
+      refute Rosary.get_meditation_set_by_name(set, nil, actor: admin())
+      assert AudioJobs.in_flight() == []
+    end
+
     test "a clean CSV imports its text and records nothing unasked", %{token: token} do
       before = Rosary.count_meditations(actor: admin())
 
-      assert {:ok, %{"errors" => [], "recording" => false}} =
+      assert {:ok, %{"done" => [_row], "recording" => false}} =
                Mcp.call_tool(token, "import_meditations", %{input: %{csv: csv(mystery().name)}})
 
       assert Rosary.count_meditations(actor: admin()) == before + 1
@@ -279,6 +308,25 @@ defmodule LumenViaeWeb.McpToolsTest do
                })
 
       assert {:ok, %{"pending" => 1, "failures" => []}} =
+               Mcp.call_tool(token, "recording_progress", %{input: %{batch: batch}})
+    end
+
+    # The job itself skips a recording that already speaks the text, so one
+    # on record must not keep an edited meditation from being recorded.
+    test "a meditation already on record can be recorded again", %{token: token} do
+      file = "clip-#{unique()}.mp3"
+      voice = Rosary.default_voice().slug
+      meditation = meditation(%{narration_filename: file})
+
+      {:ok, _} =
+        Rosary.record_narration(meditation, voice, "voices/#{voice}/#{file}", actor: admin())
+
+      assert {:ok, %{"batch" => batch}} =
+               Mcp.call_tool(token, "record_meditation", %{
+                 input: %{meditation_id: meditation.id, voice: voice, confirm_cost: true}
+               })
+
+      assert {:ok, %{"pending" => 1}} =
                Mcp.call_tool(token, "recording_progress", %{input: %{batch: batch}})
     end
   end

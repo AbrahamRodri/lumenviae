@@ -122,6 +122,9 @@ defmodule LumenViae.Accounts do
   defp subject_id("admin?" <> query), do: URI.decode_query(query)["id"]
   defp subject_id(_other), do: nil
 
+  @doc "Whether an admin's approval of an MCP client may be sent to this address."
+  defdelegate known_redirect?(uri), to: LumenViae.Accounts.OauthClient.KnownRedirects, as: :known?
+
   @doc """
   Whether the MCP connection an access token was issued to still stands.
   `claims` are the token's. False once the client has disconnected, the

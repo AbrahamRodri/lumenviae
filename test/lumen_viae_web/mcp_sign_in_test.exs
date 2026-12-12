@@ -109,6 +109,27 @@ defmodule LumenViaeWeb.McpSignInTest do
     end
   end
 
+  describe "asking for approval" do
+    # A browser reads the host of the first as evil.example.
+    for uri <- [
+          "http://evil.example\\@localhost:53211/callback",
+          "http://evil.example@localhost:53211/callback",
+          "https://evil.example/callback"
+        ] do
+      test "an admin is never asked to send an approval to #{uri}" do
+        %{"client_id" => client_id} =
+          %{redirect_uris: ["http://localhost:53211/callback"]}
+          |> Mcp.register()
+          |> json_response(201)
+
+        {path, _verifier} = Mcp.authorize_path(client_id, unquote(uri))
+        conn = build_conn() |> log_in_admin(admin_fixture()) |> get(path)
+
+        assert response(conn, 400) =~ "not Claude's"
+      end
+    end
+  end
+
   test "registering is capped per address" do
     put_env(:lumen_viae, :oauth_registrations_per_ip, 1)
     # Earlier tests share this address, so the first call may already be over.

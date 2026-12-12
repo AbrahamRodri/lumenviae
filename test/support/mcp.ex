@@ -33,7 +33,7 @@ defmodule LumenViae.Test.Mcp do
   end
 
   @doc "The address a client sends the admin to, and the secret it keeps."
-  def authorize_path(client_id) do
+  def authorize_path(client_id, redirect_uri \\ @callback_url) do
     verifier = Base.url_encode64(:crypto.strong_rand_bytes(48), padding: false)
     challenge = Base.url_encode64(:crypto.hash(:sha256, verifier), padding: false)
 
@@ -41,7 +41,7 @@ defmodule LumenViae.Test.Mcp do
       URI.encode_query(%{
         response_type: "code",
         client_id: client_id,
-        redirect_uri: @callback_url,
+        redirect_uri: redirect_uri,
         scope: "mcp",
         state: "state",
         resource: LumenViaeWeb.Endpoint.url() <> "/mcp",

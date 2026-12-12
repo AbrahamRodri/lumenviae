@@ -5,7 +5,7 @@ defmodule LumenViae.Console.Recordings do
 
   Two rules are kept here rather than left to the caller. An import runs
   only when the same CSV checks with no error, as `mix lumen_viae.import`
-  asks. And nothing that costs money happens unasked: an import is text only
+  asks, and writes every row or none. And nothing that costs money happens unasked: an import is text only
   unless `record` is true, and a recording answers what it would do until
   `confirm_cost` is true.
   """
@@ -56,7 +56,8 @@ defmodule LumenViae.Console.Recordings do
       argument :again, :boolean do
         allow_nil? false
         default false
-        description "Record even where the voice already has this text."
+
+        description "Pay for another take even where the voice's recording already speaks this text."
       end
 
       argument :confirm_cost, :boolean do
@@ -105,10 +106,33 @@ defmodule LumenViae.Console.Recordings do
   @doc false
   def import(%{arguments: %{csv: csv, record: record?}}, %{actor: admin}) do
     with {:ok, preview} <- preview(csv, admin),
-         :ok <- without_errors(preview) do
-      batch = AudioJobs.new_batch()
-      results = CsvImport.import_string(csv, actor: admin, batch: batch, skip_audio: not record?)
-      {:ok, Map.merge(report(results), %{batch: record? && batch, recording: record?})}
+         :ok <- without_errors(preview),
+         batch = AudioJobs.new_batch(),
+         {:ok, done} <- import_rows(csv, admin, batch, record?) do
+      {:ok,
+       %{
+         done: done,
+         warnings:
+           for(row <- preview.rows, text <- row.warnings, do: "row #{row.index}: #{text}"),
+         batch: record? && batch,
+         recording: record?
+       }}
+    end
+  end
+
+  defp import_rows(csv, admin, batch, record?) do
+    results =
+      CsvImport.import_string(csv,
+        actor: admin,
+        batch: batch,
+        skip_audio: not record?,
+        keep_audio_filenames: true,
+        all_or_nothing: true
+      )
+
+    case results do
+      [{:error, message}] -> invalid("nothing was imported. #{message}")
+      results -> {:ok, Enum.map(results, &elem(&1, 1))}
     end
   end
 
@@ -121,7 +145,6 @@ defmodule LumenViae.Console.Recordings do
       AudioRegeneration.run({:meditation, id},
         voices: [voice],
         force: again?,
-        only_missing: not again?,
         dry_run: not confirmed?,
         batch: batch,
         actor: admin

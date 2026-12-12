@@ -59,12 +59,12 @@ defmodule LumenViae.Console do
     end
 
     tool :import_meditations, Recordings, :import_meditations do
-      description "Imports a CSV that check_import passes; one with any error is refused whole. Text only unless record is true, which records every row with an audio_filename in every voice and costs money: ask the admin first."
+      description "Imports a CSV that check_import passes; if any row fails, none is written. Text only unless record is true, which records every row with an audio_filename in every voice and costs money: ask the admin first, and show them check_import's warnings, since a filename another meditation already uses has its recording replaced. A text-only import keeps each audio_filename, so record_meditation can record it later."
       annotations destructive_hint: true
     end
 
     tool :record_meditation, Recordings, :record_meditation do
-      description "Records a meditation in one voice. Recording costs money, so without confirm_cost it only answers what it would record; ask the admin before confirming. It runs in the background: follow it with recording_progress."
+      description "Records a meditation in one voice. Recording costs money, so without confirm_cost it only answers what it would record; ask the admin before confirming. A recording that already speaks the meditation's present text is left as it is and costs nothing. It runs in the background: follow it with recording_progress."
       annotations destructive_hint: true
     end
 

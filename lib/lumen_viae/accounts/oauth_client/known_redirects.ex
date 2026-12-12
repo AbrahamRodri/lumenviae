@@ -8,6 +8,13 @@ defmodule LumenViae.Accounts.OauthClient.KnownRedirects do
   client said. Without this, anybody could register "Claude" with an
   address of their own, send an admin the link, and be handed the console
   by one click on Approve.
+
+  Registering is not the only place it matters. For a local address the
+  OAuth server lets the port differ between registering and asking for
+  approval, and compares the two addresses' parts, not the whole text: an
+  address that Elixir reads as `localhost` and a browser as another host
+  would pass. So `LumenViaeWeb.Plugs.KnownRedirect` asks `known?/1` again of
+  the address each approval is asked for.
   """
   use Ash.Resource.Validation
 
@@ -22,7 +29,8 @@ defmodule LumenViae.Accounts.OauthClient.KnownRedirects do
       else: {:error, field: :redirect_uris, message: "must be one of Claude's own addresses"}
   end
 
-  defp known?(uri) do
+  @doc "Whether an approval may be sent to this address."
+  def known?(uri) when is_binary(uri) do
     case URI.new(uri) do
       # Anything before an @ is there to make one host look like another.
       {:ok, %URI{userinfo: userinfo}} when is_binary(userinfo) -> false
@@ -31,6 +39,8 @@ defmodule LumenViae.Accounts.OauthClient.KnownRedirects do
       _other -> false
     end
   end
+
+  def known?(_not_an_address), do: false
 
   defp hosts, do: Application.fetch_env!(:lumen_viae, :oauth_redirect_hosts)
 end

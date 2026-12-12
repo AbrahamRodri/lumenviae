@@ -165,8 +165,13 @@ defmodule LumenViae.Console.Catalogue do
   @doc false
   def history(%{arguments: %{kind: kind, record_id: id}}, %{actor: admin}) do
     with {:ok, record} <- fetch(kind, id, admin),
-         do: {:ok, Rosary.list_history(record, actor: admin)}
+         do: {:ok, record |> Rosary.list_history(actor: admin) |> Enum.map(&without_storage/1)}
   end
+
+  # Where a recording is kept, and the marks made for recording it, are the
+  # server's own business, and a restore never puts them back.
+  defp without_storage(version),
+    do: Map.update!(version, :snapshot, &Map.drop(&1, Rosary.fields_never_restored()))
 
   @doc false
   def restore(%{arguments: %{kind: kind, record_id: id, version_id: version}}, %{actor: admin}) do

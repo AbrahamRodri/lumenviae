@@ -338,7 +338,7 @@ defmodule LumenViaeWeb.Router do
   # approves it on, behind the session, then the endpoints Claude itself
   # calls. The second takes all of /.well-known, so security.txt stays above.
   scope "/" do
-    pipe_through [:browser, LumenViaeWeb.Plugs.ActAsAdmin]
+    pipe_through [:browser, LumenViaeWeb.Plugs.KnownRedirect, LumenViaeWeb.Plugs.ActAsAdmin]
 
     oauth2_server_consent_routes(
       oauth2_server: LumenViae.Accounts.OauthServer,
