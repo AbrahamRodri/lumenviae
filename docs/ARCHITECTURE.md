@@ -288,7 +288,8 @@ when they enqueued it, and run after that person has gone; the
 (`PageViewTally.Buffer`), which adds up counts this server made itself, has
 nobody behind it, and runs an action no API exposes; `DevotionTally.AddOne`,
 which asks how many versions a day's count already has and tells the caller
-nothing; and the dev
+nothing; `Completion.DiscardTest`, which deletes a test's completion in the
+transaction that wrote it; and the dev
 sign-in in `Plugs.RequireAdmin`, which has no actor yet because signing one
 in is the point. Anywhere else, pass the actor. Curation services take
 `actor:` or `authorize?:` from their caller and thread it; they never decide
@@ -1860,6 +1861,13 @@ an app's analytics silently to zero. The apps must not send an HTTP
 library's default agent: OkHttp's `okhttp/4.12.0` is on the list, so the
 Android app sends its own (see "What a completion records about where it
 came from"), and the tests pin that it passes.
+
+A request can also say that it is a test (`LumenViaeWeb.TestTraffic`: the
+header `x-lumenviae-test: 1` or the cookie `lv_test=1`). It is answered as a
+visitor's is and counted nowhere. The `:browser` pipeline puts the answer in
+the session for the LiveViews, and `Graphql.PutRequestContext` puts it in the
+action context for GraphQL and `/api/v2`. See "Our own tests" in
+[COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
 
 The rate limit on the completion actions caps completions per address per
 hour, and is the part that still holds when the agent string is a lie. It

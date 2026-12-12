@@ -52,7 +52,7 @@ defmodule LumenViae.Rosary.DevotionTally do
   end
 
   actions do
-    defaults [:read]
+    defaults [:read, :destroy]
 
     create :count_from_app do
       description "Adds one to today's count of a devotion, reported by an app over the public API. The client says which devotion and its app version, and nothing else. Nothing is kept about the request but the count."
@@ -76,6 +76,7 @@ defmodule LumenViae.Rosary.DevotionTally do
       validate DevotionTally.EventIsKnown
       change DevotionTally.AddOne
       change {RateLimit, limit: :devotion_event}
+      change DevotionTally.DiscardTest
     end
 
     action :event_counts, {:array, :map} do

@@ -147,6 +147,10 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   always, Google Analytics and Microsoft Clarity only after the visitor
   accepts the cookie banner (`LumenViaeWeb.Components.SiteTags`). See
   "Analytics tags" in docs/PUBLIC_SITE.md
+- **Testing production must not count.** Before walking the live site in a
+  browser, open `https://www.lumenviae.org/?lv_test=1` first; a script or an
+  API call sends `x-lumenviae-test: 1`. See "Our own tests" in
+  docs/COMPLETION_ANALYTICS.md
 - The public website is the Rosary, the Prayer Book, Hours of Prayer, the Daily Missal, True Devotion, Explore and Spiritual Reading: home (today's mysteries and
   today's sets), `/mysteries` (the mysteries in Scripture), each category
   page with "Your Rosary Today" (the voice choice), the

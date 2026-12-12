@@ -45,6 +45,8 @@ defmodule LumenViaeWeb.Router do
     # Must follow :fetch_session, and must come before any LiveView that
     # reads the address out of the session. See Plugs.PutClientIP.
     plug LumenViaeWeb.Plugs.PutClientIP
+    # The same for a visit that says it is a test, which nothing counts.
+    plug LumenViaeWeb.TestTraffic
     plug :fetch_live_flash
     plug :put_root_layout, html: {LumenViaeWeb.Layouts, :root}
     plug :protect_from_forgery

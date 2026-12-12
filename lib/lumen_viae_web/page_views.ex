@@ -19,7 +19,8 @@ defmodule LumenViaeWeb.PageViews do
       view. A navigation whose answer is lost on the way is tried again by the
       browser, and counts twice; that is rare and accepted.
 
-  Not counted: the console, a crawler (`LumenViae.BotDetection`), a `HEAD`
+  Not counted: the console, a crawler (`LumenViae.BotDetection`), a visit
+  that says it is a test (`LumenViaeWeb.TestTraffic`), a `HEAD`
   (`note_head/2`, since `Plug.Head` makes one look like a `GET`), and a
   page a browser fetched ahead in case it was wanted.
   """
@@ -42,6 +43,7 @@ defmodule LumenViaeWeb.PageViews do
   alias LumenViaeWeb.ClientIP
   alias LumenViaeWeb.Endpoint
   alias LumenViaeWeb.Router
+  alias LumenViaeWeb.TestTraffic
 
   @doc """
   Marks a `HEAD` request before `Plug.Head` turns it into a `GET`. A plug for
@@ -83,6 +85,7 @@ defmodule LumenViaeWeb.PageViews do
       params: conn.query_params,
       referrer: conn |> get_req_header("referer") |> List.first(),
       user_agent: conn |> get_req_header("user-agent") |> List.first(),
+      test?: TestTraffic.test?(conn),
       ip: ClientIP.from_conn(conn)
     })
   end
@@ -96,6 +99,7 @@ defmodule LumenViaeWeb.PageViews do
       visitor = %{
         referrer: nil,
         user_agent: get_connect_info(socket, :user_agent),
+        test?: TestTraffic.from_session(session),
         ip: ClientIP.from_session(session)
       }
 
@@ -127,7 +131,7 @@ defmodule LumenViaeWeb.PageViews do
   end
 
   defp count!(view) do
-    with false <- BotDetection.bot?(view.user_agent),
+    with false <- view.test? or BotDetection.bot?(view.user_agent),
          path when is_binary(path) <- template(view) do
       Rosary.count_page_view(path, %{
         referrer: view.referrer,

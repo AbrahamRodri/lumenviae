@@ -1589,6 +1589,10 @@ with v1, GraphQL and the website: over it, `429 rate_limited`, "Too many complet
 from this address", with a `Retry-After` header, and nothing is written. A crawler's refusal and a read
 spend none of it.
 
+A request carrying `x-lumenviae-test: 1` (every debug build) is answered the
+same, here and on `/events`, and nothing is kept; see "Our own tests" in
+[COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
+
 ### Checking without recording
 
 ```

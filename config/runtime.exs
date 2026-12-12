@@ -133,7 +133,9 @@ if config_env() != :test do
   config :lumen_viae, :site_tags,
     cloudflare_token: site_tag.("CLOUDFLARE_ANALYTICS_TOKEN", "6e58919fb3b445f583a209985c08622f"),
     ga_id: site_tag.("GA_MEASUREMENT_ID", "G-JLCXGZZ16H"),
-    clarity_id: site_tag.("CLARITY_PROJECT_ID", "zs4bt87j0z")
+    clarity_id: site_tag.("CLARITY_PROJECT_ID", "zs4bt87j0z"),
+    # At localhost only in development, where naming an id asks for it
+    on_this_machine: config_env() == :dev
 end
 
 # Optional override for the narration pause inserted at paragraph breaks

@@ -2,13 +2,12 @@ defmodule LumenViaeWeb.Components.SiteTags do
   @moduledoc """
   The three website analytics tags, on the public site only:
 
-  - Cloudflare Web Analytics sets no cookie, so its script is in every
-    public page. `"spa": false` has it count full page loads only: it would
-    otherwise count every address change, and the prayer page changes its
-    address at each bead.
+  - Cloudflare Web Analytics sets no cookie, so it loads with every public
+    page. The server writes only its token; `assets/js/site_tags.js` adds the
+    script, unless the browser says it is automated.
   - Google Analytics 4 and Microsoft Clarity set cookies, so the server
-    never writes their scripts. It only hands their ids to the consent
-    banner, and `assets/js/site_tags.js` loads them after Accept.
+    never writes their scripts either. It hands their ids to the consent
+    banner, and the same file loads them after Accept.
 
   The ids are `config :lumen_viae, :site_tags`, read from the environment in
   `config/runtime.exs`. One that is nil turns its tag off, and with neither
@@ -17,30 +16,29 @@ defmodule LumenViaeWeb.Components.SiteTags do
   Only the public root layout draws these. The console has a layout of its
   own and the Advent pages have none, and `drawn?/1` refuses their paths as
   well, so a route that reaches the public layout by mistake still carries
-  nothing. See "Analytics tags" in docs/PUBLIC_SITE.md.
+  nothing. It also refuses a crawler, a test (`LumenViaeWeb.TestTraffic`)
+  and a server opened at this machine's own address, unless development
+  asked for the tags. See "Analytics tags" in docs/PUBLIC_SITE.md.
   """
   use LumenViaeWeb, :html
 
+  alias LumenViaeWeb.TestTraffic
+
   @private_paths ~w(admin advent api mcp)
+  @this_machine ~w(localhost 127.0.0.1 ::1 [::1])
 
-  attr :request_path, :string, required: true
+  attr :conn, Plug.Conn, required: true
 
-  @doc "Cloudflare's beacon, for the page's head."
+  @doc "Cloudflare's token, for the page's head."
   def cloudflare(assigns) do
-    assigns = assign(assigns, :token, drawn?(assigns.request_path) && id(:cloudflare_token))
+    assigns = assign(assigns, :token, drawn?(assigns.conn) && id(:cloudflare_token))
 
     ~H"""
-    <script
-      :if={@token}
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon={Jason.encode!(%{token: @token, spa: false})}
-    >
-    </script>
+    <meta :if={@token} name="cloudflare-beacon" content={@token} />
     """
   end
 
-  attr :request_path, :string, required: true
+  attr :conn, Plug.Conn, required: true
 
   @doc """
   The consent banner, drawn hidden: `site_tags.js` shows it until the
@@ -49,7 +47,7 @@ defmodule LumenViaeWeb.Components.SiteTags do
   def consent_banner(assigns) do
     assigns =
       assign(assigns,
-        drawn: consent_needed?(assigns.request_path),
+        drawn: consent_needed?(assigns.conn),
         ga_id: id(:ga_id),
         clarity_id: id(:clarity_id)
       )
@@ -86,11 +84,17 @@ defmodule LumenViaeWeb.Components.SiteTags do
   end
 
   @doc "Whether this page offers the cookie choice at all."
-  def consent_needed?(request_path) do
-    drawn?(request_path) and (id(:ga_id) != nil or id(:clarity_id) != nil)
+  def consent_needed?(conn) do
+    drawn?(conn) and (id(:ga_id) != nil or id(:clarity_id) != nil)
   end
 
-  defp drawn?(request_path) do
+  defp drawn?(conn) do
+    public?(conn.request_path) and
+      (conn.host not in @this_machine or id(:on_this_machine) == true) and
+      not TestTraffic.uncounted?(conn)
+  end
+
+  defp public?(request_path) do
     request_path
     |> String.split("/", trim: true)
     |> List.first()

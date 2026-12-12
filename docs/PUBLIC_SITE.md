@@ -922,7 +922,7 @@ Three tags of other companies, on the public pages only, drawn by
 
 | Tag | Loads | Cookies | Off switch |
 | --- | --- | --- | --- |
-| Cloudflare Web Analytics | with every public page | none | `CLOUDFLARE_ANALYTICS_TOKEN=` |
+| Cloudflare Web Analytics | with every public page a person opens | none | `CLOUDFLARE_ANALYTICS_TOKEN=` |
 | Google Analytics 4 | after Accept | `_ga`, `_ga_<id>` | `GA_MEASUREMENT_ID=` |
 | Microsoft Clarity | after Accept | `_clck`, `_clsk` | `CLARITY_PROJECT_ID=` |
 
@@ -931,9 +931,16 @@ Three tags of other companies, on the public pages only, drawn by
   **empty value** and restart. With both Google's and Clarity's off, the
   banner and the footer's Cookie settings go too. In development a tag is on
   only when its variable is set, and in tests never.
-- **Consent.** The server never writes Google's or Clarity's script: the
-  hidden banner carries their ids, and `assets/js/site_tags.js` adds the
-  scripts after Accept. No answer is a no. The banner does not block the
+- **Never for a test.** The server writes no id and no banner for a crawler
+  or an automated browser (by user agent), for a visit that says it is a
+  test (`x-lumenviae-test: 1`, or the `lv_test=1` cookie that `?lv_test=1`
+  sets), or at `localhost` outside development. `site_tags.js` loads nothing
+  where `navigator.webdriver` is true. See "Our own tests" in
+  [COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
+- **Consent.** The server writes none of the three scripts, only their ids:
+  Cloudflare's in a `<meta>`, the other two on the hidden banner.
+  `assets/js/site_tags.js` adds Cloudflare's at once and the others after
+  Accept. No answer is a no. The banner does not block the
   page, and waits out the pages marked `data-hides-chant-player`. Cookie
   settings in the footer opens it again; Accept changed to Decline deletes
   their cookies and reloads the page, the only way to take a running script

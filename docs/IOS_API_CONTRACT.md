@@ -163,6 +163,12 @@ no test pins.
   `app/4 CFNetwork/1568.100.1 Darwin/24.0.0`. `PRODUCT_NAME` is the target
   name, `app`, and no build overrides the User-Agent.
 
+- **Debug and simulator builds** must send `x-lumenviae-test: 1` on every
+  request from their next version (or post no completions and events): the
+  answer is the same `201`, and nothing is kept. A release build must never
+  send it. No build sends it yet. See "Our own tests" in
+  COMPLETION_ANALYTICS.md.
+
 ### /api/office (shipped in 3.0)
 
 - **O1.** For **every** section of an hour, `latin` and `vernacular` are

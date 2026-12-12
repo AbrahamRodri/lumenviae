@@ -66,6 +66,12 @@ Android's (`Completion.AppSource`: any agent containing `Android`), and
 keeps it nowhere. Downloads of recordings from their presigned URLs may
 send any agent.
 
+A **debug build** also sends `x-lumenviae-test: 1` on every API request (or
+posts no completions and events at all), so that testing is never counted:
+the answer is the same, `201` included, and nothing is kept. A release build
+must never send it. See "Our own tests" in
+[COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
+
 ### Timeouts and retries
 
 The server runs on a machine that sleeps when idle, and the first request

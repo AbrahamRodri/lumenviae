@@ -1,7 +1,11 @@
-// Google Analytics 4 and Microsoft Clarity, behind the visitor's consent
-// (LumenViaeWeb.Components.SiteTags). Both set cookies, so neither script
-// is in the page the server sends: this loads them after Accept, and only
-// then. No answer, or Decline, and nothing is asked of either company.
+// The website's analytics tags (LumenViaeWeb.Components.SiteTags).
+//
+// Cloudflare's sets no cookie and loads at once. Google Analytics 4 and
+// Microsoft Clarity set cookies, so they load after Accept, and only then:
+// no answer, or Decline, and nothing is asked of either company.
+//
+// None of them loads in a browser that says it is being driven by a program
+// (navigator.webdriver). The server leaves crawlers and tests out itself.
 //
 // The answer is kept in this browser's storage, never in a cookie. The
 // banner stands in the public root layout, outside every LiveView, so the
@@ -190,7 +194,22 @@ function answer(choice) {
   if (choice !== before) apply(choice)
 }
 
+// "spa": false has it count full loads only. It would otherwise count every
+// change of address, and the prayer page changes its own at each bead.
+function loadCloudflare() {
+  const token = document.querySelector("meta[name=cloudflare-beacon]")?.content
+  if (!token) return
+  const script = document.createElement("script")
+  script.defer = true
+  script.src = "https://static.cloudflareinsights.com/beacon.min.js"
+  script.dataset.cfBeacon = JSON.stringify({ token, spa: false })
+  document.head.appendChild(script)
+}
+
 export function initSiteTags() {
+  if (navigator.webdriver) return
+  loadCloudflare()
+
   el = document.getElementById("site-consent")
   if (!el) return
 

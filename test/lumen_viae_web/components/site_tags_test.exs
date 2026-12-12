@@ -1,8 +1,8 @@
 defmodule LumenViaeWeb.Components.SiteTagsTest do
   @moduledoc """
-  The analytics tags: Cloudflare's on every public page and nowhere else,
-  Google's and Clarity's never written by the server, and nothing at all
-  unless configured. What the browser does after Accept is checked by
+  The analytics tags: Cloudflare's token on every public page and nowhere
+  else, Google's and Clarity's scripts never written by the server, nothing
+  for a crawler or a test, and nothing at all unless configured. What the browser does after Accept is checked by
   scripts/e2e.
   """
   # Not async: the ids are application config
@@ -12,7 +12,7 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
 
   import Phoenix.LiveViewTest, only: [render_component: 2]
 
-  @hosts ~w(cloudflareinsights googletagmanager google-analytics clarity.ms)
+  @hosts ~w(cloudflare-beacon cloudflareinsights googletagmanager google-analytics clarity.ms)
 
   defp configure(ids) do
     Application.put_env(:lumen_viae, :site_tags, ids)
@@ -43,20 +43,31 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
   describe "with all three configured" do
     setup :all_on
 
-    test "a public page loads Cloudflare's script, counting full loads only", %{conn: conn} do
+    test "a public page carries Cloudflare's token for the browser to load", %{conn: conn} do
       for path <- ["/", "/mysteries/joyful", "/privacy-policy"] do
-        [beacon] =
-          conn |> doc(path) |> Floki.find(~s(head script[src*="cloudflareinsights"]))
-
-        assert Floki.attribute(beacon, "src") == [
-                 "https://static.cloudflareinsights.com/beacon.min.js"
-               ]
-
-        assert Floki.attribute(beacon, "defer") != []
-
-        assert beacon |> Floki.attribute("data-cf-beacon") |> hd() |> Jason.decode!() ==
-                 %{"token" => "cf-token", "spa" => false}
+        assert conn
+               |> doc(path)
+               |> Floki.attribute("head meta[name=cloudflare-beacon]", "content") ==
+                 ["cf-token"]
       end
+    end
+
+    test "a crawler, an automated browser and a test get none of it", %{conn: conn} do
+      for agent <- [
+            "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/143.0 Safari/537.36",
+            "curl/8.4.0"
+          ] do
+        conn |> put_req_header("user-agent", agent) |> assert_untagged("/")
+      end
+
+      conn |> put_req_header("x-lumenviae-test", "1") |> assert_untagged("/")
+      conn |> put_req_cookie("lv_test", "1") |> assert_untagged("/mysteries")
+      assert_untagged(conn, "/?lv_test=1")
+    end
+
+    test "a server opened at this machine's own address gets none of it", %{conn: conn} do
+      for host <- ~w(localhost 127.0.0.1), do: assert_untagged(%{conn | host: host}, "/")
     end
 
     # A request carries no answer to the banner (it is kept in the browser's
@@ -102,9 +113,10 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
 
     test "a console or Advent path draws nothing even in the public layout" do
       for path <- ["/admin", "/admin/data", "/advent", "/advent/x", "/api/voices"] do
-        assert String.trim(render_component(&SiteTags.cloudflare/1, request_path: path)) == ""
-        assert String.trim(render_component(&SiteTags.consent_banner/1, request_path: path)) == ""
-        refute SiteTags.consent_needed?(path)
+        conn = build_conn(:get, path)
+        assert String.trim(render_component(&SiteTags.cloudflare/1, conn: conn)) == ""
+        assert String.trim(render_component(&SiteTags.consent_banner/1, conn: conn)) == ""
+        refute SiteTags.consent_needed?(conn)
       end
     end
   end
@@ -114,7 +126,7 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
       configure(cloudflare_token: "cf-token", ga_id: nil, clarity_id: nil)
       doc = doc(conn, "/")
 
-      assert Floki.find(doc, ~s(script[src*="cloudflareinsights"])) != []
+      assert Floki.find(doc, "meta[name=cloudflare-beacon]") != []
       assert Floki.find(doc, "#site-consent") == []
       assert Floki.find(doc, "[data-role=cookie-settings]") == []
     end

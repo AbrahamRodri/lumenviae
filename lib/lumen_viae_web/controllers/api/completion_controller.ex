@@ -33,6 +33,7 @@ defmodule LumenViaeWeb.API.CompletionController do
   alias LumenViae.Rosary.Categories
   alias LumenViae.Rosary.CompletionForms
   alias LumenViaeWeb.ClientIP
+  alias LumenViaeWeb.TestTraffic
 
   action_fallback LumenViaeWeb.API.FallbackController
 
@@ -64,6 +65,7 @@ defmodule LumenViaeWeb.API.CompletionController do
       category: known(string_param(params, "category"), Categories.slugs()),
       app_version: string_param(params, "app_version"),
       ip: ClientIP.from_conn(conn),
+      test?: TestTraffic.test?(conn),
       source: "ios",
       time_zone: string_param(params, "time_zone"),
       locale: string_param(params, "locale"),

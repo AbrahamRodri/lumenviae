@@ -9,6 +9,8 @@ const { chromium } = require("playwright");
 
 const BASE_URL = (process.env.BASE_URL || "http://localhost:8096").replace(/\/$/, "");
 const OUT_DIR = path.join(__dirname, "out");
+const LOCAL = ["localhost", "127.0.0.1"].includes(new URL(BASE_URL).hostname);
+const VISITOR_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
 
 // The server's date, near enough for the Hours pages: any served date works.
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -1191,8 +1193,18 @@ async function eventually(fn, timeout = 5000) {
 
 // A page in a fresh context, so saved choices and text sizes never leak
 // from one flow into the next.
-async function freshPage(browser, vp, errors) {
-  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+// Every visit says it is a test (the lv_test cookie, LumenViaeWeb.TestTraffic),
+// so no server counts it. `visitor` is for the one check that needs to look
+// like a person: the analytics tags are for nobody else.
+async function freshPage(browser, vp, errors, { visitor = false } = {}) {
+  const options = { viewport: { width: vp.width, height: vp.height } };
+  if (visitor) options.userAgent = VISITOR_AGENT;
+  const context = await browser.newContext(options);
+  if (visitor) {
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+  } else {
+    await context.addCookies([{ name: "lv_test", value: "1", url: BASE_URL }]);
+  }
   // The dev tools' toolbars sit over the page's foot, where the prayer's
   // controls are; visitors never see them. Hidden on every load, reloads too.
   await context.addInitScript(() => {
@@ -1220,15 +1232,43 @@ async function freshPage(browser, vp, errors) {
   return { context, page, tags };
 }
 
+// No analytics tag in a page a test opens, nor in one an automated browser
+// opens under a person's name.
+async function checkNoTags(browser, vp) {
+  const label = `${vp.name} a test's visit`;
+  console.log(label);
+  const { context, page, tags } = await freshPage(browser, vp, []);
+  await page.goto(BASE_URL);
+  await settle(page);
+  check((await page.locator("#site-consent, meta[name=cloudflare-beacon]").count()) === 0 && tags.length === 0, `${label}: no tag, no banner`, tags.join(" "));
+  await context.close();
+
+  if (!LOCAL) return;
+  const driven = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, userAgent: VISITOR_AGENT });
+  const asked = [];
+  await driven.route(/cloudflareinsights|googletagmanager|clarity\.ms/, (route) => {
+    asked.push(route.request().url());
+    return route.abort();
+  });
+  const other = await driven.newPage();
+  await other.goto(BASE_URL);
+  await settle(other);
+  const shown = (await other.locator("#site-consent:visible").count()) > 0;
+  check(!shown && asked.length === 0, `${label}: an automated browser loads none either`, asked.join(" "));
+  await driven.close();
+}
+
 // The cookie banner (SiteTags), only where the server has Google Analytics
 // or Clarity on: neither is asked for before an answer or after Decline,
 // Accept asks for both, one page view is sent a page and none a bead, and
 // Cookie settings opens the banner again.
 async function checkConsent(browser, vp) {
+  // It visits as a person, which a real site would count.
+  if (!LOCAL) return;
   const label = `${vp.name} cookie choice`;
   console.log(label);
   const errors = [];
-  const { context, page, tags } = await freshPage(browser, vp, errors);
+  const { context, page, tags } = await freshPage(browser, vp, errors, { visitor: true });
   const asked = () => tags.some((host) => /google|clarity/.test(host));
   const views = () =>
     page.evaluate(() => (window.dataLayer || []).filter((c) => c[0] === "event" && c[1] === "page_view").map((c) => c[2].page_location));
@@ -1516,8 +1556,8 @@ async function checkSetlessAndUnknown(browser, vp) {
   await context.close();
 }
 
-// Records a completion in whatever database the server is using: run it
-// against a copy, never against production.
+// Finishes a Rosary. The visit says it is a test, so the server answers as
+// ever and keeps nothing; still, run it against a copy, not production.
 async function checkCompletion(browser, vp) {
   const label = `${vp.name} completion`;
   console.log(label);
@@ -1558,6 +1598,7 @@ async function checkCompletion(browser, vp) {
     await checkRedirects(page, vp);
     await context.close();
 
+    await checkNoTags(browser, vp);
     await checkConsent(browser, vp);
     await checkCategoryChoices(browser, vp);
     await checkPrayerScreen(browser, vp);
@@ -1576,7 +1617,7 @@ async function checkCompletion(browser, vp) {
     await checkExplore(browser, vp);
   }
 
-  // Once only: it writes a completion row to the server's database.
+  // Once only, and the server keeps nothing of it: see freshPage.
   await checkCompletion(browser, VIEWPORTS[1]);
 
   await browser.close();
