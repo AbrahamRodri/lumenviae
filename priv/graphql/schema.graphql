@@ -26,7 +26,7 @@ type SpiritualBookArchiveRecording {
   "Chapters, by index from 0, this recording does not read: show them with no audio. Usually empty."
   unread: [Int!]!
 
-  "The Internet Archive item (`StorySoul`). A file is `https:\/\/archive.org\/download\/<item>\/<name>`."
+  "The Internet Archive item (`StorySoul`). A file is `https://archive.org/download/<item>/<name>`."
   item: String!
 
   "Who made the recording and its licence, as printed (`read by ...`)."
@@ -109,7 +109,7 @@ type SpiritualBook {
   "Chapters whose printed heading is replaced, by their index from 0. Usually empty."
   headingOverrides: [SpiritualBookHeading]!
 
-  "Its Project Gutenberg ebook number. The text is `https:\/\/www.gutenberg.org\/cache\/epub\/<id>\/pg<id>.txt`."
+  "Its Project Gutenberg ebook number. The text is `https://www.gutenberg.org/cache/epub/<id>/pg<id>.txt`."
   gutenbergId: Int!
 
   "A title for each chapter, in order, for an edition that prints none (the Confessions' books), or null. A printed title wins over these."
@@ -886,7 +886,7 @@ type Novena {
   "The chapter it is shown in, one of the document's chapters."
   chapterId: String!
 
-  "Chants that suit it, each one of the chant library's chants (`GET \/api\/v2\/chant-library`). Empty when none."
+  "Chants that suit it, each one of the chant library's chants (`GET /api/v2/chant-library`). Empty when none."
   chantIds: [String!]!
 
   "Its painting as a public file, for an app that does not bundle it, or null until there is one."
@@ -1501,7 +1501,7 @@ type ClosingExtra {
   "The name where three share a row."
   shortTitle: String!
 
-  "`holy_father`, `memorare` or `st_michael`: what `extras` names in `GET \/api\/v2\/rosary-script`."
+  "`holy_father`, `memorare` or `st_michael`: what `extras` names in `GET /api/v2/rosary-script`."
   id: String!
 
   "What the setting adds, said as what is prayed."
@@ -2393,7 +2393,7 @@ type RosaryContent {
   "Which mysteries a day calls for, on both weekly schedules, as rules to apply offline: each weekday's set, Sunday's by season, every Lent and Advent from last year to three years ahead, the home grid's order and the days each set is prayed in words. The day is the device's calendar day, turning at midnight, not the prayer day that turns at four in the morning."
   schedule: RosarySchedule!
 
-  "The order a Rosary is said in, as templates a client expands offline: the Rosary's and the chaplet's steps, the optional prayers after the Rosary and the strand's beads. GET \/api\/v2\/rosary-script expands them."
+  "The order a Rosary is said in, as templates a client expands offline: the Rosary's and the chaplet's steps, the optional prayers after the Rosary and the strand's beads. GET /api/v2/rosary-script expands them."
   script: RosaryScriptTemplates!
 
   "The 27 mysteries in the order they are prayed, by category (Joyful, Sorrowful, Glorious, Luminous, the Seven Sorrows) and then by place, each keyed `<category>_<order>`, with its fruit, key verse and the spoken Rosary's announcement. With `lang=es`, each name and fruit in Spanish where there is one."
