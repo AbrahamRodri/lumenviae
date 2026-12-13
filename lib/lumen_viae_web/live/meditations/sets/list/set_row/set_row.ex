@@ -11,6 +11,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.List.SetRow do
   use LumenViaeWeb, :html
 
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.Labels
   alias LumenViaeWeb.Live.Meditations.Sets.Filtering, as: SetFiltering
 
   attr :set, :map, required: true
@@ -94,7 +95,9 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.List.SetRow do
 
       <td>
         <div class="flex flex-wrap gap-1">
-          <.admin_badge :for={label <- @set.labels} tone="gold">{label}</.admin_badge>
+          <.admin_badge :for={label <- @set.labels} tone="gold">
+            {Labels.display_name(label)}
+          </.admin_badge>
           <.admin_badge
             :if={@set.labels == []}
             tone="amber"

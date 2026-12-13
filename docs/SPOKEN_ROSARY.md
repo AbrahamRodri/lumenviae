@@ -302,6 +302,12 @@ IAM user cannot list the bucket), run after the page is up. A bucket that
 cannot be reached - usually a server started without `./dev.sh` - shows as
 "Unknown", never as "Missing".
 
+The Prayer Book and the Consecration's readings have sections of their own
+under the Rosary's, with the same check and players and their own counts;
+the figures at the top, and the dashboard's row, are the Rosary's alone. A
+kind a voice borrows is checked and played from the voice it borrows from,
+and the section says so.
+
 While a recording run is under way the screen follows it live: it reads
 the clips still waiting when it opens, then marks a clip "Recording" while
 its job waits and "Recorded" when it lands, from the jobs' PubSub
@@ -446,9 +452,6 @@ clip's lines fit its recording and say exactly its words.
 
 ## Not built
 
-- **Prayer Book in the admin screen.** `/admin/rosary-audio` lists the
-  Rosary's clips; the `book` kind is recorded and served but not yet shown
-  there.
 - **Latin audio.** The app shows every prayer in Latin, but only English is
   recorded. It needs a decision on pronunciation (ecclesiastical) and a
   listening pass before ElevenLabs output can be trusted.

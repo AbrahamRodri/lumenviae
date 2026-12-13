@@ -24,6 +24,7 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit do
      |> assign(:filter_category, nil)
      |> assign(:filter_author, nil)
      |> assign(:search_query, "")
+     |> assign(:include_archived, false)
      |> assign(:selected_set_meditations, set.meditations)
      |> assign(:mystery_categories, Categories.options())
      |> assign(:label_vocabulary, Labels.vocabulary())
@@ -190,7 +191,8 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit do
      socket
      |> assign(:filter_category, Filtering.blank_to_nil(params["category"]))
      |> assign(:filter_author, Filtering.blank_to_nil(params["author"]))
-     |> assign(:search_query, String.trim(params["query"] || ""))}
+     |> assign(:search_query, String.trim(params["query"] || ""))
+     |> assign(:include_archived, params["include_archived"] == "true")}
   end
 
   def handle_event("remove_from_set", %{"meditation_id" => meditation_id}, socket) do

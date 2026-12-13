@@ -115,17 +115,22 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
   order, where `status` is `:recorded`, `:missing`, or `:unknown` when S3
   could not be asked - no credentials, or a network failure - so a
   laptop without `.env` never reports the whole Rosary as missing.
+
+  `:kinds` names the kinds to check, as in `run/1` (default: the spoken
+  Rosary's three). `key` is the recording the voice is served
+  (`PrayerAudio.served_key/2`), so a clip a voice borrows is recorded when
+  the voice it borrows from has recorded it.
   """
   def coverage(opts \\ []) do
     voices = Voices.list()
-    clips = PrayerAudio.clips()
+    clips = PrayerAudio.clips(Keyword.get(opts, :kinds))
     work = for voice <- voices, clip <- clips, do: {voice, clip}
 
     # One probe first: without credentials every HEAD fails the same way,
     # and asking 500 times only fills the log with the same warning.
     {probe_voice, probe_clip} = hd(work)
 
-    case S3.audio_exists?(PrayerAudio.s3_key(probe_voice, probe_clip)) do
+    case S3.audio_exists?(PrayerAudio.served_key(probe_voice, probe_clip)) do
       {:error, _reason} -> all_unknown(voices, clips)
       {:ok, _exists?} -> check_each(voices, work, opts)
     end
@@ -137,11 +142,12 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
   suite sets 0), so the dashboard and the Spoken Rosary page do not send a
   HEAD per clip on every open and Refresh. Only a complete answer is
   remembered: one with any `:unknown` clip is asked again next time.
-  `fresh: true` asks S3 now.
+  `fresh: true` asks S3 now. Each `:kinds` asked for is remembered on its
+  own.
   """
   def cached_coverage(opts \\ []) do
     with false <- Keyword.get(opts, :fresh, false),
-         {at, coverage} <- :persistent_term.get({__MODULE__, :coverage}, nil),
+         {at, coverage} <- Map.get(remembered(), Keyword.get(opts, :kinds)),
          true <- System.monotonic_time(:millisecond) - at < coverage_ttl() do
       coverage
     else
@@ -151,6 +157,10 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
 
   defp coverage_ttl,
     do: Application.get_env(:lumen_viae, :rosary_audio_coverage_ttl, :timer.minutes(5))
+
+  # Kinds asked for => `{at, coverage}`. Two checks landing at once may lose
+  # one answer, which is only asked for again.
+  defp remembered, do: :persistent_term.get({__MODULE__, :coverage}, %{})
 
   @doc "Forgets the remembered coverage, after a clip is recorded."
   def forget_coverage, do: :persistent_term.erase({__MODULE__, :coverage})
@@ -171,7 +181,11 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
     if complete_coverage?(coverage) do
       :persistent_term.put(
         {__MODULE__, :coverage},
-        {System.monotonic_time(:millisecond), coverage}
+        Map.put(
+          remembered(),
+          Keyword.get(opts, :kinds),
+          {System.monotonic_time(:millisecond), coverage}
+        )
       )
     end
 
@@ -180,7 +194,8 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
 
   defp all_unknown(voices, clips) do
     for voice <- voices do
-      {voice, Enum.map(clips, &%{clip: &1, key: PrayerAudio.s3_key(voice, &1), status: :unknown})}
+      {voice,
+       Enum.map(clips, &%{clip: &1, key: PrayerAudio.served_key(voice, &1), status: :unknown})}
     end
   end
 
@@ -189,7 +204,7 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
       work
       |> Task.async_stream(
         fn {voice, clip} ->
-          key = PrayerAudio.s3_key(voice, clip)
+          key = PrayerAudio.served_key(voice, clip)
 
           status =
             case S3.audio_exists?(key) do
@@ -212,7 +227,7 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
           result
 
         {{:exit, _timeout}, {voice, clip}} ->
-          {voice.slug, %{clip: clip, key: PrayerAudio.s3_key(voice, clip), status: :unknown}}
+          {voice.slug, %{clip: clip, key: PrayerAudio.served_key(voice, clip), status: :unknown}}
       end)
       |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
 

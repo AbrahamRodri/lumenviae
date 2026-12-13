@@ -37,6 +37,58 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudioTest do
     assert has_element?(view, "audio[preload=none]")
   end
 
+  test "the Prayer Book and the Consecration have sections of their own, with players", %{
+    conn: conn
+  } do
+    with_bucket()
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio")
+    render_async(view, 10_000)
+
+    for {section, clips} <- [
+          {"#prayer-book-clips", PrayerAudio.book()},
+          {"#consecration-clips", PrayerAudio.readings()}
+        ] do
+      html = view |> element(section) |> render()
+
+      for clip <- clips, do: assert(html =~ clip.name)
+      assert html =~ "#{length(clips)} of #{length(clips)} recorded"
+      assert has_element?(view, "#{section} audio[preload=none]")
+    end
+
+    # The figures at the top stay the spoken Rosary's.
+    assert render(view) =~ "#{length(PrayerAudio.clips())}"
+  end
+
+  test "a kind the voice borrows is checked and played from the voice that recorded it", %{
+    conn: conn
+  } do
+    with_bucket()
+    LumenViae.Test.FakeAwsHttpClient.store!()
+
+    [female, male] = Application.fetch_env!(:lumen_viae, :narration_voices)
+    borrowing = Map.put(female, :rosary_audio_from, %{reading: "male"})
+    put_env(:lumen_viae, :narration_voices, [borrowing, male])
+
+    [recorded, unrecorded | _] = readings = PrayerAudio.readings()
+    lender = LumenViae.Rosary.Voices.get("male")
+    key = PrayerAudio.s3_key(lender, recorded)
+    LumenViae.Test.FakeAwsHttpClient.put_object!(key)
+
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio?voice=female")
+    render_async(view, 10_000)
+    html = view |> element("#consecration-clips") |> render()
+
+    assert html =~ "1 of #{length(readings)} recorded"
+    assert html =~ "#{length(readings) - 1} missing"
+    assert html =~ "Played here in the Male voice"
+    assert has_element?(view, ~s(#consecration-clips audio[src*="#{Path.basename(key)}"]))
+
+    refute has_element?(
+             view,
+             ~s(#consecration-clips audio[src*="#{PrayerAudio.filename(lender, unrecorded)}"])
+           )
+  end
+
   test "a bucket that cannot be asked is unknown, not missing", %{conn: conn} do
     put_env(:ex_aws, :access_key_id, nil)
     put_env(:ex_aws, :secret_access_key, nil)

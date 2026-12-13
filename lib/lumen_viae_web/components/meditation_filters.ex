@@ -20,6 +20,10 @@ defmodule LumenViaeWeb.Components.MeditationFilters do
   attr :filtered_count, :integer, required: true
   attr :description, :string, default: nil
 
+  attr :include_archived, :boolean,
+    default: nil,
+    doc: "whether archived meditations are offered; nil draws no checkbox for it"
+
   def meditation_filters(assigns) do
     ~H"""
     <div>
@@ -48,6 +52,19 @@ defmodule LumenViaeWeb.Components.MeditationFilters do
             placeholder="Title, mystery, or keyword"
           />
         </div>
+
+        <label
+          :if={@include_archived != nil}
+          class="mt-3 inline-flex items-center gap-2 text-[0.8125rem] text-admin-ink-soft"
+        >
+          <input
+            type="checkbox"
+            name="include_archived"
+            value="true"
+            checked={@include_archived}
+            class="size-4 rounded border-admin-hairline-strong"
+          /> Include archived
+        </label>
       </.form>
 
       <p class="text-xs text-admin-ink-soft mt-3">
