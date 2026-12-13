@@ -51,14 +51,21 @@ defmodule LumenViae.BotDetection do
   # that formats its agent conventionally is caught by @generic below, and
   # one that disguises itself as a browser was never going to be caught by
   # a user agent test at all - that is what the rate limit is for.
+  #
+  # `claude/` is the Claude desktop app's own browser, which an agent drives
+  # while looking like Chrome otherwise (`... Claude/19.9 Chrome/156 ...`).
+  # Claude in somebody's real Chrome cannot be told from them: that is what
+  # `LumenViaeWeb.TestTraffic`'s cookie is for.
   @named_agents ~w(
     googlebot bingbot yandexbot baiduspider duckduckbot applebot facebookexternalhit
     ahrefsbot semrushbot mj12bot dotbot petalbot bytespider seznambot
-    gptbot claudebot claude-web anthropic-ai perplexitybot ccbot amazonbot
+    gptbot claudebot claude/ claude- anthropic-ai perplexitybot ccbot amazonbot
+    searchbot chatgpt-user perplexity-user
     ia_archiver archive.org_bot screaming frog lighthouse pingdom uptimerobot
     curl wget python-requests python-urllib scrapy httpx aiohttp
     go-http-client java/ okhttp libwww-perl node-fetch axios got/ postmanruntime
-    insomnia headlesschrome phantomjs puppeteer playwright selenium
+    insomnia httpie undici headless phantomjs puppeteer playwright selenium
+    cypress
     slackbot twitterbot telegrambot discordbot whatsapp linkedinbot embedly
   )
 
@@ -90,6 +97,9 @@ defmodule LumenViae.BotDetection do
   """
   def bot?(nil), do: false
   def bot?(""), do: false
+  # What Node's own fetch sends, whole: too short a word to look for inside
+  # another agent.
+  def bot?("node"), do: true
 
   def bot?(user_agent) when is_binary(user_agent) do
     agent = String.downcase(user_agent)

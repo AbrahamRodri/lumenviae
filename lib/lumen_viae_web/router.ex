@@ -14,10 +14,14 @@ defmodule LumenViaeWeb.Router do
   # default (`base-uri 'self'; frame-ancestors 'self'`) still applies. Media
   # and images come from the assets bucket and, for Spiritual Reading, the
   # Internet Archive and LibriVox, so they allow any https host for now.
+  # The analytics tags (Components.SiteTags) need the script hosts below;
+  # what they send goes to cloudflareinsights.com, the google-analytics.com
+  # and clarity.ms hosts and c.bing.com, which `https:` already allows.
   @csp_report_only Enum.join(
                      [
                        "default-src 'self'",
-                       "script-src 'self' 'unsafe-inline'",
+                       "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com " <>
+                         "https://www.googletagmanager.com https://*.clarity.ms",
                        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
                        "font-src 'self' https://fonts.gstatic.com",
                        "img-src 'self' data: blob: https:",
@@ -41,6 +45,8 @@ defmodule LumenViaeWeb.Router do
     # Must follow :fetch_session, and must come before any LiveView that
     # reads the address out of the session. See Plugs.PutClientIP.
     plug LumenViaeWeb.Plugs.PutClientIP
+    # The same for a visit that says it is a test, which nothing counts.
+    plug LumenViaeWeb.TestTraffic
     plug :fetch_live_flash
     plug :put_root_layout, html: {LumenViaeWeb.Layouts, :root}
     plug :protect_from_forgery

@@ -115,6 +115,29 @@ end
 # /.well-known/security.txt (SecurityTxtController). Unset, that is a 404.
 config :lumen_viae, :security_contact, System.get_env("SECURITY_CONTACT")
 
+# The website's analytics tags (LumenViaeWeb.Components.SiteTags). These ids
+# are public: every page shows them. In production each has a default, so to
+# turn a tag off set its variable to an EMPTY value; removing the variable
+# brings the default back. In development a tag is on only when its variable
+# is set, and in tests never.
+site_tag = fn name, production_id ->
+  default = if config_env() == :prod, do: production_id, else: ""
+
+  case String.trim(System.get_env(name, default)) do
+    "" -> nil
+    id -> id
+  end
+end
+
+if config_env() != :test do
+  config :lumen_viae, :site_tags,
+    cloudflare_token: site_tag.("CLOUDFLARE_ANALYTICS_TOKEN", "6e58919fb3b445f583a209985c08622f"),
+    ga_id: site_tag.("GA_MEASUREMENT_ID", "G-JLCXGZZ16H"),
+    clarity_id: site_tag.("CLARITY_PROJECT_ID", "zs4bt87j0z"),
+    # At localhost only in development, where naming an id asks for it
+    on_this_machine: config_env() == :dev
+end
+
 # Optional override for the narration pause inserted at paragraph breaks
 # (seconds, e.g. "1.5"; ElevenLabs caps break tags at 3s).
 case Float.parse(System.get_env("TTS_PARAGRAPH_BREAK_SECONDS") || "") do

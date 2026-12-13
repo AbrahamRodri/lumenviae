@@ -1936,6 +1936,8 @@ defmodule LumenViae.Rosary do
     * `:time_zone` - an IANA zone name reported by the client
     * `:locale` - a locale reported by the client
     * `:prayed_aloud` - whether the spoken Rosary was on
+    * `:test?` - `true` for a test: checked and answered as ever, and not
+      kept (`LumenViae.Rosary.Completion.DiscardTest`)
 
   The address travels as the action's context rather than as one of its
   inputs, and the place is filled in afterwards by a background job; see
@@ -1963,7 +1965,8 @@ defmodule LumenViae.Rosary do
         locale: context[:locale],
         prayed_aloud: context[:prayed_aloud]
       },
-      [context: %{client_ip: context[:ip]}] ++ AshOpts.take(opts)
+      [context: %{client_ip: context[:ip], test_traffic: context[:test?] == true}] ++
+        AshOpts.take(opts)
     )
     |> Ash.create()
   end
@@ -2256,6 +2259,19 @@ defmodule LumenViae.Rosary do
   defp dense_days(counted, %{first: first, last: last}) do
     Enum.map(Date.range(first, last), &%{date: &1, count: Map.get(counted, &1, 0)})
   end
+
+  ## What scripts left in the figures
+
+  @doc """
+  The completions and devotion counts a script or a test left behind, as
+  `LumenViae.Rosary.ScriptedCounts.list/2` finds them.
+  """
+  defdelegate list_scripted_counts(prefixes, opts), to: LumenViae.Rosary.ScriptedCounts, as: :list
+
+  @doc "Deletes what `list_scripted_counts/2` found. There is no way back."
+  defdelegate delete_scripted_counts(found, opts),
+    to: LumenViae.Rosary.ScriptedCounts,
+    as: :delete
 
   ## Page views
 

@@ -57,8 +57,10 @@ defmodule LumenViae.Rosary.Completion.Stamp do
     |> Ash.Changeset.force_change_attribute(:completed_at, DateTime.utc_now())
     |> Ash.Changeset.force_change_attribute(:ip_prefix, Geolocation.anonymize(ip))
     |> Ash.Changeset.after_transaction(fn
-      _changeset, {:ok, completion} ->
-        if locatable?(ip), do: locate_later(completion)
+      changeset, {:ok, completion} ->
+        # A test's row is gone again by now (Completion.DiscardTest)
+        test? = changeset.context[:test_traffic] == true
+        if locatable?(ip) and not test?, do: locate_later(completion)
         {:ok, completion}
 
       _changeset, {:error, error} ->

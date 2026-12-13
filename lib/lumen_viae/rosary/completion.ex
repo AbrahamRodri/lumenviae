@@ -58,6 +58,7 @@ defmodule LumenViae.Rosary.Completion do
 
   alias LumenViae.Rosary.Categories
   alias LumenViae.Rosary.Completion.AppSource
+  alias LumenViae.Rosary.Completion.DiscardTest
   alias LumenViae.Rosary.Completion.HowPrayed
   alias LumenViae.Rosary.Completion.LookUpPlace
   alias LumenViae.Rosary.Completion.NotAutomated
@@ -313,6 +314,7 @@ defmodule LumenViae.Rosary.Completion do
       change set_attribute(:locale, arg(:locale))
       change RateLimit
       change Stamp
+      change DiscardTest
     end
 
     create :record_from_app do
@@ -350,6 +352,7 @@ defmodule LumenViae.Rosary.Completion do
       # other.
       validate SetIsVisible, before_action?: true
       change Stamp
+      change DiscardTest
     end
 
     action :check_record_from_app, LumenViae.Rosary.Types.CompletionCheck do

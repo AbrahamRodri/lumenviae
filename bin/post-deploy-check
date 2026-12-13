@@ -7,6 +7,7 @@
 # commit, so the check fails while the old release is still the one serving.
 #
 # Plain curl, no secrets, read-only GETs. Exits non-zero on the first failure.
+# The x-lumenviae-test header keeps the visits out of the analytics.
 # The CI deploy job runs it after the deploy; anyone can run it by hand.
 # What to do when it fails is in docs/DEPLOY_WATCH.md.
 set -euo pipefail
@@ -21,7 +22,7 @@ wait_seconds="${POST_DEPLOY_WAIT:-6}"
 check() {
   local path="$1" expect="$2" body code
   for ((i = 1; i <= attempts; i++)); do
-    body="$(curl -sS --max-time 15 -w '\n%{http_code}' "$base$path" 2>&1)" || true
+    body="$(curl -sS -H 'x-lumenviae-test: 1' --max-time 15 -w '\n%{http_code}' "$base$path" 2>&1)" || true
     code="${body##*$'\n'}"
     body="${body%$'\n'*}"
     if [ "$code" = "200" ] && [[ "$body" == *"$expect"* ]]; then
@@ -40,7 +41,7 @@ check /healthz '"status":"ok"'
 if [ -n "${EXPECT_COMMIT:-}" ]; then
   check /healthz "\"commit\":\"$EXPECT_COMMIT\""
 fi
-commit="$(curl -sS --max-time 15 "$base/healthz" | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')" || {
+commit="$(curl -sS -H 'x-lumenviae-test: 1' --max-time 15 "$base/healthz" | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')" || {
   echo "FAIL  /healthz did not answer a second time" >&2
   exit 1
 }

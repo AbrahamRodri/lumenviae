@@ -20,6 +20,7 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   alias LumenViaeWeb.BotDetection
   alias LumenViaeWeb.ClientIP
   alias LumenViaeWeb.PageMeta
+  alias LumenViaeWeb.TestTraffic
 
   alias LumenViaeWeb.Live.Pray.{
     BeadScreen,
@@ -742,7 +743,9 @@ defmodule LumenViaeWeb.Live.Pray.Index do
       source: "web",
       prayed_aloud: false,
       ip: ClientIP.from_session(session),
-      bot?: BotDetection.bot?(get_connect_info(socket, :user_agent))
+      uncounted?:
+        TestTraffic.from_session(session) or
+          BotDetection.bot?(get_connect_info(socket, :user_agent))
     }
   end
 
@@ -750,7 +753,8 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   # different problems.
   #
   # The bot check is about the figures: a crawler that runs the LiveView
-  # and trips the button leaves a Rosary nobody prayed.
+  # and trips the button leaves a Rosary nobody prayed. A visit that says it
+  # is a test (TestTraffic) is left out the same way.
   #
   # The rate limit is about abuse, and is not here: it is on the action
   # (see `LumenViae.Limits`), keyed on the full address
@@ -763,7 +767,7 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   defp maybe_record_completion(socket) do
     %{completion_context: context, set: set, category: category, form: form} = socket.assigns
 
-    if context.bot? do
+    if context.uncounted? do
       :ok
     else
       context =

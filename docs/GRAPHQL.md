@@ -368,6 +368,10 @@ more than one does not double it; reads never spend it. AshGraphql would put
 that refusal in the mutation's own `errors`, so the guard moves it to the top
 level, where it has always been (`rate_limited`, `data` null).
 
+A request carrying `x-lumenviae-test: 1` is answered the same and its
+completion is not kept; see "Our own tests" in
+[COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
+
 ## The Divine Office
 
 | Query | Returns |

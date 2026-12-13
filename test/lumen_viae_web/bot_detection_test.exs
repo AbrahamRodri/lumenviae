@@ -37,6 +37,23 @@ defmodule LumenViaeWeb.BotDetectionTest do
       assert BotDetection.bot?("okhttp/4.12.0")
     end
 
+    test "browsers an agent or a test drives" do
+      for agent <- [
+            # The Claude desktop app's own browser, December 2026
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.9903.1 Chrome/156.0.8078.129 Safari/537.36",
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)",
+            "Mozilla/5.0 Playwright/1.50",
+            "Mozilla/5.0 Chrome-Lighthouse",
+            "HTTPie/3.2.2",
+            "undici",
+            "node"
+          ] do
+        assert BotDetection.bot?(agent), "expected a bot: #{agent}"
+      end
+    end
+
     test "an unknown crawler that formats its agent conventionally" do
       assert BotDetection.bot?("SomeNewThing-bot/1.0")
       assert BotDetection.bot?("Mozilla/5.0 (compatible; spider; +http://example.com)")

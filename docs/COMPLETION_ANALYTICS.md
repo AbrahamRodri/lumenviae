@@ -7,8 +7,11 @@ page views ("Page views").
 
 **The rule for all of it: count prayers, never people.** There is no
 account, device, install or session identifier, rotated or otherwise, no
-analytics cookie, and no full network address stored. Nobody else's
-analytics code runs anywhere.
+analytics cookie of ours, and no full network address stored. The apps run
+nobody else's analytics code. The website carries three tags of other
+companies beside these counts, two of them only with the visitor's consent:
+see "Analytics tags" in `docs/PUBLIC_SITE.md`. None of them touches what is
+described here.
 
 Nothing here prompts anyone for anything. There is no location permission
 dialog, no Core Location, and no tracking prompt, on any surface.
@@ -320,7 +323,7 @@ What is a view, decided by `LumenViaeWeb.PageViews`:
   the page's first mount only.
 
 Not a view: a socket connecting after a full load, or reconnecting; a move
-within a page (the next bead); a crawler; `HEAD`; a browser fetching ahead;
+within a page (the next bead); a crawler; a test (below); `HEAD`; a browser fetching ahead;
 the console, the APIs and files. An address past 300 views in an hour is
 served as ever and not counted.
 
@@ -438,7 +441,7 @@ that makes it safe to collect.
 
 ---
 
-## Keeping crawlers out
+## Keeping tests and crawlers out
 
 `priv/static/robots.txt` asks well-behaved crawlers away from the prayer
 flow, the console and the API, and asks AI-training and SEO crawlers away
@@ -452,3 +455,58 @@ on `/api/v2`), and every address is rate limited by
 the completion action (`LumenViae.Rosary.Completion.RateLimit`). See the
 "Crawlers are kept out of the figures" and "Rate limits" sections of
 [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Our own tests
+
+Nothing we run against the site should look like somebody praying. Two
+rules, both applied to page views, completions and devotions, and to the
+analytics tags in the page ([PUBLIC_SITE.md](PUBLIC_SITE.md), "Analytics
+tags"):
+
+| The request | Is answered | Is counted |
+| --- | --- | --- |
+| names a program in its user agent (`LumenViae.BotDetection`: curl, headless Chrome, Playwright, Lighthouse, the Claude desktop app's own browser) | pages as ever; `403 automated_client` for a completion or a devotion | no |
+| says it is a test (`LumenViaeWeb.TestTraffic`) | exactly as a visitor's, `201` included | no |
+
+To say it is a test:
+
+- **a script or an app** sends the header `x-lumenviae-test: 1`, with the
+  user agent it would really have: a program's agent is refused first, test
+  or not, so a wrong one still shows;
+- **a browser** opens any page with `?lv_test=1`. That sets the cookie
+  `lv_test=1` for a year and opens the page at its plain address, so the
+  marker is never shared with a link; `?lv_test=0` removes it. The site's owner can do
+  the same to leave their own visits out. Claude in somebody's real Chrome
+  must: nothing else tells it from them.
+
+A test's completion passes every check, spends the hourly limit, is written
+and is deleted in the same transaction (`Completion.DiscardTest`), and no
+place is looked up. Its devotion is answered without touching the count.
+
+Who sends it: `bin/prod-feature-check` (the hourly production check),
+`bin/post-deploy-check`, and `scripts/e2e`, by the cookie.
+
+**The apps, from their next versions.** Every iOS debug and simulator build
+and every Android debug build must send `x-lumenviae-test: 1` on every
+request to the API, or send no completions and events at all. A release
+build must never send it: its Rosaries would not be counted, and nothing
+would say so. Until those versions, a simulator's completion is counted as
+an iPhone's.
+
+### What was counted before
+
+No row keeps a user agent, so an old test is only found by what its row
+says. `LumenViae.Release.scripted_counts/1` lists the completions and
+devotion counts whose user agent was neither app's (the surface `other`:
+mostly scripts, but a real client without an agent too, so read the list;
+a script that used v1's route is stored as `ios` and is not in it), and, with `prefixes:`, the completions of a network you name. It
+deletes nothing until the same call carries `delete: true`, and then for
+good. Run it on the Droplet as docs/PROD_ACCESS.md shows:
+
+```
+/app/bin/lumen_viae rpc 'LumenViae.Release.scripted_counts()'
+/app/bin/lumen_viae rpc 'LumenViae.Release.scripted_counts(prefixes: ["203.0.113.0"])'
+```
+
+Page views are not in it: a row says the day, the page and where the reader
+came from, so a script's opening cannot be told from a reader's.

@@ -44,7 +44,12 @@ class Fail(Exception):
 
 def request(path_or_url, headers=None, data=None):
     url = path_or_url if path_or_url.startswith("http") else BASE + path_or_url
-    req = urllib.request.Request(url, data=data, headers={"user-agent": "lumenviae-feature-check", **(headers or {})})
+    sent = {"user-agent": "lumenviae-feature-check", **(headers or {})}
+    # To our own server only: keeps this check out of the analytics
+    # (LumenViaeWeb.TestTraffic).
+    if url.startswith(BASE + "/"):
+        sent["x-lumenviae-test"] = "1"
+    req = urllib.request.Request(url, data=data, headers=sent)
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
             return resp.status, resp.headers, resp.read()

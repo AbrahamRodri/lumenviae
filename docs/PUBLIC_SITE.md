@@ -844,6 +844,7 @@ daily count of page views that says nothing about who opened them.
 | Spiritual Reading: where the voice stopped in a book's recording | `lv:spiritual-reading-listening:<book id>`, holding `{track, seconds, at}` (the LibriVox track's id) | the `BookPlayer` hook |
 | Spiritual Reading: the speed chosen for a book's recording | `lv:spiritual-reading-rate:<book id>` | `BookPlayer` |
 | Spanish beta strip: the day it was last closed (it comes back the next calendar day) | `spanishBeta.stripClosedOn`, `yyyy-mm-dd` in the visitor's calendar | `spanish_beta.js` |
+| The answer to the cookie banner, `granted` or `denied` | `lv:analytics-consent` | `site_tags.js` |
 | Spanish beta notice already seen | `spanishBeta.sheetSeen` | `spanish_beta.js` |
 
 Details worth knowing:
@@ -911,8 +912,65 @@ Every public page is counted when it is opened, by a full load or by a link
 inside the site: the route, the day, the referring site's host and the
 link's `utm_` tags, as totals. A page in the `:browser` pipeline and the
 `:public` live session needs nothing more to be counted. No script and no
-cookie is involved. See "Page views" in `docs/COMPLETION_ANALYTICS.md`,
+cookie is involved, and no consent is needed. See "Page views" in `docs/COMPLETION_ANALYTICS.md`,
 which also says how to tag a link.
+
+## Analytics tags
+
+Three tags of other companies, on the public pages only, drawn by
+`LumenViaeWeb.Components.SiteTags` in the public root layout:
+
+| Tag | Loads | Cookies | Off switch |
+| --- | --- | --- | --- |
+| Cloudflare Web Analytics | with every public page a person opens | none | `CLOUDFLARE_ANALYTICS_TOKEN=` |
+| Google Analytics 4 | after Accept | `_ga`, `_ga_<id>` | `GA_MEASUREMENT_ID=` |
+| Microsoft Clarity | after Accept | `_clck`, `_clsk` | `CLARITY_PROJECT_ID=` |
+
+- **Turning one off.** In production each variable has a default in
+  `config/runtime.exs`, so removing it keeps the tag on. Set it to an
+  **empty value** and restart. With both Google's and Clarity's off, the
+  banner and the footer's Cookie settings go too. In development a tag is on
+  only when its variable is set, and in tests never.
+- **Never for a test.** The server writes no id and no banner for a crawler
+  or an automated browser (by user agent), for a visit that says it is a
+  test (`x-lumenviae-test: 1`, or the `lv_test=1` cookie that `?lv_test=1`
+  sets), or at `localhost` outside development. `site_tags.js` loads nothing
+  where `navigator.webdriver` is true. See "Our own tests" in
+  [COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
+- **Consent.** The server writes none of the three scripts, only their ids:
+  Cloudflare's in a `<meta>`, the other two on the hidden banner.
+  `assets/js/site_tags.js` adds Cloudflare's at once and the others after
+  Accept. No answer is a no. The banner does not block the
+  page, and waits out the pages marked `data-hides-chant-player`. Cookie
+  settings in the footer opens it again; Accept changed to Decline deletes
+  their cookies and reloads the page, the only way to take a running script
+  out.
+- **Google.** Consent Mode v2 starts with everything denied; Accept grants
+  `analytics_storage` alone, and the three advertising ones stay denied.
+  Google signals and ad personalisation are off.
+- **What a page view is.** One for the page open at Accept or at a full
+  load, and one for each page reached by a link inside the site or by Back,
+  which put another LiveView in the page. A bead, a filter or a reconnect
+  is none. For that to stay true, "Page changes based on browser history
+  events" must stay off in the GA4 property's enhanced measurement, and
+  Cloudflare's `spa` stays `false` here, so Cloudflare counts full loads
+  only. Clarity treats every change of address as a page of its recording.
+- **The order of Google's commands.** `set` carries `send_page_view: false`
+  and the plain address, and goes before `js`. Given to `config` they were
+  ignored (December 2026): every load was counted twice, once with the raw
+  address.
+- **Addresses.** Google is sent a page's path and `utm_` tags, never the
+  rest of the query (a place in a prayer, a language). The words of a
+  search on the site reach it all the same, through enhanced measurement's
+  Site search, while that is on in the property. Clarity reads the address
+  itself, query and all. The privacy policy says both.
+- **Masking.** `data-clarity-mask="true"` on the public `<body>` keeps the
+  words of the page out of Clarity's recordings. Clarity's own default masks
+  only numbers and email addresses. Never remove it, or unmask a part,
+  without changing the privacy policy.
+- The Content-Security-Policy's `script-src` in `router.ex` lists the three
+  script hosts. A new tag needs its host there and a paragraph in the
+  privacy policy.
 
 ## Meta tags and images
 

@@ -87,6 +87,7 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       for heading <- [
             "Information We Collect",
             "Information We Do Not Collect",
+            "Website Analytics and Cookies",
             "What Stays on Your Phone",
             "How We Use the Information",
             "Data Retention",
@@ -130,6 +131,22 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       assert html =~ "no cookie is set for it"
       assert html =~ "we cannot tell whether two page views were the same person"
       refute html =~ "send nothing at all"
+    end
+
+    # What LumenViaeWeb.Components.SiteTags and site_tags.js do. A new tag,
+    # or one that loads on other terms, is a change here too.
+    test "names the website's analytics, and which of them wait for a yes", %{conn: conn} do
+      {:ok, view, html} = live(conn, "/privacy-policy")
+      html = String.replace(html, ~r/\s+/, " ")
+
+      assert has_element?(view, "section#cookies", "Cloudflare Web Analytics")
+      assert has_element?(view, "section#cookies", "Google Analytics")
+      assert has_element?(view, "section#cookies", "Microsoft Clarity")
+      assert html =~ "makes recordings of visits"
+      assert html =~ "are masked in your browser before anything is sent"
+      assert html =~ "choose Cookie settings at the foot of this page"
+      refute html =~ "Google Fonts"
+      refute html =~ "carry analytics or advertising code from anyone else. The counts"
     end
   end
 end

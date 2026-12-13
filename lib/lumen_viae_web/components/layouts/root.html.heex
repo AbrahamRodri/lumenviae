@@ -52,8 +52,12 @@
     <%!-- LiveDebugger's browser hooks. Set only in development; nil, and so
           nothing, everywhere else. See docs/DEV_TOOLS.md. --%>
     {Application.get_env(:live_debugger, :live_debugger_tags)}
+    <LumenViaeWeb.Components.SiteTags.cloudflare conn={@conn} />
   </head>
-  <body class="site text-ink-light">
+  <%!-- data-clarity-mask: where a visitor accepted Microsoft Clarity, its
+        recordings show the shape of the page's text and never the words. The
+        privacy policy promises it, so it stays. --%>
+  <body class="site text-ink-light" data-clarity-mask="true">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <%!-- Lancet-arch clip path for <.arch_frame>, in objectBoundingBox units so
           it scales with any element. Straight sides sweep into a pointed apex,
@@ -88,6 +92,11 @@
           across live navigation. See ChantMiniPlayer. --%>
     <LumenViaeWeb.Components.ChantMiniPlayer.mini_player />
 
-    <LumenViaeWeb.Components.Footer.footer />
+    <LumenViaeWeb.Components.Footer.footer cookie_settings={
+      LumenViaeWeb.Components.SiteTags.consent_needed?(@conn)
+    } />
+    <%!-- Asks before Google Analytics and Microsoft Clarity load; outside
+          the LiveView, so an unanswered one stays across live navigation. --%>
+    <LumenViaeWeb.Components.SiteTags.consent_banner conn={@conn} />
   </body>
 </html>

@@ -300,7 +300,8 @@ when they enqueued it, and run after that person has gone; the
 (`PageViewTally.Buffer`), which adds up counts this server made itself, has
 nobody behind it, and runs an action no API exposes; `DevotionTally.AddOne`,
 which asks how many versions a day's count already has and tells the caller
-nothing; and the dev
+nothing; `Completion.DiscardTest`, which deletes a test's completion in the
+transaction that wrote it; and the dev
 sign-in in `Plugs.RequireAdmin`, which has no actor yet because signing one
 in is the point. Anywhere else, pass the actor. Curation services take
 `actor:` or `authorize?:` from their caller and thread it; they never decide
@@ -1413,6 +1414,7 @@ called bare (`<.nav />`); the rest are called by their full module name.
 | `Components.WoodcutPlate` | a public-domain woodcut or engraving for one mystery, from `priv/static/images/woodcuts/manifest.json`; no longer shown on any page or preview | no, imported where used |
 | `Components.MetaTags` | the description, canonical link, link previews and structured data a page put in `LumenViaeWeb.PageMeta` | no, used by the root layout |
 | `Components.ChantMiniPlayer` | what the Chant Library is singing, at the foot of every public page, with the site's one chant `<audio>`; filled in by `assets/js/chant_mini_player.js` | no, used by the root layout |
+| `Components.SiteTags` | Cloudflare Web Analytics, and the consent banner Google Analytics and Microsoft Clarity wait behind; run by `assets/js/site_tags.js`. Public pages only. See "Analytics tags" in `docs/PUBLIC_SITE.md` | no, used by the root layout |
 | `LumenViaeWeb.Layouts` | root and app layouts | aliased |
 
 The flash has two looks: the console's by default, and the public site's
@@ -1921,6 +1923,13 @@ an app's analytics silently to zero. The apps must not send an HTTP
 library's default agent: OkHttp's `okhttp/4.12.0` is on the list, so the
 Android app sends its own (see "What a completion records about where it
 came from"), and the tests pin that it passes.
+
+A request can also say that it is a test (`LumenViaeWeb.TestTraffic`: the
+header `x-lumenviae-test: 1` or the cookie `lv_test=1`). It is answered as a
+visitor's is and counted nowhere. The `:browser` pipeline puts the answer in
+the session for the LiveViews, and `Graphql.PutRequestContext` puts it in the
+action context for GraphQL and `/api/v2`. See "Our own tests" in
+[COMPLETION_ANALYTICS.md](COMPLETION_ANALYTICS.md).
 
 The rate limit on the completion actions caps completions per address per
 hour, and is the part that still holds when the agent string is a lie. It

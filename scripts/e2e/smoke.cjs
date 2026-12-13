@@ -9,6 +9,8 @@ const { chromium } = require("playwright");
 
 const BASE_URL = (process.env.BASE_URL || "http://localhost:8096").replace(/\/$/, "");
 const OUT_DIR = path.join(__dirname, "out");
+const LOCAL = ["localhost", "127.0.0.1"].includes(new URL(BASE_URL).hostname);
+const VISITOR_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
 
 // The server's date, near enough for the Hours pages: any served date works.
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -1191,8 +1193,18 @@ async function eventually(fn, timeout = 5000) {
 
 // A page in a fresh context, so saved choices and text sizes never leak
 // from one flow into the next.
-async function freshPage(browser, vp, errors) {
-  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+// Every visit says it is a test (the lv_test cookie, LumenViaeWeb.TestTraffic),
+// so no server counts it. `visitor` is for the one check that needs to look
+// like a person: the analytics tags are for nobody else.
+async function freshPage(browser, vp, errors, { visitor = false } = {}) {
+  const options = { viewport: { width: vp.width, height: vp.height } };
+  if (visitor) options.userAgent = VISITOR_AGENT;
+  const context = await browser.newContext(options);
+  if (visitor) {
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+  } else {
+    await context.addCookies([{ name: "lv_test", value: "1", url: BASE_URL }]);
+  }
   // The dev tools' toolbars sit over the page's foot, where the prayer's
   // controls are; visitors never see them. Hidden on every load, reloads too.
   await context.addInitScript(() => {
@@ -1202,12 +1214,128 @@ async function freshPage(browser, vp, errors) {
       document.head.appendChild(style);
     });
   });
+  // Where the server has the analytics tags on, nothing a test does may
+  // reach them: every request is answered here, and noted.
+  const tags = [];
+  await context.route(
+    (url) => /(^|\.)(googletagmanager\.com|google-analytics\.com|clarity\.ms|cloudflareinsights\.com|c\.bing\.com)$/.test(url.hostname),
+    (route) => {
+      tags.push(new URL(route.request().url()).hostname);
+      return route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+    }
+  );
   const page = await context.newPage();
   page.on("console", (msg) => {
     if (msg.type() === "error") errors.push(`${msg.text()} @ ${msg.location().url}`);
   });
   page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
-  return { context, page };
+  return { context, page, tags };
+}
+
+// No analytics tag in a page a test opens, nor in one an automated browser
+// opens under a person's name.
+async function checkNoTags(browser, vp) {
+  const label = `${vp.name} a test's visit`;
+  console.log(label);
+  const { context, page, tags } = await freshPage(browser, vp, []);
+  await page.goto(BASE_URL);
+  await settle(page);
+  check((await page.locator("#site-consent, meta[name=cloudflare-beacon]").count()) === 0 && tags.length === 0, `${label}: no tag, no banner`, tags.join(" "));
+  await context.close();
+
+  if (!LOCAL) return;
+  const driven = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, userAgent: VISITOR_AGENT });
+  const asked = [];
+  await driven.route(/cloudflareinsights|googletagmanager|clarity\.ms/, (route) => {
+    asked.push(route.request().url());
+    return route.abort();
+  });
+  const other = await driven.newPage();
+  await other.goto(BASE_URL);
+  await settle(other);
+  const shown = (await other.locator("#site-consent:visible").count()) > 0;
+  check(!shown && asked.length === 0, `${label}: an automated browser loads none either`, asked.join(" "));
+  await driven.close();
+}
+
+// The cookie banner (SiteTags), only where the server has Google Analytics
+// or Clarity on: neither is asked for before an answer or after Decline,
+// Accept asks for both, one page view is sent a page and none a bead, and
+// Cookie settings opens the banner again.
+async function checkConsent(browser, vp) {
+  // It visits as a person, which a real site would count.
+  if (!LOCAL) return;
+  const label = `${vp.name} cookie choice`;
+  console.log(label);
+  const errors = [];
+  const { context, page, tags } = await freshPage(browser, vp, errors, { visitor: true });
+  const asked = () => tags.some((host) => /google|clarity/.test(host));
+  const views = () =>
+    page.evaluate(() => (window.dataLayer || []).filter((c) => c[0] === "event" && c[1] === "page_view").map((c) => c[2].page_location));
+
+  await page.goto(BASE_URL);
+  await settle(page);
+  const banner = page.locator("#site-consent");
+  if ((await banner.count()) === 0) {
+    console.log("  skip  the server has no analytics ids set (see README.md)");
+    await context.close();
+    return;
+  }
+
+  check(await banner.isVisible(), `${label}: the banner shows`);
+  const sizes = await banner.locator("button").evaluateAll((all) => all.map((b) => [b.offsetWidth, b.offsetHeight]));
+  check(sizes.length === 2 && sizes[0][0] === sizes[1][0] && sizes.every(([, h]) => h >= 44), `${label}: two equal buttons, 44px tall`, JSON.stringify(sizes));
+  await noHorizontalScroll(page, label);
+  await page.screenshot({ path: path.join(OUT_DIR, `${vp.name}-consent.png`) });
+  check(!asked(), `${label}: nothing loads before an answer`, tags.join(" "));
+
+  await banner.getByRole("button", { name: "Decline" }).click();
+  await page.reload();
+  await settle(page);
+  check(!asked() && !(await banner.isVisible()), `${label}: Decline is kept, and nothing loads`, tags.join(" "));
+
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  check(await banner.isVisible(), `${label}: Cookie settings opens the banner`);
+  await banner.getByRole("button", { name: "Accept" }).click();
+  check(await eventually(async () => asked()), `${label}: Accept loads them`);
+  check((await views()).length === 1, `${label}: Accept counts the page open`, (await views()).join(" "));
+
+  await page.locator('footer a[href="/mysteries"]').click();
+  await page.waitForURL("**/mysteries");
+  check(await eventually(async () => (await views()).length === 2), `${label}: a link counts one page`, (await views()).join(" "));
+  await page.waitForTimeout(1000);
+  await page.goBack();
+  check(await eventually(async () => (await views()).length === 3), `${label}: Back counts one page`, (await views()).join(" "));
+
+  await page.goto(`${BASE_URL}/mysteries/joyful/pray?form=scriptural`);
+  await settle(page);
+  await connected(page);
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForTimeout(400);
+  }
+  check((await views()).join(" ") === `${BASE_URL}/mysteries/joyful/pray`, `${label}: beads are no pages, and the address is plain`, (await views()).join(" "));
+
+  // A yes taken back: the cookies go (the vendors' scripts are stubs here,
+  // so theirs are set by hand), the page starts again, and nothing loads
+  await page.goto(BASE_URL);
+  await settle(page);
+  await page.evaluate(() => ["_ga", "_ga_TEST", "_clck", "_clsk"].forEach((name) => (document.cookie = `${name}=1; path=/`)));
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  check(/Accept/.test(await banner.locator("[data-role=consent-choice]").innerText()), `${label}: Cookie settings says the answer now`);
+  await page.evaluate(() => (window.beforeReload = true));
+  await banner.getByRole("button", { name: "Decline" }).click();
+  check(await eventually(() => page.evaluate(() => !window.beforeReload).catch(() => false)), `${label}: taking a yes back starts the page again`);
+  await settle(page);
+  tags.length = 0;
+  const left = (await context.cookies()).map((c) => c.name).filter((name) => /^_(ga|cl)/.test(name));
+  check(left.length === 0, `${label}: and clears their cookies`, left.join(" "));
+  await page.goto(`${BASE_URL}/mysteries`);
+  await settle(page);
+  check(!asked(), `${label}: and nothing loads after it`, tags.join(" "));
+
+  check(errors.length === 0, `${label}: no console errors`, errors.join(" | "));
+  await context.close();
 }
 
 const PRAY_LINK = 'a[href^="/meditation-sets/"][href*="/pray"]';
@@ -1428,8 +1556,8 @@ async function checkSetlessAndUnknown(browser, vp) {
   await context.close();
 }
 
-// Records a completion in whatever database the server is using: run it
-// against a copy, never against production.
+// Finishes a Rosary. The visit says it is a test, so the server answers as
+// ever and keeps nothing; still, run it against a copy, not production.
 async function checkCompletion(browser, vp) {
   const label = `${vp.name} completion`;
   console.log(label);
@@ -1470,6 +1598,8 @@ async function checkCompletion(browser, vp) {
     await checkRedirects(page, vp);
     await context.close();
 
+    await checkNoTags(browser, vp);
+    await checkConsent(browser, vp);
     await checkCategoryChoices(browser, vp);
     await checkPrayerScreen(browser, vp);
     await checkScriptural(browser, vp);
@@ -1487,7 +1617,7 @@ async function checkCompletion(browser, vp) {
     await checkExplore(browser, vp);
   }
 
-  // Once only: it writes a completion row to the server's database.
+  // Once only, and the server keeps nothing of it: see freshPage.
   await checkCompletion(browser, VIEWPORTS[1]);
 
   await browser.close();

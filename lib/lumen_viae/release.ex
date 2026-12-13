@@ -631,6 +631,54 @@ defmodule LumenViae.Release do
     end)
   end
 
+  @doc """
+  Lists the completions and devotion counts that scripts and tests left in
+  the figures, and changes nothing:
+
+      /app/bin/lumen_viae rpc 'LumenViae.Release.scripted_counts()'
+
+  It finds what did not say it was either app or the website (the surface
+  `other`): scripts, and any real client with an agent we do not know.
+  `prefixes: ["203.0.113.0"]` adds the completions from a network you know
+  runs tests, the real ones from there included. Read the list first; then
+  the same call with `delete: true` looks again and deletes all it finds,
+  for good. Page views are not
+  listed: see `LumenViae.Rosary.ScriptedCounts`.
+  """
+  def scripted_counts(opts \\ []) do
+    opts = Keyword.validate!(opts, prefixes: [], delete: false)
+
+    with_repo(fn ->
+      found = LumenViae.Rosary.list_scripted_counts(opts[:prefixes], @operator)
+
+      for row <- found.completions do
+        IO.puts(
+          "completion #{row.id}  #{row.completed_at}  #{row.source || "unrecorded"}  " <>
+            "#{row.form}  #{row.ip_prefix || "no address"}  #{row.city || "no place"}"
+        )
+      end
+
+      for row <- found.devotions do
+        IO.puts("devotion #{row.id}  #{row.day}  #{row.event}  counted #{row.count}")
+      end
+
+      IO.puts(
+        "#{length(found.completions)} completion(s), #{length(found.devotions)} devotion row(s)"
+      )
+
+      if opts[:delete] == true do
+        LumenViae.Rosary.delete_scripted_counts(found, @operator)
+        IO.puts("Deleted.")
+      else
+        IO.puts(
+          "Nothing deleted. With delete: true, the same search runs again and deletes what it finds."
+        )
+      end
+
+      :ok
+    end)
+  end
+
   # Inside the running app (rpc) the repo and Oban are already up; under
   # eval, the repo is started here and Oban as an inserter that runs no
   # queues (AudioJobs.start_inserter/0), so a job made available is run by

@@ -96,15 +96,25 @@ At 320x568 (narrow), 390x844 (mobile) and 1280x800 (desktop) it:
   Today's Mass, the Hours of Prayer's hour now), follows each row's link to its page, then
   keeps a plan begun four days ago in localStorage and checks the
   Consecration's row opens Day 5, marked prayed;
+- checks a test's visit carries no analytics tag and no banner, and that an
+  automated browser with a person's user agent loads none either;
+- where the server has Google Analytics or Clarity on, checks the cookie
+  banner: nothing of theirs is asked for before an answer or after
+  Decline, Cookie settings opens it again, Accept loads them, and a page
+  view is sent for a page, a link and Back but not for a bead. Start the
+  server with `GA_MEASUREMENT_ID=G-TEST CLARITY_PROJECT_ID=test
+  CLOUDFLARE_ANALYTICS_TOKEN=test` to run it; without them it says "skip".
+  Every request to those companies is answered by the test, so nothing
+  reaches them;
 - jumps to the last prayer (`mystery=closing&step=999`), presses Complete and checks the completion
   screen shows (once, at the mobile width);
 - saves a full-page screenshot of the main pages to `scripts/e2e/out/`
   (gitignored).
 
 Every flow runs in a fresh browser context, so saved choices never leak from
-one to the next. The completion press writes a row to the server's database
-unless the visit looks like a crawler, and headless Chrome does, so run the
-test against a copy.
+one to the next. Each context carries the `lv_test=1` cookie, so the server
+counts none of it (docs/COMPLETION_ANALYTICS.md, "Our own tests"). Only the
+cookie banner's check visits as a person, and it runs only on localhost.
 
 Selectors are roles and text, not CSS classes, so the pages can be
 redesigned without touching the script.
