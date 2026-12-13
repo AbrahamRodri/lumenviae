@@ -2,7 +2,10 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   @moduledoc """
   Every painting the server serves, on one page, to look through and take
   down the ones that do not belong: each meditation set's painting, each
-  author's portrait, each mystery's painting and each category card.
+  author's portrait, each mystery's painting, each category card, and the
+  apps' own paintings (the library), which have a page each
+  (`LumenViaeWeb.Live.Admin.Images.Painting`) for their picture, credit and
+  what they are shown with.
 
   Removing one (`Rosary.remove_artwork/3`) clears the record's painting
   and keeps it under Removed, at the foot of the page, where Restore puts
@@ -11,20 +14,19 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   they do for a record that never had a painting: a set to its author's
   portrait or its mysteries' painting, a mystery or a card to the one the
   app carries.
-
-  The paintings the apps and the website bundle are not here: they are
-  files in their repositories.
   """
   use LumenViaeWeb, :live_view
 
   alias LumenViae.CentralTime
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.PaintingSubjects
 
   @kinds [
     {"meditation_set", "Meditation sets"},
     {"author", "Author portraits"},
     {"mystery", "Mysteries"},
-    {"category_card", "Category cards"}
+    {"category_card", "Category cards"},
+    {"painting", "App paintings"}
   ]
 
   def mount(_params, _session, socket) do
@@ -37,7 +39,11 @@ defmodule LumenViaeWeb.Live.Admin.Images do
 
   def handle_params(params, _uri, socket) do
     kind = if params["kind"] in Enum.map(@kinds, &elem(&1, 0)), do: params["kind"]
-    {:noreply, assign(socket, :kind, kind)}
+    {:noreply, socket |> assign(:kind, kind) |> assign(:q, String.trim(params["q"] || ""))}
+  end
+
+  def handle_event("search", %{"q" => q}, socket) do
+    {:noreply, push_patch(socket, to: list_path(socket.assigns.kind, q), replace: true)}
   end
 
   def handle_event("remove", %{"kind" => kind, "id" => id}, socket) do
@@ -79,17 +85,43 @@ defmodule LumenViaeWeb.Live.Admin.Images do
     end
   end
 
+  # A painting added by name and not uploaded yet is in use nowhere, so it
+  # is counted apart, or it would be lost.
   defp load(socket) do
     actor = socket.assigns.current_admin
 
     socket
     |> assign(:paintings, Rosary.paintings_in_use(actor: actor))
+    |> assign(
+      :without_picture,
+      Enum.filter(Rosary.list_library_paintings!(actor: actor), &(&1.image_key in [nil, ""]))
+    )
     |> assign(:removed, Rosary.list_removed_artwork!(actor: actor))
   end
 
-  @doc false
-  def shown(paintings, nil), do: paintings
-  def shown(paintings, kind), do: Enum.filter(paintings, &(&1.kind == kind))
+  @doc "The page's address for a kind and a search, each left out when empty."
+  def list_path(kind, q) do
+    case Enum.reject([kind: kind, q: q], fn {_key, value} -> value in [nil, ""] end) do
+      [] -> "/admin/images"
+      params -> "/admin/images?" <> URI.encode_query(params)
+    end
+  end
+
+  @doc "The paintings of a kind whose name, credit or place holds every word searched for."
+  def shown(paintings, kind, q \\ "") do
+    words = q |> String.downcase() |> String.split()
+
+    Enum.filter(paintings, fn painting ->
+      (kind == nil or painting.kind == kind) and
+        (words == [] or Enum.all?(words, &String.contains?(searchable(painting), &1)))
+    end)
+  end
+
+  defp searchable(painting) do
+    String.downcase(
+      Enum.join([painting.label, credit(painting.record), where_shown(painting)], " ")
+    )
+  end
 
   @doc false
   def count(paintings, kind), do: Enum.count(paintings, &(&1.kind == kind))
@@ -118,6 +150,14 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   def where_shown(%{kind: "mystery"}), do: "The mystery's painting in the content document"
   def where_shown(%{kind: "category_card"}), do: "The category's card on Home"
 
+  def where_shown(%{kind: "painting", subjects: []}),
+    do: "Nothing is set to show it; the app may still ask for it by name"
+
+  def where_shown(%{kind: "painting", subjects: [subject]}), do: PaintingSubjects.label(subject)
+
+  def where_shown(%{kind: "painting", subjects: [first | rest]}),
+    do: "#{PaintingSubjects.label(first)} and #{length(rest)} more"
+
   @doc "What the record shows once its painting is taken down."
   def fallback("meditation_set"), do: "its author's portrait, or its mysteries' painting"
   def fallback("author"), do: "each set's own painting, or its mysteries' painting"
@@ -139,6 +179,7 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   def edit_path(%{kind: "author", id: id}), do: "/admin/authors/#{id}/edit"
   def edit_path(%{kind: "mystery", id: id}), do: "/admin/mysteries/#{id}/edit"
   def edit_path(%{kind: "category_card", category: slug}), do: "/admin/mysteries/cards/#{slug}"
+  def edit_path(%{kind: "painting", id: id}), do: "/admin/images/paintings/#{id}"
 
   @doc "A removed painting's picture: its narrowest variant, else the original."
   def removed_thumb(removed) do

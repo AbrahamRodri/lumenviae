@@ -1,0 +1,32 @@
+<.admin_page
+  active="images"
+  title="New painting"
+  subtitle="Name it, then upload its picture and say where the apps show it."
+  flash={@flash}
+  max_width="max-w-2xl"
+>
+  <.form for={@form} phx-submit="create_painting">
+    <.panel>
+      <.field
+        label="Name"
+        required
+        hint="The key the apps know it by: lowercase words joined by underscores. It cannot be changed later."
+        errors={@form[:name].errors}
+      >
+        <input
+          type="text"
+          name={@form[:name].name}
+          value={@form[:name].value || ""}
+          required
+          autocapitalize="none"
+          class="admin-input"
+          placeholder="e.g. saint_monica"
+        />
+      </.field>
+
+      <.form_actions cancel_to="/admin/images?kind=painting">
+        <button type="submit" class="admin-btn admin-btn-primary">Add painting</button>
+      </.form_actions>
+    </.panel>
+  </.form>
+</.admin_page>

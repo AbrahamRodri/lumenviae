@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.Components.History do
   @moduledoc """
   The History panel on the console's edit pages (meditation, set, mystery,
-  author): every change to the record, newest first, with who made it, the
+  author, painting): every change to the record, newest first, with who made it, the
   fields it changed and a way to put an earlier version back.
 
   The page owns the state, as every console page does: it assigns

@@ -125,6 +125,31 @@ type SpiritualBook {
   archiveRecording: SpiritualBookArchiveRecording
 }
 
+type PaintedSubject {
+  "What is shown with the painting, as `<kind>:<id>`. The kinds: `prayer`, `topic` (a chapter's id), `order`, `novena` and `antiphon` (its prayer's id) of the Prayer Book, `chant` and `chant_group` of the Chant Library, `hour` of the office (`laudes`), `mystery` (`joyful_1`) and `category` (`joyful`). Ignore a kind you do not know."
+  subject: String!
+
+  "The painting's `name`, always one of `paintings`."
+  painting: String!
+
+  "The same, 0 to 1 down the canvas."
+  focalY: Float
+
+  "Where to centre the crop in this place, 0 to 1 across. Null with `focal_y`: use the painting's own focal point."
+  focalX: Float
+
+  "What to call the painting in this place. Null: its own title."
+  caption: String
+}
+
+type LibraryPainting {
+  "The name an app asks for the painting by (`joyful_annunciation`), which is also the name of the copy the iOS app carries. It never changes; a new picture is a new `artwork.url`."
+  name: String!
+
+  "The painting: its public URL, its smaller WebP copies, its size, focal point, description and credit. Each URL never changes what it serves, so cache by it."
+  artwork: Artwork!
+}
+
 type CarloHabit {
   "The reading on the `devotions` shelf that tells of it."
   readingId: String!
@@ -2206,6 +2231,23 @@ type SpiritualReading {
   books: [SpiritualBook!]!
 }
 
+type PaintingLibrary {
+  "Always `current`: there is one document."
+  id: String!
+
+  "Fingerprints everything the document serves: a device whose copy has the same version holds every current painting's address and assignment. Compare it; do not parse it."
+  version: String!
+
+  "When a painting or an assignment last changed."
+  updatedAt: DateTime!
+
+  "Every published painting, by name. Served only when named in `fields[painting_library]`."
+  paintings: [LibraryPainting!]!
+
+  "Which painting each thing in the app is shown with, by subject. A subject not listed keeps the painting the app carries for it. Served only when named in `fields[painting_library]`."
+  assignments: [PaintedSubject!]!
+}
+
 type MarianLibrary {
   "Always `current`: there is one document."
   id: String!
@@ -2679,6 +2721,9 @@ type RootQueryType {
 
   "The Marian Library as one document. There is only ever one."
   marianLibrary: MarianLibrary!
+
+  "The apps' paintings and what each is shown with, as one document. There is only ever one."
+  paintingLibrary: PaintingLibrary!
 
   "The Spiritual Reading catalogue as one document. There is only ever one."
   spiritualReading: SpiritualReading!

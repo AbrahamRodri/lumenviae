@@ -20,6 +20,8 @@ defmodule LumenViae.Rosary.ResourcesTest do
     Mystery,
     Narration,
     PageViewTally,
+    Painting,
+    PaintingAssignment,
     RemovedArtwork,
     SetMembership
   }
@@ -29,8 +31,17 @@ defmodule LumenViae.Rosary.ResourcesTest do
   # A category card is served only inside the content document's
   # `categories` section, so it has no GraphQL type or route of its own;
   # a removed painting is the console's alone, and so are the page views;
-  # devotions are counted over /api/v2 and have no GraphQL type.
-  @table_backed @resources ++ [CategoryCard, RemovedArtwork, DevotionTally, PageViewTally]
+  # devotions are counted over /api/v2 and have no GraphQL type; and the
+  # apps' paintings are served inside the painting library's document.
+  @table_backed @resources ++
+                  [
+                    CategoryCard,
+                    RemovedArtwork,
+                    DevotionTally,
+                    PageViewTally,
+                    Painting,
+                    PaintingAssignment
+                  ]
 
   defp mystery_fixture(attrs \\ %{}) do
     {:ok, mystery} =

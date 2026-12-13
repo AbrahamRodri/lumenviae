@@ -70,6 +70,10 @@ config :lumen_viae, :page_view_flush_interval, nil
 config :lumen_viae, :oauth_registrations_per_ip, 1_000_000
 config :lumen_viae, :oauth_requests_per_ip, 1_000_000
 
+# And for connecting to the MCP server.
+config :lumen_viae, :oauth_registrations_per_ip, 1_000_000
+config :lumen_viae, :oauth_requests_per_ip, 1_000_000
+
 # The Spoken Rosary coverage is remembered between page opens in
 # :persistent_term, which every test shares: remembered for no time here,
 # so one test's fake bucket never answers for another's.

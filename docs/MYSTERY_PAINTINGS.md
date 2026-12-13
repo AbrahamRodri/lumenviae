@@ -201,3 +201,27 @@ when any painting failed; the release task returns the counts
 (`%{succeeded:, warnings:, failed:, failures:}`) and logs each failure.
 A photograph recorded sideways by an earlier upload (an Exif quarter
 turn) has its size corrected by the same run. Backfill writes do not appear in a record's History panel.
+
+## The apps' painting library
+
+The iOS app carries 112 paintings. `priv/library/paintings.json` lists them
+as they were on 12 December 2026, with a description, a credit, a framing
+and the 328 places the app shows them. It fills the library once; after
+that the Images page is where they are edited.
+
+1. From a checkout beside the iOS repository, with the `lumenviae-agent`
+   keys. **Dry-run first**; it checks every file and uploads nothing:
+
+       mix lumen_viae.upload_paintings --source ../ios/app/Assets.xcassets --dry-run
+       mix lumen_viae.upload_paintings --source ../ios/app/Assets.xcassets
+
+2. On the server, after the deploy that adds the tables:
+
+       docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.seed_paintings(dry_run: true)'
+       docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.seed_paintings()'
+
+Until step 2 the library is empty and every app shows its own copies. Both
+steps can be repeated: a file already stored, and a painting or a place
+already in the library, are left alone. To undo step 2 before anything has
+been edited, take the assignments off and delete the paintings; the files
+in the bucket do no harm.
