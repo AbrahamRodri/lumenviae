@@ -366,7 +366,7 @@ defmodule LumenViaeWeb.Components.Admin do
         />
       </p>
       <div class="flex items-baseline gap-2 mt-2">
-        <span class={["admin-figure", figure_tone(@tone)]}>{@value}</span>
+        <span class={["admin-figure min-w-0 truncate", figure_tone(@tone)]}>{@value}</span>
         <.delta_chip :if={@delta} delta={@delta} />
       </div>
       <p :if={@hint || @delta_label} class="text-[0.8125rem] text-admin-ink-soft mt-1.5 truncate">

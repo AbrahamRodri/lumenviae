@@ -1814,6 +1814,13 @@ select away and is counted in the metric row above the table. Defaults are
 left out of the query string, so a URL carries what differs from the default
 view rather than the whole form.
 
+**A long page is cut by the address, not by scrolling.** The meditations list
+shows fifty rows a page (`?page=`, left out on the first), and Spoken Rosary
+opens one part of the catalogue at a time (`?section=`, the prayers by
+default) under a row of tabs that say how much of each part is recorded.
+Filters, the voice and the page all live in the query string, so any view can
+be linked to.
+
 **Every number is a link.** A count with no way through to the rows it counts
 is trivia. Each metric tile and each dashboard health row lands on the admin
 list already filtered to exactly those rows - which means a health check and

@@ -9,6 +9,7 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
 
   alias LumenViae.CentralTime
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.Categories
 
   attr :meditation, :map, required: true
   attr :expanded, :boolean, default: false
@@ -24,7 +25,7 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
           phx-click="toggle_selected"
           phx-value-id={@meditation.id}
           aria-label={"Select meditation #{@meditation.id}"}
-          class="size-3.5 accent-navy cursor-pointer align-middle"
+          class="size-4 accent-navy cursor-pointer align-middle"
         />
       </td>
 
@@ -48,63 +49,62 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
           <div class="min-w-0">
             <.link
               navigate={"/admin/meditations/#{@meditation.id}/edit"}
-              class="font-medium text-admin-ink hover:text-navy"
+              class="font-medium text-admin-ink hover:text-navy hover:underline"
             >
               {@meditation.mystery.name}
             </.link>
-            <p :if={@meditation.title} class="text-xs text-admin-ink-soft truncate max-w-sm">
-              {@meditation.title}
+            <p class="text-[0.8125rem] text-admin-ink-soft truncate max-w-md">
+              {Categories.label(@meditation.mystery.category)}<span :if={own_title?(@meditation)}> · {@meditation.title}</span>
             </p>
           </div>
         </div>
       </td>
 
-      <td><.category_badge category={@meditation.mystery.category} /></td>
-
-      <td class="text-admin-ink-soft">
-        <span :if={@meditation.author}>{@meditation.author}</span>
-        <span :if={is_nil(@meditation.author)} class="text-admin-ink-faint">&mdash;</span>
-        <p :if={@meditation.source} class="text-xs text-admin-ink-faint truncate max-w-[14rem]">
+      <td>
+        <p :if={@meditation.author} class="text-admin-ink">{@meditation.author}</p>
+        <p :if={is_nil(@meditation.author)} class="text-admin-ink-faint">No author</p>
+        <p
+          :if={@meditation.source}
+          class="text-[0.8125rem] text-admin-ink-soft truncate max-w-[16rem]"
+        >
           {@meditation.source}
         </p>
       </td>
 
+      <td class="max-w-[18rem]">
+        <p
+          :for={set <- @meditation.meditation_sets}
+          class="text-[0.8125rem] text-admin-ink-soft truncate"
+          title={"In set: #{set.name}"}
+        >
+          {set.name}
+        </p>
+        <.admin_badge :if={@meditation.meditation_sets == []} tone="amber">
+          Not in a set
+        </.admin_badge>
+      </td>
+
+      <%!-- One cell says how the meditation stands, and stays quiet when
+            nothing is wrong: a badge only for what needs doing. --%>
       <td>
-        <div class="flex flex-wrap gap-1">
-          <.admin_badge
-            :for={set <- @meditation.meditation_sets}
-            tone="gold"
-            title={"In set: #{set.name}"}
+        <div class="flex flex-wrap items-center gap-1">
+          <.admin_badge :if={@meditation.archived_at} tone="red">Archived</.admin_badge>
+          <.admin_badge :if={@meditation.audio_url in [nil, ""]} tone="amber">No audio</.admin_badge>
+          <p
+            :if={is_nil(@meditation.archived_at) and @meditation.audio_url not in [nil, ""]}
+            class="inline-flex items-center gap-1.5 text-[0.8125rem] text-admin-ink-soft whitespace-nowrap"
+            title={@meditation.audio_url}
           >
-            {set.name}
-          </.admin_badge>
-          <.admin_badge :if={@meditation.meditation_sets == []} tone="amber">
-            Not in a set
-          </.admin_badge>
+            <i class="size-1.5 rounded-full bg-positive" aria-hidden="true"></i> Live, narrated
+          </p>
         </div>
       </td>
 
       <td>
-        <.admin_badge
-          :if={@meditation.audio_url not in [nil, ""]}
-          tone="green"
-          title={@meditation.audio_url}
-        >
-          Audio
-        </.admin_badge>
-        <.admin_badge :if={@meditation.audio_url in [nil, ""]} tone="amber">No audio</.admin_badge>
-      </td>
-
-      <td>
-        <.admin_badge :if={@meditation.archived_at} tone="red">Archived</.admin_badge>
-        <.admin_badge :if={is_nil(@meditation.archived_at)} tone="green">Active</.admin_badge>
-      </td>
-
-      <td>
-        <div class="flex items-center justify-end gap-1">
+        <div class="flex items-center justify-end gap-0.5">
           <.link
             navigate={"/admin/meditations/#{@meditation.id}/edit"}
-            class="admin-btn admin-btn-secondary"
+            class="admin-btn admin-btn-ghost"
           >
             Edit
           </.link>
@@ -114,7 +114,7 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
             type="button"
             phx-click="unarchive_meditation"
             phx-value-id={@meditation.id}
-            class="admin-btn admin-btn-secondary"
+            class="admin-btn admin-btn-ghost"
           >
             Restore
           </button>
@@ -124,10 +124,11 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
             phx-click="archive_meditation"
             phx-value-id={@meditation.id}
             data-confirm="Archive this meditation? It will be hidden from the public site, along with any meditation set that contains it. You can restore it at any time."
-            class="admin-btn admin-btn-secondary"
+            class="admin-btn admin-btn-ghost !px-2"
             title="Archive"
+            aria-label="Archive meditation"
           >
-            <span class="hero-archive-box size-3.5" aria-hidden="true" />
+            <span class="hero-archive-box size-4" aria-hidden="true" />
           </button>
 
           <button
@@ -135,18 +136,19 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
             phx-click="delete_meditation"
             phx-value-id={@meditation.id}
             data-confirm="Permanently delete this meditation? This cannot be undone - archiving is usually the safer choice."
-            class="admin-btn admin-btn-danger"
+            class="admin-btn admin-btn-ghost !px-2 hover:!text-danger"
+            title="Delete"
             aria-label="Delete meditation"
           >
-            <span class="hero-trash size-3.5" aria-hidden="true" />
+            <span class="hero-trash size-4" aria-hidden="true" />
           </button>
         </div>
       </td>
     </tr>
 
     <tr :if={@expanded} class="bg-admin-sunken">
-      <td colspan="8" class="pt-0">
-        <div class="pl-8 pr-2 pb-2 max-w-3xl">
+      <td colspan="6" class="pt-0">
+        <div class="pl-14 pr-2 pb-3 max-w-3xl">
           <p class="whitespace-pre-wrap text-admin-ink leading-relaxed">
             {@meditation.content}
           </p>
@@ -183,6 +185,10 @@ defmodule LumenViaeWeb.Live.Meditations.List.Row do
     </tr>
     """
   end
+
+  # A title worth printing: one that says more than the mystery's name.
+  defp own_title?(%{title: title, mystery: mystery}),
+    do: title not in [nil, "", mystery.name]
 
   # Which voices have recorded this meditation, or a plain "none" for a
   # filename with no object behind it yet (an import whose audio failed, or

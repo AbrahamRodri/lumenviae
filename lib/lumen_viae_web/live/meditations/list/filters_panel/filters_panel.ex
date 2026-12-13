@@ -20,14 +20,24 @@ defmodule LumenViaeWeb.Live.Meditations.List.FiltersPanel do
     ~H"""
     <.panel class="mb-5">
       <.form for={%{}} id="meditations-filters" phx-change="update_filters">
-        <div class="grid gap-3 grid-cols-2 md:grid-cols-4 xl:grid-cols-8">
-          <.filter_search
-            name="q"
-            label="Search"
-            value={@filters.query}
-            placeholder="Title, author, source, or text"
+        <%!-- The search is how a passage is found, so it leads; the
+              selects narrow what it searches. --%>
+        <div class="relative mb-4">
+          <span
+            class="hero-magnifying-glass size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-admin-ink-faint pointer-events-none"
+            aria-hidden="true"
           />
-
+          <input
+            type="search"
+            name="q"
+            value={@filters.query}
+            aria-label="Search"
+            placeholder="Search by title, author, source or the text itself"
+            class="admin-input !pl-10"
+            phx-debounce="400"
+          />
+        </div>
+        <div class="grid gap-3 grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
           <.filter_select
             name="category"
             label="Category"

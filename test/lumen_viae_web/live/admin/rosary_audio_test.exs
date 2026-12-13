@@ -32,22 +32,49 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudioTest do
     html = render_async(view, 10_000)
 
     for clip <- PrayerAudio.prayers(), do: assert(html =~ clip.name)
-    assert html =~ "The First Sorrow of Mary: The Prophecy of Simeon"
     refute html =~ "Missing</span>"
     assert has_element?(view, "audio[preload=none]")
+
+    # One part of the catalogue is open at a time; the others are a tab away.
+    refute has_element?(view, "#announcements-clips")
+    html = view |> element("#section-tab-announcements") |> render_click()
+    assert html =~ "The First Sorrow of Mary: The Prophecy of Simeon"
+    refute has_element?(view, "#prayers-clips")
+  end
+
+  test "each part of the catalogue says how much of it is recorded", %{conn: conn} do
+    with_bucket()
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio")
+    render_async(view, 10_000)
+
+    for {slug, clips} <- [
+          {"prayers", PrayerAudio.prayers()},
+          {"book", PrayerAudio.book()},
+          {"readings", PrayerAudio.readings()}
+        ] do
+      tab = view |> element("#section-tab-#{slug}") |> render()
+      assert tab =~ "#{length(clips)} of #{length(clips)} recorded"
+    end
+
+    assert has_element?(view, "#section-tab-prayers[aria-current=true]")
+
+    # The voice and the filter keep the part that is open.
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio?section=verses")
+    assert has_element?(view, ~s(#rosary-audio-voice a[href*="section=verses"]))
+    assert has_element?(view, ~s(#rosary-audio-show a[href*="section=verses"]))
   end
 
   test "the Prayer Book and the Consecration have sections of their own, with players", %{
     conn: conn
   } do
     with_bucket()
-    {:ok, view, _html} = live(conn, "/admin/rosary-audio")
-    render_async(view, 10_000)
 
-    for {section, clips} <- [
-          {"#prayer-book-clips", PrayerAudio.book()},
-          {"#consecration-clips", PrayerAudio.readings()}
+    for {slug, section, clips} <- [
+          {"book", "#prayer-book-clips", PrayerAudio.book()},
+          {"readings", "#consecration-clips", PrayerAudio.readings()}
         ] do
+      {:ok, view, _html} = live(conn, "/admin/rosary-audio?section=#{slug}")
+      render_async(view, 10_000)
       html = view |> element(section) |> render()
 
       for clip <- clips, do: assert(html =~ clip.name)
@@ -56,7 +83,8 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudioTest do
     end
 
     # The figures at the top stay the spoken Rosary's.
-    assert render(view) =~ "#{length(PrayerAudio.clips())}"
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio")
+    assert render_async(view, 10_000) =~ "#{length(PrayerAudio.clips())}"
   end
 
   test "a kind the voice borrows is checked and played from the voice that recorded it", %{
@@ -74,7 +102,7 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudioTest do
     key = PrayerAudio.s3_key(lender, recorded)
     LumenViae.Test.FakeAwsHttpClient.put_object!(key)
 
-    {:ok, view, _html} = live(conn, "/admin/rosary-audio?voice=female")
+    {:ok, view, _html} = live(conn, "/admin/rosary-audio?voice=female&section=readings")
     render_async(view, 10_000)
     html = view |> element("#consecration-clips") |> render()
 
