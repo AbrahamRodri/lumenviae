@@ -206,7 +206,8 @@ defmodule LumenViaeWeb.Live.Admin.DashboardTest do
         |> Enum.find(&(&1 |> Floki.find("h2") |> Floki.text() == "Website or app"))
         |> Floki.find("li")
         |> Enum.map(fn row ->
-          [label, count] =
+          # The row's name, its share of the whole, and its count.
+          [label, _share, count] =
             row |> Floki.find(".truncate, span") |> Enum.map(&String.trim(Floki.text(&1)))
 
           {label, count}

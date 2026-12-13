@@ -145,7 +145,7 @@
 
       <div class="grid gap-5 lg:grid-cols-3 mb-5 items-start">
         <.panel title="Hour of day" description={"When they finished, in #{zone()}."}>
-          <.bar_list rows={hour_rows(@report.hours)} />
+          <.day_chart series={hour_series(@report.hours)} noun="completions by hour" height={160} />
         </.panel>
 
         <div class="lg:col-span-2">

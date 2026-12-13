@@ -10,6 +10,11 @@ defmodule LumenViaeWeb.Live.Admin.Analytics do
   and `Rosary.page_view_report!/2`), each summed by Postgres per day; this
   page only folds them into rows.
 
+  The page opens on three headline figures, each beside the same period
+  just before it, and shows one of them in detail at a time (`view` in the
+  query string): its days as a chart, its breakdowns as ranked bars, and
+  the full tables folded away under them.
+
   Every figure is a number of prayers, uses or openings. None is a number
   of people, and none can be made into one.
   """
@@ -26,6 +31,12 @@ defmodule LumenViaeWeb.Live.Admin.Analytics do
   # The day table's length: a month, whatever the period.
   @most_days 31
 
+  # How many pages, sites and campaigns show before "Show all".
+  @top 8
+
+  @views [{"Rosaries", "rosaries"}, {"Devotions", "devotions"}, {"Website", "website"}]
+  @default_view "rosaries"
+
   def mount(_params, _session, socket) do
     {:ok,
      socket
@@ -37,30 +48,68 @@ defmodule LumenViaeWeb.Live.Admin.Analytics do
   # Read once the socket connects, as on the Completions screen.
   def handle_params(params, _uri, socket) do
     period = if Period.valid?(params["days"]), do: params["days"], else: Period.default()
-    socket = assign(socket, :period, period)
 
-    {:noreply, if(connected?(socket), do: load(socket), else: socket)}
+    view =
+      if Enum.any?(@views, fn {_label, value} -> value == params["view"] end),
+        do: params["view"],
+        else: @default_view
+
+    reload? = socket.assigns[:period] != period or not socket.assigns.loaded?
+    socket = assign(socket, period: period, view: view)
+
+    cond do
+      not connected?(socket) -> {:noreply, socket}
+      reload? -> {:noreply, load(socket)}
+      true -> {:noreply, socket}
+    end
   end
 
-  def handle_event("filter", %{"days" => days}, socket) do
-    to =
-      if days == Period.default() or not Period.valid?(days),
-        do: ~p"/admin/analytics",
-        else: ~p"/admin/analytics?#{[days: days]}"
+  @doc "The page's address for a period and a view, defaults left out."
+  def page_path(period, view) do
+    query =
+      [days: period != Period.default() && period, view: view != @default_view && view]
+      |> Enum.filter(&elem(&1, 1))
 
-    {:noreply, push_patch(socket, to: to)}
+    if query == [], do: ~p"/admin/analytics", else: ~p"/admin/analytics?#{query}"
   end
 
   defp load(socket) do
     days = Period.days(socket.assigns.period)
     opts = [actor: socket.assigns.current_admin]
 
-    rosaries = Rosary.count_rosaries_by_form!(days, opts)
-    devotions = Rosary.count_devotions_by_event!(days, opts)
+    # Twice the period is read, so each headline can stand beside the same
+    # number of days just before it. All time has no before.
+    wider = days && days * 2
+    first = days && Rosary.period(days).first
+    current? = fn date -> is_nil(first) or Date.compare(date, first) != :lt end
+
+    {rosaries, rosaries_before} =
+      wider |> Rosary.count_rosaries_by_form!(opts) |> Enum.split_with(&current?.(&1.date))
+
+    {devotions, devotions_before} =
+      wider |> Rosary.count_devotions_by_event!(opts) |> Enum.split_with(&current?.(&1.date))
+
     views = Rosary.page_view_report!(days, opts)
+
+    views_before =
+      if days do
+        Rosary.page_view_report!(wider, opts).by_day
+        |> Enum.reject(fn {date, _count} -> current?.(date) end)
+        |> Enum.map(&elem(&1, 1))
+        |> Enum.sum()
+      end
 
     socket
     |> assign(:loaded?, true)
+    |> assign(:previous, %{
+      rosaries: days && total(rosaries_before),
+      devotions: days && total(devotions_before),
+      website: views_before
+    })
+    |> assign(:rosary_forms, ranked(rosaries, & &1.form, &CompletionForms.label/1))
+    |> assign(:rosary_surfaces, ranked(rosaries, & &1.source, &source_label/1))
+    |> assign(:devotion_events, ranked(devotions, & &1.event, &DevotionEvents.label/1))
+    |> assign(:devotion_surfaces, ranked(devotions, & &1.surface, &source_label/1))
     |> assign(:rosary_total, total(rosaries))
     |> assign(:rosary_days, rosaries |> by(& &1.date) |> series(days))
     |> assign(:rosary_table, cross(rosaries, & &1.form, CompletionForms.slugs()))
@@ -70,6 +119,14 @@ defmodule LumenViaeWeb.Live.Admin.Analytics do
     |> assign(:devotion_table, devotion_table(devotions))
     |> assign(:views, views)
     |> assign(:view_days, series(views.by_day, days))
+  end
+
+  # One dimension as bar rows, most first.
+  defp ranked(counts, key, label) do
+    counts
+    |> by(key)
+    |> Enum.map(fn {value, count} -> %{label: label.(value), count: count} end)
+    |> Enum.sort_by(&{-&1.count, &1.label})
   end
 
   defp total(counts), do: counts |> Enum.map(& &1.count) |> Enum.sum()
@@ -151,6 +208,117 @@ defmodule LumenViaeWeb.Live.Admin.Analytics do
   end
 
   def zone, do: CentralTime.abbreviation(DateTime.utc_now())
+
+  def views, do: @views
+  def top, do: @top
+
+  @doc "A headline's change on the period before; nil when there is none to compare."
+  def change(_current, nil), do: nil
+  def change(_current, 0), do: nil
+  def change(current, previous), do: current - previous
+
+  @doc "The line under a headline: the period before, in words."
+  def before_line(nil, _period), do: "Since counting began"
+  def before_line(0, _period), do: "Nothing in the period before"
+  def before_line(previous, "1"), do: "#{previous} yesterday"
+  def before_line(previous, period), do: "#{previous} in the #{before_words(period)} before"
+
+  defp before_words("365"), do: "year"
+  defp before_words(period), do: "#{period} days"
+
+  attr :label, :string, required: true
+  attr :value, :integer, required: true
+  attr :previous, :any, required: true
+  attr :period, :string, required: true
+  attr :view, :string, required: true
+  attr :current, :string, required: true
+
+  # A headline figure that is also the way to its detail.
+  defp headline(assigns) do
+    assigns = assign(assigns, on?: assigns.view == assigns.current)
+
+    ~H"""
+    <.link
+      patch={page_path(@period, @view)}
+      id={"analytics-view-#{@view}"}
+      aria-current={@on? && "true"}
+      class={[
+        "relative block overflow-hidden rounded-xl border px-5 py-4 transition-all",
+        if(@on?,
+          do: "bg-admin-surface border-navy shadow-admin-raised",
+          else:
+            "bg-admin-surface/60 border-admin-hairline hover:bg-admin-surface hover:border-admin-hairline-strong"
+        )
+      ]}
+    >
+      <span :if={@on?} class="absolute inset-x-0 top-0 h-1 bg-gold" aria-hidden="true" />
+      <p class="text-[0.8125rem] font-medium text-admin-ink-soft">{@label}</p>
+      <div class="flex items-baseline gap-2 mt-2">
+        <span class="admin-figure">{@value}</span>
+        <span
+          :if={change(@value, @previous)}
+          class={[
+            "inline-flex items-center text-xs font-semibold px-1.5 py-0.5 rounded-md",
+            if(change(@value, @previous) >= 0,
+              do: "bg-positive-surface text-positive-strong",
+              else: "bg-danger-surface text-danger-strong"
+            )
+          ]}
+        >
+          {if change(@value, @previous) >= 0, do: "+"}{change(@value, @previous)}
+        </span>
+      </div>
+      <p class="text-[0.8125rem] text-admin-ink-soft mt-1.5 truncate">
+        {before_line(@previous, @period)}
+      </p>
+    </.link>
+    """
+  end
+
+  attr :rows, :list, required: true
+  attr :id, :string, required: true
+  attr :noun, :string, required: true
+
+  # A ranked list that shows its first few rows, and the rest when asked.
+  defp top_list(assigns) do
+    {first, rest} = Enum.split(assigns.rows, top())
+    assigns = assign(assigns, first: first, rest: rest)
+
+    ~H"""
+    <.bar_list rows={@first} />
+    <details :if={@rest != []} id={"#{@id}-rest"} class="group mt-1">
+      <summary class="order-last admin-btn admin-btn-ghost mt-2 list-none [&::-webkit-details-marker]:hidden group-open:hidden">
+        Show all {length(@rows)} {@noun}
+      </summary>
+      <%!-- The rest keep the scale of the first, so a bar means the same
+            length in both halves. --%>
+      <.bar_list rows={@rest} peak={hd(@first).count} />
+    </details>
+    """
+  end
+
+  attr :title, :string, required: true
+  attr :id, :string, required: true
+  slot :inner_block, required: true
+
+  # A full table, folded away until it is asked for.
+  defp folded(assigns) do
+    ~H"""
+    <details
+      id={@id}
+      class="group bg-admin-surface border border-admin-hairline rounded-xl shadow-admin overflow-hidden"
+    >
+      <summary class="flex items-center justify-between gap-3 px-5 py-3.5 cursor-pointer select-none list-none text-sm font-medium text-admin-ink hover:bg-admin-sunken [&::-webkit-details-marker]:hidden">
+        {@title}
+        <span
+          class="hero-chevron-down size-4 text-admin-ink-soft transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div class="border-t border-admin-hairline">{render_slot(@inner_block)}</div>
+    </details>
+    """
+  end
 
   attr :table, :map, required: true
   attr :heading, :string, required: true

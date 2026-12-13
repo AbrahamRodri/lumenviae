@@ -1,130 +1,203 @@
 <.admin_page
   active="analytics"
   title="Analytics"
-  subtitle={"What is prayed, used and read, over #{String.downcase(Period.label(@period))}. Days in #{zone()}. Counts, never people."}
+  subtitle={"What is prayed, used and read. Days in #{zone()}. Counts, never people."}
   flash={@flash}
 >
   <:actions>
-    <.form for={%{}} id="analytics-period" phx-change="filter">
-      <select name="days" aria-label="Period" class="admin-field">
-        <option
-          :for={{label, value} <- @period_options}
-          value={value}
-          selected={value == @period}
-        >
-          {label}
-        </option>
-      </select>
-    </.form>
+    <.segmented
+      id="analytics-period"
+      label="Period"
+      options={@period_options}
+      value={@period}
+      to={&page_path(&1, @view)}
+    />
   </:actions>
 
-  <div :if={not @loaded?} class="admin-eyebrow py-8 text-center">Loading analytics</div>
+  <div :if={not @loaded?} class="py-16 text-center text-sm text-admin-ink-soft">
+    Loading analytics
+  </div>
 
   <%= if @loaded? do %>
-    <div class="grid gap-3 grid-cols-1 sm:grid-cols-3 mb-5">
-      <.metric
+    <%!-- The three headline figures. Each is the way to its own detail,
+          so the page shows one kind of count at a time. --%>
+    <nav aria-label="What to look at" class="grid gap-4 grid-cols-1 sm:grid-cols-3 mb-6">
+      <.headline
         label="Rosaries finished"
         value={@rosary_total}
-        tone="accent"
-        hint="Every form, every surface"
-        navigate={"/admin/completions?days=#{@period}"}
+        previous={@previous.rosaries}
+        period={@period}
+        view="rosaries"
+        current={@view}
       />
-      <.metric label="Other devotions" value={@devotion_total} hint="Reported by the apps" />
-      <.metric label="Website page views" value={@views.total} hint="Pages opened" />
+      <.headline
+        label="Other devotions"
+        value={@devotion_total}
+        previous={@previous.devotions}
+        period={@period}
+        view="devotions"
+        current={@view}
+      />
+      <.headline
+        label="Website page views"
+        value={@views.total}
+        previous={@previous.website}
+        period={@period}
+        view="website"
+        current={@view}
+      />
+    </nav>
+
+    <div :if={@view == "rosaries"} id="analytics-rosaries" class="space-y-6">
+      <%= if @rosary_total == 0 do %>
+        <.panel title="Rosaries">
+          <.empty_state>No Rosaries finished in this period.</.empty_state>
+        </.panel>
+      <% else %>
+        <.panel
+          :if={@rosary_days}
+          title="Rosaries finished by day"
+          description={"Every form, on the website and in the apps, over #{String.downcase(Period.label(@period))}."}
+        >
+          <:actions>
+            <.link
+              navigate={"/admin/completions?days=#{@period}"}
+              class="admin-btn admin-btn-secondary"
+            >
+              Open in Completions
+            </.link>
+          </:actions>
+          <.day_chart series={@rosary_days} noun="Rosaries" height={200} />
+        </.panel>
+
+        <div class="grid gap-6 lg:grid-cols-2 items-start">
+          <.panel title="By form" description="Which Rosary was prayed.">
+            <.bar_list rows={@rosary_forms} share />
+          </.panel>
+          <.panel title="By surface" description="Where it was prayed.">
+            <.bar_list rows={@rosary_surfaces} share />
+          </.panel>
+        </div>
+
+        <.folded id="rosaries-by-surface" title="Each form on each surface">
+          <.surface_table table={@rosary_table} heading="Form" label={&CompletionForms.label/1} />
+        </.folded>
+
+        <.folded :if={@rosaries_by_day != []} id="rosaries-by-day" title="Day by day">
+          <div class="overflow-x-auto">
+            <table class="admin-table min-w-[44rem]">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th class="text-right">Rosaries</th>
+                  <th>Form</th>
+                  <th>Surface</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr :for={day <- @rosaries_by_day}>
+                  <td class="text-admin-ink-soft whitespace-nowrap">
+                    {Calendar.strftime(day.date, "%a, %b %-d, %Y")}
+                  </td>
+                  <td class="text-right font-semibold text-admin-ink">{day.total}</td>
+                  <td class="text-admin-ink-soft">{day.forms}</td>
+                  <td class="text-admin-ink-soft">{day.surfaces}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </.folded>
+      <% end %>
     </div>
 
-    <div class="grid gap-5 xl:grid-cols-2 mb-5 items-start">
-      <.panel title="Rosaries" description="By form, and where they were prayed.">
-        <%= if @rosary_total == 0 do %>
-          <.empty_state>No Rosaries finished in this period.</.empty_state>
-        <% else %>
-          <.day_chart :if={@rosary_days} series={@rosary_days} noun="Rosaries" />
-          <div class="mt-4">
-            <.surface_table table={@rosary_table} heading="Form" label={&CompletionForms.label/1} />
-          </div>
-        <% end %>
-      </.panel>
-
-      <.panel title="Devotions" description="Prayers, chants and readings used in the apps.">
-        <%= if @devotion_total == 0 do %>
+    <div :if={@view == "devotions"} id="analytics-devotions" class="space-y-6">
+      <%= if @devotion_total == 0 do %>
+        <.panel title="Devotions">
           <.empty_state>
             No devotions counted in this period. The apps send these from the versions that know how.
           </.empty_state>
-        <% else %>
-          <.day_chart :if={@devotion_days} series={@devotion_days} noun="devotions" />
-          <div class="mt-4">
-            <.surface_table
-              table={@devotion_table}
-              heading="Devotion"
-              label={&DevotionEvents.label/1}
-            />
-          </div>
-        <% end %>
-      </.panel>
+        </.panel>
+      <% else %>
+        <.panel
+          :if={@devotion_days}
+          title="Devotions by day"
+          description={"Prayers, chants and readings used in the apps, over #{String.downcase(Period.label(@period))}."}
+        >
+          <.day_chart series={@devotion_days} noun="devotions" height={200} />
+        </.panel>
+
+        <div class="grid gap-6 lg:grid-cols-2 items-start">
+          <.panel title="By devotion" description="What was prayed, sung or read.">
+            <.bar_list rows={@devotion_events} share />
+          </.panel>
+          <.panel title="By surface" description="Which app it was in.">
+            <.bar_list rows={@devotion_surfaces} share />
+          </.panel>
+        </div>
+
+        <.folded id="devotions-by-surface" title="Each devotion on each surface">
+          <.surface_table
+            table={@devotion_table}
+            heading="Devotion"
+            label={&DevotionEvents.label/1}
+          />
+        </.folded>
+      <% end %>
     </div>
 
-    <.panel :if={@rosaries_by_day != []} title="Rosaries by day" class="mb-5" flush>
-      <div class="overflow-x-auto">
-        <table class="admin-table min-w-[44rem]">
-          <thead>
-            <tr>
-              <th>Day</th>
-              <th class="text-right">Rosaries</th>
-              <th>Form</th>
-              <th>Surface</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr :for={day <- @rosaries_by_day}>
-              <td class="text-admin-ink-soft whitespace-nowrap">
-                {Calendar.strftime(day.date, "%a, %b %-d, %Y")}
-              </td>
-              <td class="text-right font-semibold text-admin-ink">{day.total}</td>
-              <td class="text-admin-ink-soft">{day.forms}</td>
-              <td class="text-admin-ink-soft">{day.surfaces}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </.panel>
-
-    <.panel
-      :if={@view_days && @views.total > 0}
-      title="Page views by day"
-      class="mb-5"
-    >
-      <.day_chart series={@view_days} noun="page views" />
-    </.panel>
-
-    <div class="grid gap-5 lg:grid-cols-3 items-start">
-      <.panel title="Pages" description="Website pages, most opened first.">
-        <%= if @views.pages == [] do %>
+    <div :if={@view == "website"} id="analytics-website" class="space-y-6">
+      <%= if @views.total == 0 do %>
+        <.panel title="Website">
           <.empty_state>No page views in this period.</.empty_state>
-        <% else %>
-          <.bar_list rows={Enum.map(@views.pages, &%{label: &1.path, count: &1.count})} />
-        <% end %>
-      </.panel>
+        </.panel>
+      <% else %>
+        <.panel
+          :if={@view_days}
+          title="Page views by day"
+          description={"Pages opened on the website, over #{String.downcase(Period.label(@period))}."}
+        >
+          <.day_chart series={@view_days} noun="page views" height={200} />
+        </.panel>
 
-      <.panel title="Referring sites" description="Where a visitor followed a link from.">
-        <%= if @views.referrers == [] do %>
-          <.empty_state>No visits from another site in this period.</.empty_state>
-        <% else %>
-          <.bar_list rows={Enum.map(@views.referrers, &%{label: &1.host, count: &1.count})} />
-        <% end %>
-      </.panel>
+        <div class="grid gap-6 lg:grid-cols-3 items-start">
+          <.panel title="Pages" description="Most opened first.">
+            <.top_list
+              id="pages"
+              noun="pages"
+              rows={Enum.map(@views.pages, &%{label: &1.path, count: &1.count})}
+            />
+          </.panel>
 
-      <.panel title="Campaigns" description="Links carrying utm tags.">
-        <%= if @views.campaigns == [] do %>
-          <.empty_state>No visits from a tagged link in this period.</.empty_state>
-        <% else %>
-          <.bar_list rows={
-            Enum.map(
-              @views.campaigns,
-              &%{label: campaign_label(&1), count: &1.count, sublabel: campaign_place(&1)}
-            )
-          } />
-        <% end %>
-      </.panel>
+          <.panel title="Referring sites" description="Where a visitor followed a link from.">
+            <%= if @views.referrers == [] do %>
+              <.empty_state>No visits from another site in this period.</.empty_state>
+            <% else %>
+              <.top_list
+                id="referrers"
+                noun="sites"
+                rows={Enum.map(@views.referrers, &%{label: &1.host, count: &1.count})}
+              />
+            <% end %>
+          </.panel>
+
+          <.panel title="Campaigns" description="Links carrying utm tags.">
+            <%= if @views.campaigns == [] do %>
+              <.empty_state>No visits from a tagged link in this period.</.empty_state>
+            <% else %>
+              <.top_list
+                id="campaigns"
+                noun="campaigns"
+                rows={
+                  Enum.map(
+                    @views.campaigns,
+                    &%{label: campaign_label(&1), count: &1.count, sublabel: campaign_place(&1)}
+                  )
+                }
+              />
+            <% end %>
+          </.panel>
+        </div>
+      <% end %>
     </div>
   <% end %>
 </.admin_page>
