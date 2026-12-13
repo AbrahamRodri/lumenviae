@@ -13,7 +13,7 @@
     </.link>
   </:actions>
 
-  <div class="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-5">
+  <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-6">
     <.metric
       label="Active"
       value={@summary.active}
@@ -56,8 +56,8 @@
   <!-- The bulk bar appears only when there is a selection to act on -->
   <div
     :if={MapSet.size(@selected_ids) > 0}
-    class="sticky top-[4.5rem] z-10 flex flex-wrap items-center justify-between gap-3 mb-3
-           bg-navy text-white rounded-lg px-4 py-2.5 shadow-admin-raised"
+    class="sticky top-2 lg:top-[5.75rem] z-10 flex flex-wrap items-center justify-between gap-3 mb-3
+           bg-navy text-white rounded-xl px-5 py-2.5 shadow-admin-raised"
   >
     <p class="text-[0.8125rem] font-medium">
       {MapSet.size(@selected_ids)} selected
@@ -112,20 +112,18 @@
                   title="Select all shown"
                   aria-label="Select all shown"
                 >
-                  <span class="hero-check-circle size-4 block" aria-hidden="true" />
+                  <span class="hero-check-circle size-[1.125rem] block" aria-hidden="true" />
                 </button>
               </th>
-              <th>Mystery</th>
-              <th>Category</th>
-              <th>Attribution</th>
+              <th>Meditation</th>
+              <th>Author and source</th>
               <th>Sets</th>
-              <th>Narration</th>
               <th>Status</th>
-              <th class="text-right">Actions</th>
+              <th><span class="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
-            <%= for meditation <- @filtered_meditations do %>
+            <%= for meditation <- @page_meditations do %>
               <.meditation_row
                 meditation={meditation}
                 expanded={@expanded_meditation_id == meditation.id}
@@ -135,6 +133,35 @@
           </tbody>
         </table>
       </div>
+      <nav
+        :if={@page_count > 1}
+        id="meditations-pages"
+        aria-label="Pages"
+        class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-admin-hairline"
+      >
+        <p class="text-[0.8125rem] text-admin-ink-soft">
+          {page_range(@page, @filtered_meditations)} of {length(@filtered_meditations)}
+        </p>
+        <div class="flex items-center gap-2">
+          <.link
+            :if={@page > 1}
+            patch={page_path(@filters, @page - 1)}
+            class="admin-btn admin-btn-secondary"
+          >
+            Previous
+          </.link>
+          <span class="text-[0.8125rem] text-admin-ink-soft px-1">
+            Page {@page} of {@page_count}
+          </span>
+          <.link
+            :if={@page < @page_count}
+            patch={page_path(@filters, @page + 1)}
+            class="admin-btn admin-btn-secondary"
+          >
+            Next
+          </.link>
+        </div>
+      </nav>
     <% end %>
   </.panel>
 </.admin_page>

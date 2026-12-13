@@ -38,6 +38,17 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   @library_kinds [:book, :reading]
   @coverages [:coverage, :library_coverage]
 
+  # The page shows one part of the catalogue at a time (`section` in the
+  # query string), under a row that says how much of each is recorded.
+  @sections [
+    {"prayers", "Prayers"},
+    {"announcements", "Announcements"},
+    {"verses", "Scriptural verses"},
+    {"book", "Prayer Book"},
+    {"readings", "Consecration"}
+  ]
+  @default_section "prayers"
+
   def mount(_params, _session, socket) do
     {:ok,
      socket
@@ -93,6 +104,13 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
      socket
      |> assign(:voice, voice)
      |> assign(:filter, if(params["show"] == "missing", do: :missing, else: :all))
+     |> assign(
+       :section,
+       if(Enum.any?(@sections, fn {slug, _name} -> slug == params["section"] end),
+         do: params["section"],
+         else: @default_section
+       )
+     )
      |> assign(:version, PrayerAudio.version(voice, PrayerAudio.clips()))
      |> assign(:urls, sign_all(voice))}
   end
@@ -176,6 +194,31 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
 
   ## Template helpers
 
+  def sections, do: @sections
+
+  @doc "The page's address for a voice, a filter and a section, defaults left out."
+  def page_path(voice, filter, section) do
+    query =
+      [voice: voice.slug] ++
+        if(filter == :missing, do: [show: "missing"], else: []) ++
+        if(section == @default_section, do: [], else: [section: section])
+
+    ~p"/admin/rosary-audio?#{query}"
+  end
+
+  @doc "A section's clips."
+  def section_clips("prayers"), do: PrayerAudio.prayers()
+  def section_clips("announcements"), do: PrayerAudio.announcements()
+  def section_clips("verses"), do: PrayerAudio.verses()
+  def section_clips("book"), do: PrayerAudio.book()
+  def section_clips("readings"), do: PrayerAudio.readings()
+
+  # The Prayer Book and the Consecration are checked apart from the Rosary.
+  defp section_coverage(assigns, section) when section in ["book", "readings"],
+    do: assigns.library_coverage
+
+  defp section_coverage(assigns, _section), do: assigns.coverage
+
   def clip_id(clip), do: clip.name <> ":#{clip.kind}"
 
   def status(nil, _voice, _clip), do: :checking
@@ -253,6 +296,77 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
 
   ## Components
 
+  attr :section, :string, required: true
+  attr :voice, :any, required: true
+  attr :filter, :atom, required: true
+  attr :coverage, :map, default: nil
+  attr :library_coverage, :map, default: nil
+
+  # Every part of the catalogue with how much of it is recorded; each is
+  # the way to its clips.
+  defp section_tabs(assigns) do
+    tabs =
+      for {slug, name} <- sections() do
+        clips = section_clips(slug)
+        coverage = section_coverage(assigns, slug)
+        counts = Enum.frequencies_by(clips, &status(coverage, assigns.voice, &1))
+
+        %{
+          slug: slug,
+          name: name,
+          total: length(clips),
+          checked?: not is_nil(coverage),
+          recorded: Map.get(counts, :recorded, 0),
+          missing: Map.get(counts, :missing, 0),
+          unknown: Map.get(counts, :unknown, 0)
+        }
+      end
+
+    assigns = assign(assigns, :tabs, tabs)
+
+    ~H"""
+    <nav
+      id="rosary-audio-sections"
+      aria-label="Part of the catalogue"
+      class="grid gap-3 grid-cols-2 md:grid-cols-3 xl:grid-cols-5 mb-6"
+    >
+      <.link
+        :for={tab <- @tabs}
+        id={"section-tab-#{tab.slug}"}
+        patch={page_path(@voice, @filter, tab.slug)}
+        aria-current={tab.slug == @section && "true"}
+        class={[
+          "relative block overflow-hidden rounded-xl border px-4 py-3 transition-all",
+          if(tab.slug == @section,
+            do: "bg-admin-surface border-navy shadow-admin-raised",
+            else:
+              "bg-admin-surface/60 border-admin-hairline hover:bg-admin-surface hover:border-admin-hairline-strong"
+          )
+        ]}
+      >
+        <i :if={tab.slug == @section} class="absolute inset-x-0 top-0 h-1 bg-gold" aria-hidden="true"></i>
+        <p class="text-sm font-semibold text-admin-ink">{tab.name}</p>
+        <p class="text-[0.8125rem] text-admin-ink-soft mt-0.5">
+          {if tab.checked?, do: "#{tab.recorded} of #{tab.total} recorded", else: "Checking"}
+        </p>
+        <div class="h-1.5 rounded-full bg-admin-sunken mt-2 overflow-hidden" aria-hidden="true">
+          <div
+            class={["h-full rounded-full", if(tab.missing > 0, do: "bg-danger", else: "bg-positive")]}
+            style={"width: #{if tab.total > 0, do: tab.recorded / tab.total * 100, else: 0}%"}
+          >
+          </div>
+        </div>
+        <p :if={tab.missing > 0} class="text-xs font-medium text-danger-strong mt-1.5">
+          {tab.missing} missing
+        </p>
+        <p :if={tab.missing == 0 and tab.unknown > 0} class="text-xs text-caution-strong mt-1.5">
+          {tab.unknown} could not be checked
+        </p>
+      </.link>
+    </nav>
+    """
+  end
+
   attr :clips, :list, required: true
   attr :coverage, :map, default: nil
   attr :recording, :map, default: %{}
@@ -274,22 +388,20 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
       )
 
     ~H"""
-    <p :if={@rows == []} class="px-4 py-3 text-xs text-admin-ink-soft">
+    <p :if={@rows == []} class="px-5 py-4 text-sm text-admin-ink-soft">
       Every clip here is recorded.
     </p>
     <table :if={@rows != []} class="admin-table w-full">
       <tbody>
         <tr :for={{clip, status} <- @rows}>
-          <td class="w-44 align-top">
-            <p class="font-mono text-xs text-admin-ink">{clip.name}</p>
-            <p :if={clip.title} class="text-xs text-admin-ink-soft mt-0.5">{clip.title}</p>
-            <p :if={clip.reference} class="text-xs text-admin-ink-faint mt-0.5">
-              {clip.reference}
-            </p>
-            <p class="mt-1"><.status_badge status={status} /></p>
-          </td>
           <td class="align-top">
-            <p class="text-[0.8125rem] text-admin-ink-soft leading-relaxed max-w-3xl">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <p :if={clip.title} class="font-medium text-admin-ink">{clip.title}</p>
+              <p class="font-mono text-xs text-admin-ink-soft">{clip.name}</p>
+              <p :if={clip.reference} class="text-xs text-admin-ink-soft">{clip.reference}</p>
+              <.status_badge status={status} />
+            </div>
+            <p class="text-sm text-admin-ink-soft leading-relaxed max-w-3xl mt-1.5">
               {PrayerAudio.speech_text(clip)}
             </p>
           </td>

@@ -49,6 +49,30 @@ defmodule LumenViaeWeb.Live.Meditations.ListTest do
     assert html =~ "Not in a set"
   end
 
+  test "a long list is shown a page at a time", %{conn: conn} do
+    mystery = create_mystery()
+    for n <- 1..55, do: create_meditation(mystery, %{title: "Paged #{n}", author: "Pager"})
+
+    {:ok, view, html} = live(conn, "/admin/meditations?q=Paged")
+
+    assert length(Regex.scan(~r/Paged \d+/, html) |> Enum.uniq()) == 50
+    assert view |> element("#meditations-pages") |> render() =~ "1-50 of 55"
+    assert has_element?(view, "#meditations-pages", "Page 1 of 2")
+
+    html = view |> element("#meditations-pages a", "Next") |> render_click()
+
+    assert length(Regex.scan(~r/Paged \d+/, html) |> Enum.uniq()) == 5
+    assert has_element?(view, "#meditations-pages", "51-55 of 55")
+    assert_patched(view, "/admin/meditations?q=Paged&page=2")
+
+    # A page past the end is the last one, and a short list has no pager.
+    {:ok, view, _html} = live(conn, "/admin/meditations?q=Paged&page=9")
+    assert has_element?(view, "#meditations-pages", "Page 2 of 2")
+
+    {:ok, view, _html} = live(conn, "/admin/meditations?q=Paged+55")
+    refute has_element?(view, "#meditations-pages")
+  end
+
   # Assertions use meditation titles: mystery and set names also appear in the
   # filter dropdown options, so they match every page render.
   test "status filter in the URL narrows the list to archived meditations", %{conn: conn} do

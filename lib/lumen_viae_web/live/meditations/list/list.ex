@@ -15,6 +15,10 @@ defmodule LumenViaeWeb.Live.Meditations.List do
   @status_options ~w(active archived all)
   @default_status "active"
 
+  # Rows a page. The whole library in one table is a scroll nobody finishes;
+  # the filters and the search are how a row is found.
+  @per_page 50
+
   def mount(_params, _session, socket) do
     {:ok,
      socket
@@ -31,6 +35,7 @@ defmodule LumenViaeWeb.Live.Meditations.List do
     {:noreply,
      socket
      |> assign(:filters, parse_filters(params))
+     |> assign(:page, max(parse_int(params["page"]) || 1, 1))
      |> assign(:selected_ids, MapSet.new())
      |> apply_filters()}
   end
@@ -188,7 +193,37 @@ defmodule LumenViaeWeb.Live.Meditations.List do
       })
       |> Filtering.sort_meditations(filters.sort)
 
-    assign(socket, :filtered_meditations, filtered)
+    page_count = max(ceil(length(filtered) / @per_page), 1)
+    page = min(socket.assigns[:page] || 1, page_count)
+
+    socket
+    |> assign(:filtered_meditations, filtered)
+    |> assign(:page, page)
+    |> assign(:page_count, page_count)
+    |> assign(:page_meditations, Enum.slice(filtered, (page - 1) * @per_page, @per_page))
+  end
+
+  @doc "The list's address for these filters on a page, defaults left out."
+  def page_path(filters, page) do
+    query =
+      filter_query_params(%{
+        "q" => filters.query,
+        "category" => filters.category,
+        "mystery" => filters.mystery,
+        "author" => filters.author,
+        "audio" => filters.audio,
+        "status" => filters.status,
+        "set" => if(filters.set == :none, do: "none", else: filters.set),
+        "sort" => filters.sort
+      }) ++ if(page > 1, do: [page: page], else: [])
+
+    ~p"/admin/meditations?#{query}"
+  end
+
+  @doc "Which rows a page shows, as \"51-100\"."
+  def page_range(page, filtered) do
+    first = (page - 1) * @per_page + 1
+    "#{first}-#{min(first + @per_page - 1, length(filtered))}"
   end
 
   defp audio_filter("missing_voice", actor) do

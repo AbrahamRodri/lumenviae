@@ -28,7 +28,7 @@
     usually means the server was started without <code>./dev.sh</code>, so there are no AWS credentials.
   </.callout>
 
-  <div class="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-6">
+  <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-6">
     <.metric label="Clips per voice" value={total} hint="Prayers, announcements and verses" />
     <.metric
       label="Recorded"
@@ -45,7 +45,7 @@
           n -> "#{n} across every voice"
         end
       }
-      navigate={~p"/admin/rosary-audio?voice=#{@voice.slug}&show=missing"}
+      navigate={page_path(@voice, :missing, @section)}
     />
     <.metric
       label="Catalogue version"
@@ -54,43 +54,41 @@
     />
   </div>
 
-  <div class="flex flex-wrap items-center gap-2 mb-5">
-    <span class="admin-eyebrow mr-1">Voice</span>
-    <.link
-      :for={voice <- @voices}
-      patch={
-        ~p"/admin/rosary-audio?voice=#{voice.slug}&show=#{if @filter == :missing, do: "missing", else: "all"}"
-      }
-      class={[
-        "admin-btn",
-        if(voice.slug == @voice.slug, do: "admin-btn-primary", else: "admin-btn-secondary")
-      ]}
-    >
-      {voice.name}
-    </.link>
-    <span class="admin-eyebrow ml-4 mr-1">Show</span>
-    <.link
-      patch={~p"/admin/rosary-audio?voice=#{@voice.slug}&show=all"}
-      class={[
-        "admin-btn",
-        if(@filter == :all, do: "admin-btn-primary", else: "admin-btn-secondary")
-      ]}
-    >
-      Every clip
-    </.link>
-    <.link
-      patch={~p"/admin/rosary-audio?voice=#{@voice.slug}&show=missing"}
-      class={[
-        "admin-btn",
-        if(@filter == :missing, do: "admin-btn-primary", else: "admin-btn-secondary")
-      ]}
-    >
-      Missing only
-    </.link>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-5">
+    <div class="flex items-center gap-2.5">
+      <span class="text-[0.8125rem] font-medium text-admin-ink-soft">Voice</span>
+      <.segmented
+        id="rosary-audio-voice"
+        label="Voice"
+        options={Enum.map(@voices, &{&1.name, &1.slug})}
+        value={@voice.slug}
+        to={fn slug -> page_path(Enum.find(@voices, &(&1.slug == slug)), @filter, @section) end}
+      />
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="text-[0.8125rem] font-medium text-admin-ink-soft">Show</span>
+      <.segmented
+        id="rosary-audio-show"
+        label="Which clips"
+        options={[{"Every clip", :all}, {"Missing only", :missing}]}
+        value={@filter}
+        to={&page_path(@voice, &1, @section)}
+      />
+    </div>
   </div>
 
-  <div class="space-y-5">
+  <.section_tabs
+    section={@section}
+    voice={@voice}
+    filter={@filter}
+    coverage={@coverage}
+    library_coverage={@library_coverage}
+  />
+
+  <div>
     <.panel
+      :if={@section == "prayers"}
+      id="prayers-clips"
       title="Prayers"
       description="The fixed prayers, the Seven Sorrows chaplet's own prayers and the optional closing prayers. The Hail Mary is played on every bead."
       flush
@@ -105,7 +103,13 @@
       />
     </.panel>
 
-    <.panel title="Announcements" description="One per mystery, said before its decade." flush>
+    <.panel
+      :if={@section == "announcements"}
+      id="announcements-clips"
+      title="Announcements"
+      description="One per mystery, said before its decade."
+      flush
+    >
       <.clip_table
         clips={LumenViae.Rosary.PrayerAudio.announcements()}
         coverage={@coverage}
@@ -117,6 +121,8 @@
     </.panel>
 
     <.panel
+      :if={@section == "verses"}
+      id="verses-clips"
       title="Scriptural Rosary verses"
       description="Read before each Hail Mary in the Scriptural Rosary. Open a mystery to listen to its verses."
       flush
@@ -127,8 +133,8 @@
           open={@filter == :missing}
           class="group"
         >
-          <summary class="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-admin-sunken">
-            <span class="text-[0.8125rem] font-medium text-admin-ink">{heading}</span>
+          <summary class="flex items-center justify-between gap-3 px-5 py-3 cursor-pointer hover:bg-admin-sunken">
+            <span class="text-sm font-medium text-admin-ink">{heading}</span>
             <span class="flex items-center gap-2">
               <.group_status clips={verses} coverage={@coverage} voice={@voice} />
               <span class="text-xs text-admin-ink-faint">{length(verses)} verses</span>
@@ -149,6 +155,7 @@
 
     <% book = LumenViae.Rosary.PrayerAudio.book() %>
     <.panel
+      :if={@section == "book"}
       id="prayer-book-clips"
       title="Prayer Book"
       description={
@@ -163,23 +170,19 @@
       <:actions>
         <.section_status clips={book} coverage={@library_coverage} voice={@voice} />
       </:actions>
-      <details open={@filter == :missing} class="group">
-        <summary class="px-4 py-2.5 cursor-pointer hover:bg-admin-sunken text-[0.8125rem] font-medium text-admin-ink">
-          {length(book)} prayers
-        </summary>
-        <.clip_table
-          clips={book}
-          coverage={@library_coverage}
-          recording={@recording}
-          voice={@voice}
-          urls={@urls}
-          filter={@filter}
-        />
-      </details>
+      <.clip_table
+        clips={book}
+        coverage={@library_coverage}
+        recording={@recording}
+        voice={@voice}
+        urls={@urls}
+        filter={@filter}
+      />
     </.panel>
 
     <% readings = LumenViae.Rosary.PrayerAudio.readings() %>
     <.panel
+      :if={@section == "readings"}
       id="consecration-clips"
       title="Consecration readings"
       description={
@@ -200,8 +203,8 @@
           open={@filter == :missing}
           class="group"
         >
-          <summary class="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-admin-sunken">
-            <span class="text-[0.8125rem] font-medium text-admin-ink">Day {day}</span>
+          <summary class="flex items-center justify-between gap-3 px-5 py-3 cursor-pointer hover:bg-admin-sunken">
+            <span class="text-sm font-medium text-admin-ink">Day {day}</span>
             <span class="flex items-center gap-2">
               <.group_status clips={day_readings} coverage={@library_coverage} voice={@voice} />
               <span class="text-xs text-admin-ink-faint">
