@@ -1,7 +1,8 @@
 defmodule LumenViaeWeb.Live.Mysteries.ScriptureTabsTest do
-  # Not async: the page needs the real mysteries, whose fixed (category,
-  # order) keys deadlock against another module inserting them.
-  use LumenViaeWeb.ConnCase, async: false
+  # In the :real_mysteries group: the page needs the real mysteries, whose
+  # fixed (category, order) keys deadlock against another module inserting
+  # them at the same time.
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
   import LumenViae.Test.Mysteries

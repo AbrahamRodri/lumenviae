@@ -3,8 +3,13 @@ defmodule LumenViae.Rosary.BookTest do
   The Prayer Book in the database: brought in from its file without a word
   changed, then edited an entry at a time, each change checked against the
   whole book, kept in its history and given a later date.
+
+  In the `:prayer_book` group: bringing the book in writes every entry's
+  fixed key, so two modules doing it at once wait on each other's unique
+  keys, or deadlock. The group runs them one at a time, beside every other
+  async module.
   """
-  use LumenViaeWeb.ConnCase, async: true
+  use LumenViaeWeb.ConnCase, async: true, group: :prayer_book
 
   import LumenViaeWeb.JsonApiHelpers
 
@@ -28,10 +33,7 @@ defmodule LumenViae.Rosary.BookTest do
 
   defp refused({:error, error}), do: Rosary.error_summary(error)
 
-  defp open(_context) do
-    {:ok, _counts} = Rosary.open_prayer_book(actor: admin())
-    :ok
-  end
+  defp open(_context), do: LumenViae.Test.PrayerBook.open!()
 
   describe "bringing the book in" do
     test "serves the same bytes, in English and in Spanish, with the same version and date" do

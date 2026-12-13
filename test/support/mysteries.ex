@@ -6,7 +6,8 @@ defmodule LumenViae.Test.Mysteries do
 
   The rows have fixed (category, order) keys, which concurrent tests
   inserting the same keys in another order can deadlock on. Call this only
-  from a module that is `async: false`.
+  from a module in the `:real_mysteries` group (`async: true, group:
+  :real_mysteries`), whose modules never run at the same time.
   """
 
   alias LumenViae.Rosary

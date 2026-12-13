@@ -3,10 +3,10 @@ defmodule LumenViaeWeb.Live.HomeMysteriesTest do
   The home page reads today's mysteries, their fruits and every category's
   painting from the database.
 
-  Not async: it inserts the real mystery keys (`joyful_1`...), which other
-  tests insert too.
+  In the `:real_mysteries` group: it inserts the real mystery keys (`joyful_1`...), which other
+  modules of the group insert too.
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
 

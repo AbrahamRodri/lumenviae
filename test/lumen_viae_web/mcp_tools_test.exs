@@ -5,8 +5,11 @@ defmodule LumenViaeWeb.McpToolsTest do
 
   Nothing here records: the jobs are enqueued and never run
   (`testing: :manual`).
+
+  In the `:prayer_book` group, since its Prayer Book tests bring the book
+  in (`LumenViae.Rosary.BookTest` says why).
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :prayer_book
 
   alias LumenViae.Curation.AudioJobs
   alias LumenViae.Rosary
@@ -436,8 +439,7 @@ defmodule LumenViaeWeb.McpToolsTest do
 
   describe "the Prayer Book" do
     setup do
-      {:ok, _counts} = Rosary.open_prayer_book(actor: admin())
-      :ok
+      LumenViae.Test.PrayerBook.open!()
     end
 
     defp first(token, tool, key) do

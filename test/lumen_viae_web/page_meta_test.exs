@@ -5,10 +5,11 @@ defmodule LumenViaeWeb.PageMetaTest do
   own, a canonical address with no query string, a preview image with its
   size, and structured data that claims no more than the page is.
 
-  `async: false` because it seeds the real mysteries, which have fixed
-  (category, order) keys.
+  In the `:real_mysteries` group because it seeds the real mysteries, which have fixed
+  (category, order) keys: the group's modules run one at a time, beside
+  every other async module.
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   alias LumenViae.Rosary
   alias LumenViae.Rosary.Categories

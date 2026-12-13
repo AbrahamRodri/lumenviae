@@ -207,6 +207,29 @@ pinned to a commit SHA with a `# vX.Y.Z` comment, and Dependabot updates both
 together, so review its action PRs like any dependency change. They open ready
 for review, so their CI runs at once, as before. Merging one to `main` ships with the next deploy, like any other merge.
 
+## Keeping the suite fast
+
+The suite runs async modules first, eight at a time, then the `async:
+false` ones one by one. `mix test --slowest-modules 30` shows where the
+time goes. What has mattered:
+
+- **Fixed keys go in a group, not in `async: false`.** Modules that insert
+  rows with fixed unique keys wait on each other in Postgres, and deadlock
+  when they insert several in different orders. ExUnit's groups
+  (`async: true, group: :name`, Elixir 1.18) run a group's modules one at a
+  time but beside every other async module. Two exist:
+  `:real_mysteries` (the real `joyful_1` to `seven_sorrows_7`,
+  `LumenViae.Test.Mysteries`) and `:prayer_book` (bringing the Prayer Book
+  in). Other async tests give their mysteries an order of 100 or more.
+  ExUnit starts a group only after the ungrouped async modules are taken,
+  so a group's chain is the suite's tail: keep it short.
+- **A test that edits the Prayer Book opens it with
+  `LumenViae.Test.PrayerBook.open!/0`**, which brings it in through the
+  action once per run and writes the same rows back for every later test.
+  Only the tests of bringing it in call `Rosary.open_prayer_book/1`.
+- `async: false` stays for what is global: application env
+  (`LumenViae.Test.EnvStub`), named processes, the rate limits.
+
 ## Not done yet
 
 - **The deploy key in a protected environment.** The VM's deploy secrets

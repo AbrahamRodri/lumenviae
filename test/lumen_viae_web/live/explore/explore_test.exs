@@ -3,9 +3,9 @@ defmodule LumenViaeWeb.Live.Explore.ExploreTest do
   `/explore`: Explore's directory at rest, and the one search in `?q=`
   over the mysteries, the site's doors, the Prayer Book, the chants and
   the meditation sets. The mysteries are the app's
-  (`LumenViae.Test.Mysteries`), so this module is `async: false`.
+  (`LumenViae.Test.Mysteries`), so this module is in the `:real_mysteries` group.
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
 

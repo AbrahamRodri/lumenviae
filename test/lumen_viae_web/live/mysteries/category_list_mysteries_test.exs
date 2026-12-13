@@ -1,11 +1,11 @@
 defmodule LumenViaeWeb.Live.Mysteries.CategoryListMysteriesTest do
   @moduledoc """
   The category page's list of mysteries, read from the mysteries table.
-  Not async: a mystery's (category, order) is unique, and these tests need
+  In the `:real_mysteries` group: a mystery's (category, order) is unique, and these tests need
   the real positions, which concurrent tests inserting the same key could
   deadlock on.
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
 
