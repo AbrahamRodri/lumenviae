@@ -2,10 +2,8 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
   @moduledoc """
   The Prayer Book in the console: brought in once, then each kind of entry
   edited on its page, refused in words when the book would break.
-
-  In the `:prayer_book` group, as `LumenViae.Rosary.BookTest` says why.
   """
-  use LumenViaeWeb.ConnCase, async: true, group: :prayer_book
+  use LumenViaeWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
 
@@ -13,7 +11,10 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
 
   setup :sign_in_admin
 
-  defp open(_context), do: LumenViae.Test.PrayerBook.open!()
+  defp open(_context) do
+    {:ok, _counts} = Rosary.open_prayer_book(actor: admin())
+    :ok
+  end
 
   defp by_key(entries, key), do: Enum.find(entries, &(&1.key == key))
   defp prayer(key), do: Rosary.list_book_prayers!(actor: admin()) |> by_key(key)

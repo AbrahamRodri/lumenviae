@@ -217,16 +217,11 @@ time goes. What has mattered:
   rows with fixed unique keys wait on each other in Postgres, and deadlock
   when they insert several in different orders. ExUnit's groups
   (`async: true, group: :name`, Elixir 1.18) run a group's modules one at a
-  time but beside every other async module. Two exist:
-  `:real_mysteries` (the real `joyful_1` to `seven_sorrows_7`,
-  `LumenViae.Test.Mysteries`) and `:prayer_book` (bringing the Prayer Book
-  in). Other async tests give their mysteries an order of 100 or more.
-  ExUnit starts a group only after the ungrouped async modules are taken,
-  so a group's chain is the suite's tail: keep it short.
-- **A test that edits the Prayer Book opens it with
-  `LumenViae.Test.PrayerBook.open!/0`**, which brings it in through the
-  action once per run and writes the same rows back for every later test.
-  Only the tests of bringing it in call `Rosary.open_prayer_book/1`.
+  time but beside every other async module. `:real_mysteries` is the one
+  for the real `joyful_1` to `seven_sorrows_7` (`LumenViae.Test.Mysteries`);
+  other async tests give their mysteries an order of 100 or more. ExUnit
+  starts a group only after the ungrouped async modules are taken, so a
+  group's chain is the suite's tail: keep it short.
 - `async: false` stays for what is global: application env
   (`LumenViae.Test.EnvStub`), named processes, the rate limits.
 
