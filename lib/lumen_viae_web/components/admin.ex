@@ -60,7 +60,7 @@ defmodule LumenViaeWeb.Components.Admin do
       icon: "hero-presentation-chart-line"
     },
     %{
-      label: "Spoken Rosary",
+      label: "Audio Rosary",
       path: "/admin/rosary-audio",
       key: "rosary_audio",
       icon: "hero-speaker-wave"

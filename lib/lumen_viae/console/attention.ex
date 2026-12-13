@@ -79,7 +79,7 @@ defmodule LumenViae.Console.Attention do
       %{
         count: count,
         tone: "danger",
-        label: "Spoken Rosary clips missing",
+        label: "Audio Rosary clips missing",
         description:
           "Prayers, announcements or verses not recorded in a narration voice. " <>
             "The app skips them, and will not pray aloud at all without a Hail Mary. " <>
@@ -97,7 +97,7 @@ defmodule LumenViae.Console.Attention do
         count: 1,
         display: "?",
         tone: "caution",
-        label: "Spoken Rosary clips: could not check",
+        label: "Audio Rosary clips: could not check",
         description:
           "The audio bucket did not answer for every clip, so missing clips cannot be counted. " <>
             "System shows whether the bucket is reachable.",

@@ -1,6 +1,6 @@
 <.admin_page
   active="rosary_audio"
-  title="Spoken Rosary"
+  title="Audio Rosary"
   subtitle="Every recording of the Rosary prayed aloud, the Prayer Book and the Consecration, in each narration voice."
   flash={@flash}
 >
@@ -15,7 +15,7 @@
 
   <.callout :if={counts && Map.get(counts, :missing, 0) > 0} tone="danger">
     {Map.get(counts, :missing)} clip(s) are not recorded in the {@voice.name} voice. Ask the
-    team to record them. The app refuses to start a spoken Rosary without a Hail Mary and skips any other missing clip.
+    team to record them. The app refuses to start an Audio Rosary without a Hail Mary and skips any other missing clip.
   </.callout>
 
   <.callout :if={recording_count(@recording) > 0} tone="notice">

@@ -138,8 +138,8 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudioTest do
     {:ok, view, _html} = live(conn, "/admin")
     html = render_async(view, 10_000)
 
-    assert html =~ "Spoken Rosary clips: could not check"
-    refute html =~ "Spoken Rosary clips missing"
+    assert html =~ "Audio Rosary clips: could not check"
+    refute html =~ "Audio Rosary clips missing"
   end
 
   test "a complete answer is remembered until it is asked for fresh" do

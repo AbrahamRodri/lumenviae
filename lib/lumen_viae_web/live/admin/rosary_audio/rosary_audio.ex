@@ -52,7 +52,7 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Spoken Rosary")
+     |> assign(:page_title, "Audio Rosary")
      |> assign(:voices, Voices.list())
      |> assign(:coverage, nil)
      |> assign(:library_coverage, nil)
