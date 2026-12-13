@@ -2,9 +2,10 @@ defmodule LumenViae.Rosary.PrayerBook do
   @moduledoc """
   The Prayer Book's words as one document, for a client that prays
   offline: `GET /api/v2/prayer-book` and GraphQL's `prayerBook`. The words
-  are `LumenViae.Rosary.Library`'s, from `priv/library/prayer_book.json`.
+  are rows edited in the console, put together by
+  `LumenViae.Rosary.PrayerBook.Book`.
 
-  There is no table. `:current` answers with the one document there is,
+  The document itself has no table. `:current` answers with the one document there is,
   carrying a `version` that fingerprints everything it serves and the
   moment it last changed. Each section is a calculation, and Ash computes
   only those a query selects: the bare request carries the version and
@@ -21,7 +22,6 @@ defmodule LumenViae.Rosary.PrayerBook do
     authorizers: [Ash.Policy.Authorizer],
     extensions: [AshGraphql.Resource, AshJsonApi.Resource]
 
-  alias LumenViae.Rosary.Library
   alias LumenViae.Rosary.Types
 
   graphql do
@@ -98,7 +98,7 @@ defmodule LumenViae.Rosary.PrayerBook do
   calculations do
     calculate :prayers,
               {:array, Types.BookPrayer},
-              {Library.Section, document: :prayer_book, section: "prayers"} do
+              {LumenViae.Rosary.PrayerBook.Section, section: "prayers"} do
       allow_nil? false
       public? true
       constraints nil_items?: false
@@ -108,7 +108,7 @@ defmodule LumenViae.Rosary.PrayerBook do
 
     calculate :chapters,
               {:array, Types.PrayerBookChapter},
-              {Library.Section, document: :prayer_book, section: "chapters"} do
+              {LumenViae.Rosary.PrayerBook.Section, section: "chapters"} do
       allow_nil? false
       public? true
       constraints nil_items?: false
@@ -118,7 +118,7 @@ defmodule LumenViae.Rosary.PrayerBook do
 
     calculate :orders,
               {:array, Types.PrayerOrder},
-              {Library.Section, document: :prayer_book, section: "orders"} do
+              {LumenViae.Rosary.PrayerBook.Section, section: "orders"} do
       allow_nil? false
       public? true
       constraints nil_items?: false
@@ -138,7 +138,7 @@ defmodule LumenViae.Rosary.PrayerBook do
 
     calculate :marian_antiphons,
               {:array, Types.MarianAntiphon},
-              {Library.Section, document: :prayer_book, section: "marian_antiphons"} do
+              {LumenViae.Rosary.PrayerBook.Section, section: "marian_antiphons"} do
       allow_nil? false
       public? true
       constraints nil_items?: false
@@ -148,7 +148,7 @@ defmodule LumenViae.Rosary.PrayerBook do
 
     calculate :novenas,
               {:array, Types.Novena},
-              {Library.Section, document: :prayer_book, section: "novenas"} do
+              {LumenViae.Rosary.PrayerBook.Section, section: "novenas"} do
       allow_nil? false
       public? true
       constraints nil_items?: false

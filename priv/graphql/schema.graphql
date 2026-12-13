@@ -800,74 +800,6 @@ type NovenaTranslation {
   aiTranslated: Boolean!
 }
 
-type NovenaArt {
-  "A public, unsigned URL that never changes what it serves: a new painting is a new URL. Cache by it."
-  url: String!
-
-  "The file's SHA-256, lowercase hex, to check a download against."
-  sha256: String!
-
-  "The painter, the date and that it is in the public domain, as printed."
-  credit: String!
-
-  "The file's size."
-  bytes: Int!
-}
-
-type NovenaPart {
-  "The words' heading (`Genesis 3:15`), or null: a part that names a prayer, and a short invocation or saying, has none."
-  title: String
-
-  "How many times the part is said, the named prayer or the day's own words (nine Hail Marys; the St. Andrew prayer 15 times a day), or null for once."
-  times: Int
-
-  "The day's own words, written as a prayer's `english` is, or null when the part names a prayer. They also stand in the twin prayer, word for word."
-  text: String
-
-  "Where the words come from (`Douay-Rheims`), or null."
-  source: String
-
-  "One of the document's prayers, said here, or null when the part holds `text`."
-  prayerId: String
-
-  "One of the document's prayers that may be said instead of this part (the Litany of Loreto in place of the Tota pulchra versicles), or null. A client that ignores it shows the part, which is always right."
-  orPrayerId: String
-
-  "What the part is: `opening`, `meditation`, `prayer`, `novena_prayer`, `invocation`, `saying`, `practice`, `closing` or `rosary`, and more may come. Show a kind you do not know as plain text."
-  kind: String!
-
-  "The words' id (`undoer_of_knots_d1_prayer`), stable for a device's saved place, or null when the part names a prayer. Words said every day (an invocation, the closing prayer) keep one id on every day, so a saved place is the day's number and the part's id together, never the id alone."
-  id: String
-
-  "For a `rosary` part: the decades of the day's mysteries prayed here, 1 to 5 in order (`[1, 2, 3]`, then `[4, 5]` after a meditation). Null for every other part."
-  decades: [Int!]
-}
-
-type NovenaDay {
-  "Its title (`Mary, who unties`)."
-  title: String!
-
-  "What is prayed, in order."
-  parts: [NovenaPart!]!
-
-  "Which day it is, from 1."
-  number: Int!
-}
-
-type ChantFeastRule {
-  "For `fixed`: its month, 1 to 12. Null otherwise."
-  month: Int
-
-  "`fixed` (the same `month` and `day` every year), `easter` (`days_from_easter` after Easter Sunday: Pentecost is 49, Good Friday -2), `last_sunday_of_october` (Christ the King) or `holy_name` (the Sunday between 2 and 5 January, else 2 January)."
-  kind: String!
-
-  "For `easter`: days after Easter Sunday, negative before it. Null otherwise."
-  daysFromEaster: Int
-
-  "For `fixed`: its day of the month. Null otherwise."
-  day: Int
-}
-
 type Novena {
   "Its name (`Our Lady, Undoer of Knots`)."
   title: String!
@@ -958,14 +890,6 @@ type BookPrayerTranslation {
   aiTranslated: Boolean
 }
 
-type PrayerOrderVariant {
-  "Its name in the season."
-  title: String!
-
-  "Its prayers in the season, each one of the document's prayers."
-  prayerIds: [String!]!
-}
-
 type PrayerOrder {
   "Its name (`Morning Prayers`)."
   title: String!
@@ -996,14 +920,6 @@ type PrayerOrder {
 
   "The chapter it is shown in, one of the document's chapters, or null."
   chapterId: String
-}
-
-type PrayerBookSection {
-  "The sub-heading."
-  title: String!
-
-  "The prayers under it, in order, each one of the document's prayers. A prayer may stand under two sub-headings."
-  prayerIds: [String!]!
 }
 
 type PrayerBookChapter {
@@ -2103,6 +2019,90 @@ type SignedNarration {
   lines: [NarrationLine]
 
   audio: SignedAudio!
+}
+
+type NovenaPart {
+  "The words' heading (`Genesis 3:15`), or null: a part that names a prayer, and a short invocation or saying, has none."
+  title: String
+
+  "How many times the part is said, the named prayer or the day's own words (nine Hail Marys; the St. Andrew prayer 15 times a day), or null for once."
+  times: Int
+
+  "The day's own words, written as a prayer's `english` is, or null when the part names a prayer. They also stand in the twin prayer, word for word."
+  text: String
+
+  "Where the words come from (`Douay-Rheims`), or null."
+  source: String
+
+  "One of the document's prayers, said here, or null when the part holds `text`."
+  prayerId: String
+
+  "One of the document's prayers that may be said instead of this part (the Litany of Loreto in place of the Tota pulchra versicles), or null. A client that ignores it shows the part, which is always right."
+  orPrayerId: String
+
+  "What the part is: `opening`, `meditation`, `prayer`, `novena_prayer`, `invocation`, `saying`, `practice`, `closing` or `rosary`, and more may come. Show a kind you do not know as plain text."
+  kind: String!
+
+  "The words' id (`undoer_of_knots_d1_prayer`), stable for a device's saved place, or null when the part names a prayer. Words said every day (an invocation, the closing prayer) keep one id on every day, so a saved place is the day's number and the part's id together, never the id alone."
+  id: String
+
+  "For a `rosary` part: the decades of the day's mysteries prayed here, 1 to 5 in order (`[1, 2, 3]`, then `[4, 5]` after a meditation). Null for every other part."
+  decades: [Int!]
+}
+
+type NovenaDay {
+  "Its title (`Mary, who unties`)."
+  title: String!
+
+  "What is prayed, in order."
+  parts: [NovenaPart!]!
+
+  "Which day it is, from 1."
+  number: Int!
+}
+
+type NovenaArt {
+  "A public, unsigned URL that never changes what it serves: a new painting is a new URL. Cache by it."
+  url: String!
+
+  "The file's SHA-256, lowercase hex, to check a download against."
+  sha256: String!
+
+  "The painter, the date and that it is in the public domain, as printed."
+  credit: String!
+
+  "The file's size."
+  bytes: Int!
+}
+
+type ChantFeastRule {
+  "For `fixed`: its month, 1 to 12. Null otherwise."
+  month: Int
+
+  "`fixed` (the same `month` and `day` every year), `easter` (`days_from_easter` after Easter Sunday: Pentecost is 49, Good Friday -2), `last_sunday_of_october` (Christ the King) or `holy_name` (the Sunday between 2 and 5 January, else 2 January)."
+  kind: String!
+
+  "For `easter`: days after Easter Sunday, negative before it. Null otherwise."
+  daysFromEaster: Int
+
+  "For `fixed`: its day of the month. Null otherwise."
+  day: Int
+}
+
+type PrayerOrderVariant {
+  "Its name in the season."
+  title: String!
+
+  "Its prayers in the season, each one of the document's prayers."
+  prayerIds: [String!]!
+}
+
+type PrayerBookSection {
+  "The sub-heading."
+  title: String!
+
+  "The prayers under it, in order, each one of the document's prayers. A prayer may stand under two sub-headings."
+  prayerIds: [String!]!
 }
 
 type ArtworkAttribution {

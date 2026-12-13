@@ -52,12 +52,16 @@ defmodule LumenViae.Rosary.ContextRulesTest do
     rosary_script prayer_book chant_library consecration true_devotion carlo_acutis
     marian_library spiritual_reading removed_artwork devotion_tally
     page_view_tally painting painting_assignment painting_library
+    book_prayer book_chapter book_order book_antiphon book_novena library_edition
   )
 
   # The resources AshPaperTrail versions. Each has a generated
   # `<Resource>.Version` resource, which rule 1 catches as a module beneath
   # its parent.
-  @versioned ~w(author meditation meditation_set mystery painting painting_assignment)
+  @versioned ~w(
+    author meditation meditation_set mystery painting painting_assignment
+    book_prayer book_chapter book_order book_antiphon book_novena
+  )
 
   # Value modules hold shared vocabulary and pure calculation, not state or
   # queries, so any layer may call them (see docs/ARCHITECTURE.md, "Value
@@ -239,11 +243,12 @@ defmodule LumenViae.Rosary.ContextRulesTest do
 
     versioned =
       for name <- @resources,
-          File.read!("#{@domain_root}/#{name}.ex") =~ ~r/^\s*paper_trail do\b/m,
+          File.read!("#{@domain_root}/#{name}.ex") =~
+            ~r/^\s*paper_trail do\b|fragments: \[.*BookEntry\.Fragment/m,
           do: name
 
     assert Enum.sort(versioned) == Enum.sort(@versioned),
-           "the resources with a paper_trail block and @versioned differ"
+           "the resources with a paper_trail block (the Prayer Book's share one) and @versioned differ"
   end
 
   test "rule 1: nothing outside the domain names a Rosary resource, or any other module of the domain's" do

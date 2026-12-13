@@ -11,6 +11,7 @@ defmodule LumenViae.Rosary.PaintingSubjects do
   """
   alias LumenViae.Rosary.Categories
   alias LumenViae.Rosary.Library
+  alias LumenViae.Rosary.PrayerBook.Book
 
   @kinds [
     {"prayer", "Prayer"},
@@ -53,6 +54,14 @@ defmodule LumenViae.Rosary.PaintingSubjects do
   @spec all() :: [{String.t(), String.t()}]
   def all do
     for kind <- kinds(), {id, label} <- entries(kind), do: {"#{kind}:#{id}", label}
+  end
+
+  @doc "Every subject's `label/1`, for a page that names many."
+  @spec labels() :: %{String.t() => String.t()}
+  def labels do
+    for {subject, title} <- all(),
+        into: %{},
+        do: {subject, "#{subject |> String.split(":") |> hd() |> kind_label()}: #{title}"}
   end
 
   @doc "Whether the apps show `subject`."
@@ -105,6 +114,9 @@ defmodule LumenViae.Rosary.PaintingSubjects do
   defp entries(_unknown), do: []
 
   defp titled(document, section, id, title) do
-    for entry <- Library.sections(document)[section], do: {entry[id], entry[title]}
+    for entry <- sections(document)[section], do: {entry[id], entry[title]}
   end
+
+  defp sections(:prayer_book), do: Book.current().sections
+  defp sections(document), do: Library.sections(document)
 end

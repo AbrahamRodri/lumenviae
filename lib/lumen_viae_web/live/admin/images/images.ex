@@ -91,6 +91,7 @@ defmodule LumenViaeWeb.Live.Admin.Images do
     actor = socket.assigns.current_admin
 
     socket
+    |> assign(:subject_labels, PaintingSubjects.labels())
     |> assign(:paintings, Rosary.paintings_in_use(actor: actor))
     |> assign(
       :without_picture,
@@ -108,18 +109,18 @@ defmodule LumenViaeWeb.Live.Admin.Images do
   end
 
   @doc "The paintings of a kind whose name, credit or place holds every word searched for."
-  def shown(paintings, kind, q \\ "") do
+  def shown(paintings, kind, q \\ "", labels \\ PaintingSubjects.labels()) do
     words = q |> String.downcase() |> String.split()
 
     Enum.filter(paintings, fn painting ->
       (kind == nil or painting.kind == kind) and
-        (words == [] or Enum.all?(words, &String.contains?(searchable(painting), &1)))
+        (words == [] or Enum.all?(words, &String.contains?(searchable(painting, labels), &1)))
     end)
   end
 
-  defp searchable(painting) do
+  defp searchable(painting, labels) do
     String.downcase(
-      Enum.join([painting.label, credit(painting.record), where_shown(painting)], " ")
+      Enum.join([painting.label, credit(painting.record), where_shown(painting, labels)], " ")
     )
   end
 
@@ -137,26 +138,29 @@ defmodule LumenViaeWeb.Live.Admin.Images do
     end
   end
 
-  @doc "Where the painting shows, in a line."
-  def where_shown(%{kind: "meditation_set", visible?: true}),
+  @doc "Where the painting shows, in a line. `labels` is `PaintingSubjects.labels/0`."
+  def where_shown(%{kind: "painting", subjects: [subject]}, labels),
+    do: Map.get(labels, subject, subject)
+
+  def where_shown(%{kind: "painting", subjects: [first | rest]}, labels),
+    do: "#{Map.get(labels, first, first)} and #{length(rest)} more"
+
+  def where_shown(painting, _labels), do: where_shown(painting)
+
+  defp where_shown(%{kind: "meditation_set", visible?: true}),
     do: "The set's tile and page, in the apps and on the site"
 
-  def where_shown(%{kind: "meditation_set"}), do: "A hidden set: the public does not see it yet"
+  defp where_shown(%{kind: "meditation_set"}), do: "A hidden set: the public does not see it yet"
 
-  def where_shown(%{kind: "author", set_count: n}),
+  defp where_shown(%{kind: "author", set_count: n}),
     do:
       "Stands in for the painting of #{n} #{if n == 1, do: "set", else: "sets"} without one of their own"
 
-  def where_shown(%{kind: "mystery"}), do: "The mystery's painting in the content document"
-  def where_shown(%{kind: "category_card"}), do: "The category's card on Home"
+  defp where_shown(%{kind: "mystery"}), do: "The mystery's painting in the content document"
+  defp where_shown(%{kind: "category_card"}), do: "The category's card on Home"
 
-  def where_shown(%{kind: "painting", subjects: []}),
+  defp where_shown(%{kind: "painting", subjects: []}),
     do: "Nothing is set to show it; the app may still ask for it by name"
-
-  def where_shown(%{kind: "painting", subjects: [subject]}), do: PaintingSubjects.label(subject)
-
-  def where_shown(%{kind: "painting", subjects: [first | rest]}),
-    do: "#{PaintingSubjects.label(first)} and #{length(rest)} more"
 
   @doc "What the record shows once its painting is taken down."
   def fallback("meditation_set"), do: "its author's portrait, or its mysteries' painting"

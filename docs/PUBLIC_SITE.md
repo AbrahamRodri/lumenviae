@@ -89,8 +89,8 @@ through all of them. The Missal's dated pages are kept out the same way
 (`Disallow: /missal/`; `/missal` and, by `Allow: /missal/order-of-mass`,
 the Order of Mass are welcome): each day is fetched from Missale Meum on
 first asking, and the day's arrows would walk a crawler through six
-centuries of them. When a chapter or an order is added
-to `priv/library/prayer_book.json`, add its page; the Prayers tests check
+centuries of them. When an order is added in the console, add its page
+(a chapter is added only in code); the Prayers tests check
 every chapter and order is there. The prayer pages and the steps of
 praying an order are not in it, and `robots.txt` asks crawlers to stay out
 of `/meditation-sets/`, `/prayers/orders/*/pray` and a Consecration day's
@@ -224,8 +224,8 @@ where it is a credit owed (`origin_credit`: an author, a book, a
 publisher); a tradition and a century shows nowhere on the page
 (`Book.origin_lines/1`; design, 16 and 17 Nov 2026). The "when it is said" note
 is not shown, as the app no longer shows it. The words, the chapters and the songs to Mary are the
-domain's (`LumenViae.Rosary.get_prayer_book!/1`, from
-`priv/library/prayer_book.json`); how the pages arrange them (which
+domain's (`LumenViae.Rosary.get_prayer_book!/1`), edited in the
+console (docs/ARCHITECTURE.md, "The Prayer Book in the database"); how the pages arrange them (which
 prayers open the page, the paintings, the search's ranking) is
 `LumenViaeWeb.Live.Prayers.Book`, the app's rules, and the text's grammar
 is `LumenViaeWeb.Live.Prayers.PrayerText`. The season's song to Mary is

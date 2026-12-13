@@ -10,7 +10,19 @@ defmodule LumenViae.Console.Catalogue do
   alias LumenViae.Rosary.Labels
 
   # Read and restored by the same names the Images screen and the tools use.
-  @kinds [:meditation, :meditation_set, :author, :mystery, :painting, :painting_assignment]
+  @kinds [
+    :meditation,
+    :meditation_set,
+    :author,
+    :mystery,
+    :painting,
+    :painting_assignment,
+    :book_prayer,
+    :book_topic,
+    :book_order,
+    :marian_song,
+    :novena
+  ]
 
   actions do
     action :arrange_set, :map do
@@ -187,6 +199,12 @@ defmodule LumenViae.Console.Catalogue do
   defp fetch(:author, id, admin), do: Rosary.get_author(id, actor: admin)
   defp fetch(:mystery, id, admin), do: Rosary.get_mystery(id, actor: admin)
   defp fetch(:painting, id, admin), do: Rosary.get_painting(id, actor: admin)
+
+  defp fetch(:book_prayer, id, admin), do: Rosary.get_book_prayer(id, actor: admin)
+  defp fetch(:book_topic, id, admin), do: Rosary.get_book_chapter(id, actor: admin)
+  defp fetch(:book_order, id, admin), do: Rosary.get_book_order(id, actor: admin)
+  defp fetch(:marian_song, id, admin), do: Rosary.get_book_antiphon(id, actor: admin)
+  defp fetch(:novena, id, admin), do: Rosary.get_book_novena(id, actor: admin)
 
   defp fetch(:painting_assignment, id, admin),
     do: Rosary.get_painting_assignment(id, actor: admin)

@@ -1398,7 +1398,7 @@ defmodule LumenViae.Rosary.LibraryTest do
           "title" => "Our Lady",
           "latin_title" => "Beata Maria Virgo",
           "note" => nil,
-          "topic" => nil,
+          "topic" => "Our Lady",
           "search_words" => [],
           "prayer_ids" => ["sub_tuum", "memorare"],
           "sections" => [%{"title" => "To Our Lady", "prayer_ids" => ["sub_tuum", "memorare"]}]

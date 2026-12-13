@@ -44,7 +44,7 @@ defmodule LumenViae.Console do
     end
 
     tool :read_history, Catalogue, :read_history do
-      description "Reads the versions of a meditation, set, author or mystery, newest first: who changed it, when, and the record as it stood after."
+      description "Reads the versions of a meditation, set, author, mystery, painting or entry of the Prayer Book, newest first: who changed it, when, and the record as it stood after."
       annotations read_only_hint: true
     end
 

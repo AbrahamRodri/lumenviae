@@ -631,8 +631,9 @@ each is one resource with id `current`, the bare request answers with
 `version` and `updated_at` only, and the sections come when named in
 `fields[prayer_book]=` or `fields[chant_library]=`. GraphQL's `prayerBook`
 and `chantLibrary` serve the same documents. The words are
-`LumenViae.Rosary.Library`'s, from `priv/library/`; a new or corrected
-prayer or chant is a deploy.
+edited on the server: the Prayer Book's in the console, served at once
+(docs/ARCHITECTURE.md, "The Prayer Book in the database"), and the
+chants' in `priv/library/`, with a deploy.
 
 `version` fingerprints every section (16 lowercase hex characters): it
 changes when, and only when, the content does. `updated_at` is when the

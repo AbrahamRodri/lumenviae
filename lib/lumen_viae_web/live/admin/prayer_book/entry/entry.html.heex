@@ -1,0 +1,364 @@
+<.admin_page
+  active="prayer_book"
+  title={if @entry, do: @entry.title, else: "New #{@kind.noun}"}
+  subtitle={
+    if @entry,
+      do: "The apps know this #{@kind.noun} as #{@entry.key}.",
+      else: "It is public as soon as it is added."
+  }
+  flash={@flash}
+  max_width="max-w-3xl"
+>
+  <:actions>
+    <.link navigate={back(@kind)} class="admin-btn admin-btn-secondary">Back to the book</.link>
+  </:actions>
+
+  <.callout :for={problem <- problems(@form)} tone="danger">{problem}</.callout>
+
+  <%= if @entry && @kind.slug == "prayers" do %>
+    <.callout :if={novena = twin_of(@novenas, @entry)} tone="notice">
+      These are the words of a novena, whole. To change them, open <.link
+        navigate={entry_path("novenas", novena)}
+        class="underline"
+      >{novena.title}</.link>:
+      its days change with them.
+    </.callout>
+    <.callout :if={recorded?(@entry)} tone="notice">
+      This prayer is recorded. Reworded, it is still spoken with the old words until it is
+      recorded again.
+    </.callout>
+  <% end %>
+
+  <.form for={@form} id="entry-form" phx-change="change" phx-submit="save">
+    <.panel>
+      <div class="space-y-4">
+        <.field
+          :if={is_nil(@entry)}
+          label="Key"
+          required
+          hint="What the apps know it by: lowercase words joined by underscores. It cannot be changed later."
+          errors={@form[:key].errors}
+        >
+          <input
+            type="text"
+            name={@form[:key].name}
+            value={@form[:key].value || ""}
+            required
+            autocapitalize="none"
+            class="admin-input"
+            placeholder="e.g. prayer_to_saint_monica"
+          />
+        </.field>
+
+        <div :for={{field, type, label, hint} <- @kind.fields}>
+          <label
+            :if={type == :check}
+            class="flex items-start gap-2.5 text-[0.8125rem] text-admin-ink"
+          >
+            <input type="hidden" name={@form[field].name} value="false" />
+            <input
+              type="checkbox"
+              name={@form[field].name}
+              value="true"
+              checked={@form[field].value in [true, "true"]}
+              class="mt-0.5"
+            />
+            <span>
+              {label}
+              <span :if={hint} class="block text-xs text-admin-ink-faint">{hint}</span>
+            </span>
+          </label>
+
+          <.field :if={type != :check} label={label} hint={hint} errors={@form[field].errors}>
+            <textarea
+              :if={type in [:area, :words]}
+              name={@form[field].name}
+              rows={if type == :words, do: 14, else: 2}
+              class="admin-textarea"
+              phx-debounce="blur"
+            >{Phoenix.HTML.Form.normalize_value("textarea", shown(@form[field].value))}</textarea>
+            <select :if={type == :topic} name={@form[field].name} class="admin-input">
+              <option value="">No topic</option>
+              <option
+                :for={topic <- @topics}
+                value={topic.key}
+                selected={@form[field].value == topic.key}
+              >
+                {topic_name(topic)}
+              </option>
+            </select>
+            <input
+              :if={type in [:text, :list, :number]}
+              type={if type == :number, do: "number", else: "text"}
+              name={@form[field].name}
+              value={shown(@form[field].value)}
+              class="admin-input"
+              phx-debounce="blur"
+            />
+          </.field>
+        </div>
+
+        <div :if={@kind.slug == "novenas"} class="grid grid-cols-2 gap-4" id="feast">
+          <.field label="Ends on the eve of" errors={@form[:feast].errors}>
+            <select name="entry[feast][kind]" class="admin-input">
+              <option
+                :for={{label, kind} <- @feasts}
+                value={kind}
+                selected={(feast(@form)["kind"] || "") == kind}
+              >
+                {label}
+              </option>
+            </select>
+          </.field>
+          <div :if={feast(@form)["kind"] == "fixed"} class="grid grid-cols-2 gap-4">
+            <.field
+              :for={{label, name, max} <- [{"Month", "month", 12}, {"Day", "day", 31}]}
+              label={label}
+            >
+              <input
+                type="number"
+                name={"entry[feast][#{name}]"}
+                value={feast(@form)[name]}
+                min="1"
+                max={max}
+                class="admin-input"
+              />
+            </.field>
+          </div>
+          <.field
+            :if={feast(@form)["kind"] == "easter"}
+            label="Days after Easter Sunday"
+            hint="Pentecost is 49."
+          >
+            <input
+              type="number"
+              name="entry[feast][days_from_easter]"
+              value={feast(@form)["days_from_easter"]}
+              class="admin-input"
+            />
+          </.field>
+        </div>
+
+        <fieldset
+          :for={{list, index} <- Enum.with_index(@lists)}
+          id={"list-#{index}"}
+          class="rounded-lg border border-admin-hairline p-4"
+        >
+          <legend class="px-1 text-[0.8125rem] font-medium text-admin-ink">
+            {cond do
+              @kind.slug == "topics" -> "Section #{index + 1}"
+              list.of == :chants -> "Chants that suit it"
+              list.title -> "In Eastertide"
+              true -> "Prayers, in the order they are said"
+            end}
+          </legend>
+
+          <.field :if={list.title} label="Its name" class="mb-3">
+            <input
+              type="text"
+              name={"entry[list_titles][#{index}]"}
+              value={list.title}
+              required
+              class="admin-input"
+              phx-debounce="blur"
+            />
+          </.field>
+
+          <ol class="divide-y divide-admin-hairline">
+            <li
+              :for={{id, at} <- Enum.with_index(list.ids)}
+              class="flex items-center justify-between gap-3 py-1.5"
+            >
+              <span class="min-w-0 text-sm text-admin-ink">{name(@options[list.of], id)}</span>
+              <span class="flex shrink-0 items-center gap-1">
+                <button
+                  :for={
+                    {by, word, icon} <- [
+                      {-1, "up", "hero-chevron-up"},
+                      {1, "down", "hero-chevron-down"}
+                    ]
+                  }
+                  type="button"
+                  phx-click="move"
+                  phx-value-list={index}
+                  phx-value-at={at}
+                  phx-value-by={by}
+                  disabled={at + by < 0 or at + by >= length(list.ids)}
+                  aria-label={"Move #{name(@options[list.of], id)} #{word}"}
+                  class="admin-btn admin-btn-ghost disabled:opacity-30"
+                >
+                  <span class={[icon, "size-3.5"]} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  phx-click="take_out"
+                  phx-value-list={index}
+                  phx-value-at={at}
+                  aria-label={"Take out #{name(@options[list.of], id)}"}
+                  class="admin-btn admin-btn-ghost"
+                >
+                  <span class="hero-x-mark size-3.5" aria-hidden="true" />
+                </button>
+              </span>
+            </li>
+          </ol>
+
+          <div class="mt-3 flex items-center gap-2">
+            <select
+              name={"add[#{index}]"}
+              aria-label={if list.of == :chants, do: "Add a chant", else: "Add a prayer"}
+              class="admin-input"
+            >
+              <option value="">
+                {if list.of == :chants, do: "Add a chant", else: "Add a prayer"}
+              </option>
+              <option :for={{name, id} <- @options[list.of]} :if={id not in list.ids} value={id}>
+                {name}
+              </option>
+            </select>
+            <button
+              :if={@kind.slug == "topics" and length(@lists) > 1}
+              type="button"
+              phx-click="drop_list"
+              phx-value-list={index}
+              data-confirm="Take this section out of the topic? Its prayers stay in the book."
+              class="admin-btn admin-btn-ghost"
+            >
+              Remove section
+            </button>
+          </div>
+        </fieldset>
+
+        <button
+          :if={@kind.slug == "topics"}
+          type="button"
+          phx-click="add_list"
+          class="admin-btn admin-btn-secondary"
+        >
+          Add a section
+        </button>
+
+        <div :if={@kind.slug == "novenas"} class="space-y-3" id="day-titles">
+          <.field :for={day <- @entry.days} label={"Day #{day.number}"}>
+            <input
+              type="text"
+              name={"entry[day_titles][#{day.number}]"}
+              value={get_in(@draft, ["day_titles", to_string(day.number)]) || day.title}
+              required
+              class="admin-input"
+            />
+          </.field>
+        </div>
+      </div>
+
+      <.form_actions cancel_to={back(@kind)} cancel_label="Back">
+        <button
+          :if={@entry && @kind.delete}
+          type="button"
+          phx-click="delete"
+          data-confirm={"Delete #{@entry.title} from the book? This cannot be undone here."}
+          class="admin-btn admin-btn-danger"
+        >
+          Delete
+        </button>
+        <button type="submit" class="admin-btn admin-btn-primary">
+          {if @entry, do: "Save changes", else: "Add it"}
+        </button>
+      </.form_actions>
+    </.panel>
+  </.form>
+
+  <.panel
+    :if={@entry && @kind.slug == "prayers"}
+    id="printed-in"
+    title="Where it is printed"
+    class="mt-5"
+  >
+    <.empty_state :if={printed_in(@topics, @entry) == [] and said_in(@orders, @entry) == []}>
+      Under no topic yet. It is already public, on its own page and in search.
+    </.empty_state>
+
+    <ul class="divide-y divide-admin-hairline">
+      <li
+        :for={{topic, section} <- printed_in(@topics, @entry)}
+        class="flex items-center justify-between gap-3 py-2"
+      >
+        <.link
+          navigate={entry_path("topics", topic)}
+          class="text-sm text-admin-ink hover:text-navy"
+        >
+          {topic_name(topic)} <span class="text-admin-ink-soft">· {section}</span>
+        </.link>
+        <button
+          type="button"
+          phx-click="take_from_topic"
+          phx-value-topic={topic.id}
+          aria-label={"Take it out of #{topic_name(topic)}"}
+          class="admin-btn admin-btn-ghost"
+        >
+          Take out
+        </button>
+      </li>
+      <li :for={order <- said_in(@orders, @entry)} class="py-2">
+        <.link
+          navigate={entry_path("orders", order)}
+          class="text-sm text-admin-ink hover:text-navy"
+        >
+          {order.title} <span class="text-admin-ink-soft">· order of prayer</span>
+        </.link>
+      </li>
+    </ul>
+
+    <form id="put-in-topic" phx-submit="put_in_topic" class="mt-4 flex items-center gap-2">
+      <select name="place" aria-label="Put it under a topic" required class="admin-input">
+        <option value="">Put it under a topic</option>
+        <optgroup :for={topic <- @topics} label={topic_name(topic)}>
+          <option
+            :for={{section, index} <- Enum.with_index(topic.sections)}
+            value={"#{topic.id}:#{index}"}
+          >
+            {section.title}
+          </option>
+        </optgroup>
+      </select>
+      <button type="submit" class="admin-btn admin-btn-secondary">Add</button>
+    </form>
+  </.panel>
+
+  <.panel
+    :if={@kind.slug == "novenas"}
+    id="own-words"
+    title="Its own words"
+    description="Each is saved on every day that says it, and in the novena's prayer. To add or take away a day, ask Claude."
+    class="mt-5"
+  >
+    <form
+      :for={%{part: part, days: days} <- own_parts(@entry)}
+      id={"part-#{part.id}"}
+      phx-change="draft_part"
+      phx-submit="reword"
+      class="border-b border-admin-hairline py-4 last:border-0"
+    >
+      <input type="hidden" name="part[id]" value={part.id} />
+      <p class="admin-eyebrow mb-2">{said_on(days)}</p>
+      <.field :if={part.title} label="Heading" class="mb-3">
+        <input
+          type="text"
+          name="part[title]"
+          value={@part_drafts[part.id]["title"] || part.title}
+          class="admin-input"
+        />
+      </.field>
+      <.field label="Words">
+        <textarea name="part[text]" rows="5" required class="admin-textarea">{Phoenix.HTML.Form.normalize_value("textarea", @part_drafts[part.id]["text"] || part.text)}</textarea>
+      </.field>
+      <button type="submit" class="admin-btn admin-btn-secondary mt-3">Save these words</button>
+    </form>
+  </.panel>
+
+  <LumenViaeWeb.Components.History.history_panel
+    :if={@entry}
+    history={@history}
+    restorable={@restorable}
+  />
+</.admin_page>

@@ -282,6 +282,12 @@ defmodule LumenViae.Rosary.Content do
         "priv/rosary_content/learn.json: #{reading["id"]} has a door #{kind}:#{target}, which is not in Content.door_targets/0"
   end
 
+  @prayer_book_doors for shelf <- @learn["shelves"],
+                         reading <- shelf["readings"],
+                         %{"kind" => "prayer_book", "target" => target} <- reading["doors"],
+                         uniq: true,
+                         do: target
+
   @guided_parts @guided_rosary["parts"]
 
   if Enum.uniq(@guided_parts) != @guided_parts do
@@ -694,6 +700,10 @@ defmodule LumenViae.Rosary.Content do
   """
   @spec learn() :: map
   def learn, do: @learn
+
+  @doc "The Prayer Book's prayers that a reading of the course opens, by id."
+  @spec prayer_book_doors() :: [String.t()]
+  def prayer_book_doors, do: @prayer_book_doors
 
   @doc """
   "Your First Rosary": the `guided_rosary` section, as

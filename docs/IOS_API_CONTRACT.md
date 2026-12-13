@@ -397,6 +397,14 @@ Non-optional in the app: every field the contract does not mark `| null`,
 including each chant's `audio` and every score page's `url`, `bytes` and
 `sha256`. Ids are stored on the device and must never change.
 
+Since 12 Dec 2026 the Prayer Book can be edited in the console, so its
+`version` and `updated_at` may move at any time, not only with a deploy,
+and a prayer, an order or a novena may be gone from a later version.
+Bringing the book into the database changed neither field nor a byte of
+the document (`test/lumen_viae/rosary/book_test.exs`). `updated_at` never
+moves backwards and moves with every change, a removal included, which
+the app relies on: it skips a book no later than its own.
+
 The Prayer Book gained an optional `novenas` section on 14 Nov 2026
 (docs/JSON_API.md, "`prayer_book`"). No shipped build names it, so 4.0 to
 4.3 never receive it. What they do receive is each novena's twin: an
