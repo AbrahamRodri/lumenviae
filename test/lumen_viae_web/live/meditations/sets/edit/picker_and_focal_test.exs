@@ -122,15 +122,25 @@ defmodule LumenViaeWeb.Live.Meditations.Sets.Edit.PickerAndFocalTest do
       refute has_element?(view, ~s(select[name="meditation_id"]))
     end
 
-    test "flags an archived meditation as one that would hide the set",
+    test "leaves archived meditations out until they are asked for, and flags them",
          %{conn: conn, set: set} = ctx do
       {:ok, _} = Rosary.archive_meditation(ctx.liguori, actor: admin())
 
       {:ok, view, _html} = live(conn, "/admin/meditation-sets/#{set.id}/edit")
 
+      refute to_string(ctx.liguori.id) in option_ids(view)
+      assert to_string(ctx.bernard.id) in option_ids(view)
+      assert has_element?(view, ~s(#meditation-filters input[name="include_archived"]))
+
+      filter(view, %{"include_archived" => "true"})
+
       assert view
              |> element(~s(option[value="#{ctx.liguori.id}"]))
              |> render() =~ "Archived - adding it hides this set"
+
+      # Unticked, the browser sends nothing for the box.
+      render_change(view, "update_filters", %{"category" => "", "author" => "", "query" => ""})
+      refute to_string(ctx.liguori.id) in option_ids(view)
     end
 
     test "suggests the next free position", %{conn: conn, set: set} = ctx do

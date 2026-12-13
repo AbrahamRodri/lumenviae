@@ -12,7 +12,11 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
 
   Checking coverage is one HEAD per clip in every voice (the scoped IAM
   user cannot list the bucket), so it runs after the page is up rather than
-  holding the mount.
+  holding the mount. The Prayer Book's and the Consecration's recordings
+  have sections of their own, checked beside the Rosary rather than with it,
+  so the figures at the top stay the Rosary's. A kind the voice borrows
+  (its `rosary_audio_from`) is checked and played as the app is served it,
+  from the voice that recorded it.
 
   Recording happens elsewhere - `mix lumen_viae.generate_rosary_audio` or
   its release task enqueue one job per missing clip - and this screen
@@ -29,25 +33,40 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   alias LumenViae.Rosary.{PrayerAudio, Voices}
   alias LumenViae.Storage.S3
 
+  # The kinds that are not the spoken Rosary's, and the assign each half of
+  # the catalogue keeps its coverage in.
+  @library_kinds [:book, :reading]
+  @coverages [:coverage, :library_coverage]
+
   def mount(_params, _session, socket) do
     {:ok,
      socket
      |> assign(:page_title, "Spoken Rosary")
      |> assign(:voices, Voices.list())
      |> assign(:coverage, nil)
+     |> assign(:library_coverage, nil)
      |> assign(:recording, %{})
      |> assign(:clips_by_key, clips_by_key())
      |> start_coverage([])
      |> follow_recordings()}
   end
 
-  # Every clip's key in every voice, so a job's key leads back to the row
-  # it belongs to.
+  # Every clip's key in every voice, so a job's key leads back to the rows
+  # it belongs to: one in each voice that is served the recording.
   defp clips_by_key do
-    for voice <- Voices.list(), clip <- PrayerAudio.clips(), into: %{} do
-      {PrayerAudio.s3_key(voice, clip), {voice.slug, clip_id(clip)}}
-    end
+    rows = for voice <- Voices.list(), clip <- all_clips(), do: {voice, clip}
+
+    Enum.group_by(
+      rows,
+      fn {voice, clip} -> PrayerAudio.served_key(voice, clip) end,
+      fn {voice, clip} -> {coverage_assign(clip), voice.slug, clip_id(clip)} end
+    )
   end
+
+  defp all_clips, do: PrayerAudio.clips() ++ PrayerAudio.clips(@library_kinds)
+
+  defp coverage_assign(%{kind: kind}) when kind in @library_kinds, do: :library_coverage
+  defp coverage_assign(_clip), do: :coverage
 
   defp follow_recordings(socket) do
     if connected?(socket) do
@@ -79,7 +98,11 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   end
 
   def handle_event("refresh", _params, socket) do
-    {:noreply, socket |> assign(:coverage, nil) |> start_coverage(fresh: true)}
+    {:noreply,
+     socket
+     |> assign(:coverage, nil)
+     |> assign(:library_coverage, nil)
+     |> start_coverage(fresh: true)}
   end
 
   def handle_info({:audio_job, %{worker: worker, key: key, status: status}}, socket) do
@@ -91,36 +114,42 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
     end
   end
 
-  defp mark_recorded(socket, key, status)
-       when status in [:recorded, :already_recorded] and is_map(socket.assigns.coverage) do
-    case socket.assigns.clips_by_key do
-      %{^key => {slug, id}} ->
-        # The remembered coverage no longer holds; the next open asks again.
-        RosaryAudioGeneration.forget_coverage()
-        update(socket, :coverage, &put_in(&1, [Access.key(slug, %{}), id], :recorded))
+  defp mark_recorded(socket, key, status) when status in [:recorded, :already_recorded] do
+    rows = Map.get(socket.assigns.clips_by_key, key, [])
 
-      _unknown ->
-        socket
-    end
+    # The remembered coverage no longer holds; the next open asks again.
+    if rows != [], do: RosaryAudioGeneration.forget_coverage()
+
+    Enum.reduce(rows, socket, fn {coverage, slug, id}, socket ->
+      if is_map(socket.assigns[coverage]),
+        do: update(socket, coverage, &put_in(&1, [Access.key(slug, %{}), id], :recorded)),
+        else: socket
+    end)
   end
 
   defp mark_recorded(socket, _key, _status), do: socket
 
-  def handle_async(:coverage, {:ok, coverage}, socket) do
+  def handle_async(name, {:ok, coverage}, socket) when name in @coverages do
     by_voice = Map.new(coverage, fn {voice, entries} -> {voice.slug, statuses(entries)} end)
-    {:noreply, assign(socket, :coverage, by_voice)}
+    {:noreply, assign(socket, name, by_voice)}
   end
 
-  def handle_async(:coverage, {:exit, reason}, socket) do
+  def handle_async(name, {:exit, reason}, socket) when name in @coverages do
     {:noreply,
      socket
-     |> assign(:coverage, %{})
+     |> assign(name, %{})
      |> put_flash(:error, "Could not check the bucket: #{inspect(reason)}")}
   end
 
   defp start_coverage(socket, opts) do
     if connected?(socket) do
-      start_async(socket, :coverage, fn -> RosaryAudioGeneration.cached_coverage(opts) end)
+      library_opts = Keyword.put(opts, :kinds, @library_kinds)
+
+      socket
+      |> start_async(:coverage, fn -> RosaryAudioGeneration.cached_coverage(opts) end)
+      |> start_async(:library_coverage, fn ->
+        RosaryAudioGeneration.cached_coverage(library_opts)
+      end)
     else
       socket
     end
@@ -134,9 +163,9 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   defp sign_all(voice) do
     ttl = Rosary.audio_url_ttl()
 
-    Map.new(PrayerAudio.clips(), fn clip ->
+    Map.new(all_clips(), fn clip ->
       url =
-        case S3.generate_presigned_url(PrayerAudio.s3_key(voice, clip), expires_in: ttl) do
+        case S3.generate_presigned_url(PrayerAudio.served_key(voice, clip), expires_in: ttl) do
           {:ok, url} -> url
           {:error, _reason} -> nil
         end
@@ -154,7 +183,7 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
 
   @doc "A clip's status, or :recording while a job for it waits or retries."
   def status(coverage, voice, clip, recording) do
-    case Map.get(recording, PrayerAudio.s3_key(voice, clip)) do
+    case Map.get(recording, PrayerAudio.served_key(voice, clip)) do
       waiting when waiting in [:queued, :retrying] -> :recording
       _done_or_none -> status(coverage, voice, clip)
     end
@@ -204,6 +233,24 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
     end)
   end
 
+  @doc "The Consecration's readings, grouped by day, in order."
+  def reading_days do
+    PrayerAudio.readings()
+    |> Enum.chunk_by(& &1.day)
+    |> Enum.map(fn [first | _] = readings -> {first.day, readings} end)
+  end
+
+  @doc """
+  A panel's description, with whose recordings `voice` plays when it borrows
+  these clips (all of one kind) from another.
+  """
+  def describe(description, voice, [clip | _]) do
+    case PrayerAudio.served_voice(voice, clip) do
+      ^voice -> description
+      lender -> "#{description} Played here in the #{lender.name} voice, who recorded them."
+    end
+  end
+
   ## Components
 
   attr :clips, :list, required: true
@@ -235,6 +282,7 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
         <tr :for={{clip, status} <- @rows}>
           <td class="w-44 align-top">
             <p class="font-mono text-xs text-admin-ink">{clip.name}</p>
+            <p :if={clip.title} class="text-xs text-admin-ink-soft mt-0.5">{clip.title}</p>
             <p :if={clip.reference} class="text-xs text-admin-ink-faint mt-0.5">
               {clip.reference}
             </p>
@@ -277,7 +325,7 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
   defp status_badge(assigns),
     do: ~H[<.admin_badge tone="amber" title="S3 could not be asked">Unknown</.admin_badge>]
 
-  attr :verses, :list, required: true
+  attr :clips, :list, required: true
   attr :coverage, :map, default: nil
   attr :voice, :any, required: true
 
@@ -286,11 +334,38 @@ defmodule LumenViaeWeb.Live.Admin.RosaryAudio do
       assign(
         assigns,
         :missing,
-        Enum.count(assigns.verses, &(status(assigns.coverage, assigns.voice, &1) == :missing))
+        Enum.count(assigns.clips, &(status(assigns.coverage, assigns.voice, &1) == :missing))
       )
 
     ~H"""
     <.admin_badge :if={@missing > 0} tone="red">{@missing} missing</.admin_badge>
+    """
+  end
+
+  attr :clips, :list, required: true
+  attr :coverage, :map, default: nil
+  attr :voice, :any, required: true
+
+  # How much of a section is recorded, for the Prayer Book and the
+  # Consecration, which the figures at the top leave out.
+  defp section_status(assigns) do
+    counts = Enum.frequencies_by(assigns.clips, &status(assigns.coverage, assigns.voice, &1))
+
+    assigns =
+      assign(assigns,
+        recorded: Map.get(counts, :recorded, 0),
+        unknown: Map.get(counts, :unknown, 0)
+      )
+
+    ~H"""
+    <.admin_badge :if={is_nil(@coverage)}>Checking</.admin_badge>
+    <.group_status clips={@clips} coverage={@coverage} voice={@voice} />
+    <.admin_badge :if={@unknown > 0} tone="amber" title="S3 could not be asked">
+      {@unknown} could not be checked
+    </.admin_badge>
+    <span :if={@coverage} class="text-xs text-admin-ink-faint">
+      {@recorded} of {length(@clips)} recorded
+    </span>
     """
   end
 end

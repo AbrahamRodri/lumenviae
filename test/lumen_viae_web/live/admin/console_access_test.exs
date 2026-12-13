@@ -70,6 +70,14 @@ defmodule LumenViaeWeb.Live.Admin.ConsoleAccessTest do
     assert redirected_to(get(conn, "/admin/meditations")) == "/admin/login"
   end
 
+  test "the sidebar links to the data browser, below Jobs", %{conn: conn} do
+    {:ok, _view, html} = live(log_in_admin(conn), "/admin/authors")
+
+    paths = html |> Floki.parse_document!() |> Floki.attribute("nav a", "href")
+    jobs = Enum.find_index(paths, &(&1 == "/admin/jobs"))
+    assert Enum.at(paths, jobs + 1) == "/admin/data"
+  end
+
   test "AshAdmin is behind the same guard", %{conn: conn} do
     assert redirected_to(get(conn, "/admin/data")) == "/admin/login"
 

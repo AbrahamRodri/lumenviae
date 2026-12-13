@@ -1,7 +1,7 @@
 <.admin_page
   active="rosary_audio"
   title="Spoken Rosary"
-  subtitle="Every prayer, announcement and verse the app plays when a Rosary is prayed aloud, in each narration voice."
+  subtitle="Every recording of the Rosary prayed aloud, the Prayer Book and the Consecration, in each narration voice."
   flash={@flash}
 >
   <:actions>
@@ -130,7 +130,7 @@
           <summary class="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-admin-sunken">
             <span class="text-[0.8125rem] font-medium text-admin-ink">{heading}</span>
             <span class="flex items-center gap-2">
-              <.group_status verses={verses} coverage={@coverage} voice={@voice} />
+              <.group_status clips={verses} coverage={@coverage} voice={@voice} />
               <span class="text-xs text-admin-ink-faint">{length(verses)} verses</span>
               <span class="text-xs text-admin-ink-faint font-mono">{mystery}</span>
             </span>
@@ -138,6 +138,82 @@
           <.clip_table
             clips={verses}
             coverage={@coverage}
+            recording={@recording}
+            voice={@voice}
+            urls={@urls}
+            filter={@filter}
+          />
+        </details>
+      </div>
+    </.panel>
+
+    <% book = LumenViae.Rosary.PrayerAudio.book() %>
+    <.panel
+      id="prayer-book-clips"
+      title="Prayer Book"
+      description={
+        describe(
+          "The app's Prayer Book, said aloud. The prayers it shares with the Rosary are above.",
+          @voice,
+          book
+        )
+      }
+      flush
+    >
+      <:actions>
+        <.section_status clips={book} coverage={@library_coverage} voice={@voice} />
+      </:actions>
+      <details open={@filter == :missing} class="group">
+        <summary class="px-4 py-2.5 cursor-pointer hover:bg-admin-sunken text-[0.8125rem] font-medium text-admin-ink">
+          {length(book)} prayers
+        </summary>
+        <.clip_table
+          clips={book}
+          coverage={@library_coverage}
+          recording={@recording}
+          voice={@voice}
+          urls={@urls}
+          filter={@filter}
+        />
+      </details>
+    </.panel>
+
+    <% readings = LumenViae.Rosary.PrayerAudio.readings() %>
+    <.panel
+      id="consecration-clips"
+      title="Consecration readings"
+      description={
+        describe(
+          "The 33-day Consecration's readings. Open a day to listen to them.",
+          @voice,
+          readings
+        )
+      }
+      flush
+    >
+      <:actions>
+        <.section_status clips={readings} coverage={@library_coverage} voice={@voice} />
+      </:actions>
+      <div class="divide-y divide-admin-hairline">
+        <details
+          :for={{day, day_readings} <- reading_days()}
+          open={@filter == :missing}
+          class="group"
+        >
+          <summary class="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-admin-sunken">
+            <span class="text-[0.8125rem] font-medium text-admin-ink">Day {day}</span>
+            <span class="flex items-center gap-2">
+              <.group_status clips={day_readings} coverage={@library_coverage} voice={@voice} />
+              <span class="text-xs text-admin-ink-faint">
+                {length(day_readings)} {if length(day_readings) == 1,
+                  do: "reading",
+                  else: "readings"}
+              </span>
+            </span>
+          </summary>
+          <.clip_table
+            clips={day_readings}
+            coverage={@library_coverage}
             recording={@recording}
             voice={@voice}
             urls={@urls}
