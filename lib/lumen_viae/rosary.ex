@@ -1919,7 +1919,8 @@ defmodule LumenViae.Rosary do
   @doc """
   Records that somebody finished a Rosary: with the meditation set
   `meditation_set_id`, or without one (`nil`) when `context` names another
-  form.
+  form, or names a meditation set's and its category: a set built into an
+  app, which has no id here.
 
   `context` describes how it was prayed and where the completion came from,
   and is entirely optional for a set - a completion with an empty context is
@@ -2044,9 +2045,10 @@ defmodule LumenViae.Rosary do
 
   @doc """
   What the console calls a completion read with its `meditation_set`: the
-  set's name, or the form for a Rosary prayed without a set.
+  set's name, or the form for a Rosary prayed without one of this server's.
   """
   def completion_title(%{meditation_set: %{name: name}}), do: name
+  def completion_title(%{form: "meditation_set"}), do: "Set built into the app"
   def completion_title(%{form: form}), do: CompletionForms.label(form)
 
   @doc """

@@ -72,11 +72,21 @@ phone cannot be told apart from two prayed by strangers.
 
 | `form` | The Rosary prayed |
 | --- | --- |
-| `meditation_set` | With a meditation set. The default, so a client that names only a set is counted as it always was. A set is required. |
+| `meditation_set` | With a meditation set. The default, so a client that names only a set is counted as it always was. A set is required, except for one built into an app (below). |
 | `scriptural` | The Scriptural Rosary: a verse before each Hail Mary |
 | `no_meditation` | The prayers alone: the apps' Audio Rosary, the website's holy form |
 | `seven_sorrows` | The Seven Sorrows chaplet prayed without a set. Its category is always `seven_sorrows`. |
 | `guided` | The first, guided Rosary |
+
+**A set built into an app.** The apps carry a few sets of their own for when
+there is no connection, under negative ids this server does not know. Such a
+Rosary is sent as `form: "meditation_set"` with its `category` and no
+`meditation_set_id`, and is recorded with a null set: `/admin/analytics`
+counts it under Meditation set, and the Completions list calls it "Set built
+into the app". Both must be said. A request with no form, or with no
+category, has left its set out and is still refused, and a negative id is
+refused like any other id with no set, so one is never stored. The built-in
+Seven Sorrows set is sent as `seven_sorrows`.
 
 Every form but the first may leave the set out, and then says which
 mysteries with `category` (a slug of `LumenViae.Rosary.Categories`), which

@@ -346,6 +346,7 @@ Optional since December 2026, sent by no build yet: `form`
 (`meditation_set`, the default; `scriptural`, `no_meditation`,
 `seven_sorrows`, `guided`), `category` (a category slug) and
 `app_version` (`"4.3"`). With any form but `meditation_set`,
+or with that form and a `category` (a set built into the app),
 `meditation_set_id` may be left out, and only then is it null in the
 answer: a build that sends such a Rosary must decode that key as optional.
 Every shipped build names a set, so what it sends and what it reads are
