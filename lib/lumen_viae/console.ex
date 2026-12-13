@@ -74,7 +74,7 @@ defmodule LumenViae.Console do
     end
 
     tool :spoken_rosary_coverage, Recordings, :spoken_rosary_coverage do
-      description "Says, for each voice, how many of the spoken Rosary's clips are recorded and which are missing."
+      description "Says, for each voice, how many of the Audio Rosary's clips are recorded and which are missing."
       annotations read_only_hint: true
     end
 

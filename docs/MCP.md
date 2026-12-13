@@ -53,7 +53,7 @@ its next call.
 | `read_history`, `restore_version` | The versions of a meditation, set, author, mystery, painting, painting assignment or entry of the Prayer Book |
 | `check_import`, `import_meditations` | A CSV (docs/CSV_IMPORT_GUIDE.md). Every row is written or none |
 | `record_meditation`, `recording_progress` | Record in one voice, and follow it |
-| `spoken_rosary_coverage` | Which spoken Rosary clips each voice has |
+| `spoken_rosary_coverage` | Which Audio Rosary clips each voice has |
 | `needs_attention`, `completions_summary` | The dashboard |
 
 **Money.** Recording is billed by ElevenLabs. `import_meditations` is text

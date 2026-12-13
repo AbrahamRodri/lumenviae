@@ -139,7 +139,7 @@ defmodule LumenViae.Curation.RosaryAudioGeneration do
   @doc """
   `coverage/1`, remembered for five minutes
   (`config :lumen_viae, :rosary_audio_coverage_ttl`, in milliseconds; the
-  suite sets 0), so the dashboard and the Spoken Rosary page do not send a
+  suite sets 0), so the dashboard and the Audio Rosary page do not send a
   HEAD per clip on every open and Refresh. Only a complete answer is
   remembered: one with any `:unknown` clip is asked again next time.
   `fresh: true` asks S3 now. Each `:kinds` asked for is remembered on its

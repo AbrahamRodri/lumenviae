@@ -81,7 +81,7 @@ defmodule LumenViae.Console.Recordings do
     end
 
     action :spoken_rosary_coverage, {:array, :map} do
-      description "Which of the spoken Rosary's clips each voice has recorded."
+      description "Which of the Audio Rosary's clips each voice has recorded."
       run &__MODULE__.coverage/2
     end
   end
