@@ -41,43 +41,70 @@ defmodule LumenViaeWeb.Live.Admin.AnalyticsTest do
     views(%{path: "/", utm_source: "parish", utm_medium: "email", utm_campaign: "advent"}, 19, 3)
 
     {:ok, view, _html} = live(conn, "/admin/analytics")
-    html = render(view)
 
-    for text <- [
-          "Scriptural Rosary",
-          "Guided Rosary",
-          "Scriptural Rosary 1",
-          "Chants played",
-          "41",
-          "Novena days",
-          "73",
-          "/mysteries/:category",
-          "52",
-          "reddit.com",
-          "37",
-          "advent",
-          "parish / email"
-        ] do
+    # The headlines are always in view; the page opens on the Rosaries.
+    html = render(view)
+    assert view |> element("#analytics-view-rosaries") |> render() =~ ">2<"
+    assert view |> element("#analytics-view-devotions") |> render() =~ ">114<"
+    assert view |> element("#analytics-view-website") |> render() =~ ">108<"
+
+    for text <- ["Scriptural Rosary", "Guided Rosary", "Scriptural Rosary 1", "iOS app"] do
+      assert html =~ text, "missing #{inspect(text)}"
+    end
+
+    refute html =~ "Chants played"
+
+    # Each headline is the way to its own detail.
+    html = view |> element("#analytics-view-devotions") |> render_click()
+    assert_patch(view, "/admin/analytics?view=devotions")
+
+    for text <- ["Chants played", "41", "Novena days", "73"] do
       assert html =~ text, "missing #{inspect(text)}"
     end
 
     # A week leaves the novena out, and its address is the period's.
-    html = view |> element("#analytics-period") |> render_change(%{"days" => "7"})
-    assert_patch(view, "/admin/analytics?days=7")
+    html = view |> element("#analytics-period a", "7 days") |> render_click()
+    assert_patch(view, "/admin/analytics?days=7&view=devotions")
     assert html =~ "Chants played"
     refute html =~ "Novena days"
 
-    html = view |> element("#analytics-period") |> render_change(%{"days" => "all"})
+    html = view |> element("#analytics-period a", "All time") |> render_click()
     assert html =~ "Novena days"
+
+    html = view |> element("#analytics-view-website") |> render_click()
+    assert_patch(view, "/admin/analytics?days=all&view=website")
+
+    for text <- ["/mysteries/:category", "52", "reddit.com", "37", "advent", "parish / email"] do
+      assert html =~ text, "missing #{inspect(text)}"
+    end
+  end
+
+  test "a headline stands beside the period before it", %{conn: conn} do
+    devotion("chant_played", 5, 0)
+    devotion("chant_played", 3, 40)
+
+    {:ok, view, _html} = live(conn, "/admin/analytics?view=devotions")
+    tile = view |> element("#analytics-view-devotions") |> render()
+
+    assert tile =~ ">5<"
+    assert tile =~ "+2"
+    assert tile =~ "3 in the 30 days before"
+
+    {:ok, view, _html} = live(conn, "/admin/analytics?days=all")
+    assert view |> element("#analytics-view-devotions") |> render() =~ "Since counting began"
   end
 
   test "says so when nothing was counted, and falls back to 30 days", %{conn: conn} do
-    {:ok, _view, html} = live(conn, "/admin/analytics?days=9999999999")
+    {:ok, view, html} = live(conn, "/admin/analytics?days=9999999999")
 
-    assert html =~ "over 30 days"
+    assert has_element?(view, ~s(#analytics-period a[aria-current="true"]), "30 days")
     assert html =~ "No Rosaries finished in this period."
-    assert html =~ "No devotions counted in this period."
-    assert html =~ "No page views in this period."
+
+    assert view |> element("#analytics-view-devotions") |> render_click() =~
+             "No devotions counted in this period."
+
+    assert view |> element("#analytics-view-website") |> render_click() =~
+             "No page views in this period."
   end
 
   test "is reached from the navigation and the dashboard", %{conn: conn} do

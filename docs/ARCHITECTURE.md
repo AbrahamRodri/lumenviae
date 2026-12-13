@@ -1693,15 +1693,26 @@ with the site and keep their meaning here.
 
 | Component | Use |
 | --- | --- |
-| `<.admin_page>` | the shell: rail, sticky page header, canvas |
+| `<.admin_page>` | the shell: the rail in its sections (a Menu button below `lg`), sticky page header, canvas |
 | `<.panel>` | every card; `flush` for one whose body is a table |
 | `<.metric>` | one figure in a metric row, with an optional delta |
 | `<.admin_badge>` / `<.category_badge>` | status pills |
 | `<.field>` / `<.form_actions>` | one labelled control; the row that closes a form |
 | `<.callout>` | a standing note about why a record is not behaving as expected |
 | `<.filter_select>` / `<.filter_search>` / `<.filter_summary>` | filter controls and the bar under them |
-| `<.day_chart>` / `<.bar_list>` | the two charts, both inline SVG and CSS - no chart library |
+| `<.segmented>` | a choice among a few, all in view, each a link (a period, a view of a page) |
+| `<.day_chart>` / `<.bar_list>` | the two charts, both HTML and CSS - no chart library; a column names its day on hover, a bar is drawn behind its row's name |
 | `<.empty_state>` | a list with no rows |
+
+The rail groups its items under headings (`@nav_sections` in
+`Components.Admin`, by an item's key). A screen added to `@nav_items` and
+named in no section lands under Library, so a new screen needs no second
+edit.
+
+A screen leads with the few figures it is opened for and puts the rest a
+click away: the Dashboard opens on four, the Analytics screen on three with
+one shown in detail at a time, and a table nobody reads daily is folded
+under its panel (`<details>`), never dropped.
 
 CSS classes for the pieces that are not components: `.admin-btn` with
 `-primary`, `-secondary`, `-ghost`, `-danger`; `.admin-input` and
@@ -1771,13 +1782,17 @@ aloud) in the query string, and the breakdowns by day, set, form, place,
 surface, language and hour, every bar narrowing the page. It is one read,
 `Rosary.completion_report/3` over `Completion`'s `:report` action.
 
-**The Analytics screen** (`/admin/analytics`) is everything that is counted,
-side by side over one period: Rosaries by form and surface, the apps' other
-devotions, and the website's page views by page, referring site and
-campaign. It is three admin-only reads, `Rosary.count_rosaries_by_form!/2`,
-`Rosary.count_devotions_by_event!/2` and `Rosary.page_view_report!/2`, each
-taking a number of days or `nil`, so anything else built for admins can call
-the same ones. docs/COMPLETION_ANALYTICS.md says what each count means.
+**The Analytics screen** (`/admin/analytics`) is everything that is counted
+over one period (`days` in the query string): three headline figures,
+Rosaries finished, the apps' other devotions and the website's page views,
+each beside the same number of days just before it. A headline is also the
+way to its detail (`view`): the days as a chart, the breakdowns as ranked
+bars, and the full tables folded under them. It is three admin-only reads,
+`Rosary.count_rosaries_by_form!/2`, `Rosary.count_devotions_by_event!/2`
+and `Rosary.page_view_report!/2`, each taking a number of days or `nil`, so
+anything else built for admins can call the same ones; the page reads twice
+the period to have the one before. docs/COMPLETION_ANALYTICS.md says what
+each count means.
 
 **Phoenix LiveDashboard** is at `/admin/live`, behind the console's guard
 like Oban Web, in every environment: processes, ETS, ports, and the metrics

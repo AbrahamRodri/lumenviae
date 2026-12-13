@@ -152,11 +152,9 @@ defmodule LumenViaeWeb.Live.Admin.Completions do
   def percent(_part, 0), do: "-"
   def percent(part, whole), do: "#{round(part / whole * 100)}%"
 
-  @doc "Hours of the day, midnight first, each with its count, for a bar list."
-  def hour_rows(hours) do
-    for hour <- 0..23, count = Map.get(hours, hour, 0), count > 0 do
-      %{label: hour_label(hour), count: count}
-    end
+  @doc "Every hour of the day, midnight first, each with its count, for a column chart."
+  def hour_series(hours) do
+    for hour <- 0..23, do: %{label: hour_label(hour), count: Map.get(hours, hour, 0)}
   end
 
   defp hour_label(hour) do

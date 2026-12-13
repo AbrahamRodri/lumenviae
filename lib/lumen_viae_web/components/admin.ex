@@ -80,6 +80,31 @@ defmodule LumenViaeWeb.Components.Admin do
     %{label: "Data", path: "/admin/data", key: "data", icon: "hero-circle-stack"}
   ]
 
+  # The rail's sections, by an item's key. An item no section names (a new
+  # screen) lands in the library's, so adding one to `@nav_items` is enough.
+  @nav_sections [
+    {"Overview", ~w(dashboard analytics completions)},
+    {"Library", :rest},
+    {"Recording and import", ~w(rosary_audio import)},
+    {"Console", ~w(system admins jobs data)}
+  ]
+
+  @doc false
+  def nav_layout(items \\ @nav_items) do
+    named = for {_title, keys} <- @nav_sections, is_list(keys), key <- keys, do: key
+
+    for {title, keys} <- @nav_sections do
+      members =
+        case keys do
+          :rest -> Enum.reject(items, &(&1.key in named))
+          keys -> Enum.flat_map(keys, fn key -> Enum.filter(items, &(&1.key == key)) end)
+        end
+
+      {title, members}
+    end
+    |> Enum.reject(fn {_title, members} -> members == [] end)
+  end
+
   @doc """
   Page shell for every admin screen: the navigation rail, flash messages, a
   sticky page header (title, subtitle, actions), and the page body on the
@@ -99,22 +124,27 @@ defmodule LumenViaeWeb.Components.Admin do
   slot :inner_block, required: true
 
   def admin_page(assigns) do
-    assigns = assign(assigns, :items, @nav_items)
+    sections = nav_layout()
+
+    current =
+      Enum.find_value(@nav_items, "Menu", &(&1.key == assigns.active && &1.label))
+
+    assigns = assign(assigns, sections: sections, current: current)
 
     ~H"""
     <div class="admin-root min-h-screen bg-admin-canvas lg:flex">
-      <.admin_rail active={@active} items={@items} />
-      <.admin_topbar active={@active} items={@items} />
+      <.admin_rail active={@active} sections={@sections} />
+      <.admin_topbar active={@active} sections={@sections} current={@current} />
 
       <div class="flex-1 min-w-0">
         <LumenViaeWeb.Layouts.flash_group flash={@flash} />
 
-        <header class="sticky top-0 z-20 bg-admin-canvas/95 backdrop-blur border-b border-admin-hairline">
-          <div class={[@max_width, "mx-auto px-5 lg:px-8 py-4"]}>
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <header class="lg:sticky lg:top-0 z-20 bg-admin-canvas/95 backdrop-blur border-b border-admin-hairline">
+          <div class={[@max_width, "mx-auto px-4 sm:px-6 lg:px-10 py-5"]}>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
               <div class="min-w-0">
-                <h1 class="text-xl font-semibold text-admin-ink truncate">{@title}</h1>
-                <p :if={@subtitle} class="text-admin-ink-soft text-[0.8125rem] mt-0.5">
+                <h1 class="text-2xl font-semibold text-admin-ink truncate">{@title}</h1>
+                <p :if={@subtitle} class="text-admin-ink-soft text-sm mt-1 max-w-3xl">
                   {@subtitle}
                 </p>
               </div>
@@ -125,7 +155,7 @@ defmodule LumenViaeWeb.Components.Admin do
           </div>
         </header>
 
-        <main class={[@max_width, "mx-auto px-5 lg:px-8 py-6"]}>
+        <main class={[@max_width, "mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-8"]}>
           {render_slot(@inner_block)}
         </main>
       </div>
@@ -135,7 +165,7 @@ defmodule LumenViaeWeb.Components.Admin do
 
   # The permanent navigation rail, from `lg` up.
   attr :active, :string, required: true
-  attr :items, :list, required: true
+  attr :sections, :list, required: true
 
   defp admin_rail(assigns) do
     ~H"""
@@ -143,73 +173,95 @@ defmodule LumenViaeWeb.Components.Admin do
           exactly one scrollbar: the page's. A rail that scrolls with the page
           means chasing the navigation back to the top; a rail with its own
           overflow means two bars racing each other. --%>
-    <nav class="hidden lg:flex lg:flex-col w-56 shrink-0 bg-admin-shell sticky top-0 h-[100dvh] max-h-[100dvh] self-start">
-      <div class="px-4 py-5 border-b border-white/10">
-        <p class="font-cinzel-decorative text-gold text-sm tracking-[0.18em]">LUMEN VIAE</p>
-        <p class="admin-eyebrow text-white/40 mt-1">Console</p>
+    <nav
+      aria-label="Console"
+      class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-admin-shell sticky top-0 h-[100dvh] max-h-[100dvh] self-start"
+    >
+      <.link navigate="/admin" class="block px-5 pt-5 pb-4">
+        <p class="font-cinzel-decorative text-gold text-[0.9375rem] tracking-[0.18em]">
+          LUMEN VIAE
+        </p>
+        <p class="admin-eyebrow text-white/65 mt-1">Console</p>
+      </.link>
+
+      <div class="flex-1 min-h-0 overflow-y-auto px-3 pb-4">
+        <.nav_sections active={@active} sections={@sections} />
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto p-2 space-y-0.5">
-        <.link
-          :for={item <- @items}
-          navigate={item.path}
-          class={[
-            "flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[0.8125rem] transition-colors",
-            if(@active == item.key,
-              do: "bg-admin-shell-raised text-gold font-semibold",
-              else: "text-white/70 hover:bg-white/5 hover:text-white"
-            )
-          ]}
-        >
-          <span class={[item.icon, "size-4 shrink-0"]} aria-hidden="true" />
-          {item.label}
+      <div class="px-3 py-3 border-t border-white/10 space-y-0.5">
+        <.link navigate="/" class="admin-nav-link">
+          <span class="hero-arrow-top-right-on-square size-[1.125rem] shrink-0" aria-hidden="true" />
+          View site
         </.link>
-      </div>
-
-      <div class="p-2 border-t border-white/10 space-y-0.5">
-        <.link
-          navigate="/"
-          class="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[0.8125rem] text-white/70 hover:bg-white/5 hover:text-white transition-colors"
-        >
-          <span class="hero-arrow-top-right-on-square size-4 shrink-0" aria-hidden="true" /> View site
-        </.link>
-        <.logout_form class="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-[0.8125rem] text-white/70 hover:bg-white/5 hover:text-white transition-colors" />
+        <.logout_form class="admin-nav-link w-full" />
       </div>
     </nav>
     """
   end
 
-  # Below `lg` the rail collapses to a bar with a scrollable section row, so
-  # the console stays usable on a phone without a drawer to open.
   attr :active, :string, required: true
-  attr :items, :list, required: true
+  attr :sections, :list, required: true
 
-  defp admin_topbar(assigns) do
+  defp nav_sections(assigns) do
     ~H"""
-    <div class="lg:hidden sticky top-0 z-30 bg-admin-shell">
-      <div class="flex items-center justify-between px-4 py-2.5">
-        <p class="font-cinzel-decorative text-gold text-xs tracking-[0.18em]">LUMEN VIAE</p>
-        <div class="flex items-center gap-3">
-          <.link navigate="/" class="text-white/70 hover:text-white text-xs">View site</.link>
-          <.logout_form class="text-white/70 hover:text-white text-xs" />
-        </div>
-      </div>
-      <div class="flex gap-1 px-2 pb-2 overflow-x-auto">
+    <div :for={{title, items} <- @sections} class="mt-4 first:mt-0">
+      <p class="admin-nav-heading">{title}</p>
+      <div class="space-y-0.5">
         <.link
-          :for={item <- @items}
+          :for={item <- items}
           navigate={item.path}
-          class={[
-            "px-2.5 py-1.5 rounded-md text-xs whitespace-nowrap transition-colors",
-            if(@active == item.key,
-              do: "bg-admin-shell-raised text-gold font-semibold",
-              else: "text-white/70 hover:bg-white/5"
-            )
-          ]}
+          aria-current={@active == item.key && "page"}
+          class={["admin-nav-link", @active == item.key && "admin-nav-link-active"]}
         >
+          <span class={[item.icon, "size-[1.125rem] shrink-0"]} aria-hidden="true" />
           {item.label}
         </.link>
       </div>
     </div>
+    """
+  end
+
+  # Below `lg` the rail is a bar naming the screen, with the whole
+  # navigation, in its sections, behind the Menu button.
+  attr :active, :string, required: true
+  attr :sections, :list, required: true
+  attr :current, :string, required: true
+
+  defp admin_topbar(assigns) do
+    ~H"""
+    <nav aria-label="Console" class="lg:hidden sticky top-0 z-30 bg-admin-shell">
+      <div class="flex items-center justify-between gap-3 px-4 h-14">
+        <.link navigate="/admin" class="font-cinzel-decorative text-gold text-sm tracking-[0.18em]">
+          LUMEN VIAE
+        </.link>
+        <button
+          type="button"
+          id="admin-menu-button"
+          aria-controls="admin-menu"
+          aria-expanded="false"
+          phx-click={
+            Phoenix.LiveView.JS.toggle(to: "#admin-menu")
+            |> Phoenix.LiveView.JS.toggle_attribute({"aria-expanded", "true", "false"})
+          }
+          class="inline-flex items-center gap-2 h-11 px-3 -mr-2 rounded-lg text-sm font-medium text-white hover:bg-white/10"
+        >
+          {@current} <span class="hero-bars-3 size-5" aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        id="admin-menu"
+        class="hidden absolute inset-x-0 top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-admin-shell border-t border-white/10 px-3 pb-4 shadow-admin-raised"
+      >
+        <.nav_sections active={@active} sections={@sections} />
+        <div class="mt-4 pt-3 border-t border-white/10 space-y-0.5">
+          <.link navigate="/" class="admin-nav-link">
+            <span class="hero-arrow-top-right-on-square size-[1.125rem] shrink-0" aria-hidden="true" />
+            View site
+          </.link>
+          <.logout_form class="admin-nav-link w-full" />
+        </div>
+      </div>
+    </nav>
     """
   end
 
@@ -221,10 +273,8 @@ defmodule LumenViaeWeb.Components.Admin do
       <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
       <input type="hidden" name="_method" value="delete" />
       <button type="submit" class={@class}>
-        <span
-          class="hero-arrow-left-on-rectangle size-4 shrink-0 hidden lg:inline"
-          aria-hidden="true"
-        /> Log out
+        <span class="hero-arrow-left-on-rectangle size-[1.125rem] shrink-0" aria-hidden="true" />
+        Log out
       </button>
     </form>
     """
@@ -249,21 +299,26 @@ defmodule LumenViaeWeb.Components.Admin do
     <section
       id={@id}
       class={[
-        "bg-admin-surface border border-admin-hairline rounded-lg shadow-admin overflow-hidden",
+        "bg-admin-surface border border-admin-hairline rounded-xl shadow-admin overflow-hidden",
         @class
       ]}
     >
       <header
         :if={@title || @actions != []}
-        class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-admin-hairline"
+        class={[
+          "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pt-4",
+          if(@flush, do: "pb-4 border-b border-admin-hairline", else: "pb-1")
+        ]}
       >
         <div class="min-w-0">
-          <h2 :if={@title} class="text-[0.9375rem] font-semibold text-admin-ink">{@title}</h2>
-          <p :if={@description} class="text-xs text-admin-ink-soft mt-0.5">{@description}</p>
+          <h2 :if={@title} class="text-base font-semibold text-admin-ink">{@title}</h2>
+          <p :if={@description} class="text-[0.8125rem] text-admin-ink-soft mt-0.5 max-w-2xl">
+            {@description}
+          </p>
         </div>
         <div :if={@actions != []} class="flex items-center gap-2">{render_slot(@actions)}</div>
       </header>
-      <div class={unless @flush, do: "p-4"}>{render_slot(@inner_block)}</div>
+      <div class={unless @flush, do: "px-5 pb-5 pt-4"}>{render_slot(@inner_block)}</div>
     </section>
     """
   end
@@ -297,17 +352,24 @@ defmodule LumenViaeWeb.Components.Admin do
       navigate={@navigate}
       href={@href}
       class={[
-        "block bg-admin-surface border border-admin-hairline rounded-lg shadow-admin px-4 py-3.5",
+        "group block bg-admin-surface border border-admin-hairline rounded-xl shadow-admin px-5 py-4",
         (@navigate || @href) &&
           "hover:border-admin-hairline-strong hover:shadow-admin-raised transition-all"
       ]}
     >
-      <p class="admin-eyebrow">{@label}</p>
-      <div class="flex items-baseline gap-2 mt-1.5">
+      <p class="flex items-center justify-between gap-2 text-[0.8125rem] font-medium text-admin-ink-soft">
+        {@label}
+        <span
+          :if={@navigate || @href}
+          class="hero-arrow-up-right size-3.5 text-admin-ink-faint opacity-0 group-hover:opacity-100 transition-opacity"
+          aria-hidden="true"
+        />
+      </p>
+      <div class="flex items-baseline gap-2 mt-2">
         <span class={["admin-figure", figure_tone(@tone)]}>{@value}</span>
         <.delta_chip :if={@delta} delta={@delta} />
       </div>
-      <p :if={@hint || @delta_label} class="text-xs text-admin-ink-faint mt-1 truncate">
+      <p :if={@hint || @delta_label} class="text-[0.8125rem] text-admin-ink-soft mt-1.5 truncate">
         {@hint || @delta_label}
       </p>
     </.maybe_link>
@@ -331,7 +393,7 @@ defmodule LumenViaeWeb.Components.Admin do
   defp delta_chip(assigns) do
     ~H"""
     <span class={[
-      "inline-flex items-center gap-0.5 text-[0.6875rem] font-semibold px-1.5 py-0.5 rounded",
+      "inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-md",
       if(@delta > 0,
         do: "bg-positive-surface text-positive-strong",
         else: "bg-danger-surface text-danger-strong"
@@ -353,7 +415,12 @@ defmodule LumenViaeWeb.Components.Admin do
       <% @navigate -> %>
         <.link navigate={@navigate} class={@class}>{render_slot(@inner_block)}</.link>
       <% @href -> %>
-        <.link href={@href} target="_blank" rel="noopener" class={@class}>
+        <.link
+          href={@href}
+          target={unless String.starts_with?(@href, "#"), do: "_blank"}
+          rel="noopener"
+          class={@class}
+        >
           {render_slot(@inner_block)}
         </.link>
       <% true -> %>
@@ -375,7 +442,7 @@ defmodule LumenViaeWeb.Components.Admin do
     <span
       title={@title}
       class={[
-        "inline-flex items-center px-1.5 py-0.5 text-[0.6875rem] font-medium rounded",
+        "inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-md",
         "whitespace-nowrap align-middle border",
         badge_classes(@tone)
       ]}
@@ -420,7 +487,7 @@ defmodule LumenViaeWeb.Components.Admin do
   def filter_select(assigns) do
     ~H"""
     <div>
-      <label class="admin-eyebrow block mb-1">{@label}</label>
+      <label class="block text-xs font-medium text-admin-ink-soft mb-1">{@label}</label>
       <select name={@name} class="admin-field">
         <option :if={@prompt} value="" selected={@value in [nil, ""]}>{@prompt}</option>
         <option
@@ -446,7 +513,7 @@ defmodule LumenViaeWeb.Components.Admin do
   def filter_search(assigns) do
     ~H"""
     <div>
-      <label class="admin-eyebrow block mb-1">{@label}</label>
+      <label class="block text-xs font-medium text-admin-ink-soft mb-1">{@label}</label>
       <input
         type="text"
         name={@name}
@@ -471,8 +538,8 @@ defmodule LumenViaeWeb.Components.Admin do
 
   def filter_summary(assigns) do
     ~H"""
-    <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-admin-hairline">
-      <p class="text-xs text-admin-ink-soft">
+    <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-admin-hairline">
+      <p class="text-[0.8125rem] text-admin-ink-soft">
         Showing <span class="font-semibold text-admin-ink">{@shown}</span> of {@total} {@noun}
       </p>
       <div class="flex items-center gap-2">
@@ -532,7 +599,7 @@ defmodule LumenViaeWeb.Components.Admin do
   def callout(assigns) do
     ~H"""
     <div class={[
-      "flex items-start gap-2.5 rounded-lg border px-4 py-3 mb-5 text-[0.8125rem]",
+      "flex items-start gap-2.5 rounded-xl border px-4 py-3 mb-5 text-sm",
       callout_classes(@tone)
     ]}>
       <span class={[callout_icon(@tone), "size-4 shrink-0 mt-0.5"]} aria-hidden="true" />
@@ -580,58 +647,101 @@ defmodule LumenViaeWeb.Components.Admin do
   def empty_state(assigns) do
     ~H"""
     <div class={[
-      "border border-dashed border-admin-hairline-strong rounded-lg py-10 px-6 text-center",
+      "rounded-lg bg-admin-sunken py-10 px-6 text-center",
       @class
     ]}>
-      <p class="text-[0.8125rem] text-admin-ink-soft">{render_slot(@inner_block)}</p>
+      <p class="text-sm text-admin-ink-soft max-w-md mx-auto">{render_slot(@inner_block)}</p>
     </div>
+    """
+  end
+
+  @doc """
+  A choice among a few, all in view: the period a page reads over, the
+  section of a page being looked at. Each option is a link, so the choice
+  lives in the address. `options` is `[{label, value}]`; `to` turns a value
+  into the path it patches to.
+  """
+  attr :options, :list, required: true
+  attr :value, :any, required: true
+  attr :to, :any, required: true, doc: "a function from an option's value to its path"
+  attr :label, :string, required: true, doc: "what is being chosen, for a screen reader"
+  attr :id, :string, default: nil
+
+  def segmented(assigns) do
+    ~H"""
+    <nav id={@id} aria-label={@label} class="admin-seg">
+      <.link
+        :for={{label, value} <- @options}
+        patch={@to.(value)}
+        aria-current={to_string(value) == to_string(@value) && "true"}
+        class={["admin-seg-item", to_string(value) == to_string(@value) && "admin-seg-item-on"]}
+      >
+        {label}
+      </.link>
+    </nav>
     """
   end
 
   @doc """
   A daily series as a column chart.
 
-  `series` is `[%{date: %Date{}, count: integer}]` oldest first. Drawn as
-  inline SVG on a 0-100 viewBox so it scales to whatever column it lands in,
-  with no chart library and no client-side work.
+  `series` is `[%{date: %Date{}, count: integer}]` oldest first; a point
+  may carry its own `label` in place of a date (an hour of the day). Drawn in
+  plain HTML and CSS, so it scales to whatever column it lands in with no
+  chart library and no client-side work; a column names its day and count
+  on hover.
   """
   attr :series, :list, required: true
-  attr :height, :integer, default: 72
+  attr :height, :integer, default: 140
   attr :noun, :string, default: "completions"
 
   def day_chart(assigns) do
     counts = Enum.map(assigns.series, & &1.count)
     peak = counts |> Enum.max(fn -> 0 end) |> max(1)
-    slot_width = 100 / max(length(assigns.series), 1)
+    size = length(assigns.series)
 
-    assigns = assign(assigns, peak: peak, slot_width: slot_width, total: Enum.sum(counts))
+    assigns =
+      assign(assigns,
+        peak: peak,
+        size: size,
+        total: Enum.sum(counts),
+        dated?: match?([%{date: _} | _], assigns.series),
+        middle: Enum.at(assigns.series, div(size, 2))
+      )
 
     ~H"""
-    <div>
-      <svg
-        viewBox={"0 0 100 #{@height}"}
-        preserveAspectRatio="none"
-        class="w-full block"
-        style={"height: #{@height}px"}
-        role="img"
-        aria-label={"#{@total} #{@noun} over the last #{length(@series)} days"}
-      >
-        <g :for={{point, index} <- Enum.with_index(@series)}>
-          <title>{Calendar.strftime(point.date, "%b %-d")}: {point.count}</title>
-          <rect
-            x={index * @slot_width + @slot_width * 0.15}
-            y={@height - bar_height(point.count, @peak, @height)}
-            width={@slot_width * 0.7}
-            height={bar_height(point.count, @peak, @height)}
-            rx="0.6"
-            class={if point.count > 0, do: "fill-navy", else: "fill-admin-hairline"}
-          />
-        </g>
-      </svg>
-      <div class="flex justify-between text-[0.6875rem] text-admin-ink-faint mt-1">
-        <span>{first_label(@series)}</span>
-        <span>Peak {@peak}</span>
-        <span>{last_label(@series)}</span>
+    <div
+      class="admin-chart"
+      role="img"
+      aria-label={
+        if @dated?, do: "#{@total} #{@noun} over the last #{@size} days", else: "#{@total} #{@noun}"
+      }
+    >
+      <div class="relative ml-8" style={"height: #{@height}px"}>
+        <div class="admin-chart-rule top-0"><span>{@peak}</span></div>
+        <div :if={@peak > 1} class="admin-chart-rule top-1/2"><span>{div(@peak + 1, 2)}</span></div>
+        <div class={["absolute inset-0 flex items-end", if(@size <= 120, do: "gap-[2px]")]}>
+          <div
+            :for={{point, index} <- Enum.with_index(@series)}
+            class="admin-chart-col"
+            title={"#{point_label(point, :long)}: #{point.count}"}
+          >
+            <div
+              class={["admin-chart-bar", point.count == 0 && "admin-chart-bar-empty"]}
+              style={"height: #{bar_height(point.count, @peak)}%"}
+            >
+            </div>
+            <div class={["admin-chart-tip", tip_side(index, @size)]}>
+              <span class="font-semibold">{point.count}</span>
+              <span class="text-white/70">{point_label(point, :long)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-between text-xs text-admin-ink-faint ml-8 mt-2 pt-2 border-t border-admin-hairline">
+        <span>{@series |> List.first() |> point_label(:short)}</span>
+        <span :if={@size > 6}>{point_label(@middle, :short)}</span>
+        <span>{@series |> List.last() |> point_label(:short)}</span>
       </div>
     </div>
     """
@@ -639,47 +749,65 @@ defmodule LumenViaeWeb.Components.Admin do
 
   # A day with completions always draws something, so a single Rosary on an
   # otherwise empty week is visible rather than rounded away to nothing.
-  defp bar_height(0, _peak, _height), do: 1
-  defp bar_height(count, peak, height), do: max(count / peak * (height - 2), 2)
+  defp bar_height(0, _peak), do: 1
+  defp bar_height(count, peak), do: max(Float.round(count / peak * 100, 2), 3)
 
-  defp first_label([]), do: ""
-  defp first_label([point | _]), do: Calendar.strftime(point.date, "%b %-d")
+  # Which way a column's label opens, so one at either edge stays on the page.
+  defp tip_side(index, size) when index < size / 5, do: "left-0"
+  defp tip_side(index, size) when index >= size * 4 / 5, do: "right-0"
+  defp tip_side(_index, _size), do: "left-1/2 -translate-x-1/2"
 
-  defp last_label([]), do: ""
-
-  defp last_label(series),
-    do: series |> List.last() |> Map.fetch!(:date) |> then(&Calendar.strftime(&1, "%b %-d"))
+  defp point_label(nil, _form), do: ""
+  defp point_label(%{label: label}, _form), do: label
+  defp point_label(%{date: date}, :long), do: Calendar.strftime(date, "%a, %b %-d")
+  defp point_label(%{date: date}, :short), do: Calendar.strftime(date, "%b %-d")
 
   @doc """
   A ranked list as labelled bars: the shape a "top N by count" answer should
   take, rather than a column of numbers the eye has to compare by reading.
+  Each row is one line, its bar drawn behind its name.
 
   `rows` is `[%{label:, count:, sublabel:, navigate:}]`, highest first.
+  `share` adds each row's part of the whole beside its count.
   """
   attr :rows, :list, required: true
+  attr :share, :boolean, default: false
+
+  attr :peak, :integer,
+    default: nil,
+    doc: "the count a full bar stands for, when not the rows' own"
 
   def bar_list(assigns) do
-    peak = assigns.rows |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end) |> max(1)
-    assigns = assign(assigns, :peak, peak)
+    counts = Enum.map(assigns.rows, & &1.count)
+    peak = assigns.peak || counts |> Enum.max(fn -> 0 end) |> max(1)
+    assigns = assign(assigns, peak: peak, total: max(Enum.sum(counts), 1))
 
     ~H"""
-    <ol class="space-y-2.5">
-      <li :for={row <- @rows} class="group">
-        <div class="flex items-baseline justify-between gap-3">
+    <ol class="space-y-1">
+      <li :for={row <- @rows} class="group relative flex items-center gap-3 min-h-9 px-3 py-1.5">
+        <div
+          class="absolute inset-y-0 left-0 rounded-md bg-navy/[0.07] group-hover:bg-navy/[0.12] transition-colors"
+          style={"width: #{max(row.count / @peak * 100, 1)}%"}
+        >
+        </div>
+        <div class="relative min-w-0 flex-1">
           <.maybe_link
             navigate={row[:navigate]}
-            class="text-[0.8125rem] text-admin-ink truncate group-hover:text-navy"
+            class={[
+              "block text-sm text-admin-ink truncate",
+              row[:navigate] && "hover:text-navy hover:underline"
+            ]}
           >
             {row.label}
           </.maybe_link>
-          <span class="text-[0.8125rem] font-semibold text-admin-ink shrink-0">{row.count}</span>
+          <p :if={row[:sublabel]} class="text-xs text-admin-ink-soft truncate">{row.sublabel}</p>
         </div>
-        <div class="h-1.5 bg-admin-sunken rounded-full mt-1 overflow-hidden">
-          <div class="h-full bg-navy rounded-full" style={"width: #{row.count / @peak * 100}%"}></div>
-        </div>
-        <p :if={row[:sublabel]} class="text-[0.6875rem] text-admin-ink-faint mt-0.5">
-          {row.sublabel}
-        </p>
+        <span :if={@share} class="relative text-xs text-admin-ink-soft shrink-0">
+          {round(row.count / @total * 100)}%
+        </span>
+        <span class="relative text-sm font-semibold text-admin-ink shrink-0 min-w-8 text-right">
+          {row.count}
+        </span>
       </li>
     </ol>
     """

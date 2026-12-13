@@ -8,12 +8,6 @@
     <button type="button" phx-click="refresh" class="admin-btn admin-btn-ghost">
       <span class="hero-arrow-path size-4" aria-hidden="true" /> Refresh
     </button>
-    <.link navigate="/admin/analytics" class="admin-btn admin-btn-ghost">
-      <span class="hero-presentation-chart-line size-4" aria-hidden="true" /> Analytics
-    </.link>
-    <.link navigate="/admin/system" class="admin-btn admin-btn-ghost">
-      <span class="hero-server-stack size-4" aria-hidden="true" /> System
-    </.link>
     <.link navigate="/admin/meditations/import" class="admin-btn admin-btn-secondary">
       Import CSV
     </.link>
@@ -21,41 +15,24 @@
       New set
     </.link>
     <.link navigate="/admin/meditations/new" class="admin-btn admin-btn-primary">
-      New meditation
+      <span class="hero-plus size-4" aria-hidden="true" /> New meditation
     </.link>
   </:actions>
 
-  <div :if={not @loaded?} class="admin-eyebrow py-8 text-center">Loading the dashboard</div>
+  <div :if={not @loaded?} class="py-16 text-center text-sm text-admin-ink-soft">
+    Loading the dashboard
+  </div>
 
   <%= if @loaded? do %>
-    <!-- The pulse: what is live, and whether anyone is praying it -->
-    <div class="grid gap-3 grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 mb-6">
-      <.metric
-        label="Live sets"
-        value={@library.live_sets}
-        hint={"#{@library.hidden_sets} hidden of #{@library.total_sets}"}
-        navigate="/admin/meditation-sets"
-      />
-      <.metric
-        label="Meditations"
-        value={@library.meditations}
-        hint={"#{@library.archived} archived"}
-        navigate="/admin/meditations"
-      />
-      <.metric
-        label="Needs attention"
-        value={@open_issues}
-        tone="caution"
-        hint={
-          if @health == [], do: "Nothing outstanding", else: "#{length(@health)} kinds of issue"
-        }
-      />
+    <%!-- The four figures the page is opened for: is anyone praying, and is
+          anything waiting on the curator. Everything under them is detail. --%>
+    <div class="grid gap-4 grid-cols-2 xl:grid-cols-4 mb-6">
       <.metric
         label="Prayed today"
         value={@completions.today}
         navigate="/admin/completions?days=1"
         tone="accent"
-        hint="Since midnight CT"
+        hint="Rosaries since midnight CT"
       />
       <.metric
         label="Last 7 days"
@@ -71,186 +48,50 @@
         delta={delta(@completions.last_30, @completions.previous_30)}
         delta_label={delta_label(@completions.last_30, @completions.previous_30)}
       />
+      <.metric
+        label="Needs attention"
+        value={@open_issues}
+        tone="caution"
+        href={if @health != [], do: "#needs-attention"}
+        hint={
+          if @health == [], do: "Nothing outstanding", else: "#{length(@health)} kinds of issue"
+        }
+      />
     </div>
 
-    <div class="grid gap-5 xl:grid-cols-3 mb-5 items-start">
-      <!-- Content health: the working list -->
-      <div class="xl:col-span-2">
-        <.panel
-          title="Needs attention"
-          description="Live content, and background jobs that failed. Hidden sets are one issue, listed once, not counted again under every heading."
-          flush
-        >
-          <%= if @health == [] do %>
-            <div class="p-4">
-              <.empty_state>
-                Nothing outstanding. Every live set is complete, illustrated, labelled and
-                narrated, every mystery has a meditation, and no background job has failed.
-              </.empty_state>
-            </div>
-          <% else %>
-            <ul class="divide-y divide-admin-hairline">
-              <li
-                :for={item <- @health}
-                class="flex items-start gap-3 px-4 py-3 hover:bg-admin-sunken transition-colors"
-              >
-                <span class={[
-                  "shrink-0 min-w-7 h-6 px-1.5 rounded inline-flex items-center justify-center",
-                  "text-[0.8125rem] font-semibold",
-                  health_tone_classes(item.tone)
-                ]}>
-                  {Map.get(item, :display, item.count)}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="font-medium text-admin-ink">{item.label}</p>
-                  <p class="text-xs text-admin-ink-soft">{item.description}</p>
-                  <p
-                    :if={names_preview(item.names)}
-                    class="text-xs text-admin-ink-faint mt-0.5 truncate"
-                  >
-                    {names_preview(item.names)}
-                  </p>
-                </div>
-                <.link navigate={item.link} class="admin-btn admin-btn-secondary shrink-0">
-                  Review
-                </.link>
-              </li>
-            </ul>
-          <% end %>
-        </.panel>
-      </div>
-
+    <div class="grid gap-6 xl:grid-cols-3 mb-6 items-start">
       <!-- Prayer activity -->
       <.panel
         title="Rosaries completed"
-        description={"Last #{length(@completion_days)} days. Recorded when someone presses Complete on the final mystery."}
+        description={"Each day of the last #{length(@completion_days)}, every form of the Rosary."}
+        class="xl:col-span-2"
       >
-        <.day_chart series={@completion_days} />
+        <:actions>
+          <.link navigate="/admin/completions" class="admin-btn admin-btn-ghost">Completions</.link>
+          <.link navigate="/admin/analytics" class="admin-btn admin-btn-secondary">Analytics</.link>
+        </:actions>
 
-        <dl class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-admin-hairline">
+        <.day_chart series={@completion_days} height={180} />
+
+        <dl class="grid grid-cols-3 gap-4 mt-5">
           <div>
-            <dt class="admin-eyebrow">All time</dt>
-            <dd class="text-lg font-semibold text-admin-ink mt-0.5">{@completions.total}</dd>
+            <dt class="text-[0.8125rem] text-admin-ink-soft">All time</dt>
+            <dd class="text-xl font-semibold text-admin-ink mt-0.5">{@completions.total}</dd>
           </div>
           <div>
-            <dt class="admin-eyebrow">Sets prayed</dt>
-            <dd class="text-lg font-semibold text-admin-ink mt-0.5">
+            <dt class="text-[0.8125rem] text-admin-ink-soft">Sets prayed</dt>
+            <dd class="text-xl font-semibold text-admin-ink mt-0.5">
               {@completions.active_sets_30}
             </dd>
           </div>
           <div>
-            <dt class="admin-eyebrow">Daily avg</dt>
-            <dd class="text-lg font-semibold text-admin-ink mt-0.5">
+            <dt class="text-[0.8125rem] text-admin-ink-soft">Daily average</dt>
+            <dd class="text-xl font-semibold text-admin-ink mt-0.5">
               {Float.round(@completions.last_30 / 30, 1)}
             </dd>
           </div>
         </dl>
       </.panel>
-    </div>
-
-    <div class="grid gap-5 xl:grid-cols-3 items-start">
-      <!-- Catalogue coverage, then the log, in one column -->
-      <div class="xl:col-span-2 space-y-5">
-        <.panel
-          title="Catalogue coverage"
-          description="Live sets per category, and how many of them are finished."
-          flush
-        >
-          <div class="overflow-x-auto">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Category</th>
-                  <th>Live sets</th>
-                  <th>Complete</th>
-                  <th>Fully narrated</th>
-                  <th>Artwork served</th>
-                  <th class="text-right">Browse</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr :for={row <- @coverage}>
-                  <td class="font-medium text-admin-ink">{row.label}</td>
-                  <td>{row.sets}</td>
-                  <td>
-                    <span class={row.sets > 0 && row.complete < row.sets && "text-caution-strong"}>
-                      {row.complete}
-                    </span>
-                    <span class="text-admin-ink-faint">/ {row.sets}</span>
-                  </td>
-                  <td>
-                    <span class={row.sets > 0 && row.narrated < row.sets && "text-caution-strong"}>
-                      {row.narrated}
-                    </span>
-                    <span class="text-admin-ink-faint">/ {row.sets}</span>
-                  </td>
-                  <td>
-                    <span class={
-                      row.sets > 0 && row.illustrated < row.sets && "text-caution-strong"
-                    }>
-                      {row.illustrated}
-                    </span>
-                    <span class="text-admin-ink-faint">/ {row.sets}</span>
-                  </td>
-                  <td class="text-right">
-                    <.link
-                      navigate={"/admin/meditation-sets?category=#{row.slug}"}
-                      class="text-admin-ink-soft hover:text-navy"
-                    >
-                      Sets
-                    </.link>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </.panel>
-
-        <!-- The log of what has actually been prayed -->
-        <.panel
-          title="Recent completions"
-          description="The last few Rosaries someone finished, newest first."
-          flush
-        >
-          <%= if @recent_completions == [] do %>
-            <div class="p-4">
-              <.empty_state>
-                Nothing recorded yet. A completion is written when someone presses Complete at
-                the end of the last mystery.
-              </.empty_state>
-            </div>
-          <% else %>
-            <div class="overflow-x-auto">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>When</th>
-                    <th>Rosary</th>
-                    <th>Category</th>
-                    <th>From</th>
-                    <th>How</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr :for={completion <- @recent_completions}>
-                    <td class="text-admin-ink-soft whitespace-nowrap">
-                      {format_time(completion.completed_at)}
-                    </td>
-                    <td class="font-medium text-admin-ink">{completion.set_name}</td>
-                    <td>
-                      <.category_badge :if={completion.category} category={completion.category} />
-                    </td>
-                    <td class="text-admin-ink-faint">{place(completion)}</td>
-                    <td class="text-admin-ink-faint whitespace-nowrap">
-                      {source_label(completion.source)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          <% end %>
-        </.panel>
-      </div>
 
       <!-- What is actually being prayed -->
       <.panel title="Most prayed sets" description={"Last #{length(@completion_days)} days."}>
@@ -271,85 +112,219 @@
       </.panel>
     </div>
 
-    <!-- Where the praying happens, and on what -->
-    <div class="grid gap-5 xl:grid-cols-3 mt-5 items-start">
-      <div class="xl:col-span-2">
+    <div class="grid gap-6 xl:grid-cols-3 mb-6 items-start">
+      <!-- Content health: the working list -->
+      <.panel
+        id="needs-attention"
+        title="Needs attention"
+        description="Live content, and background jobs that failed. A hidden set is one issue, listed once."
+        class="xl:col-span-2 scroll-mt-28"
+        flush
+      >
+        <%= if @health == [] do %>
+          <div class="p-5">
+            <.empty_state>
+              Nothing outstanding. Every live set is complete, illustrated, labelled and
+              narrated, every mystery has a meditation, and no background job has failed.
+            </.empty_state>
+          </div>
+        <% else %>
+          <ul class="divide-y divide-admin-hairline">
+            <li
+              :for={item <- @health}
+              class="flex items-center gap-4 px-5 py-3.5 hover:bg-admin-sunken transition-colors"
+            >
+              <span class={[
+                "shrink-0 min-w-10 h-8 px-2 rounded-lg inline-flex items-center justify-center",
+                "text-sm font-semibold",
+                health_tone_classes(item.tone)
+              ]}>
+                {Map.get(item, :display, item.count)}
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="font-medium text-admin-ink">{item.label}</p>
+                <p class="text-[0.8125rem] text-admin-ink-soft">{item.description}</p>
+                <p
+                  :if={names_preview(item.names)}
+                  class="text-[0.8125rem] text-admin-ink-faint mt-0.5 truncate"
+                >
+                  {names_preview(item.names)}
+                </p>
+              </div>
+              <.link navigate={item.link} class="admin-btn admin-btn-secondary shrink-0">
+                Review
+              </.link>
+            </li>
+          </ul>
+        <% end %>
+      </.panel>
+
+      <!-- The library at a glance -->
+      <.panel title="Library" description="What the apps and the site are serving." flush>
+        <div class="grid grid-cols-2 divide-x divide-admin-hairline border-b border-admin-hairline">
+          <.link navigate="/admin/meditation-sets" class="block px-5 py-4 hover:bg-admin-sunken">
+            <p class="text-[0.8125rem] text-admin-ink-soft">Live sets</p>
+            <p class="text-2xl font-semibold text-admin-ink mt-0.5">{@library.live_sets}</p>
+            <p class="text-[0.8125rem] text-admin-ink-soft mt-0.5">
+              {@library.hidden_sets} hidden of {@library.total_sets}
+            </p>
+          </.link>
+          <.link navigate="/admin/meditations" class="block px-5 py-4 hover:bg-admin-sunken">
+            <p class="text-[0.8125rem] text-admin-ink-soft">Meditations</p>
+            <p class="text-2xl font-semibold text-admin-ink mt-0.5">{@library.meditations}</p>
+            <p class="text-[0.8125rem] text-admin-ink-soft mt-0.5">
+              {@library.archived} archived
+            </p>
+          </.link>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="admin-table [&_:is(th,td)]:px-2.5">
+            <thead>
+              <tr>
+                <th>Live sets</th>
+                <th class="text-right" title="Sets with every meditation in place">Complete</th>
+                <th class="text-right" title="Sets recorded in every voice">Narrated</th>
+                <th class="text-right" title="Sets whose painting is served">Artwork</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr :for={row <- @coverage}>
+                <td>
+                  <.link
+                    navigate={"/admin/meditation-sets?category=#{row.slug}"}
+                    class="font-medium text-admin-ink hover:text-navy hover:underline"
+                  >
+                    {String.replace_suffix(row.label, " Mysteries", "")}
+                  </.link>
+                </td>
+                <td
+                  :for={done <- [row.complete, row.narrated, row.illustrated]}
+                  class="text-right whitespace-nowrap"
+                >
+                  <span class={
+                    if(row.sets > 0 && done < row.sets, do: "text-caution-strong font-medium")
+                  }>
+                    {done}
+                  </span>
+                  <span class="text-admin-ink-faint">/ {row.sets}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </.panel>
+    </div>
+
+    <div class="grid gap-6 xl:grid-cols-3 items-start">
+      <!-- The log of what has actually been prayed -->
+      <.panel
+        title="Recent completions"
+        description="The last few Rosaries someone finished, newest first."
+        class="xl:col-span-2"
+        flush
+      >
+        <:actions>
+          <.link navigate="/admin/completions" class="admin-btn admin-btn-ghost">See all</.link>
+        </:actions>
+        <%= if @recent_completions == [] do %>
+          <div class="p-5">
+            <.empty_state>
+              Nothing recorded yet. A completion is written when someone presses Complete at
+              the end of the last mystery.
+            </.empty_state>
+          </div>
+        <% else %>
+          <div class="overflow-x-auto">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Rosary</th>
+                  <th>From</th>
+                  <th>How</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr :for={completion <- @recent_completions}>
+                  <td class="text-admin-ink-soft whitespace-nowrap">
+                    {format_time(completion.completed_at)}
+                  </td>
+                  <td>
+                    <p class="font-medium text-admin-ink">{completion.set_name}</p>
+                    <p :if={completion.category} class="text-[0.8125rem] text-admin-ink-soft">
+                      {LumenViae.Rosary.Categories.label(completion.category)}
+                    </p>
+                  </td>
+                  <td class="text-admin-ink-soft">{place(completion)}</td>
+                  <td class="text-admin-ink-soft whitespace-nowrap">
+                    {source_label(completion.source)}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        <% end %>
+      </.panel>
+
+      <!-- Where the praying happens, and on what -->
+      <div class="space-y-6">
         <.panel
-          title="Where Rosaries are prayed"
-          description={coverage_note(@locations)}
+          title="Website or app"
+          description={"Where the last #{length(@completion_days)} days were prayed."}
         >
-          <%= if @locations.countries == [] and @locations.cities == [] do %>
+          <%= if source_rows(@locations.sources) == [] do %>
+            <.empty_state>No Rosaries completed in this period yet.</.empty_state>
+          <% else %>
+            <.bar_list
+              share
+              rows={
+                Enum.map(source_rows(@locations.sources), fn {label, count} ->
+                  %{label: label, count: count}
+                end)
+              }
+            />
+          <% end %>
+
+          <div :if={prayed_aloud_rows(@locations.prayed_aloud) != []} class="mt-5">
+            <h3 class="text-[0.8125rem] font-medium text-admin-ink-soft mb-2">
+              Aloud or silently
+            </h3>
+            <.bar_list
+              share
+              rows={
+                Enum.map(prayed_aloud_rows(@locations.prayed_aloud), fn {label, count} ->
+                  %{label: label, count: count}
+                end)
+              }
+            />
+          </div>
+        </.panel>
+
+        <.panel title="Where Rosaries are prayed" description={coverage_note(@locations)}>
+          <%= if @locations.countries == [] do %>
             <.empty_state>
               No places recorded yet. A place is looked up from the address a completion arrives
               from, so nothing appears here until geolocation is switched on in production and
               somebody prays.
             </.empty_state>
           <% else %>
-            <div class="grid gap-8 md:grid-cols-2">
-              <div>
-                <h3 class="text-[0.6875rem] uppercase tracking-wider text-admin-ink-faint mb-3">
-                  Countries
-                </h3>
-                <.bar_list rows={
-                  Enum.map(Enum.take(@locations.countries, 8), fn row ->
-                    %{
-                      label:
-                        [flag(row.country_code), row.country]
-                        |> Enum.reject(&is_nil/1)
-                        |> Enum.join(" "),
-                      count: row.count
-                    }
-                  end)
-                } />
-              </div>
-
-              <div>
-                <h3 class="text-[0.6875rem] uppercase tracking-wider text-admin-ink-faint mb-3">
-                  Cities
-                </h3>
-                <%= if @locations.cities == [] do %>
-                  <.empty_state>
-                    No completion has been placed more precisely than its country yet.
-                  </.empty_state>
-                <% else %>
-                  <.bar_list rows={
-                    Enum.map(Enum.take(@locations.cities, 8), fn row ->
-                      %{label: city_label(row), count: row.count}
-                    end)
-                  } />
-                <% end %>
-              </div>
-            </div>
+            <.bar_list rows={
+              Enum.map(Enum.take(@locations.countries, 6), fn row ->
+                %{
+                  label:
+                    [flag(row.country_code), row.country]
+                    |> Enum.reject(&is_nil/1)
+                    |> Enum.join(" "),
+                  count: row.count
+                }
+              end)
+            } />
+            <.link navigate="/admin/completions" class="admin-btn admin-btn-ghost mt-3 -ml-2">
+              Every country and city
+            </.link>
           <% end %>
         </.panel>
       </div>
-
-      <.panel
-        title="Website or app"
-        description={"Which surface the last #{length(@completion_days)} days were prayed on."}
-      >
-        <%= if source_rows(@locations.sources) == [] do %>
-          <.empty_state>No Rosaries completed in this period yet.</.empty_state>
-        <% else %>
-          <.bar_list rows={
-            Enum.map(source_rows(@locations.sources), fn {label, count} ->
-              %{label: label, count: count}
-            end)
-          } />
-        <% end %>
-
-        <div
-          :if={prayed_aloud_rows(@locations.prayed_aloud) != []}
-          class="mt-4 pt-4 border-t border-admin-hairline"
-        >
-          <p class="admin-eyebrow mb-2">Aloud or silently</p>
-          <.bar_list rows={
-            Enum.map(prayed_aloud_rows(@locations.prayed_aloud), fn {label, count} ->
-              %{label: label, count: count}
-            end)
-          } />
-        </div>
-      </.panel>
     </div>
   <% end %>
 </.admin_page>
