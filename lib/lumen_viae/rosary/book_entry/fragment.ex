@@ -36,12 +36,6 @@ defmodule LumenViae.Rosary.BookEntry.Fragment do
       description "Every one, in the book's order."
       prepare build(sort: [position: :asc, id: :asc])
     end
-
-    destroy :destroy do
-      primary? true
-      description "Takes it out of the book. Refused while anything still names it."
-      require_atomic? false
-    end
   end
 
   # The book is public; writing it is the console's.

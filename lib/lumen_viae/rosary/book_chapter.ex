@@ -49,6 +49,7 @@ defmodule LumenViae.Rosary.BookChapter do
     create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields]
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
     end
   end
 

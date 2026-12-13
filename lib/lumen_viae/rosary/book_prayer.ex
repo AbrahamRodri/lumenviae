@@ -39,7 +39,9 @@ defmodule LumenViae.Rosary.BookPrayer do
   actions do
     create :create do
       primary? true
-      description "Adds a prayer to the book. It is printed once a topic or an order names it."
+
+      description "Adds a prayer to the book. It is public at once, on its own page and in search, though no topic or order names it yet."
+
       accept [:key, :position | @fields]
       allow_nil_input [:position]
     end
@@ -55,11 +57,19 @@ defmodule LumenViae.Rosary.BookPrayer do
       description "Gives a novena's twin the words its novena now has. Run only by the novena's own write."
       accept [:english]
       require_atomic? false
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
+    end
+
+    destroy :destroy do
+      primary? true
+      description "Takes it out of the book. Refused while anything still names it."
+      require_atomic? false
     end
 
     create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields]
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
     end
   end
 

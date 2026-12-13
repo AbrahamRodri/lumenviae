@@ -8,7 +8,9 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
   Beside the plain fields, some kinds hold lists kept in order: a topic's
   sections of prayers, an order's prayers (and the Angelus's in Eastertide)
   and a novena's chants. They are drafted here as `@lists`, changed by the
-  buttons beside each item, and saved with the rest of the form.
+  buttons beside each item, and saved with the rest of the form. What is
+  typed and not yet saved is `@draft`, which a save elsewhere on the page (a
+  topic, a novena's words) leaves as it is.
 
   A novena's own words are saved a part at a time
   (`Rosary.reword_novena_part/3`), which changes the same words in its
@@ -83,7 +85,7 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
     do: {:noreply, update(socket, :lists, &List.delete_at(&1, String.to_integer(list)))}
 
   def handle_event("save", params, socket) do
-    socket = take_titles(socket, params["entry"])
+    socket = socket |> take_titles(params["entry"]) |> assign(:draft, params["entry"])
 
     case AshPhoenix.Form.submit(socket.assigns.form, params: params(socket, params["entry"])) do
       {:ok, entry} when is_nil(socket.assigns.entry) ->
@@ -104,18 +106,26 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
   end
 
   def handle_event("reword", %{"part" => %{"id" => id, "text" => text} = part}, socket) do
+    socket = draft_part(socket, part)
     input = %{part_id: id, text: unix_lines(text), title: part["title"]}
 
     case Rosary.reword_novena_part(socket.assigns.entry, input,
            actor: socket.assigns.current_admin
          ) do
       {:ok, entry} ->
-        {:noreply, socket |> put_flash(:info, "Saved, on every day it is said.") |> reload(entry)}
+        {:noreply,
+         socket
+         |> update(:part_drafts, &Map.delete(&1, id))
+         |> put_flash(:info, "Saved, on every day it is said.")
+         |> refresh(entry)}
 
       {:error, error} ->
         {:noreply, put_flash(socket, :error, "Not saved: " <> Rosary.error_summary(error))}
     end
   end
+
+  def handle_event("draft_part", %{"part" => part}, socket),
+    do: {:noreply, draft_part(socket, part)}
 
   def handle_event("put_in_topic", %{"place" => place}, socket) do
     with [topic_id, index] <- String.split(place, ":"),
@@ -159,9 +169,12 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
   defp arrange(socket, topic, section, message) do
     %{entry: entry, current_admin: admin} = socket.assigns
 
+    # The topic as it is now, not as it was when this page was opened.
+    topic = Rosary.get_book_chapter!(topic.id, actor: admin)
+
     case Rosary.arrange_book_prayer(topic, entry.key, section, actor: admin) do
       {:ok, _topic} ->
-        {:noreply, socket |> put_flash(:info, message) |> reload(entry)}
+        {:noreply, socket |> put_flash(:info, message) |> refresh(entry)}
 
       {:error, error} ->
         {:noreply, put_flash(socket, :error, "Not saved: " <> Rosary.error_summary(error))}
@@ -176,6 +189,16 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
     |> assign_entry(socket.assigns.kind.get.(entry.id, opts))
   end
 
+  # After a save that was not the form's: the page as it now stands, with
+  # what is typed in the form kept.
+  defp refresh(%{assigns: %{draft: draft, lists: lists, part_drafts: parts}} = socket, entry) do
+    socket = socket |> reload(entry) |> assign(lists: lists, part_drafts: parts)
+    if draft, do: validate(socket, draft), else: socket
+  end
+
+  defp draft_part(socket, %{"id" => id} = part),
+    do: update(socket, :part_drafts, &Map.put(&1, id, part))
+
   defp assign_entry(%{assigns: %{kind: kind, current_admin: admin}} = socket, entry) do
     opts = [actor: admin]
     form_opts = [as: "entry", forms: [auto?: false]] ++ opts
@@ -184,7 +207,7 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
 
     socket =
       socket
-      |> assign(:entry, entry)
+      |> assign(entry: entry, draft: nil, part_drafts: %{})
       |> assign(:page_title, if(entry, do: entry.title, else: "New #{kind.noun}"))
       |> assign(:form, to_form(form))
       |> assign(:lists, lists(kind.slug, entry))
@@ -235,7 +258,7 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBook.Entry do
   ## The form's params, as the action takes them
 
   defp validate(socket, params) do
-    socket = take_titles(socket, params)
+    socket = socket |> take_titles(params) |> assign(:draft, params)
 
     form = AshPhoenix.Form.validate(socket.assigns.form, params(socket, params), errors: false)
     assign(socket, :form, form)

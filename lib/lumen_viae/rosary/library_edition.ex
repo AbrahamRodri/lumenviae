@@ -1,9 +1,10 @@
 defmodule LumenViae.Rosary.LibraryEdition do
   @moduledoc """
-  The version and date of a library document kept in the database. One row
-  a document, and one document so far, `prayer_book`.
+  The version and date of a library document kept in the database, a row
+  each: `prayer_book`, and `prayer_book_es`, the Spanish that ships with the
+  server (`LumenViae.Rosary.PrayerBook.Book.date_spanish/1`).
 
-  The row is also what says the document is in the database at all: without
+  The `prayer_book` row is also what says the document is in the database at all: without
   one, the file that ships with the server is served
   (`LumenViae.Rosary.PrayerBook.Book`).
 
@@ -33,11 +34,13 @@ defmodule LumenViae.Rosary.LibraryEdition do
 
     create :open do
       accept [:document, :version, :updated_at]
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
     end
 
     update :revise do
       accept [:version]
       require_atomic? false
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
 
       change fn changeset, _context ->
         now = DateTime.truncate(DateTime.utc_now(), :second)

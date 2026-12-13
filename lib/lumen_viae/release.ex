@@ -20,6 +20,13 @@ defmodule LumenViae.Release do
       {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :up, all: true))
     end
 
+    # The Prayer Book's Spanish ships as a file; its new words need a date
+    # later than any edit made in the console since they were written.
+    {:ok, :ok, _} =
+      Ecto.Migrator.with_repo(LumenViae.Repo, fn _repo ->
+        LumenViae.Rosary.date_prayer_book_spanish(@operator)
+      end)
+
     # Run seeds idempotently after migrations
     # This adds new meditations/mysteries without wiping existing data
     # System.put_env("FORCE_SEED", "true")

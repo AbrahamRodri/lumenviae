@@ -76,13 +76,25 @@ defmodule LumenViae.Rosary.BookNovena do
       argument :text, :string, allow_nil?: false, description: "Its words, whole."
       argument :title, :string, description: "Its heading. Left out, the heading stays."
       argument :source, :string, description: "Where the words come from. Left out, it stays."
+
+      argument :twin_english, :string,
+        description:
+          "The twin prayer's whole text. Needed only when the words cannot be placed in it without."
+
       change LumenViae.Rosary.BookNovena.RewordPart, only_when_valid?: true
       change KeepTwin
+    end
+
+    destroy :destroy do
+      primary? true
+      description "Takes it out of the book. Refused while anything still names it."
+      require_atomic? false
     end
 
     create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields ++ [:prayer_id, :painting, :art]]
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
     end
   end
 

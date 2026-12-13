@@ -8,7 +8,8 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
   its new version and date recorded on its edition.
 
   The edition's row is locked first, so two admins' writes are checked one
-  after the other, each against the other's result.
+  after the other, each against the other's result. A record changed since
+  it was read is refused: writing it back would undo the other admin's edit.
 
   Two actions skip it: `:bring_in`, which fills an empty book a row at a time
   (`PrayerBook.Book.open/1` checks the result), and a prayer's
@@ -17,6 +18,8 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
   use Ash.Resource.Change
 
   alias Ash.Error.Changes.InvalidChanges
+  alias LumenViae.Rosary.BookEntry.OwnWritesOnly
+  alias LumenViae.Rosary.Library.Section
   alias LumenViae.Rosary.LibraryEdition
   alias LumenViae.Rosary.PrayerBook.Book
 
@@ -56,12 +59,39 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
         )
 
       {:ok, edition} ->
-        Ash.Changeset.set_context(changeset, %{book_edition: edition})
+        changeset
+        |> Ash.Changeset.set_context(%{book_edition: edition})
+        |> refuse_stale(opts)
 
       {:error, error} ->
         Ash.Changeset.add_error(changeset, error)
     end
   end
+
+  defp refuse_stale(%{action_type: :update, data: data} = changeset, opts) do
+    case Ash.get(changeset.resource, data.id, opts) do
+      {:ok, stored} ->
+        if words(stored) == words(data),
+          do: changeset,
+          else:
+            Ash.Changeset.add_error(
+              changeset,
+              problem("It was changed since you opened it. Open it again, then make your change.")
+            )
+
+      {:error, error} ->
+        Ash.Changeset.add_error(changeset, error)
+    end
+  end
+
+  defp refuse_stale(changeset, _opts), do: changeset
+
+  defp words(%resource{} = entry) do
+    fields = for %{name: name} <- Ash.Resource.Info.attributes(resource), do: name
+    entry |> Map.take(fields -- [:inserted_at, :updated_at]) |> Map.new(&plain/1)
+  end
+
+  defp plain({field, value}), do: {field, Section.plain(value)}
 
   # Of the whole book rather than one field, so a form shows it on its own.
   defp problem(message), do: InvalidChanges.exception(fields: [:base], message: message)
@@ -74,7 +104,10 @@ defmodule LumenViae.Rosary.BookEntry.KeepsTheBook do
         {:ok, edition}
 
       version ->
-        edition |> Ash.Changeset.for_update(:revise, %{version: version}, opts) |> Ash.update()
+        edition
+        |> OwnWritesOnly.changeset()
+        |> Ash.Changeset.for_update(:revise, %{version: version}, opts)
+        |> Ash.update()
     end
   end
 end

@@ -17,6 +17,7 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
 
   alias LumenViae.Rosary.BookAntiphon
   alias LumenViae.Rosary.BookChapter
+  alias LumenViae.Rosary.BookEntry.OwnWritesOnly
   alias LumenViae.Rosary.BookNovena
   alias LumenViae.Rosary.BookOrder
   alias LumenViae.Rosary.BookPrayer
@@ -25,6 +26,7 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
   alias LumenViae.Rosary.Library.Check
   alias LumenViae.Rosary.Library.Section
   alias LumenViae.Rosary.LibraryEdition
+  alias LumenViae.Rosary.PrayerBook.Spanish
   alias LumenViae.Rosary.Types
 
   # Each section's rows, the type it is served as, and the field the row's
@@ -81,9 +83,48 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
     })
   end
 
-  defp edition(opts) do
+  @doc """
+  When the Spanish last changed, as its devices were told. Its file's own
+  date is written by hand before it ships, so an edit made in the console
+  meanwhile may already have served a later one; `date_spanish/1` then gave
+  it a date of its own.
+  """
+  @spec spanish_updated_at() :: DateTime.t()
+  def spanish_updated_at do
+    version = Spanish.version()
+
+    case edition([], "prayer_book_es") do
+      %{version: ^version, updated_at: at} -> Enum.max([at, Spanish.updated_at()], DateTime)
+      _other -> Spanish.updated_at()
+    end
+  end
+
+  @doc """
+  Gives the Spanish this release ships a new date when its words are not the
+  last release's. `LumenViae.Release.migrate/0` runs it, before the release
+  starts. Nothing to do while the book is still its file.
+  """
+  @spec date_spanish(keyword) :: :ok
+  def date_spanish(opts \\ []) do
+    version = Spanish.version()
+
+    case edition(opts, "prayer_book_es") do
+      %{version: before} = edition when before != version ->
+        edition
+        |> OwnWritesOnly.changeset()
+        |> Ash.Changeset.for_update(:revise, %{version: version}, opts)
+        |> Ash.update!()
+
+        :ok
+
+      _same_or_none ->
+        :ok
+    end
+  end
+
+  defp edition(opts, document \\ "prayer_book") do
     LibraryEdition
-    |> Ash.Query.for_read(:for_document, %{document: "prayer_book"}, opts)
+    |> Ash.Query.for_read(:for_document, %{document: document}, opts)
     |> Ash.read_one!()
   end
 
@@ -162,6 +203,11 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
           id <- Content.prayer_ids(),
           id not in prayer_ids,
           do: "the Rosary says the prayer #{id}, so the book must have it"
+        ) ++
+        for(
+          id <- Content.prayer_book_doors(),
+          id not in prayer_ids,
+          do: "a reading of How to Pray opens the prayer #{id}, so the book must have it"
         )
     )
   end
@@ -205,13 +251,17 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
   end
 
   defp fill(%{sections: sections, version: version, updated_at: updated_at}, opts) do
-    LibraryEdition
-    |> Ash.Changeset.for_create(
-      :open,
-      %{document: "prayer_book", version: version, updated_at: updated_at},
-      opts
-    )
-    |> Ash.create!()
+    for {document, version, updated_at} <- [
+          {"prayer_book", version, updated_at},
+          {"prayer_book_es", Spanish.version(), Spanish.updated_at()}
+        ] do
+      bring_in(
+        LibraryEdition,
+        :open,
+        %{document: document, version: version, updated_at: updated_at},
+        opts
+      )
+    end
 
     for {name, resource, _type, key} <- @sections,
         {entry, position} <- Enum.with_index(sections[name], 1) do
@@ -223,12 +273,19 @@ defmodule LumenViae.Rosary.PrayerBook.Book do
         |> Map.put("position", position)
         |> Map.take(Enum.map(accepted, &to_string/1))
 
-      resource |> Ash.Changeset.for_create(:bring_in, params, opts) |> Ash.create!()
+      bring_in(resource, :bring_in, params, opts)
     end
 
     case version(read(opts)) do
       ^version -> {:ok, Map.new(sections, fn {name, items} -> {name, length(items)} end)}
       other -> raise "the Prayer Book read back as #{other}, not #{version}: nothing was kept"
     end
+  end
+
+  defp bring_in(resource, action, params, opts) do
+    resource
+    |> OwnWritesOnly.changeset()
+    |> Ash.Changeset.for_create(action, params, opts)
+    |> Ash.create!()
   end
 end

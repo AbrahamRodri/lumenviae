@@ -100,7 +100,7 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
         |> render_submit()
         |> follow_redirect(conn)
 
-      assert html =~ "Nowhere yet"
+      assert html =~ "Under no topic yet"
       assert prayer("test_prayer").english == "Lord, hear.\nLord, help."
 
       view |> form("#put-in-topic", place: "#{topic("needs").id}:0") |> render_submit()
@@ -185,6 +185,37 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
              |> render_submit() =~ "every day"
 
       assert prayer(novena.prayer_id).english =~ "Pray for us."
+    end
+
+    test "what is typed and not saved outlives a save elsewhere on the page", %{conn: conn} do
+      {view, _html} = page(conn, "prayers", prayer("memorare"))
+      view |> form("#entry-form", entry: %{note: "Half written"}) |> render_change()
+      view |> form("#put-in-topic", place: "#{topic("needs").id}:0") |> render_submit()
+      assert has_element?(view, "#entry-form textarea", "Half written")
+
+      novena = novena("st_jude")
+
+      [part, other | _] =
+        novena.days
+        |> Enum.flat_map(& &1.parts)
+        |> Enum.filter(& &1.text)
+        |> Enum.uniq_by(& &1.id)
+
+      {view, _html} = page(conn, "novenas", novena)
+
+      view
+      |> form("#entry-form", entry: %{note: "Half written", day_titles: %{"2" => "Second"}})
+      |> render_change()
+
+      view |> form("#part-#{other.id}", part: %{text: "Typed, not saved."}) |> render_change()
+      view |> form("#part-#{part.id}", part: %{text: part.text <> " Amen."}) |> render_submit()
+
+      assert has_element?(view, "#entry-form textarea", "Half written")
+      assert has_element?(view, "#day-titles input[value=Second]")
+      assert has_element?(view, "#part-#{other.id} textarea", "Typed, not saved.")
+
+      assert view |> form("#entry-form") |> render_submit() =~ "Saved."
+      assert %{note: "Half written", days: [_, %{title: "Second"} | _]} = novena("st_jude")
     end
 
     test "an unknown kind, and a new topic, are not found", %{conn: conn} do

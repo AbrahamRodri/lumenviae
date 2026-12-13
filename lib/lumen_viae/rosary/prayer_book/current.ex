@@ -42,7 +42,7 @@ defmodule LumenViae.Rosary.PrayerBook.Current do
           "novena_translations" => Spanish.novenas(served["novenas"]),
           "chapter_translations" => Spanish.chapters(served["chapters"])
         }),
-      updated_at: Enum.max([updated_at, Spanish.updated_at()], DateTime)
+      updated_at: Enum.max([updated_at, Book.spanish_updated_at()], DateTime)
     }
   end
 

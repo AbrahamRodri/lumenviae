@@ -277,17 +277,19 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
     end
   end
 
-  # By the English title each translates. A section only renamed, where none
-  # was added, moved or taken away, keeps the Spanish it had.
+  # By the English title each translates. A section renamed, where none was
+  # added or taken away, keeps the Spanish of the one title now missing.
   defp section_titles(%{id: id, sections: sections}, spanish) do
     shipped = Enum.find(@book_chapters, &(&1.id == id)).sections
     by_title = shipped |> Enum.map(& &1.title) |> Enum.zip(spanish) |> Map.new()
-    kept = Enum.count(sections, &is_map_key(by_title, &1.title))
-    renamed? = length(sections) == length(shipped) and kept == length(sections) - 1
 
-    for {section, index} <- Enum.with_index(sections) do
-      by_title[section.title] || (renamed? && Enum.at(spanish, index)) || section.title
-    end
+    renamed =
+      case Map.values(Map.drop(by_title, Enum.map(sections, & &1.title))) do
+        [spanish] when length(sections) == length(shipped) -> spanish
+        _none_or_more -> nil
+      end
+
+    for section <- sections, do: by_title[section.title] || renamed || section.title
   end
 
   @doc """
@@ -392,6 +394,16 @@ defmodule LumenViae.Rosary.PrayerBook.Spanish do
   @doc "When the Spanish last changed: the later of this file's date and the Rosary's Spanish."
   @spec updated_at() :: DateTime.t()
   def updated_at, do: Enum.max([@updated_at, Content.updated_at("es")], DateTime)
+
+  @doc "A fingerprint of every Spanish word this release ships for the book."
+  @spec version() :: String.t()
+  def version do
+    Content.version(%{
+      "translations" => prayers(),
+      "novena_translations" => novenas(),
+      "chapter_translations" => chapters()
+    })
+  end
 
   @doc "When `priv/library/es/prayer_book.json` last changed, for the test that pins it."
   @spec file_updated_at() :: DateTime.t()

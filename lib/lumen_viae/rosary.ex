@@ -514,7 +514,7 @@ defmodule LumenViae.Rosary do
     end
 
     tool :create_book_prayer, LumenViae.Rosary.BookPrayer, :create do
-      description "Adds a prayer to the Prayer Book. Nobody sees it until a topic or an order names it (arrange_book_prayer, update_book_order). The words must be verbatim from a public-domain or approved source. Latin, when given, pairs with the English line for line. The key can never be changed."
+      description "Adds a prayer to the Prayer Book. It is public at once, on its own page and in search; put it under a topic next (arrange_book_prayer). The words must be verbatim from a public-domain or approved source. Latin, when given, pairs with the English line for line. The key can never be changed."
       annotations destructive_hint: false
     end
 
@@ -2308,6 +2308,13 @@ defmodule LumenViae.Rosary do
   `{:ok, counts}` by section, or `{:error, :already_open}`.
   """
   def open_prayer_book(opts \\ []), do: opts |> AshOpts.take() |> Book.open()
+
+  @doc """
+  Gives the Prayer Book's Spanish a new date when this release ships other
+  words than the last did, so every device takes them. Run before each
+  release starts.
+  """
+  def date_prayer_book_spanish(opts \\ []), do: opts |> AshOpts.take() |> Book.date_spanish()
 
   ## History
   #

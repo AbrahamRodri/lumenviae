@@ -4,7 +4,7 @@
   subtitle={
     if @entry,
       do: "The apps know this #{@kind.noun} as #{@entry.key}.",
-      else: "It is printed once a topic or an order names it."
+      else: "It is public as soon as it is added."
   }
   flash={@flash}
   max_width="max-w-3xl"
@@ -243,7 +243,7 @@
             <input
               type="text"
               name={"entry[day_titles][#{day.number}]"}
-              value={day.title}
+              value={get_in(@draft, ["day_titles", to_string(day.number)]) || day.title}
               required
               class="admin-input"
             />
@@ -275,7 +275,7 @@
     class="mt-5"
   >
     <.empty_state :if={printed_in(@topics, @entry) == [] and said_in(@orders, @entry) == []}>
-      Nowhere yet, so nobody can see it. Put it under a topic.
+      Under no topic yet. It is already public, on its own page and in search.
     </.empty_state>
 
     <ul class="divide-y divide-admin-hairline">
@@ -335,16 +335,22 @@
     <form
       :for={%{part: part, days: days} <- own_parts(@entry)}
       id={"part-#{part.id}"}
+      phx-change="draft_part"
       phx-submit="reword"
       class="border-b border-admin-hairline py-4 last:border-0"
     >
       <input type="hidden" name="part[id]" value={part.id} />
       <p class="admin-eyebrow mb-2">{said_on(days)}</p>
       <.field :if={part.title} label="Heading" class="mb-3">
-        <input type="text" name="part[title]" value={part.title} class="admin-input" />
+        <input
+          type="text"
+          name="part[title]"
+          value={@part_drafts[part.id]["title"] || part.title}
+          class="admin-input"
+        />
       </.field>
       <.field label="Words">
-        <textarea name="part[text]" rows="5" required class="admin-textarea">{Phoenix.HTML.Form.normalize_value("textarea", part.text)}</textarea>
+        <textarea name="part[text]" rows="5" required class="admin-textarea">{Phoenix.HTML.Form.normalize_value("textarea", @part_drafts[part.id]["text"] || part.text)}</textarea>
       </.field>
       <button type="submit" class="admin-btn admin-btn-secondary mt-3">Save these words</button>
     </form>

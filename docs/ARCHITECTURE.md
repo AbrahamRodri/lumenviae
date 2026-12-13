@@ -707,13 +707,16 @@ changes nothing anyone sees**; a fresh database starts from it.
   file is held to when it compiles (`BookEntry.KeepsTheBook`). A book that
   breaks one refuses the write in the check's words. So a prayer cannot be
   deleted while a topic, an order, a novena, another library document or
-  the Rosary names it.
+  the Rosary names it. A record changed since it was read is refused, so one
+  admin's save never undoes another's.
 - `updated_at` moves with every change of words, a deletion included, and
   only then: the apps compare it before they fetch.
 - A novena's words also stand in its twin prayer. `BookNovena.KeepTwin`
   changes both in one write.
 - The Spanish (`priv/library/es/prayer_book.json`) and the recordings stay
-  files. An English word changed leaves both as they were; a section named
+  files. Spanish shipped in a release is given a date of its own as the
+  release starts (`LumenViae.Release.migrate/0`), later than any edit made
+  meanwhile. An English word changed leaves both as they were; a section named
   since, or a novena whose days were added to or taken from, reads in
   English until its Spanish is written.
 - A key (`sub_tuum`) is the id devices store. No action changes one, and

@@ -48,9 +48,16 @@ defmodule LumenViae.Rosary.BookOrder do
       require_atomic? false
     end
 
+    destroy :destroy do
+      primary? true
+      description "Takes it out of the book. Refused while anything still names it."
+      require_atomic? false
+    end
+
     create :bring_in do
       description "One entry of the shipped book, as `PrayerBook.Book.open/1` brings it in."
       accept [:key, :position | @fields]
+      change LumenViae.Rosary.BookEntry.OwnWritesOnly
     end
   end
 
