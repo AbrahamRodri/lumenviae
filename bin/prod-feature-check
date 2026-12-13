@@ -314,6 +314,8 @@ check("Spiritual Reading catalogue", library("/api/v2/spiritual-reading", "spiri
                                              lambda a: (expect(all(b["gutenberg_id"] and b["parsing"]["chapter_pattern"]
                                                                    for b in a["books"]), "a book has no source or rules"),
                                                         f"{len(a['books'])} books")[1]))
+# Empty until Release.seed_paintings has run, which is a valid answer.
+check("painting library", lambda: f"version {attributes('/api/v2/paintings')['version']}")
 check("Divine Office today", office)
 check("admin sign-in page", admin_login)
 check("website home", website)

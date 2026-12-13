@@ -27,6 +27,8 @@ defmodule LumenViaeWeb.Live.Admin.ArtworkEditing do
 
   @typedoc """
   * `:scope` - the `ArtworkUpload` scope, which names the bucket prefix
+  * `:upload_id` - `fn record -> term end`, what the bucket key names the
+    record by; its id unless given
   * `:noun` - what the curator is told was saved: "Painting"
   * `:ensure` - `fn record_or_nil, opts -> {:ok, record} | {:error, term} end`
   * `:record_artwork` / `:update_metadata` - `fn record, attrs, opts -> {:ok, record} | {:error, term} end`
@@ -34,13 +36,14 @@ defmodule LumenViaeWeb.Live.Admin.ArtworkEditing do
   * `:saved` - `fn socket, record -> socket end`, for the page's own assigns
   """
   @type config :: %{
-          scope: ArtworkUpload.scope(),
-          noun: String.t(),
-          ensure: (map | nil, keyword -> {:ok, map} | {:error, term}),
-          record_artwork: (map, map, keyword -> {:ok, map} | {:error, term}),
-          update_metadata: (map, map, keyword -> {:ok, map} | {:error, term}),
-          metadata_form: (map, keyword -> AshPhoenix.Form.t()),
-          saved: (Phoenix.LiveView.Socket.t(), map -> Phoenix.LiveView.Socket.t())
+          required(:scope) => ArtworkUpload.scope(),
+          optional(:upload_id) => (map -> pos_integer | String.t()),
+          required(:noun) => String.t(),
+          required(:ensure) => (map | nil, keyword -> {:ok, map} | {:error, term}),
+          required(:record_artwork) => (map, map, keyword -> {:ok, map} | {:error, term}),
+          required(:update_metadata) => (map, map, keyword -> {:ok, map} | {:error, term}),
+          required(:metadata_form) => (map, keyword -> AshPhoenix.Form.t()),
+          required(:saved) => (Phoenix.LiveView.Socket.t(), map -> Phoenix.LiveView.Socket.t())
         }
 
   @doc "The events `handle/3` answers."
@@ -99,7 +102,8 @@ defmodule LumenViaeWeb.Live.Admin.ArtworkEditing do
     case uploaded_entries(socket, :artwork) do
       {[_ | _], _} ->
         with {:ok, record} <- config.ensure.(socket.assigns.artwork_record, opts(socket)),
-             {:ok, fields} <- consume(socket, config.scope, record.id),
+             {:ok, fields} <-
+               consume(socket, config.scope, Map.get(config, :upload_id, & &1.id).(record)),
              {:ok, record} <- config.record_artwork.(record, fields, opts(socket)) do
           {:noreply, saved(socket, record)}
         else

@@ -223,6 +223,39 @@ defmodule LumenViae.Release do
   end
 
   @doc """
+  Adds the paintings the iOS app carries to the painting library, and what
+  each is shown with (`LumenViae.Curation.PaintingSeed`). Run
+  `mix lumen_viae.upload_paintings` first: a painting whose files are not
+  in the bucket is refused. What the library already has is left alone, so
+  a second run never undoes an edit. Always dry-run first:
+
+      /app/bin/lumen_viae eval 'LumenViae.Release.seed_paintings(dry_run: true)'
+      /app/bin/lumen_viae eval 'LumenViae.Release.seed_paintings()'
+
+  Returns `PaintingSeed.summarize/1`'s counts, and logs each failure.
+  """
+  def seed_paintings(opts \\ []) do
+    load_app()
+    start_audio_clients()
+
+    results =
+      Enum.flat_map(repos(), fn repo ->
+        {:ok, results, _} =
+          Ecto.Migrator.with_repo(repo, fn _repo ->
+            LumenViae.Curation.PaintingSeed.seed(
+              [dry_run: Keyword.get(opts, :dry_run, false)] ++ @operator
+            )
+          end)
+
+        results
+      end)
+
+    summary = LumenViae.Curation.PaintingSeed.summarize(results)
+    for failure <- summary.failures, do: Logger.error("Painting library: #{failure}")
+    summary
+  end
+
+  @doc """
   Replaces the painting the sets in `set_ids` show with the JPEG at
   `path`, a file on the machine the release runs in (see
   `LumenViae.Curation.ArtworkReplacement`). A set whose painting comes

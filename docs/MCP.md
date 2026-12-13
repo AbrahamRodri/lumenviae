@@ -45,7 +45,8 @@ its next call.
 | `list_authors`, `create_author`, `update_author` | Authors |
 | `list_mysteries`, `create_mystery`, `update_mystery` | Mysteries |
 | `list_paintings`, `remove_artwork`, `list_removed_artwork`, `restore_artwork` | The Images screen |
-| `read_history`, `restore_version` | A meditation's, set's, author's or mystery's versions |
+| `list_library_paintings`, `update_painting`, `assign_painting`, `unassign_painting` | The apps' own paintings: their credit, and what each is shown with |
+| `read_history`, `restore_version` | A meditation's, set's, author's, mystery's, painting's or painting assignment's versions |
 | `check_import`, `import_meditations` | A CSV (docs/CSV_IMPORT_GUIDE.md). Every row is written or none |
 | `record_meditation`, `recording_progress` | Record in one voice, and follow it |
 | `spoken_rosary_coverage` | Which spoken Rosary clips each voice has |

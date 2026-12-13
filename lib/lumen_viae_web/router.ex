@@ -295,6 +295,8 @@ defmodule LumenViaeWeb.Router do
 
       # Every painting served, to look through and take down
       live "/images", Live.Admin.Images
+      live "/images/paintings/new", Live.Admin.Images.New
+      live "/images/paintings/:id", Live.Admin.Images.Painting
     end
   end
 

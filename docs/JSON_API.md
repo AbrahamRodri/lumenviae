@@ -54,6 +54,7 @@ involved.
 | `GET /carlo-acutis` | `CarloAcutis.:current` | St. Carlo Acutis's page as one document: its `version` and `updated_at`, and `feast`, `shelves`, `timeline`, `rule`, `sayings` and `prayer` when named in `fields[carlo_acutis]=`. See "St. Carlo Acutis". |
 | `GET /marian-library` | `MarianLibrary.:current` | The Marian Library as one document: its `version` and `updated_at`, and `feasts` and `shelves` when named in `fields[marian_library]=`. See "The Marian Library". |
 | `GET /spiritual-reading` | `SpiritualReading.:current` | The Spiritual Reading catalogue as one document: its `version` and `updated_at`, and `books` when named in `fields[spiritual_reading]=`. See "Spiritual Reading". |
+| `GET /paintings` | `PaintingLibrary.:current` | The apps' paintings as one document: its `version` and `updated_at`, and `paintings` and `assignments` when named in `fields[painting_library]=`. See "Paintings". |
 | `GET /office/vocabulary`, `GET /office/calendar/:year/:month`, `GET /office/days/:date`, `GET /office/days/:date/hours`, `GET /office/days/:date/hours/:hour` | `Office.Breviary`'s actions | The Divine Office, as GraphQL's `office*` queries and v1's `/api/office` serve it. See "The Divine Office". |
 | `POST /meditations/audio` | `Meditation.:audio_for` | Fresh narration URLs for up to 200 meditations, in the order asked. |
 | `POST /completions` | `Completion.:record_from_app` | Records a finished Rosary. |
@@ -1405,6 +1406,50 @@ file compiles (`LumenViae.Rosary.Library.Check`):
 | `page` | `marian_library`, `carlo_acutis`, `true_devotion` (the summary page), `true_devotion_book` (the reader), `how_to_pray`, `mysteries_in_scripture`. |
 
 Pass over a door you cannot open. A new target is added, never renamed.
+
+## Paintings
+
+```
+GET /api/v2/paintings
+GET /api/v2/paintings?fields[painting_library]=version,updated_at,paintings,assignments
+```
+
+Every painting the apps show, and what each is shown with. The iOS app
+carries a copy of each under the same name; this is how a new picture, a
+corrected credit or a different choice reaches it without a release. It is
+kept and polled as the Prayer Book is, and GraphQL's `paintingLibrary`
+serves the same. The rows are edited on the console's Images page, not in
+a file.
+
+- **`paintings`**, by name: `name`, which never changes, and `artwork`,
+  the shape a set's is (URL, size, focal point, description, credit, and
+  smaller WebP `variants`). A new picture is a new `url`, so a file kept
+  under its URL is never stale.
+- **`assignments`**, by `subject`: the `painting` (always a name in
+  `paintings`), `focal_x` and `focal_y` (both, or both null for the
+  painting's own focal point) and `caption` (null for its own title). A
+  subject is `<kind>:<id>`:
+
+| Kind | The id | Example |
+| --- | --- | --- |
+| `prayer` | a Prayer Book prayer | `prayer:memorare` |
+| `topic` | a chapter | `topic:penance` |
+| `order` | an order of prayer | `order:before_mass` |
+| `novena` | a novena | `novena:st_jude` |
+| `antiphon` | the antiphon's prayer | `antiphon:alma_redemptoris` |
+| `chant`, `chant_group` | a chant, a group of them | `chant_group:requiem` |
+| `hour` | an hour of the office | `hour:laudes` |
+| `mystery` | a mystery's `key` | `mystery:joyful_1` |
+| `category` | a category's slug | `category:seven_sorrows` |
+
+Skip a kind you do not know. **What is not listed keeps the painting the
+app carries**: a painting not published, or taken down, is left out with
+its assignments. A mystery's own `artwork` in `/rosary-content` is the
+console's later choice for that mystery, and comes before its assignment
+here.
+
+Compare `version`, not `updated_at`: an assignment taken away leaves
+nothing to date.
 
 ## One Rosary's script
 

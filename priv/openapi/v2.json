@@ -2304,6 +2304,178 @@
         },
         "type": "deepObject"
       },
+      "painting_library": {
+        "description": "A \"Resource object\" representing a painting_library",
+        "properties": {
+          "attributes": {
+            "description": "An attributes object for a painting_library",
+            "properties": {
+              "assignments": {
+                "description": "Which painting each thing in the app is shown with, by subject. A subject not listed keeps the painting the app carries for it. Served only when named in `fields[painting_library]`.",
+                "items": {
+                  "properties": {
+                    "caption": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "focal_x": {
+                      "format": "float",
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "focal_y": {
+                      "format": "float",
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "painting": {
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "subject",
+                    "painting"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "paintings": {
+                "description": "Every published painting, by name. Served only when named in `fields[painting_library]`.",
+                "items": {
+                  "properties": {
+                    "artwork": {
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "alt": {
+                          "type": "string"
+                        },
+                        "attribution": {
+                          "properties": {
+                            "artist": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "license": {
+                              "type": "string"
+                            },
+                            "source_url": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "title": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "year": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "license"
+                          ],
+                          "type": "object"
+                        },
+                        "focal_x": {
+                          "format": "float",
+                          "type": "number"
+                        },
+                        "focal_y": {
+                          "format": "float",
+                          "type": "number"
+                        },
+                        "height": {
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "variants": {
+                          "items": {
+                            "properties": {
+                              "url": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width",
+                              "url"
+                            ],
+                            "type": "object"
+                          },
+                          "nullable": true,
+                          "type": "array"
+                        },
+                        "width": {
+                          "nullable": true,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "alignment",
+                        "focal_x",
+                        "focal_y",
+                        "alt",
+                        "attribution"
+                      ],
+                      "type": "object"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "artwork"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "updated_at": {
+                "description": "When a painting or an assignment last changed. Field included by default.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "version": {
+                "description": "Fingerprints everything the document serves: a device whose copy has the same version holds every current painting's address and assignment. Compare it; do not parse it. Field included by default.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "relationships": {
+            "description": "A relationships object for a painting_library",
+            "properties": {},
+            "type": "object"
+          },
+          "type": {
+            "enum": [
+              "painting_library"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
       "prayer_book": {
         "description": "A \"Resource object\" representing a prayer_book",
         "properties": {
@@ -7803,6 +7975,53 @@
         },
         "tags": [
           "office"
+        ]
+      }
+    },
+    "/api/v2/paintings": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "The apps' paintings and what each is shown with, as one document. There is only ever one.",
+        "operationId": "getPaintings",
+        "parameters": [
+          {
+            "description": "Comma separated fields of painting_library: assignments, paintings, updated_at, version",
+            "explode": false,
+            "in": "query",
+            "name": "fields[painting_library]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/painting_library"
+                    },
+                    "meta": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "$ref": "#/components/responses/errors"
+          }
+        },
+        "tags": [
+          "painting_library"
         ]
       }
     },

@@ -12,7 +12,7 @@ defmodule LumenViae.Rosary.RemovedArtwork do
 
   Nothing is deleted from S3 here. A record without a painting is served
   with none, and every client falls back: a set to its author's portrait
-  or its mysteries' painting, a mystery or a card to the painting the app
+  or its mysteries' painting, anything else to the painting the app
   carries.
 
   Reach removed paintings through `LumenViae.Rosary`; nothing outside
@@ -24,7 +24,7 @@ defmodule LumenViae.Rosary.RemovedArtwork do
     data_layer: AshPostgres.DataLayer,
     authorizers: [Ash.Policy.Authorizer]
 
-  alias LumenViae.Rosary.{Author, CategoryCard, MeditationSet, Mystery}
+  alias LumenViae.Rosary.{Author, CategoryCard, MeditationSet, Mystery, Painting}
 
   # The records that carry `LumenViae.Rosary.Artwork.Fragment`, by the
   # name a removal stores them under.
@@ -32,7 +32,8 @@ defmodule LumenViae.Rosary.RemovedArtwork do
     "meditation_set" => MeditationSet,
     "author" => Author,
     "mystery" => Mystery,
-    "category_card" => CategoryCard
+    "category_card" => CategoryCard,
+    "painting" => Painting
   }
 
   @doc "The kinds of record a painting can be removed from."
