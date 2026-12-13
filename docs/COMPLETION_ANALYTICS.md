@@ -246,8 +246,9 @@ are the iOS app's above.
 
 ## The website
 
-Nothing to do. `LumenViaeWeb.Plugs.PutClientIP` reads `Fly-Client-IP` during
-the HTTP request and puts it in the session; the prayer LiveView reads it
+Nothing to do. `LumenViaeWeb.Plugs.PutClientIP` reads the caller's address
+(`CLIENT_IP_HEADER`: `x-real-ip`, which Caddy sets) during the HTTP request
+and puts it in the session; the prayer LiveView reads it
 from there, reads the user agent from the socket, and records
 `source: "web"` when Complete is pressed, with `prayed_aloud` set from the
 page's "Pray aloud" switch. A Rosary prayed from a category without a set
@@ -257,11 +258,10 @@ for the chaplet. The page is rate limited like every other way in,
 by the action; a refused completion is simply not written, and the reader is
 sent on as usual.
 
-The address cannot be taken from the socket directly - `connect_info` only
-carries headers beginning with `x-`, so `Fly-Client-IP` never reaches it,
-and `X-Forwarded-For` cannot be read without knowing the proxy layout. An
-earlier version guessed at that and attributed every website Rosary to Fly's
-own proxy in Chicago.
+The address is not taken from the socket directly - `connect_info` only
+carries headers beginning with `x-`, which the proxy's need not be, and `X-Forwarded-For` cannot be read without knowing the proxy layout. An
+earlier version, when production was on Fly, guessed at that and attributed
+every website Rosary to Fly's own proxy in Chicago.
 
 ---
 
@@ -402,8 +402,11 @@ leaves a development machine. Production turns it on through
 | `GEOLOCATION_ENABLED` | `true` | `false` stops every lookup. Completions still record; they just have no place. |
 | `GEOLOCATION_PROVIDER` | `ipapi_co` | `ip_api_com` switches provider. |
 
-```bash
-fly secrets set GEOLOCATION_ENABLED=false
+In production, set it in `/srv/lumenviae/.env` on the Droplet and restart
+the app (docs/PROD_ACCESS.md, "Changing a setting"):
+
+```
+GEOLOCATION_ENABLED=false
 ```
 
 ### About the provider

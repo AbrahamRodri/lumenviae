@@ -68,5 +68,5 @@ extensions the database does not have: `outliers` needs
 `pg_stat_statements`, and `ssl_used` needs `sslinfo`. Both report themselves
 as not enabled rather than failing.
 
-On production, remember the database is one small Fly machine: the queries
-are cheap, but do not leave the page polling on a short refresh interval.
+On production, remember the database shares one small Droplet with
+the app: the queries are cheap, but do not leave the page polling on a short refresh interval.

@@ -1,5 +1,10 @@
 # Lumen Viae: moving from Fly to a DigitalOcean Droplet
 
+**Done in November 2026.** Production is the Droplet; Fly keeps only the
+pass-through for installed iPhones on 4.1 and earlier, and its database was
+destroyed on 23 November, so the rollback below no longer exists. Kept as
+the record of the move. Today's hosting is in docs/PROD_ACCESS.md.
+
 Abraham, 2 November 2026: "move lumen viae to digital ocean guide me
 through using chrome". This is the order of the move, step by step. The
 server's setup is `docs/HOSTING_RECIPE.md`; this file adds what is Lumen

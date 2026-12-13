@@ -52,7 +52,7 @@ Built with:
 - **Tailwind CSS v4** - Traditional yet beautiful styling
 - **ElevenLabs & S3** - Narration and the spoken Rosary, recorded once per voice and served pre-signed
 - **Divinum Officium** - The rubrical engine behind the Office API, self-hosted
-- **Fly.io** - Production hosting, deployed from GitHub Actions once CI passes
+- **DigitalOcean** - Production hosting, one Droplet running Docker Compose ([deploy/vm](deploy/vm/README.md)), deployed from GitHub Actions
 
 ### What the server serves
 
