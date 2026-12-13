@@ -40,6 +40,12 @@ defmodule LumenViaeWeb.Components.Admin do
     },
     %{label: "Authors", path: "/admin/authors", key: "authors", icon: "hero-user-circle"},
     %{label: "Mysteries", path: "/admin/mysteries", key: "mysteries", icon: "hero-sparkles"},
+    %{
+      label: "Prayer Book",
+      path: "/admin/prayer-book",
+      key: "prayer_book",
+      icon: "hero-bookmark-square"
+    },
     %{label: "Images", path: "/admin/images", key: "images", icon: "hero-photo"},
     %{
       label: "Completions",

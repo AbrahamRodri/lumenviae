@@ -12,9 +12,15 @@ defmodule LumenViae.Rosary.ResourcesTest do
 
   alias LumenViae.Rosary.{
     Author,
+    BookAntiphon,
+    BookChapter,
+    BookNovena,
+    BookOrder,
+    BookPrayer,
     CategoryCard,
     Completion,
     DevotionTally,
+    LibraryEdition,
     Meditation,
     MeditationSet,
     Mystery,
@@ -32,7 +38,8 @@ defmodule LumenViae.Rosary.ResourcesTest do
   # `categories` section, so it has no GraphQL type or route of its own;
   # a removed painting is the console's alone, and so are the page views;
   # devotions are counted over /api/v2 and have no GraphQL type; and the
-  # apps' paintings are served inside the painting library's document.
+  # apps' paintings are served inside the painting library's document, as
+  # the Prayer Book's entries are inside the book's.
   @table_backed @resources ++
                   [
                     CategoryCard,
@@ -40,7 +47,13 @@ defmodule LumenViae.Rosary.ResourcesTest do
                     DevotionTally,
                     PageViewTally,
                     Painting,
-                    PaintingAssignment
+                    PaintingAssignment,
+                    BookPrayer,
+                    BookChapter,
+                    BookOrder,
+                    BookAntiphon,
+                    BookNovena,
+                    LibraryEdition
                   ]
 
   defp mystery_fixture(attrs \\ %{}) do

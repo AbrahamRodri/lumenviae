@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.Components.History do
   @moduledoc """
   The History panel on the console's edit pages (meditation, set, mystery,
-  author, painting): every change to the record, newest first, with who made it, the
+  author, painting, an entry of the Prayer Book): every change to the record, newest first, with who made it, the
   fields it changed and a way to put an earlier version back.
 
   The page owns the state, as every console page does: it assigns
@@ -155,8 +155,8 @@ defmodule LumenViaeWeb.Components.History do
     |> Enum.reject(&(&1 in @hidden_fields))
     |> Enum.sort()
     |> Enum.flat_map(fn field ->
-      old = Map.get(before, field)
-      new = Map.get(snapshot, field)
+      old = before |> Map.get(field) |> outline()
+      new = snapshot |> Map.get(field) |> outline()
 
       cond do
         old == new -> []
@@ -165,6 +165,22 @@ defmodule LumenViaeWeb.Components.History do
       end
     end)
   end
+
+  # A field holding parts of its own (a topic's sections, a novena's days) as
+  # text, a line for each value, so a change in one reads as a change of
+  # words.
+  defp outline([%{} | _] = parts), do: Enum.map_join(parts, "\n\n", &outline/1)
+
+  defp outline(%{} = part) do
+    {title, rest} = Map.pop(part, "title")
+
+    for value <- [title | Map.values(rest)], not blank?(value) do
+      value |> outline() |> display()
+    end
+    |> Enum.join("\n")
+  end
+
+  defp outline(value), do: value
 
   defp change(field, old, new) when is_binary(old) and is_binary(new) do
     if long?(old) or long?(new) do

@@ -100,9 +100,11 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   that never had one
 - The Prayer Book and the Chant Library served to the apps as two
   documents, `GET /api/v2/prayer-book` and `GET /api/v2/chant-library`,
-  from `priv/library/` (`LumenViae.Rosary.Library`), with every chant
-  recording and score page on S3 at a content-addressed URL. Words are
-  edited in `priv/library/`; a new chant's files come from the iOS repo's
+  with every chant recording and score page on S3 at a content-addressed
+  URL. The Prayer Book is edited in the console (`/admin/prayer-book`):
+  its tables are filled once from `priv/library/prayer_book.json`, which
+  changes nothing after that. The chants' words are edited in
+  `priv/library/` (`LumenViae.Rosary.Library`); a new chant's files come from the iOS repo's
   `Tools/Chants/generate.py`, and `mix lumen_viae.upload_chants` puts them
   on S3 and writes their URLs. See docs/JSON_API.md, "The Prayer
   Book and the Chant Library"
@@ -228,6 +230,11 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   novena, antiphon, chant, mystery or category is shown with
   (`LumenViae.Rosary.PaintingSubjects`). Both are served at
   `/api/v2/paintings`
+- `book_prayers`, `book_chapters`, `book_orders`, `book_antiphons`,
+  `book_novenas` - The Prayer Book, an entry a row; `key` is the id the
+  apps know it by and never changes
+- `library_editions` - The version and date of a library document kept in
+  the database; only the Prayer Book so far
 - `meditations` - Individual meditations tied to mysteries
 - `meditation_sets` - Curated collections of meditations
 - `meditation_set_meditations` - Join table with ordering
@@ -247,8 +254,9 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   devotions and of the website's page views. Counts only: never add a
   column that could tell one person from another
 - `meditations_versions`, `meditation_sets_versions`, `mysteries_versions`,
-  `authors_versions`, `paintings_versions`, `painting_assignments_versions` -
-  AshPaperTrail's snapshot of every change to those six resources, named by the action that made it
+  `authors_versions`, `paintings_versions`, `painting_assignments_versions`
+  and the five `book_*_versions` -
+  AshPaperTrail's snapshot of every change to those eleven resources, named by the action that made it
 
 Every table is reached through `LumenViae.Rosary`. The category vocabulary
 lives in `LumenViae.Rosary.Categories` and the set label vocabulary in

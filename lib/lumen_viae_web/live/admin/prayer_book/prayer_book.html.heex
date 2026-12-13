@@ -1,0 +1,159 @@
+<.admin_page
+  active="prayer_book"
+  title="Prayer Book"
+  subtitle="The prayers the apps and the website print. A change is served at once."
+  flash={@flash}
+>
+  <:actions>
+    <.link
+      :if={@open? and @tab == "prayers"}
+      navigate="/admin/prayer-book/prayers/new"
+      class="admin-btn admin-btn-primary"
+    >
+      Add a prayer
+    </.link>
+    <.link
+      :if={@open? and @tab == "orders"}
+      navigate="/admin/prayer-book/orders/new"
+      class="admin-btn admin-btn-primary"
+    >
+      Add an order
+    </.link>
+  </:actions>
+
+  <.panel
+    :if={not @open?}
+    id="open-book"
+    title="Bring the book in"
+    description="The book still comes from the file that ships with the server. Bring it into the database once, and every word can be edited here. Nothing the apps show changes."
+  >
+    <button
+      type="button"
+      phx-click="open_book"
+      data-confirm="Bring the Prayer Book into the database? From then on it is edited here, and no longer in the server's file."
+      class="admin-btn admin-btn-primary"
+    >
+      Bring the book in
+    </button>
+  </.panel>
+
+  <div :if={@open?}>
+    <nav class="flex flex-wrap items-center gap-2 mb-5" aria-label="Parts of the book">
+      <.link
+        :for={{tab, name} <- @tabs}
+        patch={tab_path(tab)}
+        aria-current={@tab == tab && "page"}
+        class={[
+          "admin-btn",
+          if(@tab == tab, do: "admin-btn-primary", else: "admin-btn-secondary")
+        ]}
+      >
+        {name}
+      </.link>
+    </nav>
+
+    <div :if={@tab == "prayers"}>
+      <form id="prayer-search" phx-change="search" phx-submit="search" class="mb-4 max-w-md">
+        <input
+          type="search"
+          name="q"
+          value={@q}
+          phx-debounce="200"
+          placeholder="Search by title"
+          aria-label="Search the prayers"
+          class="admin-input"
+        />
+      </form>
+
+      <.empty_state :if={found(@prayers, @q) == []}>No prayer by that name.</.empty_state>
+
+      <.panel :if={found(@prayers, @q) != []} flush>
+        <ul class="divide-y divide-admin-hairline" id="prayers">
+          <li :for={prayer <- found(@prayers, @q)}>
+            <.link
+              navigate={entry_path("prayers", prayer)}
+              class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 hover:bg-admin-sunken"
+            >
+              <span class="text-sm font-medium text-admin-ink">{prayer.title}</span>
+              <span class="text-xs text-admin-ink-soft">
+                {@topics_of |> Map.get(prayer.key, []) |> Enum.map_join(", ", &topic_name/1)}
+              </span>
+            </.link>
+          </li>
+        </ul>
+      </.panel>
+    </div>
+
+    <.panel :if={@tab == "topics"} flush>
+      <ul class="divide-y divide-admin-hairline" id="topics">
+        <li :for={topic <- @topics}>
+          <.link
+            navigate={entry_path("topics", topic)}
+            class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 hover:bg-admin-sunken"
+          >
+            <span class="text-sm font-medium text-admin-ink">{topic_name(topic)}</span>
+            <span class="text-xs text-admin-ink-soft">
+              {topic.sections
+              |> Enum.flat_map(& &1.prayer_ids)
+              |> Enum.uniq()
+              |> length()
+              |> count("prayer")}
+            </span>
+          </.link>
+        </li>
+      </ul>
+    </.panel>
+
+    <div :if={@tab == "orders"} class="space-y-5">
+      <.panel flush>
+        <ul class="divide-y divide-admin-hairline" id="orders">
+          <li :for={order <- @orders}>
+            <.link
+              navigate={entry_path("orders", order)}
+              class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 hover:bg-admin-sunken"
+            >
+              <span class="text-sm font-medium text-admin-ink">{order.title}</span>
+              <span class="text-xs text-admin-ink-soft">
+                {order.occasion} · {count(length(order.prayer_ids), "prayer")}
+              </span>
+            </.link>
+          </li>
+        </ul>
+      </.panel>
+
+      <.panel
+        flush
+        title="Songs to Mary"
+        description="An order that closes with one ends on the season's."
+      >
+        <ul class="divide-y divide-admin-hairline" id="songs">
+          <li :for={song <- @songs}>
+            <.link
+              navigate={entry_path("songs", song)}
+              class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 hover:bg-admin-sunken"
+            >
+              <span class="text-sm font-medium text-admin-ink">{song.title}</span>
+              <span class="text-xs text-admin-ink-soft">{song.season}</span>
+            </.link>
+          </li>
+        </ul>
+      </.panel>
+    </div>
+
+    <.panel :if={@tab == "novenas"} flush>
+      <ul class="divide-y divide-admin-hairline" id="novenas">
+        <li :for={novena <- @novenas}>
+          <.link
+            navigate={entry_path("novenas", novena)}
+            class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 hover:bg-admin-sunken"
+          >
+            <span class="text-sm font-medium text-admin-ink">{novena.title}</span>
+            <span class="text-xs text-admin-ink-soft">
+              {topic_title(@topics, novena.chapter_id)} · {count(length(novena.days), "day")}
+            </span>
+          </.link>
+        </li>
+      </ul>
+    </.panel>
+  </div>
+</.admin_page>

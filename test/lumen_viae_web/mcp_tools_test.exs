@@ -58,13 +58,17 @@ defmodule LumenViaeWeb.McpToolsTest do
 
   describe "the list" do
     @expected ~w(
-      add_meditation_to_set archive_meditations arrange_set assign_painting check_import
-      completions_summary create_author create_meditation create_mystery create_set
-      import_meditations list_authors list_library_paintings list_meditations list_mysteries
-      list_paintings list_removed_artwork list_sets needs_attention read_history read_meditation
-      read_set record_meditation recording_progress relabel_sets remove_artwork restore_artwork
-      restore_version spoken_rosary_coverage unarchive_meditations unassign_painting
-      update_author update_meditation update_mystery update_painting update_set
+      add_meditation_to_set archive_meditations arrange_book_prayer arrange_set assign_painting
+      check_import completions_summary create_author create_book_order create_book_prayer
+      create_meditation create_mystery create_novena create_set import_meditations list_authors
+      list_book_orders list_book_prayers list_book_topics list_library_paintings
+      list_marian_songs list_meditations list_mysteries list_novenas list_paintings
+      list_removed_artwork list_sets needs_attention read_book_prayer read_history
+      read_meditation read_novena read_set record_meditation recording_progress relabel_sets
+      remove_artwork restore_artwork restore_version reword_novena_part spoken_rosary_coverage
+      unarchive_meditations unassign_painting update_author update_book_order
+      update_book_prayer update_book_topic update_marian_song update_meditation update_mystery
+      update_novena update_painting update_set
     )
 
     test "names every tool, each described", %{token: token} do
@@ -427,6 +431,121 @@ defmodule LumenViaeWeb.McpToolsTest do
     for resource <- Ash.Domain.Info.resources(LumenViae.Console),
         action <- Ash.Resource.Info.actions(resource) do
       refute Ash.can?({resource, action.name}, nil), "#{inspect(resource)} #{action.name}"
+    end
+  end
+
+  describe "the Prayer Book" do
+    setup do
+      {:ok, _counts} = Rosary.open_prayer_book(actor: admin())
+      :ok
+    end
+
+    defp first(token, tool, key) do
+      assert {:ok, [found]} =
+               Mcp.call_tool(token, tool, %{
+                 filter: %{field: "key", operator: "eq", value: key}
+               })
+
+      found
+    end
+
+    test "a prayer is found, read whole, changed and put back", %{token: token} do
+      found = first(token, "list_book_prayers", "memorare")
+      refute Map.has_key?(found, "english")
+
+      assert {:ok, %{"english" => "Remember" <> _, "note" => note}} =
+               Mcp.call_tool(token, "read_book_prayer", %{id: found["id"]})
+
+      assert {:ok, _} =
+               Mcp.call_tool(token, "update_book_prayer", %{
+                 id: found["id"],
+                 input: %{note: "Said in need."}
+               })
+
+      assert {:ok, [_edit, first]} =
+               Mcp.call_tool(token, "read_history", %{
+                 input: %{kind: "book_prayer", record_id: found["id"]}
+               })
+
+      assert {:ok, %{"note" => ^note}} =
+               Mcp.call_tool(token, "restore_version", %{
+                 input: %{
+                   kind: "book_prayer",
+                   record_id: found["id"],
+                   version_id: first["id"]
+                 }
+               })
+    end
+
+    test "a prayer is added to a topic, and a mistake comes back as words", %{token: token} do
+      assert {:ok, _} =
+               Mcp.call_tool(token, "create_book_prayer", %{
+                 input: %{key: "test_prayer", title: "A Test", english: "Lord, hear us."}
+               })
+
+      topic = first(token, "list_book_topics", "needs")
+
+      assert {:ok, %{"sections" => [%{"prayer_ids" => prayers} | _]}} =
+               Mcp.call_tool(token, "arrange_book_prayer", %{
+                 id: topic["id"],
+                 input: %{prayer_id: "test_prayer", section: hd(topic["sections"])["title"]}
+               })
+
+      assert List.last(prayers) == "test_prayer"
+
+      assert {:error, message} =
+               Mcp.call_tool(token, "arrange_book_prayer", %{
+                 id: topic["id"],
+                 input: %{prayer_id: "no_such", section: hd(topic["sections"])["title"]}
+               })
+
+      assert message =~ "no_such"
+    end
+
+    test "a novena is added whole, then reworded with its prayer", %{token: token} do
+      assert {:ok, _} =
+               Mcp.call_tool(token, "create_book_prayer", %{
+                 input: %{key: "test_novena", title: "A Novena", english: "Pray for us."}
+               })
+
+      topic = first(token, "list_book_topics", "saints")
+
+      assert {:ok, _} =
+               Mcp.call_tool(token, "arrange_book_prayer", %{
+                 id: topic["id"],
+                 input: %{prayer_id: "test_novena", section: hd(topic["sections"])["title"]}
+               })
+
+      part = %{kind: "prayer", id: "test_novena_p", title: "Prayer", text: "Pray for us."}
+
+      assert {:ok, %{"id" => id}} =
+               Mcp.call_tool(token, "create_novena", %{
+                 input: %{
+                   key: "test",
+                   title: "A Novena",
+                   detail: "Nine days.",
+                   prayer_id: "test_novena",
+                   chapter_id: "saints",
+                   days: for(n <- 1..9, do: %{number: n, title: "Day #{n}", parts: [part]})
+                 }
+               })
+
+      assert {:ok, _} =
+               Mcp.call_tool(token, "reword_novena_part", %{
+                 id: id,
+                 input: %{part_id: "test_novena_p", text: "Pray for us all."}
+               })
+
+      assert {:ok, %{"days" => days}} = Mcp.call_tool(token, "read_novena", %{id: id})
+      assert length(days) == 9
+
+      for %{"parts" => [%{"text" => text, "title" => title}]} <- days,
+          do: assert({text, title} == {"Pray for us all.", "Prayer"})
+
+      twin = first(token, "list_book_prayers", "test_novena")
+
+      assert {:ok, %{"english" => "Pray for us all."}} =
+               Mcp.call_tool(token, "read_book_prayer", %{id: twin["id"]})
     end
   end
 end

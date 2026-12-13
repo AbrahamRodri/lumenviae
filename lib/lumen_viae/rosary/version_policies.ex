@@ -1,7 +1,7 @@
 defmodule LumenViae.Rosary.VersionPolicies do
   @moduledoc """
-  The policies of the version resources AshPaperTrail generates for
-  `Mystery`, `Meditation`, `MeditationSet` and `Author`.
+  The policies of the version resources AshPaperTrail generates for every
+  resource a curator edits.
 
   A version is history, read by an admin looking for what changed: an
   admin may read them, nobody else may, and nobody - admin included - may

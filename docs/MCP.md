@@ -2,7 +2,7 @@
 
 `/mcp` lets an admin's own Claude do what the console does: read and write
 meditations, sets, authors and mysteries, take paintings down and put them
-back, read and undo history, import a CSV, record a meditation, and read the
+back, edit the Prayer Book, read and undo history, import a CSV, record a meditation, and read the
 dashboard's reports. It speaks the Model Context Protocol, and every tool is
 an Ash action, so the console and Claude follow the same validations,
 policies and version history.
@@ -46,7 +46,11 @@ its next call.
 | `list_mysteries`, `create_mystery`, `update_mystery` | Mysteries |
 | `list_paintings`, `remove_artwork`, `list_removed_artwork`, `restore_artwork` | The Images screen |
 | `list_library_paintings`, `update_painting`, `assign_painting`, `unassign_painting` | The apps' own paintings: their credit, and what each is shown with |
-| `read_history`, `restore_version` | A meditation's, set's, author's, mystery's, painting's or painting assignment's versions |
+| `list_book_prayers`, `read_book_prayer`, `create_book_prayer`, `update_book_prayer` | The Prayer Book's prayers |
+| `list_book_topics`, `update_book_topic`, `arrange_book_prayer` | Its topics, and which prayers stand under each |
+| `list_book_orders`, `create_book_order`, `update_book_order`, `list_marian_songs`, `update_marian_song` | Its orders of prayer, and the four songs to Mary |
+| `list_novenas`, `read_novena`, `create_novena`, `update_novena`, `reword_novena_part` | Its novenas. A novena's words change in its prayer too |
+| `read_history`, `restore_version` | The versions of a meditation, set, author, mystery, painting, painting assignment or entry of the Prayer Book |
 | `check_import`, `import_meditations` | A CSV (docs/CSV_IMPORT_GUIDE.md). Every row is written or none |
 | `record_meditation`, `recording_progress` | Record in one voice, and follow it |
 | `spoken_rosary_coverage` | Which spoken Rosary clips each voice has |
@@ -59,6 +63,11 @@ to ask first.
 
 **Not here on purpose.** Deleting a record for good, uploading an image,
 managing admins, and the System screen's jobs stay in the console.
+
+The Prayer Book's tools refuse a change that would break the book (Latin
+that no longer pairs, a prayer that is not there), and say which rule. They
+write only once the book has been brought into the database, on the
+console's Prayer Book page.
 
 A bulk tool changes everything it was given or nothing. A meditation can be
 recorded only if a CSV gave it an `audio_filename`, as in the console.

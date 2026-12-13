@@ -480,9 +480,9 @@ defmodule LumenViae.Rosary.Library.Check do
 
   # A leap year, so 29 February is a date.
   defp fixed_date_errors(month, day) when is_integer(month) and is_integer(day) do
-    if match?({:ok, _date}, Date.new(2024, month, day)),
+    if match?({:ok, _date}, Date.new(2023, month, day)),
       do: [],
-      else: ["#{month}/#{day} is not a date"]
+      else: ["#{month}/#{day} is not a date every year has"]
   end
 
   defp fixed_date_errors(_month, _day), do: ["a fixed rule needs a month and a day"]
@@ -563,8 +563,8 @@ defmodule LumenViae.Rosary.Library.Check do
 
   defp chapter_errors(%{"id" => id} = chapter, prayer_ids) when is_binary(id) do
     errors =
-      required(chapter, ~w(numeral title latin_title)) ++
-        optional(chapter, ~w(note topic)) ++
+      required(chapter, ~w(numeral title latin_title topic)) ++
+        optional(chapter, ~w(note)) ++
         words(chapter, "search_words") ++
         words(chapter, "prayer_ids") ++
         unknown("prayer", list(chapter["prayer_ids"]), prayer_ids) ++
@@ -592,6 +592,10 @@ defmodule LumenViae.Rosary.Library.Check do
 
     errors =
       words(order, "prayer_ids") ++
+        if([] in [order["prayer_ids"], eastertide["prayer_ids"]],
+          do: ["it needs at least one prayer"],
+          else: []
+        ) ++
         unknown("prayer", list(order["prayer_ids"]), prayer_ids) ++
         unknown("prayer", list(eastertide["prayer_ids"]), prayer_ids) ++
         if(is_nil(chapter), do: [], else: unknown("chapter", [chapter], chapter_ids))

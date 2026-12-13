@@ -22,6 +22,10 @@ defmodule LumenViae.Rosary do
     * `LumenViae.Rosary.Completion`
     * `LumenViae.Rosary.CategoryCard`
     * `LumenViae.Rosary.Painting` and `LumenViae.Rosary.PaintingAssignment`
+    * `LumenViae.Rosary.BookPrayer`, `LumenViae.Rosary.BookChapter`,
+      `LumenViae.Rosary.BookOrder`, `LumenViae.Rosary.BookAntiphon` and
+      `LumenViae.Rosary.BookNovena`, the Prayer Book's entries, and
+      `LumenViae.Rosary.LibraryEdition`, its version and date
     * `LumenViae.Rosary.RemovedArtwork`
     * `LumenViae.Rosary.DevotionTally`
     * `LumenViae.Rosary.PageViewTally`
@@ -339,7 +343,7 @@ defmodule LumenViae.Rosary do
   end
 
   # The version resources of Mystery, Meditation, MeditationSet, Author,
-  # Painting and PaintingAssignment
+  # Painting, PaintingAssignment and the Prayer Book's entries
   # belong to the domain too, so AshAdmin can browse them. They have no
   # GraphQL type and no code interface: a version is read by an admin
   # looking for what changed, not by a client.
@@ -496,6 +500,99 @@ defmodule LumenViae.Rosary do
       annotations destructive_hint: true
     end
 
+    tool :list_book_prayers, LumenViae.Rosary.BookPrayer, :in_order do
+      description "Lists or searches the Prayer Book's prayers, without their words. Filter by key (the id the apps use, such as memorare), title or english (contains). read_book_prayer gives the words."
+      select [:id, :key, :title, :latin_title, :origin, :search_words]
+      filterable_fields [:id, :key, :title, :latin_title, :english]
+      annotations read_only_hint: true
+    end
+
+    tool :read_book_prayer, LumenViae.Rosary.BookPrayer, :in_order do
+      description "Reads one prayer of the Prayer Book whole, English and Latin."
+      get_by :id
+      annotations read_only_hint: true
+    end
+
+    tool :create_book_prayer, LumenViae.Rosary.BookPrayer, :create do
+      description "Adds a prayer to the Prayer Book. It is public at once, on its own page and in search; put it under a topic next (arrange_book_prayer). The words must be verbatim from a public-domain or approved source. Latin, when given, pairs with the English line for line. The key can never be changed."
+      annotations destructive_hint: false
+    end
+
+    tool :update_book_prayer, LumenViae.Rosary.BookPrayer, :update do
+      description "Changes a prayer of the Prayer Book. Only the fields given change, and the apps and the website show it at once. A recording and the Spanish keep the old words. A novena's words are changed with reword_novena_part instead."
+      annotations destructive_hint: true
+    end
+
+    tool :list_book_topics, LumenViae.Rosary.BookChapter, :in_order do
+      description "Lists the Prayer Book's topics (Confession, Our Lady), each with its sections and the keys of the prayers under them."
+      filterable_fields [:id, :key, :title, :topic]
+      annotations read_only_hint: true
+    end
+
+    tool :update_book_topic, LumenViae.Rosary.BookChapter, :update do
+      description "Changes a topic's names, note, search words or sections. sections replaces them all, so read the topic first. To add or take out one prayer use arrange_book_prayer."
+      annotations destructive_hint: true
+    end
+
+    tool :arrange_book_prayer, LumenViae.Rosary.BookChapter, :arrange do
+      description "Puts a prayer (prayer_id is its key) last under one section of a topic, named by the section's title; without a section, takes it out of the topic. id is the topic's, from list_book_topics."
+      annotations destructive_hint: true
+    end
+
+    tool :list_book_orders, LumenViae.Rosary.BookOrder, :in_order do
+      description "Lists the orders of prayer (Morning Prayers, Before Mass), each with the keys of its prayers in the order they are said."
+      filterable_fields [:id, :key, :title]
+      annotations read_only_hint: true
+    end
+
+    tool :create_book_order, LumenViae.Rosary.BookOrder, :create do
+      description "Adds an order of prayer. prayer_ids are prayers' keys, in the order they are said. The key can never be changed."
+      annotations destructive_hint: false
+    end
+
+    tool :update_book_order, LumenViae.Rosary.BookOrder, :update do
+      description "Changes an order of prayer. Only the fields given change; prayer_ids replaces the whole list."
+      annotations destructive_hint: true
+    end
+
+    tool :list_marian_songs, LumenViae.Rosary.BookAntiphon, :in_order do
+      description "Lists the four songs to Mary that close the day, each with its season."
+      annotations read_only_hint: true
+    end
+
+    tool :update_marian_song, LumenViae.Rosary.BookAntiphon, :update do
+      description "Changes what a song to Mary or its season is called. Its words are a prayer's: update_book_prayer."
+      annotations destructive_hint: true
+    end
+
+    tool :list_novenas, LumenViae.Rosary.BookNovena, :in_order do
+      description "Lists the novenas, without their days."
+      select [:id, :key, :title, :detail, :prayer_id, :chapter_id, :feast, :chant_ids]
+      filterable_fields [:id, :key, :title]
+      annotations read_only_hint: true
+    end
+
+    tool :read_novena, LumenViae.Rosary.BookNovena, :in_order do
+      description "Reads one novena whole, every day and its parts."
+      get_by :id
+      annotations read_only_hint: true
+    end
+
+    tool :create_novena, LumenViae.Rosary.BookNovena, :create do
+      description "Adds a novena. First add its twin prayer (create_book_prayer), holding the words of every day, and put it in the novena's topic: every part's text must stand in the twin word for word. prayer_id is the twin's key, chapter_id the topic's. Days are numbered from 1."
+      annotations destructive_hint: false
+    end
+
+    tool :update_novena, LumenViae.Rosary.BookNovena, :update do
+      description "Changes a novena. Only the fields given change; days replaces every day, so read it first. When words are added or taken away, give twin_english, the twin prayer's whole new text. To reword what is there use reword_novena_part."
+      annotations destructive_hint: true
+    end
+
+    tool :reword_novena_part, LumenViae.Rosary.BookNovena, :reword_part do
+      description "Changes one part's words, by its part id (in read_novena), on every day that says them and in the twin prayer."
+      annotations destructive_hint: true
+    end
+
     tool :list_removed_artwork, LumenViae.Rosary.RemovedArtwork, :newest_first do
       description "Lists the paintings taken down and not put back, newest first."
       select [:id, :kind, :record_id, :label, :removed_by, :inserted_at]
@@ -553,6 +650,46 @@ defmodule LumenViae.Rosary do
       define :assign_painting, action: :assign
       define :update_painting_assignment, action: :update
       define :unassign_painting, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
+    resource LumenViae.Rosary.LibraryEdition
+
+    resource LumenViae.Rosary.BookPrayer do
+      define :list_book_prayers, action: :in_order, functions: @read
+      define :get_book_prayer, action: :read, get_by: [:id]
+      define :create_book_prayer, action: :create
+      define :update_book_prayer, action: :update
+      define :delete_book_prayer, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
+    resource LumenViae.Rosary.BookChapter do
+      define :list_book_chapters, action: :in_order, functions: @read
+      define :get_book_chapter, action: :read, get_by: [:id]
+      define :update_book_chapter, action: :update
+      define :arrange_book_prayer, action: :arrange, args: [:prayer_id, {:optional, :section}]
+    end
+
+    resource LumenViae.Rosary.BookOrder do
+      define :list_book_orders, action: :in_order, functions: @read
+      define :get_book_order, action: :read, get_by: [:id]
+      define :create_book_order, action: :create
+      define :update_book_order, action: :update
+      define :delete_book_order, action: :destroy, default_options: [return_destroyed?: true]
+    end
+
+    resource LumenViae.Rosary.BookAntiphon do
+      define :list_book_antiphons, action: :in_order, functions: @read
+      define :get_book_antiphon, action: :read, get_by: [:id]
+      define :update_book_antiphon, action: :update
+    end
+
+    resource LumenViae.Rosary.BookNovena do
+      define :list_book_novenas, action: :in_order, functions: @read
+      define :get_book_novena, action: :read, get_by: [:id]
+      define :create_book_novena, action: :create
+      define :update_book_novena, action: :update
+      define :reword_novena_part, action: :reword_part
+      define :delete_book_novena, action: :destroy, default_options: [return_destroyed?: true]
     end
 
     resource LumenViae.Rosary.Meditation do
@@ -737,6 +874,11 @@ defmodule LumenViae.Rosary do
   alias LumenViae.AshOpts
   alias LumenViae.Rosary.Artwork
   alias LumenViae.Rosary.Author
+  alias LumenViae.Rosary.BookAntiphon
+  alias LumenViae.Rosary.BookChapter
+  alias LumenViae.Rosary.BookNovena
+  alias LumenViae.Rosary.BookOrder
+  alias LumenViae.Rosary.BookPrayer
   alias LumenViae.Rosary.Categories
   alias LumenViae.CentralTime
   alias LumenViae.Limits
@@ -750,6 +892,7 @@ defmodule LumenViae.Rosary do
   alias LumenViae.Rosary.PageViewTally.Origin
   alias LumenViae.Rosary.Painting
   alias LumenViae.Rosary.PaintingAssignment
+  alias LumenViae.Rosary.PrayerBook.Book
   alias LumenViae.Rosary.SetMembership
   alias LumenViae.Rosary.Voices
   alias LumenViae.Images.Variants
@@ -2152,15 +2295,48 @@ defmodule LumenViae.Rosary do
   @doc "The page view buffer's child spec, for the supervision tree."
   def page_view_buffer, do: {Buffer, []}
 
+  ## The Prayer Book
+
+  @doc """
+  Whether the Prayer Book is in the database and so can be edited; until
+  then the file that ships with the server is served.
+  """
+  def prayer_book_open?(opts \\ []), do: Book.open?(AshOpts.take(opts))
+
+  @doc """
+  Brings the shipped Prayer Book into the database, once. Returns
+  `{:ok, counts}` by section, or `{:error, :already_open}`.
+  """
+  def open_prayer_book(opts \\ []), do: opts |> AshOpts.take() |> Book.open()
+
+  @doc """
+  Gives the Prayer Book's Spanish a new date when this release ships other
+  words than the last did, so every device takes them. Run before each
+  release starts.
+  """
+  def date_prayer_book_spanish(opts \\ []), do: opts |> AshOpts.take() |> Book.date_spanish()
+
   ## History
   #
-  # Every change to a mystery, meditation, set, author, painting or painting
-  # assignment is a version row
+  # Every change to a mystery, meditation, set, author, painting, painting
+  # assignment or entry of the Prayer Book is a version row
   # (AshPaperTrail), holding the whole record as it stood after the change.
   # These are the console's way in to them: a record's versions, newest
   # first, and putting one back.
 
-  @versioned [Mystery, Meditation, MeditationSet, Author, Painting, PaintingAssignment]
+  @versioned [
+    Mystery,
+    Meditation,
+    MeditationSet,
+    Author,
+    Painting,
+    PaintingAssignment,
+    BookPrayer,
+    BookChapter,
+    BookOrder,
+    BookAntiphon,
+    BookNovena
+  ]
 
   # A meditation edited every day for a year is still one panel, not a
   # page of its own.

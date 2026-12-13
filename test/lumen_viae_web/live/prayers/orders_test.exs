@@ -6,13 +6,13 @@ defmodule LumenViaeWeb.Live.Prayers.OrdersTest do
   5 April, Pentecost 24 May, Trinity Sunday 31 May; Advent begins on
   29 November.
   """
-  use ExUnit.Case, async: true
+  use LumenViae.DataCase, async: true
 
   alias LumenViae.LiturgicalCalendar
   alias LumenViaeWeb.Components.MysteryPainting
   alias LumenViaeWeb.Live.Prayers.{Book, Orders}
 
-  setup_all do
+  setup do
     %{book: Book.load(nil)}
   end
 

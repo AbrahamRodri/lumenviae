@@ -20,6 +20,13 @@ defmodule LumenViae.Release do
       {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :up, all: true))
     end
 
+    # The Prayer Book's Spanish ships as a file; its new words need a date
+    # later than any edit made in the console since they were written.
+    {:ok, :ok, _} =
+      Ecto.Migrator.with_repo(LumenViae.Repo, fn _repo ->
+        LumenViae.Rosary.date_prayer_book_spanish(@operator)
+      end)
+
     # Run seeds idempotently after migrations
     # This adds new meditations/mysteries without wiping existing data
     # System.put_env("FORCE_SEED", "true")
@@ -253,6 +260,27 @@ defmodule LumenViae.Release do
     summary = LumenViae.Curation.PaintingSeed.summarize(results)
     for failure <- summary.failures, do: Logger.error("Painting library: #{failure}")
     summary
+  end
+
+  @doc """
+  Brings the Prayer Book into the database, so that it is edited in the
+  console (`LumenViae.Rosary.open_prayer_book/1`), as the button on the
+  console's Prayer Book page does. Nothing served changes: the version and
+  the date stay the file's. Once only.
+
+      /app/bin/lumen_viae eval 'LumenViae.Release.open_prayer_book()'
+
+  Returns `{:ok, counts}`, or `{:error, :already_open}`.
+  """
+  def open_prayer_book do
+    load_app()
+
+    {:ok, answer, _} =
+      Ecto.Migrator.with_repo(LumenViae.Repo, fn _repo ->
+        LumenViae.Rosary.open_prayer_book(@operator)
+      end)
+
+    answer
   end
 
   @doc """
