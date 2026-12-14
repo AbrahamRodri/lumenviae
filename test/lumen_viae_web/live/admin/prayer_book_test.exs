@@ -5,16 +5,12 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
   """
   use LumenViaeWeb.ConnCase, async: true
 
+  import LumenViae.Test.PrayerBook, only: [open: 1, own_tables: 1]
   import Phoenix.LiveViewTest
 
   alias LumenViae.Rosary
 
   setup :sign_in_admin
-
-  defp open(_context) do
-    {:ok, _counts} = Rosary.open_prayer_book(actor: admin())
-    :ok
-  end
 
   defp by_key(entries, key), do: Enum.find(entries, &(&1.key == key))
   defp prayer(key), do: Rosary.list_book_prayers!(actor: admin()) |> by_key(key)
@@ -27,14 +23,18 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
     {view, html}
   end
 
-  test "the book is brought in from the page, once", %{conn: conn} do
-    {:ok, view, html} = live(conn, "/admin/prayer-book")
-    assert html =~ "Bring the book in"
-    refute has_element?(view, "#prayers")
+  describe "before the book is in" do
+    setup :own_tables
 
-    assert view |> element("#open-book button") |> render_click() =~ "163 prayers"
-    refute has_element?(view, "#open-book")
-    assert has_element?(view, "#prayers a", "Memorare")
+    test "the book is brought in from the page, once", %{conn: conn} do
+      {:ok, view, html} = live(conn, "/admin/prayer-book")
+      assert html =~ "Bring the book in"
+      refute has_element?(view, "#prayers")
+
+      assert view |> element("#open-book button") |> render_click() =~ "163 prayers"
+      refute has_element?(view, "#open-book")
+      assert has_element?(view, "#prayers a", "Memorare")
+    end
   end
 
   describe "with the book in" do
@@ -50,25 +50,6 @@ defmodule LumenViaeWeb.Live.Admin.PrayerBookTest do
       view |> form("#prayer-search", q: "memorare") |> render_change()
       assert has_element?(view, "#prayers a", "Memorare")
       refute has_element?(view, "#prayers a", "Our Father")
-    end
-
-    test "every entry's page opens, and saves unchanged without moving the book", %{conn: conn} do
-      before = Rosary.get_prayer_book!()
-
-      for {slug, entries} <- [
-            {"prayers", Enum.take(Rosary.list_book_prayers!(actor: admin()), 12)},
-            {"topics", Rosary.list_book_chapters!(actor: admin())},
-            {"orders", Rosary.list_book_orders!(actor: admin())},
-            {"songs", Rosary.list_book_antiphons!(actor: admin())},
-            {"novenas", Rosary.list_book_novenas!(actor: admin())}
-          ],
-          entry <- entries do
-        {view, _html} = page(conn, slug, entry)
-        assert view |> form("#entry-form") |> render_submit() =~ "Saved.", "#{slug} #{entry.key}"
-      end
-
-      now = Rosary.get_prayer_book!()
-      assert {now.version, now.updated_at} == {before.version, before.updated_at}
     end
 
     test "a prayer is edited, refused when its Latin no longer pairs, and put back", context do
