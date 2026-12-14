@@ -168,7 +168,7 @@ defmodule LumenViaeWeb.PageMetaTest do
   end
 
   describe "the home page" do
-    test "has the logo's share image as its preview, and is a WebSite", %{conn: conn} do
+    test "has the site's share card as its preview, and is a WebSite", %{conn: conn} do
       doc = page(conn, "/")
 
       assert content(doc, ~s(meta[property="og:image"])) == @site <> "/og-image.png"

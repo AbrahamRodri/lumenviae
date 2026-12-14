@@ -21,7 +21,7 @@ That assigns `:page_title`, `:meta_description` and `:meta`. The root layout
 passes them to `LumenViaeWeb.Components.MetaTags`, which writes the tags in
 `<head>` of the first, server-rendered response: the one a crawler or a link
 preview reads. A page that sets nothing gets the site's default description,
-the logo share image (`og-image.png`) and the address it was asked for.
+the site's share card (`og-image.png`) and the address it was asked for.
 
 `PageMeta` is a value module, like `LumenViae.Rosary.Categories`: no state, no
 queries. The text for a set's or a category's prayer page is built there
@@ -48,7 +48,7 @@ crawler reads WebP.
 
 | Page | Image |
 | --- | --- |
-| Home, Scripture, privacy | the logo share image, `og-image.png`, 1200x630 |
+| Home, Scripture, privacy | the site's share card (the mark and the headline between the mystery cards and the app), `og-image.png`, 1200x630 |
 | The app page | three app screens in Midnight, `images/app/og-app-midnight.jpg`, 1200x630 |
 | A category | the painting its header shows (`PageMeta.category_image/1`) |
 | A set's prayer page | the painting of the set's first mystery, else the category's |
