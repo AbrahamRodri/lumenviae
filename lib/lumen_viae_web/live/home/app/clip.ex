@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.Live.Home.App.Clip do
   @moduledoc """
-  One phone on the app page: a short silent loop of the app in its
-  Midnight theme, drawn in a CSS phone (`.app-phone` in `app.css`).
+  One phone on the app page: a short silent loop of the app, drawn in a
+  titanium iPhone in CSS (`.app-phone` in `app.css`).
 
   A clip `name` (`c1-player`) is three files in
   `priv/static/images/app/clips/`: `<name>.mp4` (H.264, 600 px wide, no
@@ -9,8 +9,7 @@ defmodule LumenViaeWeb.Live.Home.App.Clip do
   `<name>.jpg`, the poster. The video loads nothing until the page is
   shown, plays only while it is on screen (the `AppClip` hook), never
   when the visitor asks for reduced motion, and has a round Pause/Play
-  button: the mark only, its name in `aria-label` (design, 17 Nov 2026:
-  a word in a pill overhung the phone in Spanish).
+  button under the phone: the mark only, its name in `aria-label`.
 
   The files are served for a week under their names (`LumenViaeWeb.Endpoint`),
   so a clip recorded again takes a new name. See docs/PUBLIC_SITE.md.

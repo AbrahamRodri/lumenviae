@@ -1,16 +1,11 @@
 defmodule LumenViaeWeb.Live.Home.App.Words do
   @moduledoc """
-  The app page's words, in English and in Spanish: design's wording for
-  direction C (reports/design/app-page/src/app.html), with the counts the
-  library holds. Say only what the app does: the Missal and the chants
-  are in Latin and English, so the Spanish says so too.
+  The app page's words, in English and in Spanish, with the counts the
+  library holds. The headlines are the App Store art's (Abraham, 14 Dec
+  2026), each in two lines: the second is set in gold italic. Say only
+  what the app does: the Missal and the chants are in Latin and English,
+  and a quotation is shown only in the language it was written in.
   """
-
-  @ones_en ~w(zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen)
-  @tens_en ~w(_ _ twenty thirty forty fifty sixty seventy eighty ninety)
-  @hundreds_es ~w(_ ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos)
-  @ones_es ~w(cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve)
-  @tens_es ~w(_ _ _ treinta cuarenta cincuenta sesenta setenta ochenta noventa)
 
   @doc "The page's words in `lang` (`:en` or `:es`), with the library's `counts`."
   def for(:es, %{chants: chants, prayers: prayers}) do
@@ -20,9 +15,9 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         "El Rosario en el iPhone: las meditaciones de los santos leídas para ti, el Rosario bíblico, el canto, las Horas y la Misa del día.",
       og_alt: "Pantallas de la app Lumen Viae para iPhone sobre un fondo azul noche",
       kicker: "Lumen Viae para iPhone",
-      h1: "El Rosario, rezado dondequiera que estés",
+      h1: {"El Santo Rosario,", "con los santos"},
       lede:
-        "Las meditaciones de los santos entre las decenas, el Rosario bíblico y el Rosario entero rezado contigo, cuenta por cuenta.",
+        "Sus meditaciones sobre cada misterio, y el Rosario entero rezado contigo, cuenta por cuenta.",
       free: "Gratis, sin cuenta",
       # Apple's own badge in Spanish (Mexico), kept as downloaded.
       badge: %{
@@ -31,29 +26,66 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         width: 168,
         height: 56
       },
+      fan_label: "Los misterios del Rosario",
+      fan: ["Luminosos", "Gozosos", "Dolorosos", "Gloriosos"],
       proof: [
         "#{chants} cantos",
         "#{prayers} oraciones",
         "El Misal de 1962",
         "Consagración en 33 días"
       ],
-      rosary_kicker: "Un Rosario, paso a paso",
-      rosary_title: "De la primera cuenta al Amén",
-      rosary_body: "Cada misterio bajo su pintura, con la meditación de un santo leída para ti.",
-      chant_kicker: "El canto",
-      chant_title: "#{capitalize(spell_es(chants))} cantos, para oír y aprender",
-      chant_body: "La partitura se ilumina línea por línea, en latín y en inglés.",
+      saints_kicker: "Meditaciones",
+      saints_title: {"Palabras de", "los santos"},
+      saints_body: "Una lectura breve para cada misterio, leída u oída.",
+      saints: [
+        {"augustine", "San Agustín"},
+        {"aquinas", "Santo Tomás de Aquino"},
+        {"sheen", "Beato Fulton J. Sheen"},
+        {"liguori", "San Alfonso María de Ligorio"},
+        {"emmerich", "Beata Ana Catalina Emmerick"}
+      ],
+      # Sheen wrote in English, and a translation is never invented.
+      quote: nil,
+      bands: [
+        %{
+          id: "aloud",
+          kicker: "Rezado en voz alta",
+          title: {"Cada oración", "rezada contigo"},
+          body: "Las cuentas siguen la voz, una a una."
+        },
+        %{
+          id: "chant",
+          kicker: "Canto gregoriano",
+          title: {"Canta con", "la Iglesia"},
+          body: "#{chants} cantos, con la partitura que sigue la voz."
+        },
+        %{
+          id: "hours",
+          kicker: "La Misa y las Horas",
+          title: {"Reza con", "toda la Iglesia"},
+          body: "El Misal de 1962 y el Oficio Divino, cada día."
+        },
+        %{
+          id: "prayers",
+          kicker: "Libro de oraciones",
+          title: {"Las oraciones", "de la Iglesia"},
+          body: "#{prayers} oraciones, del Ángelus a las Letanías lauretanas."
+        }
+      ],
+      hours: ~w(Maitines Laudes Prima Tercia Sexta Nona Vísperas Completas),
+      hours_label: "Las ocho horas del día, de Maitines a Completas",
+      score_alt: "La partitura de la Salve Regina en notación gregoriana, con su letra en latín.",
       tiles_kicker: "Y alrededor del Rosario",
-      tiles_title: "La oración de la Iglesia, en tu bolsillo",
+      tiles_title: {"La oración de la Iglesia,", "en tu bolsillo"},
       tiles: [
-        {"Horas de oración", "El Oficio divino, hora por hora."},
-        {"La Misa de hoy", "El Misal de 1962, en latín e inglés."},
+        {"El Rosario bíblico", "Un versículo de la Escritura antes de cada Avemaría."},
+        {"Aprende un canto", "Escucha, lee y canta a la par, y luego por tu cuenta."},
+        {"Un Rosario cantado", "Todas las oraciones del Rosario, cantadas en latín."},
         {"Novenas", "Un día a la vez; la app lleva tu día."},
         {"Consagración", "Los 33 días de san Luis María."},
-        {"Sin conexión, sin cuenta", "Reza sin internet. Todo queda en tu teléfono."},
-        {"El libro de oraciones", "#{prayers} oraciones, del Ángelus a las Letanías lauretanas."}
+        {"Sin conexión, sin cuenta", "Reza sin internet. Todo queda en tu teléfono."}
       ],
-      close_title: "Comienza el Rosario de hoy",
+      close_title: {"Comienza el Rosario", "de hoy"},
       close_body: "La app se abre en los misterios de hoy. Un toque, y estás rezando.",
       pause: "Pausar",
       play: "Reproducir",
@@ -76,9 +108,9 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         "The Rosary on iPhone: meditations from the saints read to you, the Scriptural Rosary, the Audio Rosary, with chant, the Hours and the Mass of the day.",
       og_alt: "Three screens of the Lumen Viae iPhone app on a night-blue ground",
       kicker: "Lumen Viae for iPhone",
-      h1: "The Rosary, prayed wherever you are",
+      h1: {"The Holy Rosary,", "with the saints"},
       lede:
-        "Meditations from the saints between the decades, the Scriptural Rosary, and the whole Rosary said with you, bead by bead.",
+        "Their meditations on every mystery, and the whole Rosary said with you, bead by bead.",
       free: "Free, no account",
       badge: %{
         src: "/images/app/app-store-badge.svg",
@@ -86,29 +118,71 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         width: 168,
         height: 56
       },
+      fan_label: "The mysteries of the Rosary",
+      fan: ["Luminous", "Joyful", "Sorrowful", "Glorious"],
       proof: [
         "#{chants} chants",
         "#{prayers} prayers",
         "The 1962 Missal",
         "A 33-day consecration"
       ],
-      rosary_kicker: "One Rosary, step by step",
-      rosary_title: "From the first bead to the Amen",
-      rosary_body: "Each mystery under its painting, with a saint's meditation read to you.",
-      chant_kicker: "The chant library",
-      chant_title: "#{capitalize(spell_en(chants))} chants, to hear and to learn",
-      chant_body: "The score lights line by line, in Latin and English.",
+      saints_kicker: "Meditations",
+      saints_title: {"Words of", "the saints"},
+      saints_body: "A short reading for each mystery, read or heard.",
+      saints: [
+        {"augustine", "St. Augustine"},
+        {"aquinas", "St. Thomas Aquinas"},
+        {"sheen", "Bl. Fulton J. Sheen"},
+        {"liguori", "St. Alphonsus Liguori"},
+        {"emmerich", "Bl. Anne Catherine Emmerich"}
+      ],
+      # Verbatim from his meditation on the fourth Sorrowful Mystery, as
+      # the app shows it.
+      quote: %{
+        from: "The Carrying of the Cross",
+        text: "Any cross would be easy to bear if we could only tailor it to fit ourselves.",
+        by: "Blessed Fulton J. Sheen"
+      },
+      bands: [
+        %{
+          id: "aloud",
+          kicker: "Prayed aloud",
+          title: {"Every prayer", "said with you"},
+          body: "The beads follow the voice, bead by bead."
+        },
+        %{
+          id: "chant",
+          kicker: "Gregorian chant",
+          title: {"Sing with", "the Church"},
+          body: "#{chants} chants, the score following the voice."
+        },
+        %{
+          id: "hours",
+          kicker: "Mass and the Hours",
+          title: {"Pray with", "the whole Church"},
+          body: "The 1962 Missal and the Divine Office, each day."
+        },
+        %{
+          id: "prayers",
+          kicker: "The prayer book",
+          title: {"The prayers", "of the Church"},
+          body: "#{prayers} prayers, from the Angelus to the Litany of Loreto."
+        }
+      ],
+      hours: ~w(Matins Lauds Prime Terce Sext None Vespers Compline),
+      hours_label: "The eight hours of the day, from Matins to Compline",
+      score_alt: "The Salve Regina's score in chant notation, with its Latin words.",
       tiles_kicker: "And around the Rosary",
-      tiles_title: "The Church's prayer, in your pocket",
+      tiles_title: {"The Church's prayer,", "in your pocket"},
       tiles: [
-        {"Hours of Prayer", "The Divine Office, hour by hour."},
-        {"Today's Mass", "The 1962 Missal, Latin and English."},
+        {"The Scriptural Rosary", "A verse of Scripture before each Hail Mary."},
+        {"Learn a chant", "Listen, read along, sing along, then on your own."},
+        {"A Rosary of chant", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
         {"Consecration", "The 33 days of St Louis de Montfort."},
-        {"Offline, no account", "Pray without a connection. Everything stays on your phone."},
-        {"The prayer book", "#{prayers} prayers, from the Angelus to the Litany of Loreto."}
+        {"Offline, no account", "Pray without a connection. Everything stays on your phone."}
       ],
-      close_title: "Begin today's Rosary",
+      close_title: {"Begin today's", "Rosary"},
       close_body: "The app opens on today's mysteries. One tap, and you are praying.",
       pause: "Pause",
       play: "Play",
@@ -123,51 +197,4 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       clip_names: %{}
     }
   end
-
-  @doc "A whole number from 1 to 999 in English words: 104 is \"a hundred and four\"."
-  def spell_en(n) when n in 1..999 do
-    {h, rest} = {div(n, 100), rem(n, 100)}
-
-    hundreds = if h == 1, do: "a hundred", else: "#{small_en(h)} hundred"
-
-    cond do
-      h == 0 -> small_en(rest)
-      rest == 0 -> hundreds
-      true -> "#{hundreds} and #{small_en(rest)}"
-    end
-  end
-
-  def spell_en(n), do: Integer.to_string(n)
-
-  defp small_en(n) when n < 20, do: Enum.at(@ones_en, n)
-
-  defp small_en(n) do
-    tens = Enum.at(@tens_en, div(n, 10))
-    if rem(n, 10) == 0, do: tens, else: "#{tens}-#{Enum.at(@ones_en, rem(n, 10))}"
-  end
-
-  @doc "A whole number from 1 to 999 in Spanish words: 104 is \"ciento cuatro\"."
-  def spell_es(100), do: "cien"
-
-  def spell_es(n) when n in 1..999 do
-    {h, rest} = {div(n, 100), rem(n, 100)}
-    hundreds = Enum.at(@hundreds_es, h)
-
-    cond do
-      h == 0 -> small_es(rest)
-      rest == 0 -> hundreds
-      true -> "#{hundreds} #{small_es(rest)}"
-    end
-  end
-
-  def spell_es(n), do: Integer.to_string(n)
-
-  defp small_es(n) when n < 30, do: Enum.at(@ones_es, n)
-
-  defp small_es(n) do
-    tens = Enum.at(@tens_es, div(n, 10))
-    if rem(n, 10) == 0, do: tens, else: "#{tens} y #{Enum.at(@ones_es, rem(n, 10))}"
-  end
-
-  defp capitalize(<<first::utf8, rest::binary>>), do: String.upcase(<<first::utf8>>) <> rest
 end

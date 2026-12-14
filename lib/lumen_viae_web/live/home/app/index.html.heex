@@ -1,17 +1,26 @@
 <div id="app-page" class="app-c" lang={@lang} data-html-lang={@lang} phx-hook="AppRise">
   <section class="app-c__hero" aria-labelledby="app-title">
-    <LumenViaeWeb.Components.MysteryPainting.picture
-      name="joyful_annunciation"
-      sizes="100vw"
-      class="app-c__hero-painting"
-      loading="eager"
-      fetchpriority="high"
-      alt=""
-    />
+    <.backdrop name="joyful_nativity" class="app-c__art--hero" eager />
     <div class="app-c__wrap app-c__hero-inner">
+      <ul class="app-fan" aria-label={@t.fan_label}>
+        <li
+          :for={{{name, label}, i} <- Enum.with_index(Enum.zip(fan_paintings(), @t.fan))}
+          class="app-fan__card"
+          style={"--i: #{i}"}
+        >
+          <LumenViaeWeb.Components.MysteryPainting.picture
+            name={name}
+            sizes="200px"
+            class={"app-fan__painting app-fan__painting--#{name}"}
+            loading="eager"
+            alt=""
+          />
+          <span class="app-fan__label">{label}</span>
+        </li>
+      </ul>
       <div class="app-c__hero-words">
-        <p class="app-c__kicker">{@t.kicker}</p>
-        <h1 id="app-title" class="app-c__h1">{@t.h1}</h1>
+        <.kicker text={@t.kicker} />
+        <h1 id="app-title" class="app-c__h1"><.two_lines title={@t.h1} /></h1>
         <p class="app-c__lede">{@t.lede}</p>
         <.app_store_button href={@app_store_url} free={@t.free} badge={@t.badge} />
       </div>
@@ -29,94 +38,107 @@
     <li :for={fact <- @t.proof}>{fact}</li>
   </ul>
 
-  <section class="app-c__rows">
+  <section class="app-c__saints" aria-labelledby="app-saints-title">
+    <.backdrop name="sorrowful_carrying" class="app-c__art--saints" />
     <div class="app-c__wrap">
-      <article class="app-c__row app-c__row--phone" data-rise>
-        <LumenViaeWeb.Components.MysteryPainting.picture
-          name="sorrowful_carrying"
-          sizes="(min-width: 768px) 560px, 100vw"
-          class="app-c__row-painting"
-          alt=""
-        />
+      <.kicker text={@t.saints_kicker} />
+      <h2 id="app-saints-title" class="app-c__h2"><.two_lines title={@t.saints_title} /></h2>
+      <p class="app-c__sub">{@t.saints_body}</p>
+      <ul class="app-saints" data-rise>
+        <li
+          :for={{{file, name}, i} <- Enum.with_index(@t.saints)}
+          class="app-saints__card"
+          style={"--t: #{i - 2}; --d: #{abs(i - 2)}"}
+        >
+          <picture>
+            <source srcset={"/images/app/authors/#{file}.webp"} type="image/webp" />
+            <img
+              src={"/images/app/authors/#{file}.jpg"}
+              alt={name}
+              width="524"
+              height="840"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="app-saints__name" aria-hidden="true">{name}</span>
+        </li>
+      </ul>
+      <p class="app-saints__names" aria-hidden="true">
+        <span :for={{_file, name} <- @t.saints}>{name}</span>
+      </p>
+      <figure :if={@t.quote} class="app-quote" data-rise>
+        <figcaption class="app-quote__from">{@t.quote.from}</figcaption>
+        <blockquote>{@t.quote.text}</blockquote>
+        <p class="app-quote__by">{@t.quote.by}</p>
+      </figure>
+    </div>
+  </section>
+
+  <section
+    :for={{band, i} <- Enum.with_index(@t.bands)}
+    class={["app-band", "app-band--#{band.id}", rem(i, 2) == 1 && "app-band--flip"]}
+    aria-labelledby={"app-band-#{band.id}"}
+  >
+    <.backdrop name={band_painting(band.id)} class={"app-c__art--#{band.id}"} />
+    <div class="app-c__wrap app-band__inner">
+      <div class="app-band__words" data-rise>
+        <.kicker text={band.kicker} />
+        <h2 id={"app-band-#{band.id}"} class="app-c__h2"><.two_lines title={band.title} /></h2>
+        <p class="app-c__sub">{band.body}</p>
+      </div>
+      <.hours_arc :if={band.id == "hours"} hours={@t.hours} label={@t.hours_label} />
+      <div class="app-band__device" data-rise>
         <.clip
-          name="c3-beads"
-          alt={@t.clips["c3-beads"]}
+          name={Map.get(@t.clip_names, band_clip(band.id), band_clip(band.id))}
+          alt={@t.clips[band_clip(band.id)]}
           pause={@t.pause}
           play={@t.play}
-          class="app-phone--tile app-phone--row"
         />
-        <div class="app-c__row-words">
-          <p class="app-c__kicker">{@t.rosary_kicker}</p>
-          <h2 class="app-c__h2">{@t.rosary_title}</h2>
-          <p>{@t.rosary_body}</p>
-        </div>
-      </article>
-      <article class="app-c__row app-c__row--flip app-c__row--phone" data-rise>
-        <div class="app-c__row-words">
-          <p class="app-c__kicker">{@t.chant_kicker}</p>
-          <h2 class="app-c__h2">{@t.chant_title}</h2>
-          <p>{@t.chant_body}</p>
-        </div>
-        <.clip
-          name="c5-chant"
-          alt={@t.clips["c5-chant"]}
-          pause={@t.pause}
-          play={@t.play}
-          class="app-phone--tile app-phone--row"
-        />
-        <LumenViaeWeb.Components.MysteryPainting.picture
-          name="mary_sistine_madonna"
-          sizes="(min-width: 768px) 560px, 100vw"
-          class="app-c__row-painting"
-          alt=""
-        />
-      </article>
+        <picture :if={band.id == "chant"} class="app-callout">
+          <source srcset="/images/app/chant-score.webp" type="image/webp" />
+          <img
+            src="/images/app/chant-score.jpg"
+            alt={@t.score_alt}
+            width="1209"
+            height="403"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
     </div>
   </section>
 
   <section class="app-c__tiles" aria-labelledby="app-tiles-title">
     <div class="app-c__wrap">
-      <p class="app-c__kicker">{@t.tiles_kicker}</p>
-      <h2 id="app-tiles-title" class="app-c__h2">{@t.tiles_title}</h2>
+      <.kicker text={@t.tiles_kicker} />
+      <h2 id="app-tiles-title" class="app-c__h2"><.two_lines title={@t.tiles_title} /></h2>
       <ul class="app-c__grid">
         <li
           :for={{{title, body}, i} <- Enum.with_index(@t.tiles)}
-          class={["app-c__tile", i in [0, 5] && "app-c__tile--wide"]}
+          class="app-c__tile"
           data-rise
           style={"--rise-delay: #{i * 60}ms"}
         >
-          <div class="app-c__tile-words">
-            <span class="app-c__numeral" aria-hidden="true">
-              {Enum.at(~w(I II III IV V VI), i)}
-            </span>
-            <h3 class="app-c__h3">{title}</h3>
-            <p>{body}</p>
-          </div>
-          <.clip
-            :if={i == 0}
-            name={Map.get(@t.clip_names, "c6-hours", "c6-hours")}
-            alt={@t.clips["c6-hours"]}
-            pause={@t.pause}
-            play={@t.play}
-            class="app-phone--tile"
-          />
-          <.clip
-            :if={i == 5}
-            name={Map.get(@t.clip_names, "c7-prayers", "c7-prayers")}
-            alt={@t.clips["c7-prayers"]}
-            pause={@t.pause}
-            play={@t.play}
-            class="app-phone--tile"
-          />
+          <span class="app-c__numeral" aria-hidden="true">
+            {Enum.at(~w(I II III IV V VI), i)}
+          </span>
+          <h3 class="app-c__h3">{title}</h3>
+          <p>{body}</p>
         </li>
       </ul>
     </div>
   </section>
 
   <section class="app-c__close" aria-labelledby="app-close-title">
-    <p class="app-c__kicker">{@t.kicker}</p>
-    <h2 id="app-close-title" class="app-c__h2">{@t.close_title}</h2>
-    <p>{@t.close_body}</p>
-    <.app_store_button href={@app_store_url} free={@t.free} badge={@t.badge} />
+    <.backdrop name="glorious_coronation" class="app-c__art--close" />
+    <div class="app-c__wrap">
+      <.logo variant={:symbol} class="app-c__symbol" />
+      <.kicker text={@t.kicker} />
+      <h2 id="app-close-title" class="app-c__h2"><.two_lines title={@t.close_title} /></h2>
+      <p class="app-c__sub">{@t.close_body}</p>
+      <.app_store_button href={@app_store_url} free={@t.free} badge={@t.badge} />
+    </div>
   </section>
 </div>

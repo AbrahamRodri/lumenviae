@@ -27,19 +27,60 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       assert proof =~ "#{chants} chants"
       assert proof =~ "#{prayers} prayers"
 
-      for tile <- [
-            "Hours of Prayer",
-            "Today&#39;s Mass",
-            "Novenas",
-            "Consecration",
-            "Offline, no account",
-            "The prayer book"
-          ] do
-        assert html =~ tile
-      end
+      assert doc |> Floki.find("h1") |> Floki.text() =~ "The Holy Rosary,"
+      assert doc |> Floki.find("h1 em") |> Floki.text() == "with the saints"
 
+      assert doc |> Floki.find(".app-c__tile h3") |> Enum.map(&Floki.text/1) == [
+               "The Scriptural Rosary",
+               "Learn a chant",
+               "A Rosary of chant",
+               "Novenas",
+               "Consecration",
+               "Offline, no account"
+             ]
+
+      assert html =~ "#{chants} chants, the score following the voice."
       assert html =~ "#{prayers} prayers, from the Angelus to the Litany of Loreto."
       refute html =~ ~s(name="robots")
+    end
+
+    test "the four mystery cards and the five authors are shown, each with its picture", %{
+      conn: conn
+    } do
+      {:ok, _view, html} = live(conn, "/app")
+      doc = Floki.parse_document!(html)
+
+      assert doc |> Floki.find(".app-fan__label") |> Enum.map(&Floki.text/1) ==
+               ~w(Luminous Joyful Sorrowful Glorious)
+
+      assert doc |> Floki.find(".app-fan__card img") |> length() == 4
+
+      saints = Floki.find(doc, ".app-saints__card img")
+
+      assert Enum.flat_map(saints, &Floki.attribute(&1, "alt")) == [
+               "St. Augustine",
+               "St. Thomas Aquinas",
+               "Bl. Fulton J. Sheen",
+               "St. Alphonsus Liguori",
+               "Bl. Anne Catherine Emmerich"
+             ]
+
+      for src <-
+            Floki.attribute(saints, "src") ++
+              Floki.attribute(Floki.find(doc, ".app-saints__card source"), "srcset") ++
+              Floki.attribute(Floki.find(doc, ".app-callout img"), "src") do
+        assert File.exists?(Path.join("priv/static", src)), "#{src} is missing"
+      end
+    end
+
+    test "a quotation is shown only in the language it was written in", %{conn: conn} do
+      {:ok, _view, english} = live(conn, "/app")
+      {:ok, _view, spanish} = live(conn, "/app?lang=es")
+
+      assert english =~
+               "Any cross would be easy to bear if we could only tailor it to fit ourselves."
+
+      refute spanish =~ "app-quote"
     end
 
     test "plain /app is English, to the browser too", %{conn: conn} do
@@ -57,25 +98,14 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       refute html =~ ~r/>\s*(Reproducir|Pausar)\s*</
       doc = Floki.parse_document!(html)
 
-      assert doc |> Floki.find("h1") |> Floki.text() =~ "El Rosario, rezado dondequiera que estés"
+      assert doc |> Floki.find("h1") |> Floki.text() =~ "El Santo Rosario,"
 
       assert doc |> Floki.find(~s(meta[name="robots"])) |> Floki.attribute("content") == [
                "noindex"
              ]
 
-      assert html =~ "Ciento cuatro cantos" or html =~ "cantos, para oír y aprender"
-      assert html =~ "en latín e inglés"
-    end
-
-    test "the counts are spelled as words where a heading says them" do
-      alias LumenViaeWeb.Live.Home.App.Words
-
-      assert Words.spell_en(104) == "a hundred and four"
-      assert Words.spell_en(250) == "two hundred and fifty"
-      assert Words.spell_en(21) == "twenty-one"
-      assert Words.spell_es(104) == "ciento cuatro"
-      assert Words.spell_es(100) == "cien"
-      assert Words.spell_es(235) == "doscientos treinta y cinco"
+      assert html =~ "cantos, con la partitura que sigue la voz."
+      assert html =~ "Canta con"
     end
 
     test "every download button goes to the App Store listing", %{conn: conn} do
@@ -120,8 +150,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
                "Download_on_the_App_Store_Badge_ESMX_RGB_blk"
     end
 
-    # Each phone is its clip once recorded, else its still; either way it
-    # says what it shows and its files exist.
+    # Each phone is a clip: it says what it shows and its files exist.
     test "every phone says what it shows, and its files exist", %{conn: conn} do
       {:ok, _view, html} = live(conn, "/app")
       phones = html |> Floki.parse_document!() |> Floki.find(".app-phone")
