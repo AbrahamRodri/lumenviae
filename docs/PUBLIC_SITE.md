@@ -889,7 +889,6 @@ on the site's own night and gilt:
   six tiles and the closing call.
 - Everything is centred on the page's middle line. Keep it balanced: a
   part added on one side needs its answer on the other.
-
 - Every phone is the app itself: a short silent loop,
   `LumenViaeWeb.Live.Home.App.Clip`, in a titanium iPhone drawn in CSS
   from its width (`.app-phone`, `--pw`). A clip is `<name>.mp4` (H.264,

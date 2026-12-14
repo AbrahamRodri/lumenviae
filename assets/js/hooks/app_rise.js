@@ -1,4 +1,4 @@
-// AppRise: on /app, the painting rows and the tiles rise once into place as
+// AppRise: on /app, the saints, the bands and the tiles rise once into place as
 // they come on screen. It keeps nothing.
 //
 // Only this hook hides them (the .app-c--rise class), so without
