@@ -9,7 +9,7 @@ defmodule LumenViaeWeb.Live.Meditations.AuthorsTest do
     {:ok, conn: log_in_admin(conn)}
   end
 
-  defp create_author(name \\ "Venerable Fulton J. Sheen") do
+  defp create_author(name \\ "Blessed Fulton J. Sheen") do
     {:ok, author} = Rosary.create_author(%{name: name}, actor: admin())
     author
   end
@@ -49,7 +49,7 @@ defmodule LumenViaeWeb.Live.Meditations.AuthorsTest do
       html =
         view
         |> form("form[phx-submit=create_author]", %{
-          author: %{name: "Venerable Fulton J. Sheen"}
+          author: %{name: "Blessed Fulton J. Sheen"}
         })
         |> render_submit()
 
@@ -63,7 +63,7 @@ defmodule LumenViaeWeb.Live.Meditations.AuthorsTest do
       author = create_author()
       {:ok, view, html} = live(conn, "/admin/authors/#{author.id}/edit")
 
-      assert html =~ ~s(value="Venerable Fulton J. Sheen")
+      assert html =~ ~s(value="Blessed Fulton J. Sheen")
 
       html =
         view

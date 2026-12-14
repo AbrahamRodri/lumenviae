@@ -298,14 +298,14 @@ defmodule LumenViaeWeb.PageMetaTest do
     } do
       set =
         joyful_set(mysteries, %{
-          name: "Venerable Fulton J. Sheen",
-          author: "Venerable Fulton J. Sheen"
+          name: "Blessed Fulton J. Sheen",
+          author: "Blessed Fulton J. Sheen"
         })
 
       doc = page(conn, "/meditation-sets/#{set.id}/pray")
 
       description = content(doc, ~s(meta[name="description"]))
-      assert description =~ "meditations by Venerable Fulton J. Sheen"
+      assert description =~ "meditations by Blessed Fulton J. Sheen"
       refute description =~ "Sheen, meditations by"
     end
 

@@ -15,7 +15,10 @@ defmodule LumenViae.Rosary.RosaryContent.LabelsTest do
   # Each {updated_at, version} the section has been served at, oldest first.
   # Change the vocabulary, a display name or a kind: bump @updated_at in
   # RosaryContent.Labels and add the entry the test prints.
-  @history [{~U[2026-10-04 02:40:00Z], "d3b2e11947a0d9a1"}]
+  @history [
+    {~U[2026-10-04 02:40:00Z], "d3b2e11947a0d9a1"},
+    {~U[2026-12-14 16:55:00Z], "641df0df7727e947"}
+  ]
 
   test "the section is dated and versioned as its history last records it" do
     {pinned_at, pinned_version} = List.last(@history)

@@ -130,11 +130,11 @@ defmodule LumenViae.Rosary.MeditationSetsTest do
 
   describe "get_meditation_set_by_name/2" do
     test "finds a name that exists once, and answers nil for none or several" do
-      once = create!(%{name: "Venerable Fulton J. Sheen"})
+      once = create!(%{name: "Blessed Fulton J. Sheen"})
       create!(%{name: "St. Alphonsus Liguori", category: "joyful"})
       create!(%{name: "St. Alphonsus Liguori", category: "sorrowful"})
 
-      assert Rosary.get_meditation_set_by_name("Venerable Fulton J. Sheen", nil, actor: admin()).id ==
+      assert Rosary.get_meditation_set_by_name("Blessed Fulton J. Sheen", nil, actor: admin()).id ==
                once.id
 
       assert Rosary.get_meditation_set_by_name("Nobody", nil, actor: admin()) == nil

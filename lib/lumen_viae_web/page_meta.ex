@@ -340,7 +340,7 @@ defmodule LumenViaeWeb.PageMeta do
       blank_to_nil(Map.get(set, :derived_author))
   end
 
-  # "Venerable Fulton J. Sheen: Pray the Joyful Mysteries". A name that
+  # "Blessed Fulton J. Sheen: Pray the Joyful Mysteries". A name that
   # already says which mysteries it is for stands alone.
   defp set_title(name, category) do
     if String.contains?(String.downcase(name), String.downcase(Categories.name(category))),

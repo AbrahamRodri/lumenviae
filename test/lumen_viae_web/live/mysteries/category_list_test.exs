@@ -179,7 +179,7 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
     test "is left off a set already named for its author", %{conn: conn} do
       set =
         visible_set(%{
-          name: "Venerable Fulton J. Sheen",
+          name: "Blessed Fulton J. Sheen",
           author: "Archbishop Fulton J. Sheen"
         })
 
@@ -199,7 +199,7 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
     test "compares whole words, leaving out titles and numerals, in any case" do
       named? = &LumenViaeWeb.Live.Mysteries.CategoryList.Shelf.named_for_author?/2
 
-      assert named?.("Venerable Fulton J. Sheen", "Archbishop Fulton J. Sheen")
+      assert named?.("Blessed Fulton J. Sheen", "Archbishop Fulton J. Sheen")
       assert named?.("meditations of st. bernard", "St. Bernard")
       assert named?.("John Paul II on the Rosary", "Pope St. John Paul II")
       refute named?.("Inside the Scene II", "Pope St. John Paul II")

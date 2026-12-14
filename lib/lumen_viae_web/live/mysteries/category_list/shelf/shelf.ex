@@ -160,7 +160,7 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryList.Shelf do
 
   # The set's own byline, else its linked author's name, else the author
   # its meditations agree on; left off when the set is already named for
-  # its author ("Venerable Fulton J. Sheen" by "Archbishop Fulton J.
+  # its author ("Blessed Fulton J. Sheen" by "Archbishop Fulton J.
   # Sheen").
   defp byline(set) do
     case author_name(set) do
@@ -179,7 +179,7 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryList.Shelf do
   Whether a set's name already names its author, so the byline would
   only repeat it: every word of the author's name, leaving out titles
   ("St.", "Archbishop", "Pope") and regnal numerals ("II"), is a word of
-  the set's name, in any case. "Venerable Fulton J. Sheen" names
+  the set's name, in any case. "Blessed Fulton J. Sheen" names
   "Archbishop Fulton J. Sheen"; "Inside the Scene II" does not name
   "Pope St. John Paul II".
   """

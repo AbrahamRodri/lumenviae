@@ -42,10 +42,10 @@ defmodule LumenViae.Rosary.AuthorsTest do
     end
 
     test "refuses a duplicate name" do
-      create_author(%{name: "Venerable Fulton J. Sheen"})
+      create_author(%{name: "Blessed Fulton J. Sheen"})
 
       assert {:error, error} =
-               Rosary.create_author(%{name: "Venerable Fulton J. Sheen"}, actor: admin())
+               Rosary.create_author(%{name: "Blessed Fulton J. Sheen"}, actor: admin())
 
       assert errors_on(error).name == ["has already been taken"]
     end
