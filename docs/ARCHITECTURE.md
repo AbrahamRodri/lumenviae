@@ -1604,8 +1604,9 @@ from `priv/static/images/logo/`: never redraw or recolour it. Variants:
 by height through `class`. The same mark is `priv/static/favicon.svg`,
 `favicon.ico`, `favicon-16/32/48.png`, `apple-touch-icon.png` (180),
 `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (all named by
-`site.webmanifest`) and `og-image.png` (1200x630, the default share
-image); change them together. The browser chrome's `theme-color` is the
+`site.webmanifest`); change them together. `og-image.png` (1200x630, the
+default share image) carries the mark inside the store art's share card,
+composed by the iOS repo's `Tools/AppStore/screenshots/compose`. The browser chrome's `theme-color` is the
 mark's candlelit `#0A0A15`.
 
 Shared vocabulary, each the public twin of an app component:

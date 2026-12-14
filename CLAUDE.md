@@ -323,8 +323,10 @@ do what" in docs/ARCHITECTURE.md before adding an action or a policy.
 - The logo is a gold lancet arch holding a four-pointed star, `<.logo />`
   (the header shows its `:lockup` with the LUMEN VIAE wordmark, the footer
   its `:symbol`). The art in `priv/static/images/logo/` is final: never
-  redraw or recolour it. The favicons, icons, `site.webmanifest` and
-  `og-image.png` in `priv/static` are the same mark.
+  redraw or recolour it. The favicons, icons and `site.webmanifest` in
+  `priv/static` are the same mark; `og-image.png` is the share card that
+  carries it (the store art's, from the iOS repo's
+  `Tools/AppStore/screenshots/compose`).
 - `navy`, `gold`, `parchment`, `cream` and `brown` are the console's
   colours now; never use them on a public page.
 - Shared vocabulary: `<.gold_cta>`, `.btn-outline-gold`, `<.sacred_divider>`,

@@ -32,12 +32,14 @@ defmodule LumenViaeWeb.PageMeta do
   @max_description 160
 
   # What link previews show for a page with no picture of its own: the
-  # logo's share image, a PNG because not every preview crawler reads WebP.
+  # site's share card (the mark and "The Holy Rosary, with the saints" between
+  # the mystery cards and the app), a PNG because not every preview crawler
+  # reads WebP.
   @default_image %{
     path: "/og-image.png",
     width: 1200,
     height: 630,
-    alt: "Lumen Viae, Light of the Way: a gold arch holding a guiding star"
+    alt: "Lumen Viae: the Holy Rosary, with the saints. Paintings of the mysteries beside the app"
   }
 
   @doc "The site's address, with no trailing slash."

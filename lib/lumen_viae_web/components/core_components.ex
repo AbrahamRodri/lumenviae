@@ -390,7 +390,7 @@ defmodule LumenViaeWeb.CoreComponents do
   - `:lockup` - the symbol beside the LUMEN VIAE wordmark.
 
   The files are in `priv/static/images/logo/`; `priv/static/favicon.svg`,
-  the PNG icons and `og-image.png` are the same mark. Decorative unless
+  the PNG icons are the same mark, and `og-image.png` carries it. Decorative unless
   given a `title`. Size it by height through `class`.
 
   ## Examples
