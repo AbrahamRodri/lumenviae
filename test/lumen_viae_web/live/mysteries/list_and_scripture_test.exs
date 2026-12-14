@@ -4,10 +4,10 @@ defmodule LumenViaeWeb.Live.Mysteries.ListAndScriptureTest do
   `AdminTest` does not drive, and the public Scripture page's choice of
   category, by link and by tab.
   """
-  # Not async: the Scripture page's tests need the real mysteries, whose
+  # In the :real_mysteries group: the Scripture page's tests need the real mysteries, whose
   # fixed (category, order) keys deadlock against another module inserting
-  # them.
-  use LumenViaeWeb.ConnCase, async: false
+  # them at the same time.
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
 

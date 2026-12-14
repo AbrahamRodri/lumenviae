@@ -4,10 +4,10 @@ defmodule LumenViae.Rosary.MysteryArtworkTest do
   artwork actions, served only once published (alt text and a licence),
   and folded into the content document's version.
 
-  Not async: the content document serves only the app's 27 keys, so these
-  tests insert real ones (`joyful_1`), which other tests insert too.
+  In the `:real_mysteries` group: the content document serves only the app's 27 keys, so these
+  tests insert real ones (`joyful_1`), which the group's other modules insert too.
   """
-  use LumenViae.DataCase, async: false
+  use LumenViae.DataCase, async: true, group: :real_mysteries
 
   alias LumenViae.Rosary
   alias LumenViae.Rosary.RosaryContent

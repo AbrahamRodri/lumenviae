@@ -7,11 +7,11 @@ defmodule LumenViae.Rosary.RosaryContentSectionsTest do
   What the app shows is `test/support/fixtures/app_mysteries.json`, copied
   from the iOS app's Swift. It is never edited to make a test pass.
 
-  Not async: the migrations match rows on the real keys, `joyful_1` to
+  In the `:real_mysteries` group: the migrations match rows on the real keys, `joyful_1` to
   `seven_sorrows_7`, which other tests insert too, and two async tests that
   insert the same unique keys in another order deadlock.
   """
-  use LumenViae.DataCase, async: false
+  use LumenViae.DataCase, async: true, group: :real_mysteries
 
   alias LumenViae.Rosary
   alias LumenViae.Rosary.Categories

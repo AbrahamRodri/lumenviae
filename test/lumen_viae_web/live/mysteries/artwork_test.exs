@@ -2,9 +2,10 @@ defmodule LumenViaeWeb.Live.Mysteries.ArtworkTest do
   @moduledoc """
   The console's artwork panels for a mystery and for the Seven Sorrows'
   card. Uploads themselves go through `ArtworkUpload`, tested on its own;
-  these tests cover what the pages write.
+  these tests cover what the pages write. In the `:real_mysteries` group, with the
+  Seven Sorrows' card the other modules there may write.
   """
-  use LumenViaeWeb.ConnCase, async: false
+  use LumenViaeWeb.ConnCase, async: true, group: :real_mysteries
 
   import Phoenix.LiveViewTest
 
