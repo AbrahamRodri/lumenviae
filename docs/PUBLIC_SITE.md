@@ -19,7 +19,7 @@ time, as its desktop version. The console
 | `/mysteries/:category` | `LumenViaeWeb.Live.Mysteries.CategoryList` | One category: `joyful`, `sorrowful`, `glorious`, `luminous` or `seven_sorrows`. Its mysteries, "Your Rosary Today" (the narration voice, the one choice left), the two ways to pray without a set (the Scriptural Rosary and "No meditation", the Rosary prayed aloud with none, `form=holy`), and the shelf of meditation sets. |
 | `/meditation-sets/:set_id/pray` | `LumenViaeWeb.Live.Pray.Index` | The prayer page, praying one set. |
 | `/mysteries/:category/pray` | `LumenViaeWeb.Live.Pray.Index` | The same page, praying a category without a set. |
-| `/app` | `LumenViaeWeb.Live.Home.App.Index` | The iPhone app's page in the Midnight colours: short silent loops of the app in CSS-drawn phones, what it holds in the app's own names and true counts, and the App Store link. `?lang=es` in Spanish (unlinked, noindex). |
+| `/app` | `LumenViaeWeb.Live.Home.App.Index` | The iPhone app's page in the App Store art's style: paintings dissolving behind two-line headlines, the mystery cards in a fan, the authors as holy cards, short silent loops of the app in CSS-drawn phones, what it holds in the app's own names and true counts, and the App Store link. `?lang=es` in Spanish (unlinked, noindex). |
 | `/privacy-policy` | `LumenViaeWeb.Live.PrivacyPolicy.Index` | The privacy policy the App Store listing links to. |
 | `/credits` | `LumenViaeWeb.Live.Credits.Index` | Sources & Credits, linked from the footer and from the Source line at the foot of a prayer's page (`#prayers`): the jump pills, the Prayer Book's chapters folding open (the first open), each prayer once, in its home chapter, linked with its origin; the novenas' paintings and the mysteries' woodcuts with their credits and licence pills; the Chant Library's credit and every chant's Verbum Gloriae page; the Spiritual Reading books (the printed edition each text comes from, `Sources.printed_edition/1`; LibriVox; the Internet Archive recording) and True Devotion's edition. Shaped by `LumenViaeWeb.Live.Credits.Sources`. |
 | `/consecration` | `LumenViaeWeb.Live.Consecration.Index` | The 33-day Consecration to Jesus through Mary, as the app's Consecration tab: with no plan in this browser, the introduction (`?step=devotion`, `day`, `journey`, the welcome never written) and the feast chooser (`?step=choose`; where a visitor who has reached it before opens); a plan before its Day 1, the waiting page; a plan under way goes on to today's day; a finished one offers the feasts again under a note that it was made. |
@@ -861,27 +861,47 @@ Details worth knowing:
 
 `/app` describes the iPhone app as it is now, in the app's own names.
 Describe nothing the app does not do, and no ratings, reviews or download
-counts. Its layout is design's direction C (Abraham, 16 Nov 2026: "i like
-c the best"), in the app's Midnight colours (`--color-midnight-*`, used
-only here): the Annunciation behind the head with one phone, two
-painting-and-words rows, six tiles (Hours of Prayer and No account with a
-phone each) and the closing call.
+counts. It is drawn in the App Store art's style (Abraham, 14 Dec 2026),
+on the site's own night and gilt:
 
-- Every phone is the app itself in its Midnight theme, never the Marian
-  Blue one: a short silent loop, `LumenViaeWeb.Live.Home.App.Clip`. A clip
-  is `<name>.mp4` (H.264, 600 px wide, no audio track, under 1 MB) and its
-  poster `<name>.jpg` and `.webp` in `priv/static/images/app/clips/`, from
-  design's shot list (`reports/design/app-page/SHOTS-C.md`). It loads
+- **Words.** A gold kicker between two hairlines, then a headline in two
+  lines, the second in gold italic (`<.kicker>`, `<.two_lines>` in the
+  LiveView). The headlines are the App Store pictures' own, in English and
+  Spanish (`LumenViaeWeb.Live.Home.App.Words`).
+- **Paintings.** One dissolves into the night behind the head, the saints,
+  each band and the closing call (`<.backdrop>`, `.app-c__art`): darkened,
+  masked away toward its foot. No edge, frame or arched top of a painting
+  may ever show: when choosing one, look at the page at a phone's width and
+  a desktop's (All Saints is drawn larger for this, `.app-c__art--chant`).
+- **The head.** The four mystery cards in a fan (`.app-fan`: Luminous,
+  Joyful, Sorrowful, Glorious), the words, and one phone, the fan and the
+  phone at equal distances from the words. Under 78em it is the words over
+  the fan, and the phone is left to the first band.
+- **The saints.** The five core authors as gilded holy cards, Sheen in the
+  middle: Augustine, Aquinas, Sheen, Liguori, Emmerich. Their portraits are
+  `priv/static/images/app/authors/<name>.webp` and `.jpg` (524x840, cut
+  from the authors' own pictures in the console). The quotation under them
+  is verbatim and English only: the Spanish page has none.
+- **Four bands**, a phone and its words side by side, the phone on the
+  other side in every second one: prayed aloud, the chant (its score lifted
+  out in a card, `chant-score.webp`), Mass and the Hours (one column, under
+  an arc of the eight hours, shown from 52em up) and the prayer book. Then
+  six tiles and the closing call.
+- Everything is centred on the page's middle line. Keep it balanced: a
+  part added on one side needs its answer on the other.
+- Every phone is the app itself: a short silent loop,
+  `LumenViaeWeb.Live.Home.App.Clip`, in a titanium iPhone drawn in CSS
+  from its width (`.app-phone`, `--pw`). A clip is `<name>.mp4` (H.264,
+  600 px wide, no audio track, under 1 MB) and its poster `<name>.jpg` and
+  `.webp` in `priv/static/images/app/clips/`. It loads
   nothing until shown, plays only on screen, never by itself under reduced
-  motion, and has a Pause button (the `AppClip` hook).
-- Five clips: `c1-player` in the head, `c3-beads` and `c5-chant` at the
-  inner edge of the two painting rows (the `app-c__row--phone` class; take
-  it off to remove them), `c6-hours` and `c7-prayers` in tiles I and VI.
+  motion, and has a Pause button under the phone (the `AppClip` hook).
+- Five clips: `c1-player` in the head, then `c3-beads`, `c5-chant`,
+  `c6-hours` and `c7-prayers` in the four bands.
   `?lang=es` uses `c1-player-es` and `c7-prayers-es`. Images are cached a
   week under their names, so a clip recorded again takes a new name.
 - The counts (chants, prayers) are read from the library when the page
-  mounts, and spelled out where a heading says them
-  (`LumenViaeWeb.Live.Home.App.Words`), so they stay true.
+  mounts (`LumenViaeWeb.Live.Home.App.Words`), so they stay true.
 - `?lang=es` is the page in Spanish, linked from nowhere yet and marked
   `noindex` until it is. Its words need a native reader's check before a
   link to it ships.

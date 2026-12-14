@@ -39,20 +39,6 @@ const AppClip = {
       { threshold: 0.25 }
     )
     this.observer.observe(this.el)
-
-    // The button sits bottom right of the part of the phone that shows:
-    // where a tile cuts the phone off, lift it by what is cut.
-    this.place = () => {
-      const tile = this.el.closest(".app-c__tile")
-      if (!tile) return
-      const phone = this.el.getBoundingClientRect()
-      const box = tile.getBoundingClientRect()
-      this.el.style.setProperty("--toggle-lift", `${Math.max(0, phone.bottom - box.bottom)}px`)
-      this.el.style.setProperty("--toggle-in", `${Math.max(0, phone.right - box.right)}px`)
-    }
-    this.place()
-    this.resize = new ResizeObserver(this.place)
-    this.resize.observe(this.el.closest(".app-c__tile") || this.el)
   },
 
   play() {
@@ -69,7 +55,6 @@ const AppClip = {
 
   destroyed() {
     if (this.observer) this.observer.disconnect()
-    if (this.resize) this.resize.disconnect()
   }
 }
 
