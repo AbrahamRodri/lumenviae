@@ -55,7 +55,7 @@ defmodule LumenViae.Rosary.Labels do
       "icon" => "lv-rosary",
       "title" => "A reading and a prayer",
       "description" =>
-        "A short reflection on the mystery, often with a prayer at the end. The words come from preachers and the Church's great teachers. Read it once, then keep it in mind through the ten Hail Marys.\n\nSt. Alphonsus Liguori · Venerable Fulton J. Sheen · St. John Henry Newman · St. Thomas Aquinas"
+        "A short reflection on the mystery, often with a prayer at the end. The words come from preachers and the Church's great teachers. Read it once, then keep it in mind through the ten Hail Marys.\n\nSt. Alphonsus Liguori · Blessed Fulton J. Sheen · St. John Henry Newman · St. Thomas Aquinas"
     },
     %{
       "label" => "Contemplative",

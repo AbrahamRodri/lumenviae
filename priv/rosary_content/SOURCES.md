@@ -153,7 +153,7 @@ English says, and otherwise the team's translation, marked
 | 10 | St. Louis de Montfort | the team's translation |
 | 11 | St. Padre Pio | the team's translation |
 | 12 | St. Padre Pio | [Ascension Press](https://ascensionpress.com/es/blogs/articles/tips-and-saintly-wisdom-for-praying-the-rosary-well), Spanish |
-| 13 | Ven. Fulton J. Sheen | the team's translation (the Spanish edition is not online) |
+| 13 | Bl. Fulton J. Sheen | the team's translation (the Spanish edition is not online) |
 | 14 | St. Francis de Sales | the team's translation |
 | 15 | Bl. Pius IX | the team's translation |
 | 16 | Pope Leo XIII | the team's translation |
@@ -161,7 +161,7 @@ English says, and otherwise the team's translation, marked
 With `lang=es` each quote also names its author as Spanish speakers do
 (San Pío X, Beato Pío IX, San Pío de Pietrelcina, Beato Alano de la
 Rupe, Papa Adriano VI, Nuestra Señora de Fátima, San Luis María Grignion
-de Montfort, Venerable Fulton J. Sheen, San Francisco de Sales, Papa León
+de Montfort, Beato Fulton J. Sheen, San Francisco de Sales, Papa León
 XIII), and a cited work by its Spanish title: "13 de octubre de 1917",
 "El secreto del Rosario" and "El primer amor del mundo".
 

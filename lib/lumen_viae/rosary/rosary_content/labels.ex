@@ -19,7 +19,7 @@ defmodule LumenViae.Rosary.RosaryContent.Labels do
   alias LumenViae.Rosary.Labels
   alias LumenViae.Rosary.Types
 
-  @updated_at ~U[2026-10-04 02:40:00Z]
+  @updated_at ~U[2026-12-14 16:55:00Z]
 
   @impl true
   def calculate(records, _opts, _context) do

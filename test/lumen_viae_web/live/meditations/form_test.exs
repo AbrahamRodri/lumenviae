@@ -79,14 +79,14 @@ defmodule LumenViaeWeb.Live.Meditations.FormTest do
       html =
         view
         |> form("form[phx-submit=update_meditation]", %{
-          meditation: %{author: "Venerable Fulton J. Sheen"}
+          meditation: %{author: "Blessed Fulton J. Sheen"}
         })
         |> render_submit()
 
       assert html =~ "Meditation updated successfully"
 
       assert Rosary.get_meditation!(meditation.id, actor: admin()).author ==
-               "Venerable Fulton J. Sheen"
+               "Blessed Fulton J. Sheen"
     end
 
     test "an edit that leaves a set with no author says so, naming the set", %{
