@@ -17,6 +17,13 @@ defmodule LumenViae.Rosary.Types.ChantScorePart do
       allow_nil?: false,
       description: "Width over height, to lay out the page before it is drawn."
 
+    field :system_ends, {:array, :float},
+      allow_nil?: false,
+      default: [],
+      constraints: [nil_items?: false],
+      description:
+        "Where each row of the page ends (a staff with its words, or a row of words alone), from top to bottom, as a fraction of the page's height: the first row begins at 0, each next one where the row before it ended, and the last ends at 1. Empty when the page's rows have not been measured."
+
     field :url, :string,
       allow_nil?: false,
       description:

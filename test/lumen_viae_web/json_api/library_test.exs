@@ -525,7 +525,7 @@ defmodule LumenViaeWeb.JsonApi.LibraryTest do
                  ~w(audio detail duration english_title group_id id latin_title lines prayer_ids score setting source_url)
 
         for line <- chant["lines"] do
-          assert Map.keys(line) |> Enum.sort() == ~w(end english latin part start)
+          assert Map.keys(line) |> Enum.sort() == ~w(end english latin part start system)
         end
       end
     end
@@ -547,7 +547,8 @@ defmodule LumenViaeWeb.JsonApi.LibraryTest do
         assert sha256 =~ ~r/\A[0-9a-f]{64}\z/
 
         for page <- chant["score"] do
-          assert Map.keys(page) |> Enum.sort() == ~w(aspect_ratio bytes caption file sha256 url)
+          assert Map.keys(page) |> Enum.sort() ==
+                   ~w(aspect_ratio bytes caption file sha256 system_ends url)
 
           assert String.ends_with?(
                    page["url"],

@@ -14,6 +14,10 @@ defmodule LumenViae.Rosary.Types.ChantLine do
     field :part, :integer,
       description:
         "The score page it is sung from (an index into the chant's `score`, counting from 0), or null when the chant does not say."
+
+    field :system, :integer,
+      description:
+        "The row of that score page its first word is engraved on (an index into the page's `system_ends`, counting from 0), so a client can bring it into view as it is sung. Null when its words are engraved nowhere, or the chant has not been placed on its score."
   end
 
   use AshGraphql.Type
