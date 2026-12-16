@@ -74,8 +74,8 @@ must never send it. See "Our own tests" in
 
 ### Timeouts and retries
 
-The server runs on a machine that sleeps when idle, and the first request
-after a quiet spell wakes it. As the iPhone app does
+The server runs on one machine, so a deploy or a restart is a few seconds
+without an answer. As the iPhone app does
 (`Services/APIService.swift`):
 
 - **15 seconds** to connect and between bytes of a response, and 45 for a

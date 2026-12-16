@@ -7,10 +7,6 @@ stack `lumenviae` (services `app`, `db`, `office`, `caddy`) from
 that forwards `lumenviae.fly.dev` for installed apps (deploy/fly-proxy); the
 Fly database was destroyed on 23 Nov 2026.
 
-Some commands in the rules sections below ("Edits", "Console admins",
-"Seeding and imports") are still written for Fly; on the Droplet they run
-in the same form, inside the `app` service (see "Opening the shell").
-
 The standing default for both reports and edits is a **remote IEx shell
 against the running release**, using the app's own domain module. There is
 no separate database user and no direct `psql` access by default.
@@ -60,15 +56,14 @@ crash or a host failure is downtime until Docker or the Droplet restarts it
 
 ## Opening the shell
 
-On the Droplet, in `/srv/lumenviae`:
+On the Droplet, in `/srv/lumenviae`. Compose asks for `IMAGE` even to run
+a command in a container that is already up, so give it any value first;
+the same goes for every `docker compose exec` below:
 
 ```
+export IMAGE=unused-by-exec
 docker compose exec app /app/bin/lumen_viae remote
 ```
-
-On Fly, before the move, the same ran after `fly ssh console --app
-lumenviae`; the commands below that still start with it run unchanged
-after `docker compose exec app` instead.
 
 This attaches to the running node. `Ctrl+C Ctrl+C` detaches. Detaching does
 not stop the app, but do not run `System.halt/0` - that kills the node.
@@ -174,13 +169,13 @@ work. It exists for this and goes through the same validations.
 
 Use the shell only when the admin UI cannot express the change. When you do:
 
-1. Confirm a recent snapshot exists on the Postgres app's volume (the
-   lumenviae app itself has no volumes, and the snapshots subcommand
-   requires a volume id):
+1. Confirm last night's backup reached R2 (the Server panel of
+   `/admin/system`, or the timer's log), and take a fresh one before
+   anything large:
 
    ```
-   fly volumes list --app <postgres-app-name>
-   fly volumes snapshots list <volume-id> --app <postgres-app-name>
+   journalctl -u backup@lumenviae -n 5
+   sudo systemctl start backup@lumenviae.service
    ```
 2. Read the current value first, so the change can be reversed by hand.
 3. Go through `LumenViae.Rosary`, never `Repo.update_all/2` or raw SQL. The
@@ -201,6 +196,18 @@ Rules for anyone (including Claude) operating this shell:
 - Never `Repo.delete_all/1` or `TRUNCATE`.
 - Do not print secrets. Check presence only, e.g. `System.get_env("X") != nil`.
 
+## Changing a setting
+
+The app's settings are environment variables in `/srv/lumenviae/.env` on
+the Droplet (mode 600; the names are in `deploy/vm/env.example`). Edit the
+file there, then restart the app on the image it already runs:
+
+```
+export IMAGE=$(docker inspect -f '{{.Config.Image}}' lumenviae-app-1)
+export RELEASE_COMMIT=${IMAGE##*:}
+docker compose up -d --wait app
+```
+
 ## Console admins
 
 Nobody can sign up to the console, and production has no mailer. Once one
@@ -212,8 +219,8 @@ shell. Both commands print a generated password once; nothing stores it in
 the clear, so copy it before closing the terminal.
 
 ```
-fly ssh console --app lumenviae -C "/app/bin/lumen_viae eval 'LumenViae.Release.create_admin(\"you@example.com\")'"
-fly ssh console --app lumenviae -C "/app/bin/lumen_viae rpc 'LumenViae.Release.reset_admin_password(\"you@example.com\")'"
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.create_admin("you@example.com")'
+docker compose exec app /app/bin/lumen_viae rpc 'LumenViae.Release.reset_admin_password("you@example.com")'
 ```
 
 A reset signs that admin out everywhere: it revokes every token they hold
@@ -234,11 +241,7 @@ its token expires. Expired and revoked tokens are deleted from
 `ADMIN_PASSWORD` is no longer read, but keep it until rolling back to a
 release from before admin accounts is off the table. Those releases sign
 in with it, and fall back to the password `changeme` when it is missing.
-When you are sure:
-
-```
-fly secrets unset ADMIN_PASSWORD --app lumenviae
-```
+When you are sure, take its line out of `.env` ("Changing a setting").
 
 If you ever roll back after that, set a strong `ADMIN_PASSWORD` first
 (docs/ASH_MIGRATION.md, "Admin accounts and policies").
@@ -248,7 +251,7 @@ If you ever roll back after that, set a strong `ADMIN_PASSWORD` first
 Seeding is idempotent (matched on category + order, existing rows skipped):
 
 ```
-fly ssh console --app lumenviae -C "/app/bin/seed"
+docker compose exec app /app/bin/seed
 ```
 
 Note: `rel/overlays/bin/seed` sets `RESET_DB=true FORCE_SEED=true`. Neither
@@ -336,7 +339,7 @@ future policy might add.
 
 | User | Used by | May | May not |
 | --- | --- | --- | --- |
-| `lumenviae-s3-access` | the Phoenix app (`.env`, Fly secrets) | `GetObject`, `PutObject` | delete anything, list buckets |
+| `lumenviae-s3-access` | the Phoenix app (`.env`, here and on the Droplet) | `GetObject`, `PutObject` | delete anything, list buckets |
 | `lumenviae-agent` | local CLI and agent work | list the two buckets, `GetObject`, `PutObject`, `DeleteObject` | anything else |
 
 The app cannot delete, because it never needs to: a re-import overwrites an
@@ -345,7 +348,7 @@ which is why only `lumenviae-agent` has it.
 
 `lumenviae-s3-access` carried the AWS-managed `AmazonS3FullAccess` until
 19 August 2026. That granted every S3 action on every bucket in the account
-to a key that sits in a dotfile and in Fly secrets; it was replaced with the
+to a key that sits in a dotfile and, then, in Fly secrets; it was replaced with the
 inline `LumenViaeAppBucketsOnly` policy above.
 
 ### Local profiles

@@ -35,24 +35,25 @@ only wants to test database writes.
 
 ## Prod workflow
 
-1. Confirm the new import code is deployed; if in doubt, `fly deploy` first
-   (ask before deploying).
-2. `fly secrets list` - verify ELEVEN_LABS_API_KEY, AWS_ACCESS_KEY_ID, and
-   AWS_SECRET_ACCESS_KEY exist (names only).
-3. Upload the CSV: `fly ssh sftp shell`, then
-   `put <csv> /tmp/<basename>.csv`, then exit.
+Production is the DigitalOcean Droplet (docs/PROD_ACCESS.md). These steps
+need the owner's own login there; a session has only the read-only
+`droplet-ro`, so give them to the owner to run, in `/srv/lumenviae`.
+
+1. Confirm the new import code is deployed (`droplet-ro status` shows the
+   release's commit); ask before deploying.
+2. Check that ELEVEN_LABS_API_KEY and the storage keys are set in the app,
+   by name only: `docker compose exec app printenv | cut -d= -f1 | sort`.
+3. Copy the CSV over, then into the app's container:
+   `scp <csv> abraham@<the Droplet's address>:/tmp/`, then
+   `docker compose cp /tmp/<basename>.csv app:/tmp/<basename>.csv`.
 4. Dry run:
-   `fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.import_csv(\"/tmp/<basename>.csv\", dry_run: true)'"`
+   `docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.import_csv("/tmp/<basename>.csv", dry_run: true)'`
 5. Review dry-run output with the user. On explicit confirmation, run the
    same command without `dry_run: true`.
 6. Remind the user to verify at www.lumenviae.org/admin.
 
-Machines stay on (fly.toml sets auto_stop_machines = 'off' and
-min_machines_running = 1), so ssh should connect without starting one.
-Steps 3-5 must still run against the same machine since /tmp is
-per-machine. With more than one machine running, pin every step to the
-same one: `fly machine list` for the id, then add `--machine <id>` to
-both `fly ssh sftp shell` and `fly ssh console`.
+A deploy replaces the app's container, and `/tmp` in it goes too: copy the
+file again if one lands between the steps.
 
 Known limitation: audio generation fails under `bin/lumen_viae eval`
 because the HTTP client applications (req, ex_aws, hackney) are not

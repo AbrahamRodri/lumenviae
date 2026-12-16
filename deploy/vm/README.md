@@ -10,8 +10,8 @@ was destroyed on 23 Nov 2026.
 
 ## What is here
 
-- `compose.yml`: the four services. The app is the same release image as
-  Fly's, started with `/app/bin/server`; only Caddy publishes ports.
+- `compose.yml`: the four services. The app is the release image
+  CI builds, started with `/app/bin/server`; only Caddy publishes ports.
 - `Caddyfile`: HTTPS for `lumenviae.org` and `www.lumenviae.org`, with
   certificates by DNS-01 through Cloudflare, and `X-Real-IP` replaced
   with the real peer.
@@ -45,26 +45,19 @@ change.
 
 ## How it is switched on
 
-The deploy lives in `.github/workflows/ci.yml`. The repository variable
-`HOSTING` picks the job:
+The deploy lives in `.github/workflows/ci.yml`. With the repository
+variable `HOSTING` unset nothing deploys (the Fly job was removed on 23 Nov
+2026). It is `vm` today, which runs `deploy-vm`. That job takes the release image the `docker` job built
+from main's commit and pushed to GHCR (docs/CI.md, "A fast deploy"),
+copies the pinned Office engine image into our own GHCR copy if it is not
+there yet (docs/OFFICE_API.md, "Updating the engine"), and over SSH (user
+`deploy`, folder `/srv/lumenviae`) migrates and restarts the stack with
+`RELEASE_COMMIT` set, then runs `bin/post-deploy-check` and
+`bin/prod-feature-check`.
 
-- unset: `deploy`, to Fly, as before the move (it can no longer work:
-  Fly's database is gone);
-- `vm`: `deploy-vm`, which takes the release image the `docker` job built
-  from main's commit and pushed to GHCR (docs/CI.md, "A fast deploy"), copies the pinned Office engine image into our own
-  GHCR copy if it is not there yet (docs/OFFICE_API.md, "Updating the
-  engine"), and over SSH (user `deploy`, folder
-  `/srv/lumenviae`) migrates and restarts the stack with
-  `RELEASE_COMMIT` set, then runs `bin/post-deploy-check` and
-  `bin/prod-feature-check` as Fly's job does.
-
-`HOSTING` is `vm` today. `deploy-vm` uses three repository secrets:
-`VM_HOST`, `VM_SSH_KEY` and `VM_SSH_KNOWN_HOSTS`. The order of the switch
-(rehearsal under the real name, the database copy, the DNS flip, setting
-`HOSTING=vm`, the watch and the rollback) is the runbook in the hosting
-plan. Unsetting `HOSTING` would send the next deploy back to Fly, which no
-longer has a database; whether to remove that path is on Desk card
-lv-fly-deploy-leftovers.
+`deploy-vm` uses three repository secrets:
+`VM_HOST`, `VM_SSH_KEY` and `VM_SSH_KNOWN_HOSTS`. The
+order the switch was made in is docs/CUTOVER_DIGITALOCEAN.md.
 
 ## The one code change it needed
 
