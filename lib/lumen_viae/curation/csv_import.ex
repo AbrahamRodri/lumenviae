@@ -626,9 +626,10 @@ defmodule LumenViae.Curation.CsvImport do
   # though") is a copying mistake, closed up before anything else, so the
   # pause offsets are taken from the text as stored; where the mark runs
   # into the next word ("was come ,brought") the space moves after it. An
-  # ellipsis (" ...") is left as written.
+  # ellipsis is left as written, closed (" ...") or spaced (" . . . ", as
+  # older printings set it).
   @space_moved ~r/(\S) +([,;:])(?=\p{L})/u
-  @stray_space ~r/(\S) +([,;:]|\.(?!\.))/u
+  @stray_space ~r/(\S) +([,;:]|(?<!\. )\.(?!\.| \.))/u
   defp close_stray_spaces(content) do
     content
     |> then(&Regex.replace(@space_moved, &1, "\\1\\2 "))
