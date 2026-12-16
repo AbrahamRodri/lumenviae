@@ -53,9 +53,14 @@ crash or a host failure is downtime until Docker or the Droplet restarts it
 
 ## Opening the shell
 
-On the Droplet, in `/srv/lumenviae`:
+On the Droplet, in `/srv/lumenviae`. `compose.yml` requires `IMAGE`, which
+only the deploy sets, so first name the running release (and its commit, so
+a restart keeps `/healthz` right). Every `docker compose` command in the
+docs assumes this:
 
 ```
+export IMAGE=$(docker inspect -f '{{.Config.Image}}' lumenviae-app-1)
+export RELEASE_COMMIT=${IMAGE##*:}
 docker compose exec app /app/bin/lumen_viae remote
 ```
 

@@ -77,7 +77,8 @@ It answers only `authorization: Bearer <OPS_STATUS_TOKEN>`; without the
 variable set, or with a wrong token, it is a 404. Seats cannot change the
 Droplet's `.env`, so Abraham sets it once, and the same value for the
 scheduled check: `OPS_STATUS_TOKEN=<the token>` in `/srv/lumenviae/.env`,
-then `docker compose up -d --wait app` (a restart), and the repository
+then `docker compose up -d --wait app` (a restart, in a shell set up as
+docs/PROD_ACCESS.md, "Opening the shell", says), and the repository
 secret. The `gh` half runs as the personal account, since the active one
 cannot reach this repo:
 

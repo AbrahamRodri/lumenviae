@@ -45,7 +45,7 @@ defmodule Mix.Tasks.LumenViae.RegenerateAudio do
   in runtime.exs. The task runs against the local database
   (`DEV_DATABASE` picks a copy; `config/dev.exs` does not read
   `DATABASE_URL`). For production, regenerate on
-  the Droplet, in `/srv/lumenviae`:
+  the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
       docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(all: true, voices: ["female"])'
   """

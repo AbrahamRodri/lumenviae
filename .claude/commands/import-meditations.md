@@ -37,7 +37,8 @@ only wants to test database writes.
 
 Production is the DigitalOcean Droplet (docs/PROD_ACCESS.md). Only
 Abraham has a shell there (`ssh abraham@<the Droplet>`, then
-`cd /srv/lumenviae`), so steps 2 to 4 are his, or run with him watching.
+`cd /srv/lumenviae`, then the two `export` lines in docs/PROD_ACCESS.md,
+"Opening the shell"), so steps 2 to 4 are his, or run with him watching.
 
 1. Confirm the new import code is deployed: `curl -s
    https://www.lumenviae.org/healthz` names the commit. If it is behind,

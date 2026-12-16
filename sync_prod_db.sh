@@ -50,7 +50,7 @@ for arg in "$@"; do
   case "$arg" in
     -y|--yes) ASSUME_YES=1 ;;
     --dump-only) DUMP_ONLY=1 ;;
-    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -79,7 +79,7 @@ mkdir -p "$SNAPSHOT_DIR"
 # job run twice is paid for twice; the id sequence is left behind too, so
 # dev's job ids never repeat production's.
 echo "Dumping production over $PROD_SSH (read only)..."
-ssh "$PROD_SSH" "cd '$PROD_DIR' && docker compose exec -T db pg_dump \
+ssh "$PROD_SSH" "cd '$PROD_DIR' && IMAGE=unused-by-exec docker compose exec -T db pg_dump \
   --username=lumen_viae \
   --dbname=lumen_viae \
   --format=plain \
@@ -87,7 +87,7 @@ ssh "$PROD_SSH" "cd '$PROD_DIR' && docker compose exec -T db pg_dump \
   --no-privileges \
   --exclude-table-data=oban_jobs \
   --exclude-table-data=oban_jobs_id_seq \
-  --exclude-table-data=oban_peers" > "$SNAPSHOT"
+  --exclude-table-data=oban_peers" > "$SNAPSHOT" || { rm -f "$SNAPSHOT"; echo "The dump failed; nothing restored." >&2; exit 1; }
 
 echo "Snapshot written: $SNAPSHOT ($(du -h "$SNAPSHOT" | cut -f1))"
 

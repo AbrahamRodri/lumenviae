@@ -499,7 +499,7 @@ defmodule LumenViae.Release do
   # `eval` node, and returns its result.
   @doc """
   The job queues, by state, as the console's System screen counts them.
-  On the Droplet, in `/srv/lumenviae`:
+  On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
       docker compose exec app /app/bin/lumen_viae rpc 'LumenViae.Release.jobs_summary()'
 

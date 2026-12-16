@@ -25,9 +25,9 @@ defmodule LumenViaeWeb.Endpoint do
   # a crawler from a person.
   #
   # Note that `:x_headers` collects only headers beginning with `x-`, so
-  # a header such as `CF-Connecting-IP` never reaches a socket and the
-  # address here comes from `X-Forwarded-For`. `LumenViaeWeb.ClientIP` reads both and
-  # takes whichever it is given.
+  # a header such as `CF-Connecting-IP` never reaches a socket. The address
+  # a LiveView uses comes from the session instead
+  # (`LumenViaeWeb.Plugs.PutClientIP`).
   #
   # `compress: true` negotiates permessage-deflate, so the join reply (all
   # of a page's markup, as JSON) and every diff cross the wire deflated. A

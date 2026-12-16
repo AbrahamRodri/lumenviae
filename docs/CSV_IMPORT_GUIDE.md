@@ -123,7 +123,7 @@ one category; add set_category", and the preview shows the same error.
 Note: the database is the source of truth, because `mystery_name` has to
 match a stored name character for character. `priv/repo/seeds.exs` is kept
 in step with it, but if this list ever disagrees with what is deployed,
-trust the database:
+trust the database (on the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says):
 
 ```
 docker compose exec app /app/bin/lumen_viae rpc \
@@ -331,7 +331,7 @@ import has no `audio_url` yet; regeneration records it under the
 `narration_filename` the import gave it.
 
 Always dry-run first: it lists each recording with its pause plan and
-spends no ElevenLabs credits. On the Droplet, in `/srv/lumenviae`:
+spends no ElevenLabs credits. On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
 ```
 docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(set: "Set Name")'
@@ -359,7 +359,7 @@ mix lumen_viae.update priv/repo/imports/fixes.csv
 
 Every voice's narration is regenerated from the new words, as recording
 jobs the task waits for (`--skip-audio` to leave the recordings, `--voice`
-to limit them). On the Droplet, in `/srv/lumenviae`, after
+to limit them). On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says, after
 `docker compose cp fixes.csv app:/tmp/fixes.csv`:
 
 ```

@@ -402,7 +402,8 @@ leaves a development machine. Production turns it on through
 | `GEOLOCATION_ENABLED` | `true` | `false` stops every lookup. Completions still record; they just have no place. |
 | `GEOLOCATION_PROVIDER` | `ipapi_co` | `ip_api_com` switches provider. |
 
-On the Droplet, in `/srv/lumenviae` (Abraham's shell, docs/PROD_ACCESS.md):
+On the Droplet, in Abraham's shell set up as docs/PROD_ACCESS.md, "Opening
+the shell", says:
 set `GEOLOCATION_ENABLED=false` in `.env`, then
 
 ```bash
