@@ -2,6 +2,8 @@
   id="prayer"
   class="prayer-surface relative min-h-[100dvh] text-ink-light flex flex-col"
   phx-hook="PrayerSurface"
+  phx-mounted={JS.ignore_attributes(["data-opening"])}
+  data-opening
   data-layout="focused"
   data-hides-chant-player
   data-count="screen"
