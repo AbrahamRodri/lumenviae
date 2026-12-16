@@ -28,6 +28,13 @@
 // go of everything the page outlives: the clip, the lock-screen controls
 // and any timer, and a late callback finds it dead and does nothing.
 //
+// It begins after a stillness, as the apps do (Stillness; Abraham, 16 Dec
+// 2026: "lets start with just the stillness before"): the first word comes
+// three seconds after the prayer page opened, while the page comes up out
+// of the dark (stillness-rise in app.css). Once, as the page opens: a
+// player remounted later, a tap on Play and every prayer after the first
+// keep their own timing.
+//
 // Clips play through an Audio element rather than fetch(): the audio bucket
 // sends no CORS headers, and a media element does not need them.
 import { relinquish as putAwayChant, session as chantSession } from "../chant_session"
@@ -35,6 +42,19 @@ import { relinquish as putAwayChant, session as chantSession } from "../chant_se
 const MEDIA_ACTIONS = ["play", "pause", "previoustrack", "nexttrack"]
 const RATE_KEY = "lv:pray:prayer-rate"
 const RATES = [0.8, 0.9, 1, 1.1, 1.2, 1.3]
+const STILLNESS_MS = 3000
+
+// When each prayer page opened, by its element: it outlives the player,
+// which is remounted for another voice, form or closing prayer.
+const opened = new WeakMap()
+
+// What is left of the stillness of the page this player is on.
+function stillnessLeft(el) {
+  const surface = el.closest("#prayer")
+  if (!surface) return 0
+  if (!opened.has(surface)) opened.set(surface, performance.now())
+  return Math.max(0, STILLNESS_MS - (performance.now() - opened.get(surface)))
+}
 
 // A read that fails (private mode, storage off) is no choice made.
 function savedRate() {
@@ -63,6 +83,7 @@ export default {
     this.playing = false
     this.finished = false
     this.timer = null
+    this.stillTimer = null
     this.seek = 0
     this.dead = false
     this.rate = savedRate()
@@ -137,8 +158,21 @@ export default {
   // The first start, which nobody tapped: Pause shows only once the clip
   // actually sounds, so a browser that blocks autoplay never shows Pause
   // over silence while it decides.
+  // The clip is loaded at once and said after the stillness.
   autostart() {
     if (this.dead || this.steps.length === 0) return
+    if (this.loadedIndex !== this.index) this.load()
+    const quiet = stillnessLeft(this.el)
+    if (quiet > 0) {
+      this.stillTimer = setTimeout(() => this.sound(), quiet)
+      return
+    }
+    this.sound()
+  },
+
+  sound() {
+    this.stillTimer = null
+    if (this.dead || this.playing || this.finished) return
     if (this.loadedIndex !== this.index) this.load()
     this.audio
       .play()
@@ -154,6 +188,7 @@ export default {
     this.dead = true
     this.playing = false
     clearTimeout(this.timer)
+    clearTimeout(this.stillTimer)
     document.removeEventListener("click", this.onRateClick)
     if (this.muteButton) this.muteButton.removeEventListener("click", this.onMuteClick)
     this.unlight()
@@ -189,6 +224,8 @@ export default {
 
   play() {
     if (this.dead || this.steps.length === 0) return
+    clearTimeout(this.stillTimer)
+    this.stillTimer = null
     if (this.finished) {
       this.finished = false
       this.index = 0
@@ -203,6 +240,8 @@ export default {
   pause() {
     this.playing = false
     clearTimeout(this.timer)
+    clearTimeout(this.stillTimer)
+    this.stillTimer = null
     this.audio.pause()
     this.render()
   },

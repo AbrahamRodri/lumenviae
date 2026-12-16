@@ -2001,6 +2001,29 @@ html:has(.prayer-hero) .prayer-top-bar > button {
   background: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(227, 188, 91, 0.1), rgba(227, 188, 91, 0.025) 55%, transparent 75%);
 }
 
+/* The stillness before the first word, as the apps' (Stillness; Abraham,
+   16 Dec 2026: "lets start with just the stillness before"). The page
+   opens dark: the glow and the painting come up, then the bar, the words
+   and the controls, and the spoken_rosary hook holds the voice until three
+   seconds after the page opened. Once, as the page is first drawn: these
+   elements stay through every turn of the page. Opacity only; under
+   reduced motion it simply stands, and the voice still waits. */
+@keyframes stillness-rise {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#prayer:has(#prayer-main) .prayer-glow,
+#prayer:has(#prayer-main) .prayer-hero {
+  animation: stillness-rise 2s cubic-bezier(0, 0, 0.58, 1) 0.1s both;
+}
+
+#prayer:has(#prayer-main) .prayer-top-bar,
+#prayer #prayer-main,
+#prayer .prayer-bottom-nav {
+  animation: stillness-rise 1.1s cubic-bezier(0, 0, 0.58, 1) 1.3s both;
+}
+
 /* The end page (Pray.Completion), as the app's: the painting settles into
    the night, the mark draws itself, what was prayed comes into focus and
    the rest rises after it. Done is there from the first frame. Without

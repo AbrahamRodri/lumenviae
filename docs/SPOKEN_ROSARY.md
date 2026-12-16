@@ -331,7 +331,12 @@ for a clip, the narration's `lines` for a meditation), and hands it to the
 `SpokenRosary` hook, which plays it through one `Audio` element (the bucket
 sends no CORS headers, so `fetch` cannot be used) with the lock-screen Media
 Session controls. It starts on its own: the tap on Pray that opened the page
-lets the browser play, and a page opened cold waits for Play. When the
+lets the browser play, and a page opened cold waits for Play. It begins
+after a stillness, as the apps do (Abraham, 16 Dec 2026): the page comes up
+out of the dark (`stillness-rise` in `app.css`, the glow and painting, then
+the bar, words and controls) and the first word comes three seconds after
+the page opened; only then, never on a remount, a tap on Play or between
+prayers. When the
 voice reaches another prayer the hook sends `spoken_at` and the page moves
 to it; when the reader moves the LiveView sends `spoken_seek` and the voice
 follows. Pressing Complete is still what records the Rosary, with

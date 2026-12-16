@@ -1485,10 +1485,12 @@ async function checkPrayerScreen(browser, vp) {
   await context.close();
 }
 
-// The player starts on its own where the browser lets it, and the voice
-// moves the page; a walk through the beads by hand pauses it first.
+// The player starts on its own where the browser lets it, after the
+// stillness the page opens in (three seconds), and the voice moves the
+// page; a walk through the beads by hand waits it out and pauses it first.
 async function pauseVoice(page) {
   const pause = page.locator("[phx-hook=SpokenRosary] [data-pause]");
+  await eventually(() => pause.isVisible(), 4000);
   if (await pause.isVisible()) await pause.click();
 }
 
