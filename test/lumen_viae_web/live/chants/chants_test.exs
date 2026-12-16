@@ -275,7 +275,8 @@ defmodule LumenViaeWeb.Live.Chants.ChantsTest do
         assert Floki.attribute(drawing, "aria-label") == ["Sheet music: #{part.caption}"]
       end
 
-      assert view |> element(".chant-score__caption", "Ora pro nobis") |> has_element?()
+      # The Salve is sung from one page, which needs no caption to tell it from another
+      refute has_element?(view, ".chant-score__caption")
 
       # The small player drives the page's own recording; the zoom is a pair of buttons.
       assert has_element?(view, "#chant-score [data-act=toggle][aria-pressed=false]")
