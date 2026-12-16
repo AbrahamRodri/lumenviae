@@ -884,7 +884,11 @@ GraphQL: `prayerBook(lang: "es") { translations { id title text aiTranslated } }
     on, an index into that page's `system_ends`, so an app can bring the
     row into view as the line is sung. Null for a line engraved nowhere
     (a litany's invocations after the first, a canticle's later verses):
-    the app stays where it was. A line with a `system` has a `part`.
+    the app stays where it was. A line with a `system` has a `part`,
+    and a line engraved nowhere carries the `part` of the line before
+    it (null only before the first placed line), because builds from
+    before `system` turn to page `part ?? 0`: a null between two lines
+    of page 2 would send them to the first page and back.
     Both come from the iOS repo's `Tools/ChantLines/place`, never from a
     guess.
 - **`feasts`**: the days the library sings a chant for, in the order of

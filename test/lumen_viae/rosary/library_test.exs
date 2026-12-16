@@ -68,7 +68,7 @@ defmodule LumenViae.Rosary.LibraryTest do
       {~U[2026-11-17 15:30:00Z], "c28e6aab600be3fe"},
       {~U[2026-11-17 16:30:00Z], "dccba069b1dc672a"},
       {~U[2026-11-17 18:30:00Z], "8b823ca989d49485"},
-      {~U[2026-12-16 04:45:00Z], "aae4c6f14608047c"}
+      {~U[2026-12-16 08:30:00Z], "18dccc65d7b2148b"}
     ],
     "consecration.json" => [
       {~U[2026-10-28 02:30:43Z], "fc067fd951512d2c"},
@@ -1261,6 +1261,18 @@ defmodule LumenViae.Rosary.LibraryTest do
         assert errors(update_chant(library(), "lines", [line | rest])) =~
                  "a line's system is one of the rows of its score page"
       end
+    end
+
+    test "takes a line on the last row of its score page, and refuses the row after it" do
+      chant = hd(library()["chants"])
+      [page] = chant["score"]
+      [line | rest] = chant["lines"]
+      rows = update_chant(library(), "score", [Map.put(page, "system_ends", [0.5, 1.0])])
+
+      assert errors(update_chant(rows, "lines", [Map.put(line, "system", 1) | rest])) == ""
+
+      assert errors(update_chant(rows, "lines", [Map.put(line, "system", 2) | rest])) =~
+               "a line's system is one of the rows of its score page"
     end
 
     test "refuses a chant id or score file that is not letters, digits, _ and -" do
