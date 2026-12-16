@@ -160,7 +160,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
     test "the prayer page still shows the Rosary offered", %{conn: conn, set: set} do
       for _ <- 1..@limit, do: assert(complete(:rest, conn, set) == :recorded)
 
-      assert press_complete(conn, set) =~ "The Rosary is offered"
+      assert press_complete(conn, set) =~ "You have prayed"
     end
   end
 

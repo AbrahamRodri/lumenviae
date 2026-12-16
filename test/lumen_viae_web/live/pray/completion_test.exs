@@ -85,8 +85,10 @@ defmodule LumenViaeWeb.Live.Pray.CompletionTest do
 
     html = view |> element("button[phx-click=complete]") |> render_click()
 
-    assert html =~ "The Rosary is offered"
-    assert html =~ "Amen"
+    assert html =~ "You have prayed"
+    assert html =~ "The Joyful Mysteries"
+    refute html =~ "Amen"
+    assert has_element?(view, ~s(a.finish-done[href="/"]), "Done")
     assert has_element?(view, "#prayer-complete[phx-hook=PrayerStreak]")
     assert has_element?(view, ~s(a[href="/mysteries/joyful"]), "Back to the Joyful Mysteries")
     assert has_element?(view, ~s(a[href="/"]))

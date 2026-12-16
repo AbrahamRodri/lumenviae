@@ -5,7 +5,7 @@
 // off" (PrayerMemory), since this Rosary is finished.
 //
 // On the day's first Rosary, the one that moves the count on, it shows the
-// devotional milestone the count has just reached, if there is one: the
+// blessing of the devotional milestone the count has just reached, if there is one: the
 // completion screen carries them all, hidden, as [data-milestone="<days>"].
 
 const STREAK_KEY = "lv:pray:streak"
@@ -61,7 +61,7 @@ export default {
     if (milestone) milestone.hidden = false
 
     // The Complete button that was pressed is gone; without this focus falls
-    // to the top of the page and a screen reader never hears the Amen.
+    // to the top of the page and a screen reader never hears what was prayed.
     this.el.focus({ preventScroll: true })
   }
 }

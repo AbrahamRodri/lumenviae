@@ -101,7 +101,7 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
         {:ok, view, _html} = live(conn, path <> "mystery=closing&step=999")
 
         html = view |> element("button[phx-click=complete]") |> render_click()
-        assert html =~ "offered"
+        assert html =~ "You have prayed"
         render_click(view, "complete")
 
         assert Rosary.count_total_completions(actor: admin()) == before + 1
@@ -293,7 +293,7 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
       {:ok, view, _html} = live(conn, "/meditation-sets/#{set.id}/pray?mystery=closing&step=999")
 
       assert view |> element("button[phx-click=complete]") |> render_click() =~
-               "The Seven Sorrows are offered"
+               "The Seven Sorrows of Mary"
     end
   end
 

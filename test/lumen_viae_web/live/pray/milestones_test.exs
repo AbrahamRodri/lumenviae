@@ -28,9 +28,6 @@ defmodule LumenViaeWeb.Live.Pray.MilestonesTest do
   test "each milestone is worded as the app words it", %{conn: conn} do
     html = conn |> complete() |> render()
 
-    assert html =~ "Milestone reached"
-    assert html =~ "9 days"
-
     assert html =~
              "Nine days in a row: a novena, as the Apostles prayed for nine days before Pentecost."
 

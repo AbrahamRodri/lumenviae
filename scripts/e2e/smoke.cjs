@@ -1571,7 +1571,7 @@ async function checkCompletion(browser, vp) {
   check((await complete.count()) === 1, `${label}: the closing page offers Complete`);
   await noHorizontalScroll(page, `${label} (closing)`);
   await complete.click();
-  const offered = page.getByRole("heading", { name: /offered/i });
+  const offered = page.getByRole("heading", { name: /you have prayed/i });
   check(await eventually(async () => (await offered.count()) > 0), `${label}: the completion screen shows`);
   check(
     (await page.getByRole("link", { name: /back to the/i }).count()) > 0,
