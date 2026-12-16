@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-16T08:30:00Z",
+  "updated_at": "2026-12-16T15:47:32Z",
   "chants": [
     {
       "audio": {
-        "bytes": 760764,
-        "sha256": "3d83eac83eca27c02e9c565e8b8e50a4a9fff7e55c66ce967489cd4bcaaa9bfe",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/salve_regina_simple-3d83eac83eca.m4a"
+        "bytes": 537061,
+        "sha256": "05bdf63a8779110be5e0ef5bd4d30e94dff262056741f21861cf3cdeaa63477f",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/salve_regina_simple-05bdf63a8779.m4a"
       },
       "detail": "The evening song to Mary from Trinity Sunday to Advent, and the Rosary's close",
-      "duration": 185,
+      "duration": 130.8,
       "english_title": "Hail, Holy Queen",
       "group_id": "ourLady",
       "id": "salve_regina_simple",
@@ -117,62 +117,6 @@
           "part": 0,
           "start": 121.89,
           "system": 5
-        },
-        {
-          "end": 135.41,
-          "english": "Pray for us, O holy Mother of God.",
-          "latin": "Ora pro nobis, sancta Dei Génitrix.",
-          "part": 1,
-          "start": 130.73,
-          "system": 0
-        },
-        {
-          "end": 141.5,
-          "english": "That we may be made worthy of the promises of Christ.",
-          "latin": "Ut digni efficiámur promissiónibus Christi.",
-          "part": 1,
-          "start": 135.41,
-          "system": 1
-        },
-        {
-          "end": 144.79,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 141.63,
-          "system": 0
-        },
-        {
-          "end": 158.77,
-          "english": "Almighty, everlasting God, who by the co-operation of the Holy Ghost didst prepare the body and soul of the glorious Virgin Mother Mary to become a worthy dwelling for Thy Son:",
-          "latin": "Omnípotens sempitérne Deus, qui gloriósæ Vírginis Matris Maríæ corpus et ánimam, ut dignum Fílii tui habitáculum éffici mererétur, Spíritu Sancto cooperánte præparásti:",
-          "part": 2,
-          "start": 144.79,
-          "system": 0
-        },
-        {
-          "end": 171.85,
-          "english": "grant that we who rejoice in her commemoration may by her loving intercession be delivered from present evils and from everlasting death.",
-          "latin": "da, ut cujus commemoratióne lætámur, ejus pia intercessióne ab instántibus malis et a morte perpétua liberémur.",
-          "part": 2,
-          "start": 158.77,
-          "system": 2
-        },
-        {
-          "end": 177.38,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 171.85,
-          "system": 4
-        },
-        {
-          "end": 182.0,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 177.45,
-          "system": 4
         }
       ],
       "prayer_ids": [
@@ -194,33 +138,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-salve-regina-simple-8748a1058c7c.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 16519,
-          "caption": "Ora pro nobis",
-          "file": "chant-vers-alt-ora-pro-nobis",
-          "sha256": "26838831a84d31456c94a479a5b5f3784f5b7c6bd8e5dbca5b1e96ec057094f2",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-ora-pro-nobis-26838831a84d.lvscore"
-        },
-        {
-          "aspect_ratio": 1.5328,
-          "bytes": 53717,
-          "caption": "Oremus. Omnipotens… qui gloriosae",
-          "file": "chant-or-omnipotens-sempiterne",
-          "sha256": "20e0cb95b1a9f8b86d93b360ca954c9704d1fa753681f31365bbb46f912cd501",
-          "system_ends": [
-            0.1863,
-            0.3859,
-            0.5854,
-            0.7903,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-omnipotens-sempiterne-20e0cb95b1a9.lvscore"
         }
       ],
       "setting": "Simple melody",
@@ -228,12 +145,12 @@
     },
     {
       "audio": {
-        "bytes": 1027526,
-        "sha256": "4ef8bfb6afc85780468161180b7a8a2857522f7c08c397f937a4ceb88e1a3a2d",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/salve_regina_solemn-4ef8bfb6afc8.m4a"
+        "bytes": 791979,
+        "sha256": "f20427ca11ddfa22247e7ff3e892090812985e94598f2995addf40c298018b57",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/salve_regina_solemn-f20427ca11dd.m4a"
       },
       "detail": "The same song in its older, richer melody",
-      "duration": 250.1,
+      "duration": 192.0,
       "english_title": "Hail, Holy Queen",
       "group_id": "ourLady",
       "id": "salve_regina_solemn",
@@ -374,62 +291,6 @@
           "part": 0,
           "start": 180.39,
           "system": 5
-        },
-        {
-          "end": 196.75,
-          "english": "Pray for us, O holy Mother of God.",
-          "latin": "Ora pro nobis, sancta Dei Génitrix.",
-          "part": 1,
-          "start": 191.95,
-          "system": 0
-        },
-        {
-          "end": 202.58,
-          "english": "That we may be made worthy of the promises of Christ.",
-          "latin": "Ut digni efficiámur promissiónibus Christi.",
-          "part": 1,
-          "start": 196.75,
-          "system": 1
-        },
-        {
-          "end": 206.09,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 202.75,
-          "system": 0
-        },
-        {
-          "end": 220.68,
-          "english": "Almighty, everlasting God, who by the co-operation of the Holy Ghost didst prepare the body and soul of the glorious Virgin Mother Mary to become a worthy dwelling for Thy Son:",
-          "latin": "Omnípotens sempitérne Deus, qui gloriósæ Vírginis Matris Maríæ corpus et ánimam, ut dignum Fílii tui habitáculum éffici mererétur, Spíritu Sancto cooperánte præparásti:",
-          "part": 2,
-          "start": 206.09,
-          "system": 0
-        },
-        {
-          "end": 235.03,
-          "english": "grant that we who rejoice in her commemoration may by her loving intercession be delivered from present evils and from everlasting death.",
-          "latin": "da, ut cujus commemoratióne lætámur, ejus pia intercessióne ab instántibus malis et a morte perpétua liberémur.",
-          "part": 2,
-          "start": 220.79,
-          "system": 2
-        },
-        {
-          "end": 241.02,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 235.03,
-          "system": 4
-        },
-        {
-          "end": 246.24,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 241.33,
-          "system": 4
         }
       ],
       "prayer_ids": [
@@ -451,33 +312,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-salve-regina-solemne-221f557e4e74.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 16519,
-          "caption": "Ora pro nobis",
-          "file": "chant-vers-alt-ora-pro-nobis",
-          "sha256": "26838831a84d31456c94a479a5b5f3784f5b7c6bd8e5dbca5b1e96ec057094f2",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-ora-pro-nobis-26838831a84d.lvscore"
-        },
-        {
-          "aspect_ratio": 1.5328,
-          "bytes": 53717,
-          "caption": "Oremus. Omnipotens… qui gloriosae",
-          "file": "chant-or-omnipotens-sempiterne",
-          "sha256": "20e0cb95b1a9f8b86d93b360ca954c9704d1fa753681f31365bbb46f912cd501",
-          "system_ends": [
-            0.1863,
-            0.3859,
-            0.5854,
-            0.7903,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-omnipotens-sempiterne-20e0cb95b1a9.lvscore"
         }
       ],
       "setting": "Solemn melody",
@@ -485,12 +319,12 @@
     },
     {
       "audio": {
-        "bytes": 725373,
-        "sha256": "83baae3a2cae5a542a8530b374f7f85ed9ac88c1f4eff6f4d743f2b8d9ed63ca",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/alma_redemptoris_simple-83baae3a2cae.m4a"
+        "bytes": 315009,
+        "sha256": "5a6c9b015e1a9f11ca18c755dd4c598e7752907ebe814f1d649284769c97a115",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/alma_redemptoris_simple-5a6c9b015e1a.m4a"
       },
       "detail": "The evening song to Mary from Advent to February 2",
-      "duration": 177.7,
+      "duration": 76.6,
       "english_title": "Loving Mother of the Redeemer",
       "group_id": "ourLady",
       "id": "alma_redemptoris_simple",
@@ -551,126 +385,6 @@
           "part": 0,
           "start": 66.27,
           "system": 3
-        },
-        {
-          "end": 81.81,
-          "english": "The Angel of the Lord declared unto Mary.",
-          "latin": "Ángelus Dómini nuntiávit Maríæ.",
-          "part": 1,
-          "start": 76.57,
-          "system": 0
-        },
-        {
-          "end": 87.44,
-          "english": "And she conceived of the Holy Spirit.",
-          "latin": "Et concépit de Spíritu Sancto.",
-          "part": 1,
-          "start": 81.81,
-          "system": 1
-        },
-        {
-          "end": 91.35,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 87.67,
-          "system": 0
-        },
-        {
-          "end": 97.57,
-          "english": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts;",
-          "latin": "Grátiam tuam quǽsumus, Dómine, méntibus nostris infúnde:",
-          "part": 2,
-          "start": 91.35,
-          "system": 0
-        },
-        {
-          "end": 105.17,
-          "english": "that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel,",
-          "latin": "ut qui, ángelo nuntiánte, Christi Fílii tui incarnatiónem cognóvimus;",
-          "part": 2,
-          "start": 97.57,
-          "system": 1
-        },
-        {
-          "end": 113.29,
-          "english": "may by His Passion and Cross be brought to the glory of His Resurrection.",
-          "latin": "per passiónem ejus et crucem, ad resurrectiónis glóriam perducámur.",
-          "part": 2,
-          "start": 105.17,
-          "system": 2
-        },
-        {
-          "end": 119.14,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 113.29,
-          "system": 3
-        },
-        {
-          "end": 124.56,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 119.23,
-          "system": 3
-        },
-        {
-          "end": 133.25,
-          "english": "After childbirth, O Virgin, thou didst remain inviolate.",
-          "latin": "Post partum, Virgo, invioláta permansísti.",
-          "part": 3,
-          "start": 127.41,
-          "system": 0
-        },
-        {
-          "end": 139.16,
-          "english": "O Mother of God, intercede for us.",
-          "latin": "Dei Génitrix, intercéde pro nobis.",
-          "part": 3,
-          "start": 133.25,
-          "system": 1
-        },
-        {
-          "end": 142.65,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 4,
-          "start": 139.17,
-          "system": 0
-        },
-        {
-          "end": 151.55,
-          "english": "O God, who by the fruitful virginity of Blessed Mary hast bestowed upon mankind the rewards of eternal salvation;",
-          "latin": "Deus, qui salútis ætérnæ, beátæ Maríæ virginitáte fecúnda, humáno géneri prǽmia præstitísti:",
-          "part": 4,
-          "start": 142.65,
-          "system": 0
-        },
-        {
-          "end": 158.81,
-          "english": "grant, we beseech Thee, that we may know the help of her intercession,",
-          "latin": "tríbue, quǽsumus; ut ipsam pro nobis intercédere sentiámus,",
-          "part": 4,
-          "start": 151.55,
-          "system": 1
-        },
-        {
-          "end": 168.34,
-          "english": "through whom we were made worthy to receive the Author of life, our Lord Jesus Christ, Thy Son.",
-          "latin": "per quam merúimus auctórem vitæ suscípere, Dóminum nostrum Jesum Christum Fílium tuum.",
-          "part": 4,
-          "start": 158.81,
-          "system": 2
-        },
-        {
-          "end": 173.84,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 4,
-          "start": 168.53,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -690,58 +404,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-alma-redemptoris-mater-simple-aa4d18d74483.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 14826,
-          "caption": "Angelus Domini",
-          "file": "chant-vers-alt-angelus-domini",
-          "sha256": "f2d79e339077c816f137df1631afd9f8537e6944af31b61a9757689efc64da64",
-          "system_ends": [
-            0.4715,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-angelus-domini-f2d79e339077.lvscore"
-        },
-        {
-          "aspect_ratio": 1.9104,
-          "bytes": 43938,
-          "caption": "Oremus. Gratiam tuam",
-          "file": "chant-or-gratiam-tuam",
-          "sha256": "0e59cd635480522649a5c9ab0bc28d49b0dbc0d3c3869607c2b157d86b6acd51",
-          "system_ends": [
-            0.2322,
-            0.4842,
-            0.7363,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-gratiam-tuam-0e59cd635480.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15890,
-          "caption": "Post partum",
-          "file": "chant-vers-alt-post-partum",
-          "sha256": "1fc44cf8666c642d330070773d2c4a6ec3b52b3cb2d06ded7fa4d15546502bd4",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-post-partum-1fc44cf8666c.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8951,
-          "bytes": 41480,
-          "caption": "Oremus. Deus qui salutis",
-          "file": "chant-or-deus-qui-salutis",
-          "sha256": "f7a16c6747f73c120e825219abb2583efb0285208f2814f7a108cc8d799f8f0b",
-          "system_ends": [
-            0.2303,
-            0.4804,
-            0.7304,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-salutis-f7a16c6747f7.lvscore"
         }
       ],
       "setting": "Simple melody",
@@ -749,12 +411,12 @@
     },
     {
       "audio": {
-        "bytes": 859677,
-        "sha256": "14bbe1ca4dd1c75e84cbf0ff38fd902a89a4bccd309d643aa58b409328299d2c",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/alma_redemptoris-14bbe1ca4dd1.m4a"
+        "bytes": 450019,
+        "sha256": "f7affc6ff62bc6247ee1eb700b6616a796b9d2657f0abb45a5a750c2e8bcbaae",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/alma_redemptoris-f7affc6ff62b.m4a"
       },
       "detail": "The same song in its older, richer melody",
-      "duration": 210,
+      "duration": 108.9,
       "english_title": "Loving Mother of the Redeemer",
       "group_id": "ourLady",
       "id": "alma_redemptoris",
@@ -847,118 +509,6 @@
           "part": 0,
           "start": 88.95,
           "system": 3
-        },
-        {
-          "end": 113.91,
-          "english": "The Angel of the Lord declared unto Mary.",
-          "latin": "Ángelus Dómini nuntiávit Maríæ.",
-          "part": 1,
-          "start": 108.91,
-          "system": 0
-        },
-        {
-          "end": 119.7,
-          "english": "And she conceived of the Holy Ghost.",
-          "latin": "Et concépit de Spíritu Sancto.",
-          "part": 1,
-          "start": 113.91,
-          "system": 1
-        },
-        {
-          "end": 123.47,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 119.79,
-          "system": 0
-        },
-        {
-          "end": 129.69,
-          "english": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts;",
-          "latin": "Grátiam tuam quǽsumus, Dómine, méntibus nostris infúnde:",
-          "part": 2,
-          "start": 123.47,
-          "system": 0
-        },
-        {
-          "end": 137.29,
-          "english": "that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel,",
-          "latin": "ut qui, ángelo nuntiánte, Christi Fílii tui incarnatiónem cognóvimus;",
-          "part": 2,
-          "start": 129.69,
-          "system": 1
-        },
-        {
-          "end": 145.41,
-          "english": "may by His Passion and Cross be brought to the glory of His Resurrection.",
-          "latin": "per passiónem ejus et crucem, ad resurrectiónis glóriam perducámur.",
-          "part": 2,
-          "start": 137.29,
-          "system": 2
-        },
-        {
-          "end": 151.17,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 145.41,
-          "system": 3
-        },
-        {
-          "end": 156.58,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 151.17,
-          "system": 3
-        },
-        {
-          "end": 165.27,
-          "english": "After childbirth, O Virgin, thou didst remain inviolate.",
-          "latin": "Post partum, Virgo, invioláta permansísti.",
-          "part": 3,
-          "start": 159.43,
-          "system": 0
-        },
-        {
-          "end": 171.21,
-          "english": "O Mother of God, intercede for us.",
-          "latin": "Dei Génitrix, intercéde pro nobis.",
-          "part": 3,
-          "start": 165.27,
-          "system": 1
-        },
-        {
-          "end": 174.67,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 4,
-          "start": 171.21,
-          "system": 0
-        },
-        {
-          "end": 183.57,
-          "english": "O God, who by the fruitful virginity of Blessed Mary hast bestowed upon mankind the rewards of eternal salvation;",
-          "latin": "Deus, qui salútis ætérnæ, beátæ Maríæ virginitáte fecúnda, humáno géneri prǽmia præstitísti:",
-          "part": 4,
-          "start": 174.67,
-          "system": 0
-        },
-        {
-          "end": 200.54,
-          "english": "grant, we beseech Thee, that we may know the help of her intercession, through whom we were made worthy to receive the Author of life, our Lord Jesus Christ, Thy Son.",
-          "latin": "tríbue, quǽsumus; ut ipsam pro nobis intercédere sentiámus, per quam merúimus auctórem vitæ suscípere, Dóminum nostrum Jesum Christum Fílium tuum.",
-          "part": 4,
-          "start": 183.57,
-          "system": 1
-        },
-        {
-          "end": 205.96,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 4,
-          "start": 200.55,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -979,58 +529,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-alma-redemptoris-mater-solemne-7b512ac4f594.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 14826,
-          "caption": "Angelus Domini",
-          "file": "chant-vers-alt-angelus-domini",
-          "sha256": "f2d79e339077c816f137df1631afd9f8537e6944af31b61a9757689efc64da64",
-          "system_ends": [
-            0.4715,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-angelus-domini-f2d79e339077.lvscore"
-        },
-        {
-          "aspect_ratio": 1.9104,
-          "bytes": 43938,
-          "caption": "Oremus. Gratiam tuam quaesumus",
-          "file": "chant-or-gratiam-tuam",
-          "sha256": "0e59cd635480522649a5c9ab0bc28d49b0dbc0d3c3869607c2b157d86b6acd51",
-          "system_ends": [
-            0.2322,
-            0.4842,
-            0.7363,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-gratiam-tuam-0e59cd635480.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15890,
-          "caption": "Post partum",
-          "file": "chant-vers-alt-post-partum",
-          "sha256": "1fc44cf8666c642d330070773d2c4a6ec3b52b3cb2d06ded7fa4d15546502bd4",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-post-partum-1fc44cf8666c.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8951,
-          "bytes": 41480,
-          "caption": "Oremus. Deus qui salutis",
-          "file": "chant-or-deus-qui-salutis",
-          "sha256": "f7a16c6747f73c120e825219abb2583efb0285208f2814f7a108cc8d799f8f0b",
-          "system_ends": [
-            0.2303,
-            0.4804,
-            0.7304,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-salutis-f7a16c6747f7.lvscore"
         }
       ],
       "setting": "Solemn melody",
@@ -1038,12 +536,12 @@
     },
     {
       "audio": {
-        "bytes": 400477,
-        "sha256": "e7685c48949d0125c5201bac0413fcbc61211fa51a2fb51d7d167ff895a3f9c3",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/ave_regina_simple-e7685c48949d.m4a"
+        "bytes": 217782,
+        "sha256": "04cf3a52d26ddacc0e8bd744f1b72055b3422cc7b57319f41fcd60666124315a",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/ave_regina_simple-04cf3a52d26d.m4a"
       },
       "detail": "The evening song to Mary from February 2 to Holy Week",
-      "duration": 96.5,
+      "duration": 52.8,
       "english_title": "Hail, Queen of Heaven",
       "group_id": "ourLady",
       "id": "ave_regina_simple",
@@ -1096,70 +594,6 @@
           "part": 0,
           "start": 39.65,
           "system": 2
-        },
-        {
-          "end": 57.69,
-          "english": "Vouchsafe that I may praise thee, O sacred Virgin.",
-          "latin": "Dignáre me laudáre te Virgo sacráta.",
-          "part": 1,
-          "start": 52.77,
-          "system": 0
-        },
-        {
-          "end": 63.47,
-          "english": "Give me strength against thine enemies.",
-          "latin": "Da mihi virtútem contra hostes tuos.",
-          "part": 1,
-          "start": 57.69,
-          "system": 1
-        },
-        {
-          "end": 66.41,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 63.47,
-          "system": 0
-        },
-        {
-          "end": 72.45,
-          "english": "Grant, O merciful God, to our weak natures Thy protection,",
-          "latin": "Concéde, miséricors Deus, fragilitáti nostræ præsídium:",
-          "part": 2,
-          "start": 66.41,
-          "system": 0
-        },
-        {
-          "end": 77.71,
-          "english": "that we who commemorate the holy Mother of God",
-          "latin": "ut qui sanctæ Dei Genitrícis memóriam ágimus,",
-          "part": 2,
-          "start": 72.45,
-          "system": 1
-        },
-        {
-          "end": 85.73,
-          "english": "may, by the help of her intercession, rise again from our iniquities.",
-          "latin": "intercessiónis ejus auxílio a nostris iniquitátibus resurgámus.",
-          "part": 2,
-          "start": 77.71,
-          "system": 1
-        },
-        {
-          "end": 91.71,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 85.73,
-          "system": 2
-        },
-        {
-          "end": 96.14,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 91.71,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -1178,32 +612,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-ave-regina-caelorum-simple-40aa2ca1c5b1.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 14160,
-          "caption": "Dignare me",
-          "file": "chant-vers-alt-dignare-me",
-          "sha256": "75ff3c2319325fcdb839486e510b4f006fb1d70ad040f050fead9680ba74b3af",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-dignare-me-75ff3c231932.lvscore"
-        },
-        {
-          "aspect_ratio": 1.9585,
-          "bytes": 39582,
-          "caption": "Oremus. Concede misericors Deus",
-          "file": "chant-or-concede-misericors",
-          "sha256": "1beecdb0fbad7cb1c97ec77956fcae0c677f2496bf748e772bcee617a506daa3",
-          "system_ends": [
-            0.2244,
-            0.4828,
-            0.748,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-concede-misericors-1beecdb0fbad.lvscore"
         }
       ],
       "setting": "Simple melody",
@@ -1211,12 +619,12 @@
     },
     {
       "audio": {
-        "bytes": 564491,
-        "sha256": "6a36034bcf9d3fba45424325f47d919156f253192c0254d36c296f41b74bb9c3",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/ave_regina_solemn-6a36034bcf9d.m4a"
+        "bytes": 373253,
+        "sha256": "f4d7de2bb84776188f4e51a581ff581063903901ee503d45f0b1f2b7bc40ade3",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/ave_regina_solemn-f4d7de2bb847.m4a"
       },
       "detail": "The same song in its solemn melody",
-      "duration": 138,
+      "duration": 91.1,
       "english_title": "Hail, Queen of Heaven",
       "group_id": "ourLady",
       "id": "ave_regina_solemn",
@@ -1277,54 +685,6 @@
           "part": 0,
           "start": 64.05,
           "system": 2
-        },
-        {
-          "end": 96.47,
-          "english": "Vouchsafe that I may praise thee, O sacred Virgin.",
-          "latin": "Dignáre me laudáre te Virgo sacráta.",
-          "part": 1,
-          "start": 91.09,
-          "system": 0
-        },
-        {
-          "end": 102.21,
-          "english": "Give me strength against thine enemies.",
-          "latin": "Da mihi virtútem contra hostes tuos.",
-          "part": 1,
-          "start": 96.47,
-          "system": 1
-        },
-        {
-          "end": 105.23,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 102.21,
-          "system": 0
-        },
-        {
-          "end": 124.84,
-          "english": "Grant, O merciful God, to our weak natures Thy protection, that we who commemorate the holy Mother of God may, by the help of her intercession, rise again from our iniquities.",
-          "latin": "Concéde, miséricors Deus, fragilitáti nostræ præsídium: ut qui sanctæ Dei Genitrícis memóriam ágimus, intercessiónis ejus auxílio a nostris iniquitátibus resurgámus.",
-          "part": 2,
-          "start": 105.23,
-          "system": 0
-        },
-        {
-          "end": 130.39,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 124.87,
-          "system": 2
-        },
-        {
-          "end": 134.8,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 130.39,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -1344,32 +704,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-ave-regina-caelorum-f27bb3c8c8e5.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 14160,
-          "caption": "Dignare me",
-          "file": "chant-vers-alt-dignare-me",
-          "sha256": "75ff3c2319325fcdb839486e510b4f006fb1d70ad040f050fead9680ba74b3af",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-dignare-me-75ff3c231932.lvscore"
-        },
-        {
-          "aspect_ratio": 1.9585,
-          "bytes": 39582,
-          "caption": "Oremus. Concede misericors Deus",
-          "file": "chant-or-concede-misericors",
-          "sha256": "1beecdb0fbad7cb1c97ec77956fcae0c677f2496bf748e772bcee617a506daa3",
-          "system_ends": [
-            0.2244,
-            0.4828,
-            0.748,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-concede-misericors-1beecdb0fbad.lvscore"
         }
       ],
       "setting": "Solemn melody",
@@ -1377,12 +711,12 @@
     },
     {
       "audio": {
-        "bytes": 376990,
-        "sha256": "0f08c4f495066dec1e5ac39f097df876b543d86b65632173db92951535ace2dd",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/regina_caeli_simple-0f08c4f49506.m4a"
+        "bytes": 179983,
+        "sha256": "c74f264a21c03cc606c803bdafeee51bf97fee38f1ab05637650275997bb84cf",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/regina_caeli_simple-c74f264a21c0.m4a"
       },
       "detail": "The song to Mary for the fifty days of Easter, sung in place of the Angelus",
-      "duration": 91,
+      "duration": 43.5,
       "english_title": "Queen of Heaven, Rejoice",
       "group_id": "ourLady",
       "id": "regina_caeli_simple",
@@ -1419,78 +753,6 @@
           "part": 0,
           "start": 31.23,
           "system": 1
-        },
-        {
-          "end": 48.55,
-          "english": "Rejoice and be glad, O Virgin Mary, alleluia.",
-          "latin": "Gaude et lætáre, Virgo María, allelúia.",
-          "part": 1,
-          "start": 43.49,
-          "system": 0
-        },
-        {
-          "end": 54.06,
-          "english": "For the Lord is truly risen, alleluia.",
-          "latin": "Quia surréxit Dóminus vere, allelúia.",
-          "part": 1,
-          "start": 48.59,
-          "system": 1
-        },
-        {
-          "end": 57.32,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 54.13,
-          "system": 0
-        },
-        {
-          "end": 66.91,
-          "english": "O God, who by the Resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the world;",
-          "latin": "Deus, qui per resurrectiónem Fílii tui Dómini nostri Jesu Christi mundum lætificáre dignátus es:",
-          "part": 2,
-          "start": 57.57,
-          "system": 0
-        },
-        {
-          "end": 69.25,
-          "english": "grant, we beseech Thee,",
-          "latin": "præsta, quǽsumus;",
-          "part": 2,
-          "start": 66.91,
-          "system": 1
-        },
-        {
-          "end": 74.19,
-          "english": "that through His Mother, the Virgin Mary,",
-          "latin": "ut per ejus Genitrícem Vírginem Maríam",
-          "part": 2,
-          "start": 69.29,
-          "system": 1
-        },
-        {
-          "end": 79.28,
-          "english": "we may obtain the joys of everlasting life.",
-          "latin": "perpétuæ capiámus gáudia vitæ.",
-          "part": 2,
-          "start": 74.19,
-          "system": 2
-        },
-        {
-          "end": 85.12,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 79.61,
-          "system": 3
-        },
-        {
-          "end": 90.08,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 85.59,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -1508,32 +770,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-regina-caeli-simple-d5a87d073db8.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15887,
-          "caption": "Gaude et laetare",
-          "file": "chant-vers-alt-gaude-et-laetare",
-          "sha256": "c5651d59b0f9a3d1bb5f15fde9812b4b592e272506b1f45562fdb4fb7e316fcc",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-gaude-et-laetare-c5651d59b0f9.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8735,
-          "bytes": 40325,
-          "caption": "Oremus. Deus qui per resurrectionem",
-          "file": "chant-or-deus-qui-per-web",
-          "sha256": "b7065f588858fe2aa859f54abccfdcbb398d086c845c29eac9710d09fdcb542b",
-          "system_ends": [
-            0.2277,
-            0.4846,
-            0.7481,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-per-web-b7065f588858.lvscore"
         }
       ],
       "setting": "Simple melody",
@@ -1541,12 +777,12 @@
     },
     {
       "audio": {
-        "bytes": 588773,
-        "sha256": "b172ee616ce45109800d6f585d6ddd6585f56c0212cd261cff75fbf35ab357bc",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/regina_caeli_solemn-b172ee616ce4.m4a"
+        "bytes": 393247,
+        "sha256": "fdcf3b5672b20af092e4d54cc2d262d6a6bbda3ed26045283969cee897ddb18b",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/regina_caeli_solemn-fdcf3b5672b2.m4a"
       },
       "detail": "The same song in its solemn melody",
-      "duration": 144,
+      "duration": 95.7,
       "english_title": "Queen of Heaven, Rejoice",
       "group_id": "ourLady",
       "id": "regina_caeli_solemn",
@@ -1607,54 +843,6 @@
           "part": 0,
           "start": 68.55,
           "system": 2
-        },
-        {
-          "end": 101.21,
-          "english": "Rejoice and be glad, O Virgin Mary, alleluia.",
-          "latin": "Gaude et lætáre, Virgo María, allelúia.",
-          "part": 1,
-          "start": 95.61,
-          "system": 0
-        },
-        {
-          "end": 107.01,
-          "english": "For the Lord is truly risen, alleluia.",
-          "latin": "Quia surréxit Dóminus vere, allelúia.",
-          "part": 1,
-          "start": 101.21,
-          "system": 1
-        },
-        {
-          "end": 118.55,
-          "english": "Let us pray. O God, who by the Resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the world;",
-          "latin": "Orémus. Deus, qui per resurrectiónem Fílii tui Dómini nostri Jesu Christi mundum lætificáre dignátus es:",
-          "part": 2,
-          "start": 107.01,
-          "system": 0
-        },
-        {
-          "end": 130.58,
-          "english": "grant, we beseech Thee, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life.",
-          "latin": "præsta, quǽsumus; ut per ejus Genitrícem Vírginem Maríam perpétuæ capiámus gáudia vitæ.",
-          "part": 2,
-          "start": 118.55,
-          "system": 1
-        },
-        {
-          "end": 136.56,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 130.69,
-          "system": 3
-        },
-        {
-          "end": 141.2,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 136.61,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -1674,32 +862,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-regina-caeli-solemne-137e6e7cd792.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15887,
-          "caption": "Gaude et laetare",
-          "file": "chant-vers-alt-gaude-et-laetare",
-          "sha256": "c5651d59b0f9a3d1bb5f15fde9812b4b592e272506b1f45562fdb4fb7e316fcc",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-gaude-et-laetare-c5651d59b0f9.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8735,
-          "bytes": 40325,
-          "caption": "Oremus. Deus qui per resurrectionem",
-          "file": "chant-or-deus-qui-per-web",
-          "sha256": "b7065f588858fe2aa859f54abccfdcbb398d086c845c29eac9710d09fdcb542b",
-          "system_ends": [
-            0.2277,
-            0.4846,
-            0.7481,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-per-web-b7065f588858.lvscore"
         }
       ],
       "setting": "Solemn melody",
@@ -1707,12 +869,12 @@
     },
     {
       "audio": {
-        "bytes": 422322,
-        "sha256": "27e259673e11dfc3fcef142b6fe627d9996feb80bc4045ade596e065b747e2c5",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/sub_tuum-27e259673e11.m4a"
+        "bytes": 215687,
+        "sha256": "07c92536ff12ba45b104b683853be2682279ca60745383583c0ed53b36960697",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/sub_tuum-07c92536ff12.m4a"
       },
       "detail": "The oldest prayer to Mary that survives",
-      "duration": 104.1,
+      "duration": 52.3,
       "english_title": "We Fly to Thy Patronage",
       "group_id": "ourLady",
       "id": "sub_tuum",
@@ -1749,70 +911,6 @@
           "part": 0,
           "start": 26.33,
           "system": 1
-        },
-        {
-          "end": 57.17,
-          "english": "Pray for us, O holy Mother of God.",
-          "latin": "Ora pro nobis, sancta Dei Génitrix.",
-          "part": 1,
-          "start": 52.29,
-          "system": 0
-        },
-        {
-          "end": 63.19,
-          "english": "That we may be made worthy of the promises of Christ.",
-          "latin": "Ut digni efficiámur promissiónibus Christi.",
-          "part": 1,
-          "start": 57.17,
-          "system": 1
-        },
-        {
-          "end": 66.43,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 63.19,
-          "system": 0
-        },
-        {
-          "end": 75.57,
-          "english": "Grant, we beseech Thee, O Lord God, unto us Thy servants, that we may rejoice in continual health of mind and body,",
-          "latin": "Concéde nos fámulos tuos, quǽsumus Dómine Deus, perpétua mentis et córporis sanitáte gaudére:",
-          "part": 2,
-          "start": 66.43,
-          "system": 0
-        },
-        {
-          "end": 81.81,
-          "english": "and by the glorious intercession of Blessed Mary, ever virgin,",
-          "latin": "et gloriósa beátæ Maríæ semper Vírginis intercessióne,",
-          "part": 2,
-          "start": 75.57,
-          "system": 1
-        },
-        {
-          "end": 89.47,
-          "english": "may be delivered from present sadness, and enter into the joy of Thine eternal gladness.",
-          "latin": "a præsénti liberári tristítia, et ætérna pérfrui lætítia.",
-          "part": 2,
-          "start": 81.81,
-          "system": 2
-        },
-        {
-          "end": 94.57,
-          "english": "Through Christ our Lord.",
-          "latin": "Per Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 89.47,
-          "system": 3
-        },
-        {
-          "end": 99.96,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 94.57,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -1831,32 +929,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-sub-tuum-praesidium-18ae73f5fd0c.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 16519,
-          "caption": "Ora pro nobis",
-          "file": "chant-vers-alt-ora-pro-nobis",
-          "sha256": "26838831a84d31456c94a479a5b5f3784f5b7c6bd8e5dbca5b1e96ec057094f2",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-ora-pro-nobis-26838831a84d.lvscore"
-        },
-        {
-          "aspect_ratio": 1.9268,
-          "bytes": 43870,
-          "caption": "Oremus. Concede nos famulos tuos",
-          "file": "chant-or-concede-nos-famulos",
-          "sha256": "53ebb57f8600f2cfae697bbedc95ab9b7ab72cb9c2875e5c06bbe3c46ed20ef2",
-          "system_ends": [
-            0.2342,
-            0.4884,
-            0.7426,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-concede-nos-famulos-53ebb57f8600.lvscore"
         }
       ],
       "setting": null,
@@ -3171,296 +2243,200 @@
     },
     {
       "audio": {
-        "bytes": 1277645,
-        "sha256": "fd308a83223195b2c7245d771b62e68032ffe6e4dfd2f67fab01f8c2a29a45bd",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/magnificat-fd308a832231.m4a"
+        "bytes": 594926,
+        "sha256": "ae43c2a4a3ac2f14581d8f6d0bba1f90c7de5bb9db6c9d9fe647e97a59150260",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/magnificat-ae43c2a4a3ac.m4a"
       },
       "detail": "Mary's own song, sung at evening prayer every day",
-      "duration": 314.1,
+      "duration": 145.5,
       "english_title": "The Canticle of Mary",
       "group_id": "canticles",
       "id": "magnificat",
       "latin_title": "Magnificat",
       "lines": [
         {
-          "end": 10.74,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 0.27,
-          "system": 0
-        },
-        {
-          "end": 21.82,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 11.19,
-          "system": 0
-        },
-        {
-          "end": 30.59,
+          "end": 9.13,
           "english": "My soul doth magnify the Lord.",
           "latin": "Magníficat ánima mea Dóminum.",
           "part": 0,
-          "start": 22.59,
-          "system": 1
-        },
-        {
-          "end": 37.46,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
-          "part": 0,
-          "start": 30.59,
-          "system": 1
-        },
-        {
-          "end": 51.78,
-          "english": "And my spirit hath rejoiced in God my Saviour.",
-          "latin": "Et exsultávit spíritus meus in Deo salutári meo.",
-          "part": 0,
-          "start": 38.01,
-          "system": 2
-        },
-        {
-          "end": 62.6,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 52.17,
+          "start": 0.1,
           "system": 0
         },
         {
-          "end": 69.91,
+          "end": 14.81,
+          "english": "And my spirit hath rejoiced",
+          "latin": "Et exsultávit spíritus meus",
+          "part": 0,
+          "start": 9.6,
+          "system": 0
+        },
+        {
+          "end": 19.69,
+          "english": "in God my Saviour.",
+          "latin": "in Deo salutári meo.",
+          "part": 0,
+          "start": 14.82,
+          "system": 0
+        },
+        {
+          "end": 26.86,
           "english": "Because He hath regarded the humility of His handmaid:",
           "latin": "Quia respéxit humilitátem ancíllæ suæ:",
           "part": 0,
-          "start": 63.17,
-          "system": 3
+          "start": 20.44,
+          "system": null
         },
         {
-          "end": 79.29,
+          "end": 34.65,
           "english": "for behold from henceforth all generations shall call me blessed.",
           "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
           "part": 0,
-          "start": 69.91,
-          "system": 3
+          "start": 26.86,
+          "system": null
         },
         {
-          "end": 86.72,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
-          "part": 0,
-          "start": 79.29,
-          "system": 1
-        },
-        {
-          "end": 94.17,
+          "end": 41.08,
           "english": "Because He that is mighty hath done great things to me:",
           "latin": "Quia fecit mihi magna qui potens est:",
           "part": 0,
-          "start": 87.17,
-          "system": 5
+          "start": 35.16,
+          "system": null
         },
         {
-          "end": 100.74,
+          "end": 45.63,
           "english": "and holy is His name.",
           "latin": "et sanctum nomen ejus.",
           "part": 0,
-          "start": 94.17,
-          "system": 5
+          "start": 41.08,
+          "system": null
         },
         {
-          "end": 112.08,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 101.29,
-          "system": 0
-        },
-        {
-          "end": 121.08,
+          "end": 53.85,
           "english": "And His mercy is from generation unto generations,",
           "latin": "Et misericórdia ejus a progénie in progénies",
           "part": 0,
-          "start": 112.47,
-          "system": 6
+          "start": 46.24,
+          "system": null
         },
         {
-          "end": 125.65,
+          "end": 58.39,
           "english": "to them that fear Him.",
           "latin": "timéntibus eum.",
           "part": 0,
-          "start": 121.13,
-          "system": 6
+          "start": 53.9,
+          "system": null
         },
         {
-          "end": 132.88,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
+          "end": 64.94,
+          "english": "He hath shewed might in His arm:",
+          "latin": "Fecit poténtiam in bráchio suo:",
           "part": 0,
-          "start": 125.65,
-          "system": 1
+          "start": 59.24,
+          "system": null
         },
         {
-          "end": 147.98,
-          "english": "He hath shewed might in His arm: He hath scattered the proud in the conceit of their heart.",
-          "latin": "Fecit poténtiam in bráchio suo: dispérsit supérbos mente cordis sui.",
+          "end": 70.91,
+          "english": "He hath scattered the proud in the conceit of their heart.",
+          "latin": "dispérsit supérbos mente cordis sui.",
           "part": 0,
-          "start": 133.37,
-          "system": 7
+          "start": 64.94,
+          "system": null
         },
         {
-          "end": 158.92,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
+          "end": 77.19,
+          "english": "He hath put down the mighty from their seat,",
+          "latin": "Depósuit poténtes de sede,",
           "part": 0,
-          "start": 148.59,
-          "system": 0
+          "start": 71.52,
+          "system": null
         },
         {
-          "end": 170.61,
-          "english": "He hath put down the mighty from their seat, and hath exalted the humble.",
-          "latin": "Depósuit poténtes de sede, et exaltávit húmiles.",
+          "end": 81.97,
+          "english": "and hath exalted the humble.",
+          "latin": "et exaltávit húmiles.",
           "part": 0,
-          "start": 159.77,
-          "system": 9
+          "start": 77.2,
+          "system": null
         },
         {
-          "end": 177.98,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
-          "part": 0,
-          "start": 170.61,
-          "system": 1
-        },
-        {
-          "end": 184.77,
+          "end": 88.53,
           "english": "He hath filled the hungry with good things:",
           "latin": "Esuriéntes implévit bonis:",
           "part": 0,
-          "start": 178.47,
-          "system": 10
+          "start": 82.8,
+          "system": null
         },
         {
-          "end": 191.98,
+          "end": 94.21,
           "english": "and the rich He hath sent empty away.",
           "latin": "et dívites dimísit inánes.",
           "part": 0,
-          "start": 184.77,
-          "system": 10
+          "start": 88.64,
+          "system": null
         },
         {
-          "end": 202.98,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 192.41,
-          "system": 0
-        },
-        {
-          "end": 209.75,
+          "end": 101.02,
           "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum:",
+          "latin": "Suscépit Israël púerum suum,",
           "part": 0,
-          "start": 203.85,
-          "system": 11
+          "start": 95.22,
+          "system": null
         },
         {
-          "end": 216.03,
+          "end": 106.47,
           "english": "being mindful of His mercy.",
           "latin": "recordátus misericórdiæ suæ.",
           "part": 0,
-          "start": 209.75,
-          "system": 11
+          "start": 101.02,
+          "system": null
         },
         {
-          "end": 222.82,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
-          "part": 0,
-          "start": 216.03,
-          "system": 1
-        },
-        {
-          "end": 230.71,
+          "end": 113.44,
           "english": "As He spoke to our fathers,",
           "latin": "Sicut locútus est ad patres nostros,",
           "part": 0,
-          "start": 223.95,
-          "system": 12
+          "start": 107.56,
+          "system": null
         },
         {
-          "end": 239.26,
+          "end": 119.37,
           "english": "to Abraham and to his seed for ever.",
           "latin": "Abraham et sémini ejus in sǽcula.",
           "part": 0,
-          "start": 230.71,
-          "system": 12
+          "start": 113.48,
+          "system": null
         },
         {
-          "end": 250.36,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 239.87,
-          "system": 0
-        },
-        {
-          "end": 256.33,
+          "end": 125.44,
           "english": "Glory be to the Father, and to the Son,",
           "latin": "Glória Patri, et Fílio,",
           "part": 0,
-          "start": 250.93,
-          "system": 14
+          "start": 120.08,
+          "system": null
         },
         {
-          "end": 261.25,
+          "end": 130.49,
           "english": "and to the Holy Spirit.",
           "latin": "et Spirítui Sancto.",
           "part": 0,
-          "start": 256.33,
-          "system": 14
+          "start": 125.44,
+          "system": null
         },
         {
-          "end": 268.2,
-          "english": "Alleluia, alleluia.",
-          "latin": "Allelúia, allelúia.",
-          "part": 0,
-          "start": 261.25,
-          "system": 1
-        },
-        {
-          "end": 277.51,
+          "end": 137.69,
           "english": "As it was in the beginning, is now, and ever shall be,",
           "latin": "Sicut erat in princípio, et nunc, et semper,",
           "part": 0,
-          "start": 268.89,
-          "system": 15
+          "start": 130.8,
+          "system": null
         },
         {
-          "end": 285.32,
+          "end": 144.03,
           "english": "world without end. Amen.",
           "latin": "et in sǽcula sæculórum. Amen.",
           "part": 0,
-          "start": 277.51,
-          "system": 15
-        },
-        {
-          "end": 296.86,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 286.01,
-          "system": 0
-        },
-        {
-          "end": 309.72,
-          "english": "Alleluia: alleluia, alleluia.",
-          "latin": "Allelúia: Allelúia, allelúia.",
-          "part": 0,
-          "start": 297.53,
-          "system": 0
+          "start": 137.74,
+          "system": null
         }
       ],
       "prayer_ids": [
@@ -3468,34 +2444,19 @@
       ],
       "score": [
         {
-          "aspect_ratio": 0.2752,
-          "bytes": 185113,
-          "caption": "Magnificat cum Alleluia",
-          "file": "chant-magnificat-cum-alleluia",
-          "sha256": "7b935c87c1532a48dd0a8e10cd5523dfdd6ad72b09ec9d74380d894f0f8a7a93",
+          "aspect_ratio": 3.806,
+          "bytes": 19295,
+          "caption": "Magnificat",
+          "file": "chant-o-sapientia-magnificat-2",
+          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
           "system_ends": [
-            0.042,
-            0.085,
-            0.1304,
-            0.2169,
-            0.2599,
-            0.3029,
-            0.3913,
-            0.4768,
-            0.5217,
-            0.5652,
-            0.6101,
-            0.6965,
-            0.7797,
-            0.8251,
-            0.8681,
-            0.9101,
+            0.4691,
             1.0
           ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-magnificat-cum-alleluia-7b935c87c153.lvscore"
+          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
         }
       ],
-      "setting": "With alleluia",
+      "setting": null,
       "source_url": "https://www.verbumgloriae.es/project/magnificat-cum-alleluia/"
     },
     {
@@ -4552,12 +3513,12 @@
     },
     {
       "audio": {
-        "bytes": 3196160,
-        "sha256": "a4251d69a659412d7f834383552bdf21d31fd5186264ea0e5bc67a22abe18a03",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/litany_loreto-a4251d69a659.m4a"
+        "bytes": 2594704,
+        "sha256": "79f613a1dfcc9b57c6233da53f9f54ba0414ce12ba6e3597072e3e4b1c0992b4",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/litany_loreto-79f613a1dfcc.m4a"
       },
-      "detail": "With the closing verse and prayer for each season",
-      "duration": 784.1,
+      "detail": "With its closing verse and prayer",
+      "duration": 636.4,
       "english_title": "The Litany of Loreto",
       "group_id": "litanies",
       "id": "litany_loreto",
@@ -5650,182 +4611,6 @@
           "part": 6,
           "start": 630.89,
           "system": 3
-        },
-        {
-          "end": 641.63,
-          "english": "The Angel of the Lord declared unto Mary.",
-          "latin": "Ángelus Dómini nuntiávit Maríæ.",
-          "part": 7,
-          "start": 636.47,
-          "system": 0
-        },
-        {
-          "end": 647.03,
-          "english": "And she conceived of the Holy Ghost.",
-          "latin": "Et concépit de Spíritu Sancto.",
-          "part": 7,
-          "start": 641.63,
-          "system": 1
-        },
-        {
-          "end": 650.35,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 8,
-          "start": 647.03,
-          "system": 0
-        },
-        {
-          "end": 660.93,
-          "english": "O God, who didst will that Thy Word, at the message of an Angel, should take flesh in the womb of the Blessed Virgin Mary:",
-          "latin": "Deus, qui de beátæ Maríæ Vírginis útero Verbum tuum, Ángelo nuntiánte, carnem suscípere voluísti:",
-          "part": 8,
-          "start": 650.35,
-          "system": 0
-        },
-        {
-          "end": 669.07,
-          "english": "grant to us Thy suppliants, that we who believe her to be truly the Mother of God",
-          "latin": "præsta supplícibus tuis; ut, qui vere eam Genitrícem Dei crédimus,",
-          "part": 8,
-          "start": 660.93,
-          "system": 1
-        },
-        {
-          "end": 675.5,
-          "english": "may be helped by her intercession with Thee.",
-          "latin": "ejus apud te intercessiónibus adjuvémur.",
-          "part": 8,
-          "start": 669.07,
-          "system": 2
-        },
-        {
-          "end": 681.5,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 8,
-          "start": 675.55,
-          "system": 3
-        },
-        {
-          "end": 685.74,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 8,
-          "start": 681.65,
-          "system": 3
-        },
-        {
-          "end": 693.41,
-          "english": "After childbirth, O Virgin, thou didst remain inviolate.",
-          "latin": "Post partum, Virgo, invioláta permansísti.",
-          "part": 9,
-          "start": 687.47,
-          "system": 0
-        },
-        {
-          "end": 699.11,
-          "english": "O Mother of God, intercede for us.",
-          "latin": "Dei Génitrix, intercéde pro nobis.",
-          "part": 9,
-          "start": 693.41,
-          "system": 1
-        },
-        {
-          "end": 702.19,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 10,
-          "start": 699.11,
-          "system": 0
-        },
-        {
-          "end": 711.51,
-          "english": "O God, who by the fruitful virginity of Blessed Mary hast bestowed upon mankind the rewards of eternal salvation;",
-          "latin": "Deus, qui salútis ætérnæ, beátæ Maríæ virginitáte fecúnda, humáno géneri prǽmia præstitísti:",
-          "part": 10,
-          "start": 702.19,
-          "system": 0
-        },
-        {
-          "end": 718.89,
-          "english": "grant, we beseech Thee, that we may know the help of her intercession,",
-          "latin": "tríbue, quǽsumus; ut ipsam pro nobis intercédere sentiámus,",
-          "part": 10,
-          "start": 711.51,
-          "system": 1
-        },
-        {
-          "end": 728.4,
-          "english": "through whom we were made worthy to receive the Author of life, our Lord Jesus Christ, Thy Son.",
-          "latin": "per quam merúimus auctórem vitæ suscípere, Dóminum nostrum Jesum Christum Fílium tuum.",
-          "part": 10,
-          "start": 718.89,
-          "system": 2
-        },
-        {
-          "end": 733.2,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 10,
-          "start": 728.43,
-          "system": 3
-        },
-        {
-          "end": 740.21,
-          "english": "Rejoice and be glad, O Virgin Mary, alleluia.",
-          "latin": "Gaude et lætáre, Virgo María, allelúia.",
-          "part": 11,
-          "start": 734.63,
-          "system": 0
-        },
-        {
-          "end": 745.73,
-          "english": "For the Lord is truly risen, alleluia.",
-          "latin": "Quia surréxit Dóminus vere, allelúia.",
-          "part": 11,
-          "start": 740.21,
-          "system": 1
-        },
-        {
-          "end": 748.75,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 10,
-          "start": 745.73,
-          "system": 0
-        },
-        {
-          "end": 758.01,
-          "english": "O God, who by the Resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the world;",
-          "latin": "Deus, qui per resurrectiónem Fílii tui Dómini nostri Jesu Christi mundum lætificáre dignátus es:",
-          "part": 10,
-          "start": 748.75,
-          "system": null
-        },
-        {
-          "end": 770.15,
-          "english": "grant, we beseech Thee, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life.",
-          "latin": "præsta, quǽsumus; ut per ejus Genitrícem Vírginem Maríam perpétuæ capiámus gáudia vitæ.",
-          "part": 10,
-          "start": 758.01,
-          "system": null
-        },
-        {
-          "end": 775.87,
-          "english": "Through the same Christ our Lord.",
-          "latin": "Per eumdem Christum Dóminum nostrum.",
-          "part": 10,
-          "start": 770.15,
-          "system": null
-        },
-        {
-          "end": 779.82,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 10,
-          "start": 775.87,
-          "system": null
         }
       ],
       "prayer_ids": [
@@ -5915,70 +4700,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-concede-nos-famulos-53ebb57f8600.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 14826,
-          "caption": "Angelus Domini",
-          "file": "chant-vers-alt-angelus-domini",
-          "sha256": "f2d79e339077c816f137df1631afd9f8537e6944af31b61a9757689efc64da64",
-          "system_ends": [
-            0.4715,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-angelus-domini-f2d79e339077.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8202,
-          "bytes": 43729,
-          "caption": "Oremus. Deus qui de beatae",
-          "file": "chant-litaniae-lauretanae-9-oratio-adventu-nativitatem",
-          "sha256": "da8e206d42967d245f35a7d45e142d10ebf5b018bcfb2c38ba3c1d87eedfb3ee",
-          "system_ends": [
-            0.2212,
-            0.4898,
-            0.7395,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-litaniae-lauretanae-9-oratio-adventu-nativitatem-da8e206d4296.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15890,
-          "caption": "Post partum",
-          "file": "chant-vers-alt-post-partum",
-          "sha256": "1fc44cf8666c642d330070773d2c4a6ec3b52b3cb2d06ded7fa4d15546502bd4",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-post-partum-1fc44cf8666c.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8951,
-          "bytes": 41480,
-          "caption": "Oremus. Deus qui salutis",
-          "file": "chant-or-deus-qui-salutis",
-          "sha256": "f7a16c6747f73c120e825219abb2583efb0285208f2814f7a108cc8d799f8f0b",
-          "system_ends": [
-            0.2303,
-            0.4804,
-            0.7304,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-salutis-f7a16c6747f7.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 15887,
-          "caption": "Gaude et laetare",
-          "file": "chant-vers-alt-gaude-et-laetare",
-          "sha256": "c5651d59b0f9a3d1bb5f15fde9812b4b592e272506b1f45562fdb4fb7e316fcc",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-alt-gaude-et-laetare-c5651d59b0f9.lvscore"
         }
       ],
       "setting": null,
@@ -8022,12 +6743,12 @@
     },
     {
       "audio": {
-        "bytes": 973317,
-        "sha256": "2c89f63ac3df1667af26b7f63df68cb024cb8ac9e021ca99c44c00e2715d2475",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/angelus-2c89f63ac3df.m4a"
+        "bytes": 707725,
+        "sha256": "c75cf4ff0b02a20c02572717aa2e486f4aa987a16cf0b625c6812201af5c99e9",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/angelus-c75cf4ff0b02.m4a"
       },
       "detail": "At 6 AM, noon and 6 PM, with its closing prayer",
-      "duration": 234.9,
+      "duration": 171.3,
       "english_title": "The Angelus",
       "group_id": "ourLady",
       "id": "angelus",
@@ -8232,78 +6953,6 @@
           "part": 5,
           "start": 165.37,
           "system": 3
-        },
-        {
-          "end": 179.28,
-          "english": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
-          "latin": "Glória Patri, et Fílio, et Spirítui Sancto.",
-          "part": 6,
-          "start": 171.25,
-          "system": 0
-        },
-        {
-          "end": 185.53,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 6,
-          "start": 179.57,
-          "system": 0
-        },
-        {
-          "end": 190.62,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 6,
-          "start": 185.53,
-          "system": 1
-        },
-        {
-          "end": 199.46,
-          "english": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
-          "latin": "Glória Patri, et Fílio, et Spirítui Sancto.",
-          "part": 6,
-          "start": 191.87,
-          "system": 0
-        },
-        {
-          "end": 206.19,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 6,
-          "start": 199.95,
-          "system": 0
-        },
-        {
-          "end": 210.8,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 6,
-          "start": 206.19,
-          "system": 1
-        },
-        {
-          "end": 220.46,
-          "english": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
-          "latin": "Glória Patri, et Fílio, et Spirítui Sancto.",
-          "part": 6,
-          "start": 212.65,
-          "system": 0
-        },
-        {
-          "end": 227.35,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 6,
-          "start": 221.03,
-          "system": 0
-        },
-        {
-          "end": 232.68,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 6,
-          "start": 227.35,
-          "system": 1
         }
       ],
       "prayer_ids": [
@@ -8382,18 +7031,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-gratiam-tuam-0e59cd635480.lvscore"
-        },
-        {
-          "aspect_ratio": 3.8498,
-          "bytes": 20628,
-          "caption": "Gloria Patri",
-          "file": "chant-gloria-patri-ii-mon",
-          "sha256": "6a9c5988ebc95990bb1f60a2437efdccf2afdd5656b44ef14c22972408d0e840",
-          "system_ends": [
-            0.4812,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-gloria-patri-ii-mon-6a9c5988ebc9.lvscore"
         }
       ],
       "setting": null,
@@ -8886,12 +7523,12 @@
     },
     {
       "audio": {
-        "bytes": 559542,
-        "sha256": "5c5e4e008a4a595904d4634e359919256f4e5a155a1d3382770e15657e8de96d",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/tantum_ergo-5c5e4e008a4a.m4a"
+        "bytes": 330112,
+        "sha256": "2a0a035b92b2b3a2c805ce8443030f7128d33c49c0b815a3b42f4c1d467253da",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/tantum_ergo-2a0a035b92b2.m4a"
       },
       "detail": "Sung before the blessing at Benediction",
-      "duration": 137.4,
+      "duration": 81.1,
       "english_title": "Down in Adoration Falling",
       "group_id": "benediction",
       "id": "tantum_ergo",
@@ -9000,78 +7637,6 @@
           "part": 0,
           "start": 70.85,
           "system": 4
-        },
-        {
-          "end": 86.41,
-          "english": "Thou didst give them bread from heaven.",
-          "latin": "Panem de cælo præstitísti eis.",
-          "part": 1,
-          "start": 81.09,
-          "system": 0
-        },
-        {
-          "end": 92.35,
-          "english": "Containing in itself all delight.",
-          "latin": "Omne delectaméntum in se habéntem.",
-          "part": 1,
-          "start": 86.41,
-          "system": 1
-        },
-        {
-          "end": 95.81,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 92.35,
-          "system": 0
-        },
-        {
-          "end": 104.37,
-          "english": "O God, Who under a wonderful Sacrament hast left us a memorial of Thy Passion,",
-          "latin": "Deus, qui nobis sub Sacraménto mirábili passiónis tuæ memóriam reliquísti:",
-          "part": 2,
-          "start": 95.81,
-          "system": 0
-        },
-        {
-          "end": 107.11,
-          "english": "grant us, we beseech Thee,",
-          "latin": "tríbue, quǽsumus,",
-          "part": 2,
-          "start": 104.37,
-          "system": 1
-        },
-        {
-          "end": 113.89,
-          "english": "so to venerate the sacred mysteries of Thy Body and Blood,",
-          "latin": "ita nos córporis et sánguinis tui sacra mystéria venerári;",
-          "part": 2,
-          "start": 107.13,
-          "system": 1
-        },
-        {
-          "end": 121.41,
-          "english": "that we may continually feel within ourselves the fruit of Thy redemption.",
-          "latin": "ut redemptiónis tuæ fructum in nobis júgiter sentiámus.",
-          "part": 2,
-          "start": 113.89,
-          "system": 2
-        },
-        {
-          "end": 128.69,
-          "english": "Who livest and reignest world without end.",
-          "latin": "Qui vivis et regnas in sǽcula sæculórum.",
-          "part": 2,
-          "start": 121.41,
-          "system": 3
-        },
-        {
-          "end": 133.9,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 128.69,
-          "system": 3
         }
       ],
       "prayer_ids": [
@@ -9092,32 +7657,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-tantum-ergo-i-4cac5d7c7d69.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 18563,
-          "caption": "Panem de caelo",
-          "file": "chant-vers-panem-de-caelo",
-          "sha256": "47b33c5049e86f8928db1193a7aedbf2fe66f1f22d14638c28fa72623f7b1416",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-panem-de-caelo-47b33c5049e8.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8202,
-          "bytes": 44332,
-          "caption": "Oremus. Deus qui nobis",
-          "file": "chant-or-deus-qui-nobis",
-          "sha256": "d7fe784de65c39022109a518a524fea1168e92ffa63fd2edb7a0d3f516ed75f6",
-          "system_ends": [
-            0.2212,
-            0.4803,
-            0.7395,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-nobis-d7fe784de65c.lvscore"
         }
       ],
       "setting": null,
@@ -10398,12 +8937,12 @@
     },
     {
       "audio": {
-        "bytes": 409492,
-        "sha256": "b237f0bce7e12acc7f982781074ebe269d09c0fb1e47b9eba35dcdca31af8339",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/adoremus-b237f0bce7e1.m4a"
+        "bytes": 111105,
+        "sha256": "15e99755d29e8c488c8968b43c74ee28f61047577916d410a4124769db01314c",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/adoremus-15e99755d29e.m4a"
       },
       "detail": "Sung at the close of Benediction",
-      "duration": 101,
+      "duration": 26.6,
       "english_title": "Let Us Adore For Ever",
       "group_id": "benediction",
       "id": "adoremus",
@@ -10440,121 +8979,20 @@
           "part": 0,
           "start": 19.69,
           "system": 0
-        },
-        {
-          "end": 31.17,
-          "english": "O praise the Lord, all ye nations;",
-          "latin": "Laudáte Dóminum omnes gentes:",
-          "part": 0,
-          "start": 26.57,
-          "system": 1
-        },
-        {
-          "end": 36.07,
-          "english": "praise Him, all ye peoples.",
-          "latin": "laudáte eum omnes pópuli.",
-          "part": 0,
-          "start": 31.17,
-          "system": 1
-        },
-        {
-          "end": 42.71,
-          "english": "For His mercy is confirmed upon us,",
-          "latin": "Quóniam confirmáta est super nos misericórdia ejus:",
-          "part": 0,
-          "start": 36.07,
-          "system": 1
-        },
-        {
-          "end": 48.24,
-          "english": "and the truth of the Lord remaineth for ever.",
-          "latin": "et véritas Dómini manet in ætérnum.",
-          "part": 0,
-          "start": 42.71,
-          "system": 2
-        },
-        {
-          "end": 55.39,
-          "english": "Let us adore for ever",
-          "latin": "Adorémus in ætérnum",
-          "part": 0,
-          "start": 49.27,
-          "system": 0
-        },
-        {
-          "end": 61.04,
-          "english": "the most holy Sacrament.",
-          "latin": "sanctíssimum Sacraméntum.",
-          "part": 0,
-          "start": 55.39,
-          "system": 0
-        },
-        {
-          "end": 66.69,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 0,
-          "start": 62.33,
-          "system": 3
-        },
-        {
-          "end": 71.33,
-          "english": "and to the Holy Ghost.",
-          "latin": "et Spirítui Sancto.",
-          "part": 0,
-          "start": 66.69,
-          "system": 3
-        },
-        {
-          "end": 77.05,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper:",
-          "part": 0,
-          "start": 71.33,
-          "system": 4
-        },
-        {
-          "end": 83.24,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 0,
-          "start": 77.05,
-          "system": 4
-        },
-        {
-          "end": 89.77,
-          "english": "Let us adore for ever",
-          "latin": "Adorémus in ætérnum",
-          "part": 0,
-          "start": 83.71,
-          "system": 0
-        },
-        {
-          "end": 95.84,
-          "english": "the most holy Sacrament.",
-          "latin": "sanctíssimum Sacraméntum.",
-          "part": 0,
-          "start": 89.77,
-          "system": 0
         }
       ],
       "prayer_ids": [],
       "score": [
         {
-          "aspect_ratio": 1.1634,
-          "bytes": 54219,
+          "aspect_ratio": 7.2,
+          "bytes": 15965,
           "caption": "Adoremus in aeternum",
-          "file": "chant-adoremus-in-aeternum-1",
-          "sha256": "f12719f7c76d488adb680e102b8290fe020da00bbc9d1aaeee13e509cd8b5b12",
+          "file": "chant-adoremus-in-aeternum-antiphona",
+          "sha256": "23d493349f19a55f0ff7ac05bf0e830cc8cdf683f3cf6baa830fa33df1be1414",
           "system_ends": [
-            0.1515,
-            0.3211,
-            0.4868,
-            0.6584,
-            0.8281,
             1.0
           ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-adoremus-in-aeternum-1-f12719f7c76d.lvscore"
+          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-adoremus-in-aeternum-antiphona-23d493349f19.lvscore"
         }
       ],
       "setting": null,
@@ -10998,12 +9436,12 @@
     },
     {
       "audio": {
-        "bytes": 1132809,
-        "sha256": "069d3001ad52889a3c29538aedff7bf38c7fec97b9a7f088de76af8df8159866",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/pange_lingua-069d3001ad52.m4a"
+        "bytes": 903611,
+        "sha256": "a31a0102e17f26563f835aec5508515c88cfca2ebb7fbfd2e03e09858301358c",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/pange_lingua-a31a0102e17f.m4a"
       },
       "detail": "St Thomas Aquinas's hymn for Corpus Christi, whose last two verses are the Tantum Ergo",
-      "duration": 276,
+      "duration": 219.8,
       "english_title": "Sing, My Tongue, the Saviour's Glory",
       "group_id": "benediction",
       "id": "pange_lingua",
@@ -11280,78 +9718,6 @@
           "part": 0,
           "start": 209.25,
           "system": 11
-        },
-        {
-          "end": 225.03,
-          "english": "Thou didst give them bread from heaven.",
-          "latin": "Panem de cælo præstitísti eis.",
-          "part": 1,
-          "start": 219.71,
-          "system": 0
-        },
-        {
-          "end": 230.97,
-          "english": "Containing in itself all delight.",
-          "latin": "Omne delectaméntum in se habéntem.",
-          "part": 1,
-          "start": 225.03,
-          "system": 1
-        },
-        {
-          "end": 234.43,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 230.97,
-          "system": 0
-        },
-        {
-          "end": 242.99,
-          "english": "O God, Who under a wonderful Sacrament hast left us a memorial of Thy Passion,",
-          "latin": "Deus, qui nobis sub Sacraménto mirábili passiónis tuæ memóriam reliquísti:",
-          "part": 2,
-          "start": 234.43,
-          "system": 0
-        },
-        {
-          "end": 245.73,
-          "english": "grant us, we beseech Thee,",
-          "latin": "tríbue, quǽsumus,",
-          "part": 2,
-          "start": 242.99,
-          "system": 1
-        },
-        {
-          "end": 252.49,
-          "english": "so to venerate the sacred mysteries of Thy Body and Blood,",
-          "latin": "ita nos córporis et sánguinis tui sacra mystéria venerári;",
-          "part": 2,
-          "start": 245.75,
-          "system": 1
-        },
-        {
-          "end": 260.03,
-          "english": "that we may continually feel within ourselves the fruit of Thy redemption.",
-          "latin": "ut redemptiónis tuæ fructum in nobis júgiter sentiámus.",
-          "part": 2,
-          "start": 252.49,
-          "system": 2
-        },
-        {
-          "end": 267.31,
-          "english": "Who livest and reignest world without end.",
-          "latin": "Qui vivis et regnas in sǽcula sæculórum.",
-          "part": 2,
-          "start": 260.03,
-          "system": 3
-        },
-        {
-          "end": 272.56,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 267.31,
-          "system": 3
         }
       ],
       "prayer_ids": [],
@@ -11377,32 +9743,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-pange-lingua-e1a133b147b9.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9357,
-          "bytes": 18563,
-          "caption": "Panem de caelo",
-          "file": "chant-vers-panem-de-caelo",
-          "sha256": "47b33c5049e86f8928db1193a7aedbf2fe66f1f22d14638c28fa72623f7b1416",
-          "system_ends": [
-            0.451,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-panem-de-caelo-47b33c5049e8.lvscore"
-        },
-        {
-          "aspect_ratio": 1.8202,
-          "bytes": 44332,
-          "caption": "Oremus. Deus qui nobis",
-          "file": "chant-or-deus-qui-nobis",
-          "sha256": "d7fe784de65c39022109a518a524fea1168e92ffa63fd2edb7a0d3f516ed75f6",
-          "system_ends": [
-            0.2212,
-            0.4803,
-            0.7395,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-nobis-d7fe784de65c.lvscore"
         }
       ],
       "setting": null,
@@ -11616,12 +9956,12 @@
     },
     {
       "audio": {
-        "bytes": 1015281,
-        "sha256": "0b20cdf757b6f42adb951362a259780956952a120bccfcd85d4cf6fe7e77f0a8",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/veni_creator-0b20cdf757b6.m4a"
+        "bytes": 822419,
+        "sha256": "e7a646e7b8d4d21ec163b4468ff7bce8833fea845b3561e2233e75af3c723b4d",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/veni_creator-e7a646e7b8d4.m4a"
       },
-      "detail": "The hymn of Pentecost, with its closing verse and prayer",
-      "duration": 248.1,
+      "detail": "The hymn of Pentecost",
+      "duration": 201.5,
       "english_title": "Come, Creator Spirit",
       "group_id": "hymns",
       "id": "veni_creator",
@@ -11842,70 +10182,6 @@
           "part": 0,
           "start": 190.35,
           "system": 10
-        },
-        {
-          "end": 207.21,
-          "english": "Send forth Thy Spirit, and they shall be created.",
-          "latin": "Emítte Spíritum tuum et creabúntur.",
-          "part": 1,
-          "start": 201.49,
-          "system": 0
-        },
-        {
-          "end": 212.19,
-          "english": "And Thou shalt renew the face of the earth.",
-          "latin": "Et renovábis fáciem terræ.",
-          "part": 1,
-          "start": 207.21,
-          "system": 1
-        },
-        {
-          "end": 215.15,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 212.19,
-          "system": 0
-        },
-        {
-          "end": 222.91,
-          "english": "O God, who didst instruct the hearts of the faithful by the light of the Holy Ghost,",
-          "latin": "Deus, qui corda fidélium Sancti Spíritus illustratióne docuísti:",
-          "part": 2,
-          "start": 215.15,
-          "system": 0
-        },
-        {
-          "end": 228.49,
-          "english": "grant us in the same Spirit to be truly wise,",
-          "latin": "da nobis in eódem Spíritu recta sápere,",
-          "part": 2,
-          "start": 222.91,
-          "system": 1
-        },
-        {
-          "end": 235.27,
-          "english": "and ever to rejoice in His consolation.",
-          "latin": "et de ejus semper consolatióne gaudére.",
-          "part": 2,
-          "start": 228.53,
-          "system": 1
-        },
-        {
-          "end": 241.45,
-          "english": "Through Christ our Lord.",
-          "latin": "Per Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 235.27,
-          "system": 2
-        },
-        {
-          "end": 246.02,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 241.45,
-          "system": 2
         }
       ],
       "prayer_ids": [
@@ -11932,31 +10208,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-veni-creator-spiritus-6bad46334f60.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9167,
-          "bytes": 19975,
-          "caption": "Emitte Spiritum tuum",
-          "file": "chant-vers-emitte-spiritum",
-          "sha256": "4862faec31c878e92a016c905a347bdb69af041f525de2a35ebdde1103e20858",
-          "system_ends": [
-            0.4488,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-emitte-spiritum-4862faec31c8.lvscore"
-        },
-        {
-          "aspect_ratio": 2.4607,
-          "bytes": 33859,
-          "caption": "Oremus. Deus qui corda",
-          "file": "chant-or-deus-qui-corda",
-          "sha256": "bb196f2216981191aeb8cc0bb395720920de3d53adfafbc5d7dc5468a0414e64",
-          "system_ends": [
-            0.299,
-            0.6494,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-corda-bb196f221698.lvscore"
         }
       ],
       "setting": null,
@@ -12206,12 +10457,12 @@
     },
     {
       "audio": {
-        "bytes": 348180,
-        "sha256": "7e7c00945767c8e2a63583001d1dea2c4f447860fea0622c09fb6fc01bdb9ccb",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/veni_sancte_reple-7e7c00945767.m4a"
+        "bytes": 162369,
+        "sha256": "80890f3c76cecf7acf833f01b8d58181f356be47b2935533b2047d903445069b",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/veni_sancte_reple-80890f3c76ce.m4a"
       },
       "detail": "Before prayer, study or any work",
-      "duration": 88.1,
+      "duration": 39.5,
       "english_title": "Come, Holy Ghost",
       "group_id": "hymns",
       "id": "veni_sancte_reple",
@@ -12256,70 +10507,6 @@
           "part": 0,
           "start": 28.55,
           "system": 2
-        },
-        {
-          "end": 45.01,
-          "english": "Send forth Thy Spirit, and they shall be created.",
-          "latin": "Emítte Spíritum tuum et creabúntur.",
-          "part": 1,
-          "start": 39.51,
-          "system": 0
-        },
-        {
-          "end": 50.26,
-          "english": "And Thou shalt renew the face of the earth.",
-          "latin": "Et renovábis fáciem terræ.",
-          "part": 1,
-          "start": 45.01,
-          "system": 1
-        },
-        {
-          "end": 53.7,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 50.39,
-          "system": 0
-        },
-        {
-          "end": 61.47,
-          "english": "O God, who didst instruct the hearts of the faithful by the light of the Holy Ghost,",
-          "latin": "Deus, qui corda fidélium Sancti Spíritus illustratióne docuísti:",
-          "part": 2,
-          "start": 53.89,
-          "system": 0
-        },
-        {
-          "end": 66.39,
-          "english": "grant us in the same Spirit to be truly wise,",
-          "latin": "da nobis in eódem Spíritu recta sápere,",
-          "part": 2,
-          "start": 61.47,
-          "system": 1
-        },
-        {
-          "end": 73.03,
-          "english": "and ever to rejoice in His consolation.",
-          "latin": "et de ejus semper consolatióne gaudére.",
-          "part": 2,
-          "start": 66.39,
-          "system": 1
-        },
-        {
-          "end": 78.1,
-          "english": "Through Christ our Lord.",
-          "latin": "Per Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 73.03,
-          "system": 2
-        },
-        {
-          "end": 81.88,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 78.55,
-          "system": 2
         }
       ],
       "prayer_ids": [
@@ -12338,31 +10525,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-veni-sancte-spiritus-reple-6bca3d6b0a71.lvscore"
-        },
-        {
-          "aspect_ratio": 3.9167,
-          "bytes": 19975,
-          "caption": "Emitte Spiritum tuum",
-          "file": "chant-vers-emitte-spiritum",
-          "sha256": "4862faec31c878e92a016c905a347bdb69af041f525de2a35ebdde1103e20858",
-          "system_ends": [
-            0.4488,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-vers-emitte-spiritum-4862faec31c8.lvscore"
-        },
-        {
-          "aspect_ratio": 2.4607,
-          "bytes": 33859,
-          "caption": "Oremus. Deus qui corda",
-          "file": "chant-or-deus-qui-corda",
-          "sha256": "bb196f2216981191aeb8cc0bb395720920de3d53adfafbc5d7dc5468a0414e64",
-          "system_ends": [
-            0.299,
-            0.6494,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-or-deus-qui-corda-bb196f221698.lvscore"
         }
       ],
       "setting": "Short chant",
@@ -14893,12 +13055,12 @@
     },
     {
       "audio": {
-        "bytes": 1687103,
-        "sha256": "526b7c10ba84ebd3a7687741070a2ba9d9db7fec53d690fa68e352e98b428240",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/te_deum_simple-526b7c10ba84.m4a"
+        "bytes": 1336585,
+        "sha256": "78ec3ddc3cbd7ed86d95418895b296eed2a125fa5baa571c189ea136ec1b8896",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/te_deum_simple-78ec3ddc3cbd.m4a"
       },
-      "detail": "The Church's great hymn of thanksgiving, with its closing verses and prayer",
-      "duration": 412.1,
+      "detail": "The Church's great hymn of thanksgiving",
+      "duration": 325.4,
       "english_title": "We Praise Thee, O God",
       "group_id": "hymns",
       "id": "te_deum_simple",
@@ -15263,102 +13425,6 @@
           "part": 0,
           "start": 315.05,
           "system": 20
-        },
-        {
-          "end": 332.43,
-          "english": "Let us bless the Father and the Son, with the Holy Spirit.",
-          "latin": "Benedicámus Patrem et Fílium cum Sancto Spíritu.",
-          "part": 1,
-          "start": 325.31,
-          "system": 0
-        },
-        {
-          "end": 338.78,
-          "english": "Let us praise and exalt Him above all for ever.",
-          "latin": "Laudémus et superexaltémus eum in sǽcula.",
-          "part": 1,
-          "start": 332.43,
-          "system": 1
-        },
-        {
-          "end": 345.32,
-          "english": "Blessed art Thou, O Lord, in the firmament of heaven.",
-          "latin": "Benedíctus es Dómine in firmaménto cæli.",
-          "part": 1,
-          "start": 339.11,
-          "system": 2
-        },
-        {
-          "end": 353.68,
-          "english": "And worthy to be praised, and glorious, and exalted above all for ever.",
-          "latin": "Et laudábilis, et gloriósus, et superexaltátus in sǽcula.",
-          "part": 1,
-          "start": 345.63,
-          "system": 3
-        },
-        {
-          "end": 359.39,
-          "english": "O Lord, hear my prayer.",
-          "latin": "Dómine exáudi oratiónem meam.",
-          "part": 1,
-          "start": 353.71,
-          "system": 4
-        },
-        {
-          "end": 364.64,
-          "english": "And let my cry come unto Thee.",
-          "latin": "Et clamor meus ad te véniat.",
-          "part": 1,
-          "start": 359.39,
-          "system": 5
-        },
-        {
-          "end": 367.97,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 364.67,
-          "system": 0
-        },
-        {
-          "end": 376.99,
-          "english": "O God, whose mercies are without number, and the treasure of whose goodness is infinite:",
-          "latin": "Deus cujus misericórdiæ non est númerus, et bonitátis infinítus est thesáurus:",
-          "part": 2,
-          "start": 367.97,
-          "system": 0
-        },
-        {
-          "end": 387.37,
-          "english": "we give thanks to Thy most gracious Majesty for the gifts Thou hast bestowed, ever beseeching Thy clemency,",
-          "latin": "piísimæ Majestáti tuæ pro collátis donis grátias ágimus, tuam semper cleméntiam exorántes:",
-          "part": 2,
-          "start": 376.99,
-          "system": 1
-        },
-        {
-          "end": 398.38,
-          "english": "that as Thou grantest the petitions of them that ask Thee, Thou wilt not forsake them, but wilt prepare them for the rewards to come.",
-          "latin": "ut qui peténtibus postuláta concédis, eósdem non déserens, ad prǽmia futúra dispónas.",
-          "part": 2,
-          "start": 387.37,
-          "system": 2
-        },
-        {
-          "end": 403.36,
-          "english": "Through Christ our Lord.",
-          "latin": "Per Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 398.43,
-          "system": 4
-        },
-        {
-          "end": 407.98,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 403.85,
-          "system": 4
         }
       ],
       "prayer_ids": [
@@ -15396,37 +13462,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-te-deum-simple-a6b9eb8a90cb.lvscore"
-        },
-        {
-          "aspect_ratio": 1.0171,
-          "bytes": 59659,
-          "caption": "Verse and response",
-          "file": "chant-versos-del-te-deum",
-          "sha256": "cc2b03cb698b97a94f615cc0a4ab7d7ec030aae54bb8327543e54eef6ecb4c01",
-          "system_ends": [
-            0.1165,
-            0.2613,
-            0.4079,
-            0.5527,
-            0.6975,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-versos-del-te-deum-cc2b03cb698b.lvscore"
-        },
-        {
-          "aspect_ratio": 1.4494,
-          "bytes": 48581,
-          "caption": "Closing prayer",
-          "file": "chant-oracion-del-te-deum",
-          "sha256": "4f8398cf94bae07d0430e7374c2bb8c8656d03c09c5db58b1b00b844209546cc",
-          "system_ends": [
-            0.1761,
-            0.3825,
-            0.5888,
-            0.7977,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-oracion-del-te-deum-4f8398cf94ba.lvscore"
         }
       ],
       "setting": "Simple melody",
@@ -15434,12 +13469,12 @@
     },
     {
       "audio": {
-        "bytes": 1846050,
-        "sha256": "b84d15ef0591f2ed37bfb1db5400dcec23a137b853b8c54cf46d03fc0fdeb079",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/te_deum-b84d15ef0591.m4a"
+        "bytes": 1520401,
+        "sha256": "d4ded01f18cd039c9cebc870cc2111210a140548f3701b2b807045ad42b7bd56",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/te_deum-d4ded01f18cd.m4a"
       },
-      "detail": "The same hymn in its solemn melody, with its closing verses and prayer",
-      "duration": 451.1,
+      "detail": "The same hymn in its solemn melody",
+      "duration": 369.8,
       "english_title": "We Praise Thee, O God",
       "group_id": "hymns",
       "id": "te_deum",
@@ -15748,102 +13783,6 @@
           "part": 0,
           "start": 360.23,
           "system": 20
-        },
-        {
-          "end": 376.25,
-          "english": "Let us bless the Father and the Son, with the Holy Ghost.",
-          "latin": "Benedicámus Patrem et Fílium cum Sancto Spíritu.",
-          "part": 1,
-          "start": 369.73,
-          "system": 0
-        },
-        {
-          "end": 382.33,
-          "english": "Let us praise and exalt Him above all for ever.",
-          "latin": "Laudémus et superexaltémus eum in sǽcula.",
-          "part": 1,
-          "start": 376.25,
-          "system": 1
-        },
-        {
-          "end": 388.35,
-          "english": "Blessed art Thou, O Lord, in the firmament of heaven.",
-          "latin": "Benedíctus es Dómine in firmaménto cæli.",
-          "part": 1,
-          "start": 382.33,
-          "system": 2
-        },
-        {
-          "end": 395.79,
-          "english": "And worthy to be praised, and glorious, and exalted above all for ever.",
-          "latin": "Et laudábilis, et gloriósus, et superexaltátus in sǽcula.",
-          "part": 1,
-          "start": 388.35,
-          "system": 3
-        },
-        {
-          "end": 401.26,
-          "english": "O Lord, hear my prayer.",
-          "latin": "Dómine exáudi oratiónem meam.",
-          "part": 1,
-          "start": 395.79,
-          "system": 4
-        },
-        {
-          "end": 406.19,
-          "english": "And let my cry come unto Thee.",
-          "latin": "Et clamor meus ad te véniat.",
-          "part": 1,
-          "start": 401.35,
-          "system": 5
-        },
-        {
-          "end": 409.08,
-          "english": "Let us pray.",
-          "latin": "Orémus.",
-          "part": 2,
-          "start": 406.19,
-          "system": 0
-        },
-        {
-          "end": 417.41,
-          "english": "O God, whose mercies are without number, and the treasure of whose goodness is infinite:",
-          "latin": "Deus cujus misericórdiæ non est númerus, et bonitátis infinítus est thesáurus:",
-          "part": 2,
-          "start": 409.23,
-          "system": 0
-        },
-        {
-          "end": 427.25,
-          "english": "we give thanks to Thy most gracious Majesty for the gifts Thou hast bestowed, ever beseeching Thy clemency,",
-          "latin": "piísimæ Majestáti tuæ pro collátis donis grátias ágimus, tuam semper cleméntiam exorántes:",
-          "part": 2,
-          "start": 417.41,
-          "system": 1
-        },
-        {
-          "end": 436.99,
-          "english": "that as Thou grantest the petitions of them that ask Thee, Thou wilt not forsake them, but wilt prepare them for the rewards to come.",
-          "latin": "ut qui peténtibus postuláta concédis, eósdem non déserens, ad prǽmia futúra dispónas.",
-          "part": 2,
-          "start": 427.25,
-          "system": 2
-        },
-        {
-          "end": 441.54,
-          "english": "Through Christ our Lord.",
-          "latin": "Per Christum Dóminum nostrum.",
-          "part": 2,
-          "start": 436.99,
-          "system": 4
-        },
-        {
-          "end": 446.76,
-          "english": "Amen.",
-          "latin": "Amen.",
-          "part": 2,
-          "start": 442.57,
-          "system": 4
         }
       ],
       "prayer_ids": [
@@ -15880,37 +13819,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-te-deum-solemne-db0165361956.lvscore"
-        },
-        {
-          "aspect_ratio": 1.0171,
-          "bytes": 59659,
-          "caption": "Verse and response",
-          "file": "chant-versos-del-te-deum",
-          "sha256": "cc2b03cb698b97a94f615cc0a4ab7d7ec030aae54bb8327543e54eef6ecb4c01",
-          "system_ends": [
-            0.1165,
-            0.2613,
-            0.4079,
-            0.5527,
-            0.6975,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-versos-del-te-deum-cc2b03cb698b.lvscore"
-        },
-        {
-          "aspect_ratio": 1.4494,
-          "bytes": 48581,
-          "caption": "Closing prayer",
-          "file": "chant-oracion-del-te-deum",
-          "sha256": "4f8398cf94bae07d0430e7374c2bb8c8656d03c09c5db58b1b00b844209546cc",
-          "system_ends": [
-            0.1761,
-            0.3825,
-            0.5888,
-            0.7977,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-oracion-del-te-deum-4f8398cf94ba.lvscore"
         }
       ],
       "setting": "Solemn melody",
@@ -16922,12 +14830,12 @@
     },
     {
       "audio": {
-        "bytes": 539773,
-        "sha256": "10c466bca23fef7f39af0c560af4cd7b20a79e712c66405fafe1fe75ce806abb",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/da_pacem-10c466bca23f.m4a"
+        "bytes": 112310,
+        "sha256": "305663b511169ca1480b1267e48bfaee214e4d124b9e181ac2c4cbd346baa05a",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/da_pacem-305663b51116.m4a"
       },
       "detail": "A prayer for peace in our days",
-      "duration": 132,
+      "duration": 27.0,
       "english_title": "Give Peace, O Lord",
       "group_id": "hymns",
       "id": "da_pacem",
@@ -16972,134 +14880,6 @@
           "part": 0,
           "start": 19.09,
           "system": 1
-        },
-        {
-          "end": 32.75,
-          "english": "Pray for the things that are for the peace of Jerusalem:",
-          "latin": "Rogáte quæ ad pacem sunt Jerúsalem:",
-          "part": 0,
-          "start": 27.09,
-          "system": 1
-        },
-        {
-          "end": 37.84,
-          "english": "and abundance for them that love thee.",
-          "latin": "et abundántia diligéntibus te:",
-          "part": 0,
-          "start": 32.75,
-          "system": 2
-        },
-        {
-          "end": 43.85,
-          "english": "Let peace be in thy strength,",
-          "latin": "Fiat pax in virtúte tua:",
-          "part": 0,
-          "start": 39.01,
-          "system": 2
-        },
-        {
-          "end": 48.98,
-          "english": "and abundance in thy towers.",
-          "latin": "et abundántia in túrribus tuis.",
-          "part": 0,
-          "start": 43.85,
-          "system": 2
-        },
-        {
-          "end": 59.06,
-          "english": "Give peace, O Lord, in our days;",
-          "latin": "Da pacem Dómine in diébus nostris:",
-          "part": 0,
-          "start": 50.47,
-          "system": 0
-        },
-        {
-          "end": 65.49,
-          "english": "for there is none other",
-          "latin": "quia non est álius",
-          "part": 0,
-          "start": 59.35,
-          "system": 0
-        },
-        {
-          "end": 69.49,
-          "english": "who fights for us,",
-          "latin": "qui pugnet pro nobis,",
-          "part": 0,
-          "start": 65.49,
-          "system": 1
-        },
-        {
-          "end": 76.1,
-          "english": "but only Thou, our God.",
-          "latin": "nisi tu Deus noster.",
-          "part": 0,
-          "start": 69.49,
-          "system": 1
-        },
-        {
-          "end": 82.19,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 0,
-          "start": 77.37,
-          "system": 3
-        },
-        {
-          "end": 86.7,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 0,
-          "start": 82.19,
-          "system": 3
-        },
-        {
-          "end": 93.47,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 0,
-          "start": 87.43,
-          "system": 4
-        },
-        {
-          "end": 98.98,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 0,
-          "start": 93.47,
-          "system": 4
-        },
-        {
-          "end": 104.55,
-          "english": "Give peace, O Lord,",
-          "latin": "Da pacem Dómine",
-          "part": 0,
-          "start": 100.27,
-          "system": 0
-        },
-        {
-          "end": 109.12,
-          "english": "in our days;",
-          "latin": "in diébus nostris:",
-          "part": 0,
-          "start": 104.55,
-          "system": 0
-        },
-        {
-          "end": 119.33,
-          "english": "for there is none other who fights for us,",
-          "latin": "quia non est álius qui pugnet pro nobis,",
-          "part": 0,
-          "start": 109.27,
-          "system": 0
-        },
-        {
-          "end": 126.5,
-          "english": "but only Thou, our God.",
-          "latin": "nisi tu Deus noster.",
-          "part": 0,
-          "start": 119.33,
-          "system": 1
         }
       ],
       "prayer_ids": [
@@ -17107,20 +14887,16 @@
       ],
       "score": [
         {
-          "aspect_ratio": 1.1404,
-          "bytes": 54679,
+          "aspect_ratio": 3.3488,
+          "bytes": 17026,
           "caption": "Da pacem Domine",
-          "file": "chant-da-pacem-domine",
-          "sha256": "aa19301a2075e22c663a22ac81bff8c02f2d22784d309b090f8046537f8645bd",
+          "file": "chant-da-pacem-domine-antiphona",
+          "sha256": "6e00c3ee804c8c9f8b2da7214ec9309ba2a941e409c83651a27ec244fd77db47",
           "system_ends": [
-            0.1742,
-            0.3366,
-            0.4989,
-            0.6692,
-            0.8316,
+            0.5115,
             1.0
           ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-da-pacem-domine-aa19301a2075.lvscore"
+          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-da-pacem-domine-antiphona-6e00c3ee804c.lvscore"
         }
       ],
       "setting": null,
@@ -21526,13 +19302,13 @@
     },
     {
       "audio": {
-        "bytes": 968009,
-        "sha256": "67bc5efa81323c9e25f244ee773133b0ef86b4dd5f7ec1a6350665e5dd568ea9",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_sapientia_magnificat-67bc5efa8132.m4a"
+        "bytes": 183432,
+        "sha256": "e662074529238af53318609605d58769b9fe6fa4d43bc81cbcac253d0715197e",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_sapientia_magnificat-e66207452923.m4a"
       },
-      "detail": "Advent's “O” prayer for December 17, sung with Mary's song, the Magnificat",
-      "duration": 238.1,
-      "english_title": "O Wisdom, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 17",
+      "duration": 44.6,
+      "english_title": "O Wisdom",
       "group_id": "seasons",
       "id": "o_sapientia_magnificat",
       "latin_title": "O Sapientia",
@@ -21576,235 +19352,9 @@
           "part": 0,
           "start": 37.43,
           "system": 2
-        },
-        {
-          "end": 53.58,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 44.55,
-          "system": 0
-        },
-        {
-          "end": 59.26,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 54.05,
-          "system": 0
-        },
-        {
-          "end": 64.14,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 59.27,
-          "system": 0
-        },
-        {
-          "end": 71.31,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 64.89,
-          "system": null
-        },
-        {
-          "end": 79.1,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 71.31,
-          "system": null
-        },
-        {
-          "end": 85.53,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 79.61,
-          "system": null
-        },
-        {
-          "end": 90.08,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 85.53,
-          "system": null
-        },
-        {
-          "end": 98.3,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 90.69,
-          "system": null
-        },
-        {
-          "end": 102.84,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 98.35,
-          "system": null
-        },
-        {
-          "end": 109.39,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 103.69,
-          "system": null
-        },
-        {
-          "end": 115.36,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 109.39,
-          "system": null
-        },
-        {
-          "end": 121.64,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 115.97,
-          "system": null
-        },
-        {
-          "end": 126.42,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 121.65,
-          "system": null
-        },
-        {
-          "end": 132.98,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 127.25,
-          "system": null
-        },
-        {
-          "end": 138.66,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 133.09,
-          "system": null
-        },
-        {
-          "end": 145.47,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 139.67,
-          "system": null
-        },
-        {
-          "end": 150.92,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 145.47,
-          "system": null
-        },
-        {
-          "end": 157.89,
-          "english": "As He spoke to our fathers,",
-          "latin": "Sicut locútus est ad patres nostros,",
-          "part": 1,
-          "start": 152.01,
-          "system": null
-        },
-        {
-          "end": 163.82,
-          "english": "to Abraham and to his seed for ever.",
-          "latin": "Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 157.93,
-          "system": null
-        },
-        {
-          "end": 169.89,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 164.53,
-          "system": null
-        },
-        {
-          "end": 174.94,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 169.89,
-          "system": null
-        },
-        {
-          "end": 182.14,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 175.25,
-          "system": null
-        },
-        {
-          "end": 188.48,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 182.19,
-          "system": null
-        },
-        {
-          "end": 196.47,
-          "english": "O Wisdom,",
-          "latin": "O Sapiéntia,",
-          "part": 2,
-          "start": 189.87,
-          "system": 0
-        },
-        {
-          "end": 203.69,
-          "english": "that comest out of the mouth of the Most High,",
-          "latin": "quæ ex ore Altíssimi prodísti,",
-          "part": 2,
-          "start": 196.47,
-          "system": 0
-        },
-        {
-          "end": 218.91,
-          "english": "that reachest from one end to another, and dost mightily and sweetly order all things;",
-          "latin": "attíngens a fine usque ad finem, fórtiter suáviter disponénsque ómnia:",
-          "part": 2,
-          "start": 203.69,
-          "system": 0
-        },
-        {
-          "end": 227.17,
-          "english": "come, to teach us",
-          "latin": "veni ad docéndum nos",
-          "part": 2,
-          "start": 218.94,
-          "system": 1
-        },
-        {
-          "end": 232.76,
-          "english": "the way of prudence!",
-          "latin": "viam prudéntiæ.",
-          "part": 2,
-          "start": 227.17,
-          "system": 2
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 2.2318,
@@ -21818,31 +19368,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-1-e92a91e1e5c0.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 2.2518,
-          "bytes": 31645,
-          "caption": "O Sapientia",
-          "file": "chant-o-sapientia-magnificat-3",
-          "sha256": "522df423efec58441dc9b1b7192b4eb62adfaa26c24b9bb46e36e8c681a79d36",
-          "system_ends": [
-            0.3088,
-            0.6529,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-3-522df423efec.lvscore"
         }
       ],
       "setting": null,
@@ -21850,13 +19375,13 @@
     },
     {
       "audio": {
-        "bytes": 982804,
-        "sha256": "8d81acb95d8e02da7adaf9c44fd63a00968881a51406924fa915e1201ed22ef3",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_adonai_magnificat-8d81acb95d8e.m4a"
+        "bytes": 190629,
+        "sha256": "d961b7e2f7af23245a5f42f7d0e9600b25fbc587d3f81428cd9f6aa472c0571d",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_adonai_magnificat-d961b7e2f7af.m4a"
       },
-      "detail": "Advent's “O” prayer for December 18, sung with Mary's song, the Magnificat",
-      "duration": 241.1,
-      "english_title": "O Adonai, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 18",
+      "duration": 46.3,
+      "english_title": "O Adonai",
       "group_id": "seasons",
       "id": "o_adonai_magnificat",
       "latin_title": "O Adonai",
@@ -21916,251 +19441,9 @@
           "part": 0,
           "start": 37.95,
           "system": 2
-        },
-        {
-          "end": 55.2,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 46.21,
-          "system": 0
-        },
-        {
-          "end": 60.88,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 55.69,
-          "system": 0
-        },
-        {
-          "end": 65.76,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 60.91,
-          "system": 0
-        },
-        {
-          "end": 72.93,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 66.51,
-          "system": null
-        },
-        {
-          "end": 80.74,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 72.93,
-          "system": null
-        },
-        {
-          "end": 87.17,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 81.25,
-          "system": null
-        },
-        {
-          "end": 91.7,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 87.17,
-          "system": null
-        },
-        {
-          "end": 99.92,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 92.31,
-          "system": null
-        },
-        {
-          "end": 104.48,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 99.99,
-          "system": null
-        },
-        {
-          "end": 111.03,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 105.31,
-          "system": null
-        },
-        {
-          "end": 116.98,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 111.03,
-          "system": null
-        },
-        {
-          "end": 123.26,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 117.65,
-          "system": null
-        },
-        {
-          "end": 128.04,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 123.27,
-          "system": null
-        },
-        {
-          "end": 134.58,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 128.89,
-          "system": null
-        },
-        {
-          "end": 140.28,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 134.71,
-          "system": null
-        },
-        {
-          "end": 147.11,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 141.31,
-          "system": null
-        },
-        {
-          "end": 152.54,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 147.11,
-          "system": null
-        },
-        {
-          "end": 159.53,
-          "english": "As He spoke to our fathers,",
-          "latin": "Sicut locútus est ad patres nostros,",
-          "part": 1,
-          "start": 153.65,
-          "system": null
-        },
-        {
-          "end": 165.42,
-          "english": "to Abraham and to his seed for ever.",
-          "latin": "Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 159.53,
-          "system": null
-        },
-        {
-          "end": 171.53,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 166.17,
-          "system": null
-        },
-        {
-          "end": 176.76,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 171.53,
-          "system": null
-        },
-        {
-          "end": 183.76,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 177.07,
-          "system": null
-        },
-        {
-          "end": 190.1,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 183.83,
-          "system": null
-        },
-        {
-          "end": 198.23,
-          "english": "O Adonai,",
-          "latin": "O Adonái,",
-          "part": 2,
-          "start": 191.49,
-          "system": 0
-        },
-        {
-          "end": 202.89,
-          "english": "and Ruler of the house of Israel,",
-          "latin": "et Dux domus Ísraël,",
-          "part": 2,
-          "start": 198.23,
-          "system": 0
-        },
-        {
-          "end": 208.19,
-          "english": "who unto Moses in the burning bush",
-          "latin": "qui Móysi in igne flammæ rubi",
-          "part": 2,
-          "start": 202.89,
-          "system": 0
-        },
-        {
-          "end": 214.69,
-          "english": "didst appear,",
-          "latin": "apparuísti,",
-          "part": 2,
-          "start": 208.22,
-          "system": 1
-        },
-        {
-          "end": 221.98,
-          "english": "and gavest him the law in Sinai;",
-          "latin": "et ei in Sina legem dedísti:",
-          "part": 2,
-          "start": 214.71,
-          "system": 1
-        },
-        {
-          "end": 229.21,
-          "english": "come, to redeem us",
-          "latin": "veni ad rediméndum nos",
-          "part": 2,
-          "start": 222.03,
-          "system": 1
-        },
-        {
-          "end": 236.34,
-          "english": "with an outstretched arm!",
-          "latin": "in bráchio exténto.",
-          "part": 2,
-          "start": 229.21,
-          "system": 2
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 2.2729,
@@ -22174,31 +19457,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-adonai-magnificat-1-de517293a521.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 2.2729,
-          "bytes": 29271,
-          "caption": "O Adonai",
-          "file": "chant-o-adonai-magnificat-3",
-          "sha256": "b66f938edef3911ed0095385c85b6d68636668e85b9e5df97bb8226b1f1231bf",
-          "system_ends": [
-            0.3117,
-            0.655,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-adonai-magnificat-3-b66f938edef3.lvscore"
         }
       ],
       "setting": null,
@@ -22206,13 +19464,13 @@
     },
     {
       "audio": {
-        "bytes": 1005516,
-        "sha256": "9fe009856326a8593ad76a0501ec3236ff5a5862362bf5f4239e502c7ffe9d5d",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_radix_magnificat-9fe009856326.m4a"
+        "bytes": 201150,
+        "sha256": "bfd615ab97a162aa1ee4471c8937318c773cab955eadc37ef5cf7eb41f035233",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_radix_magnificat-bfd615ab97a1.m4a"
       },
-      "detail": "Advent's “O” prayer for December 19, sung with Mary's song, the Magnificat",
-      "duration": 246,
-      "english_title": "O Root of Jesse, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 19",
+      "duration": 48.8,
+      "english_title": "O Root of Jesse",
       "group_id": "seasons",
       "id": "o_radix_magnificat",
       "latin_title": "O Radix Jesse",
@@ -22264,243 +19522,9 @@
           "part": 0,
           "start": 40.01,
           "system": 2
-        },
-        {
-          "end": 57.72,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 48.69,
-          "system": 0
-        },
-        {
-          "end": 63.4,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 58.19,
-          "system": 0
-        },
-        {
-          "end": 68.24,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 63.41,
-          "system": 0
-        },
-        {
-          "end": 75.45,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 69.03,
-          "system": null
-        },
-        {
-          "end": 83.24,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 75.45,
-          "system": null
-        },
-        {
-          "end": 89.69,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 83.75,
-          "system": null
-        },
-        {
-          "end": 94.22,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 89.69,
-          "system": null
-        },
-        {
-          "end": 102.44,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 94.83,
-          "system": null
-        },
-        {
-          "end": 106.98,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 102.49,
-          "system": null
-        },
-        {
-          "end": 113.53,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 107.83,
-          "system": null
-        },
-        {
-          "end": 119.5,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 113.53,
-          "system": null
-        },
-        {
-          "end": 125.78,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 120.11,
-          "system": null
-        },
-        {
-          "end": 130.54,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 125.79,
-          "system": null
-        },
-        {
-          "end": 137.12,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 131.39,
-          "system": null
-        },
-        {
-          "end": 142.82,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 137.23,
-          "system": null
-        },
-        {
-          "end": 149.61,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 143.81,
-          "system": null
-        },
-        {
-          "end": 155.06,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 149.61,
-          "system": null
-        },
-        {
-          "end": 162.03,
-          "english": "As He spoke to our fathers,",
-          "latin": "Sicut locútus est ad patres nostros,",
-          "part": 1,
-          "start": 156.15,
-          "system": null
-        },
-        {
-          "end": 167.94,
-          "english": "to Abraham and to his seed for ever.",
-          "latin": "Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 162.04,
-          "system": null
-        },
-        {
-          "end": 174.03,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 168.67,
-          "system": null
-        },
-        {
-          "end": 179.06,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 174.03,
-          "system": null
-        },
-        {
-          "end": 186.26,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 179.41,
-          "system": null
-        },
-        {
-          "end": 192.6,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 186.35,
-          "system": null
-        },
-        {
-          "end": 200.87,
-          "english": "O Root of Jesse,",
-          "latin": "O Radix Jesse,",
-          "part": 2,
-          "start": 194.01,
-          "system": 0
-        },
-        {
-          "end": 207.47,
-          "english": "which standest for an ensign of the people,",
-          "latin": "qui stas in signum populórum,",
-          "part": 2,
-          "start": 200.87,
-          "system": 0
-        },
-        {
-          "end": 217.19,
-          "english": "at whom the kings shall shut their mouths,",
-          "latin": "super quem continébunt reges os suum,",
-          "part": 2,
-          "start": 207.47,
-          "system": 0
-        },
-        {
-          "end": 224.78,
-          "english": "to whom the Gentiles shall seek;",
-          "latin": "quem gentes deprecabúntur:",
-          "part": 2,
-          "start": 217.24,
-          "system": 1
-        },
-        {
-          "end": 233.76,
-          "english": "come to deliver us,",
-          "latin": "veni ad liberándum nos,",
-          "part": 2,
-          "start": 225.27,
-          "system": 1
-        },
-        {
-          "end": 241.3,
-          "english": "make no tarrying!",
-          "latin": "jam noli tardáre.",
-          "part": 2,
-          "start": 233.81,
-          "system": 2
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 2.2608,
@@ -22514,31 +19538,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-radix-jesse-magnificat-web-1-abfeef4313dd.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 2.2607,
-          "bytes": 29661,
-          "caption": "O Radix Jesse",
-          "file": "chant-o-radix-jesse-magnificat-web-3",
-          "sha256": "cdc39f56ec6cfd05419bc4050e5daf10ac6277f0af7c8c3ebbfd19502f0c649f",
-          "system_ends": [
-            0.3101,
-            0.6515,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-radix-jesse-magnificat-web-3-cdc39f56ec6c.lvscore"
         }
       ],
       "setting": null,
@@ -22546,13 +19545,13 @@
     },
     {
       "audio": {
-        "bytes": 1109471,
-        "sha256": "7a2cc9789f5e43d1aa9fef206fcbbd6b15fe15e84ceed118b71411d7e6251778",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_clavis_magnificat-7a2cc9789f5e.m4a"
+        "bytes": 254707,
+        "sha256": "dbfd0127ebdd1140c61c4cdd29b15f8616529f4783677eee5d20d3712b2a0584",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_clavis_magnificat-dbfd0127ebdd.m4a"
       },
-      "detail": "Advent's “O” prayer for December 20, sung with Mary's song, the Magnificat",
-      "duration": 271.1,
-      "english_title": "O Key of David, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 20",
+      "duration": 61.4,
+      "english_title": "O Key of David",
       "group_id": "seasons",
       "id": "o_clavis_magnificat",
       "latin_title": "O Clavis David",
@@ -22620,267 +19619,9 @@
           "part": 0,
           "start": 52.75,
           "system": 2
-        },
-        {
-          "end": 70.4,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 61.39,
-          "system": 0
-        },
-        {
-          "end": 76.08,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 70.89,
-          "system": 0
-        },
-        {
-          "end": 80.96,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 76.09,
-          "system": 0
-        },
-        {
-          "end": 88.11,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 81.71,
-          "system": null
-        },
-        {
-          "end": 95.94,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 88.11,
-          "system": null
-        },
-        {
-          "end": 102.37,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 96.43,
-          "system": null
-        },
-        {
-          "end": 107.16,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 102.37,
-          "system": null
-        },
-        {
-          "end": 115.12,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 107.51,
-          "system": null
-        },
-        {
-          "end": 119.72,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 115.17,
-          "system": null
-        },
-        {
-          "end": 126.23,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 120.51,
-          "system": null
-        },
-        {
-          "end": 132.18,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 126.23,
-          "system": null
-        },
-        {
-          "end": 138.44,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 132.83,
-          "system": null
-        },
-        {
-          "end": 143.24,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 138.47,
-          "system": null
-        },
-        {
-          "end": 149.78,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 144.07,
-          "system": null
-        },
-        {
-          "end": 155.5,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 149.91,
-          "system": null
-        },
-        {
-          "end": 162.29,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 156.49,
-          "system": null
-        },
-        {
-          "end": 167.72,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 162.29,
-          "system": null
-        },
-        {
-          "end": 174.71,
-          "english": "As He spoke to our fathers,",
-          "latin": "Sicut locútus est ad patres nostros,",
-          "part": 1,
-          "start": 168.83,
-          "system": null
-        },
-        {
-          "end": 180.68,
-          "english": "to Abraham and to his seed for ever.",
-          "latin": "Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 174.71,
-          "system": null
-        },
-        {
-          "end": 186.71,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 181.35,
-          "system": null
-        },
-        {
-          "end": 191.74,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 186.71,
-          "system": null
-        },
-        {
-          "end": 198.94,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 192.25,
-          "system": null
-        },
-        {
-          "end": 205.28,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 199.03,
-          "system": null
-        },
-        {
-          "end": 214.05,
-          "english": "O Key of David,",
-          "latin": "O Clavis David,",
-          "part": 2,
-          "start": 207.03,
-          "system": 0
-        },
-        {
-          "end": 219.71,
-          "english": "and Sceptre of the house of Israel",
-          "latin": "et sceptrum domus Ísraël:",
-          "part": 2,
-          "start": 214.05,
-          "system": 0
-        },
-        {
-          "end": 222.59,
-          "english": "that openest,",
-          "latin": "qui áperis,",
-          "part": 2,
-          "start": 219.76,
-          "system": 0
-        },
-        {
-          "end": 229.11,
-          "english": "and no man shutteth;",
-          "latin": "et nemo claudit;",
-          "part": 2,
-          "start": 222.59,
-          "system": 0
-        },
-        {
-          "end": 238.56,
-          "english": "and shuttest and no man openeth;",
-          "latin": "claudis, et nemo áperit:",
-          "part": 2,
-          "start": 229.11,
-          "system": 1
-        },
-        {
-          "end": 245.61,
-          "english": "come to bring out the prisoners",
-          "latin": "veni, et educ vinctum",
-          "part": 2,
-          "start": 238.79,
-          "system": 1
-        },
-        {
-          "end": 252.16,
-          "english": "from the prison,",
-          "latin": "de domo cárceris,",
-          "part": 2,
-          "start": 245.61,
-          "system": 1
-        },
-        {
-          "end": 259.08,
-          "english": "and them that sit in darkness,",
-          "latin": "sedéntem in ténebris",
-          "part": 2,
-          "start": 252.39,
-          "system": 2
-        },
-        {
-          "end": 265.96,
-          "english": "and in the shadow of death!",
-          "latin": "et umbra mortis.",
-          "part": 2,
-          "start": 259.51,
-          "system": 2
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 2.2534,
@@ -22894,31 +19635,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-clavis-david-magnificat-web-1-fcefd1285a7c.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 2.2534,
-          "bytes": 29928,
-          "caption": "O Clavis David",
-          "file": "chant-o-clavis-david-magnificat-web-3",
-          "sha256": "b8af704db0a7a3cd39a55178b54ce24e2cbd9d65c89490fbbad7599087b41add",
-          "system_ends": [
-            0.3208,
-            0.6612,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-clavis-david-magnificat-web-3-b8af704db0a7.lvscore"
         }
       ],
       "setting": null,
@@ -22926,13 +19642,13 @@
     },
     {
       "audio": {
-        "bytes": 968010,
-        "sha256": "053115738409e57265c9b8ac6651d8a0c8abf6640b11a4debe19dbbfe149f0c5",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_oriens_magnificat-053115738409.m4a"
+        "bytes": 184215,
+        "sha256": "c4d061cc4b37920e03a854d3854b93221ec7631ac93af88a7afab3ff2dd2aed0",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_oriens_magnificat-c4d061cc4b37.m4a"
       },
-      "detail": "Advent's “O” prayer for December 21, sung with Mary's song, the Magnificat",
-      "duration": 237,
-      "english_title": "O Day-Spring, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 21",
+      "duration": 44.7,
+      "english_title": "O Day-Spring",
       "group_id": "seasons",
       "id": "o_oriens_magnificat",
       "latin_title": "O Oriens",
@@ -22976,227 +19692,9 @@
           "part": 0,
           "start": 35.81,
           "system": 1
-        },
-        {
-          "end": 53.7,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 44.67,
-          "system": 0
-        },
-        {
-          "end": 59.38,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 54.17,
-          "system": 0
-        },
-        {
-          "end": 64.28,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 59.39,
-          "system": 0
-        },
-        {
-          "end": 71.43,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 65.01,
-          "system": null
-        },
-        {
-          "end": 79.24,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 71.43,
-          "system": null
-        },
-        {
-          "end": 85.65,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 79.73,
-          "system": null
-        },
-        {
-          "end": 90.48,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 85.65,
-          "system": null
-        },
-        {
-          "end": 98.47,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 90.81,
-          "system": null
-        },
-        {
-          "end": 103.04,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 98.47,
-          "system": null
-        },
-        {
-          "end": 109.51,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 103.81,
-          "system": null
-        },
-        {
-          "end": 115.5,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 109.51,
-          "system": null
-        },
-        {
-          "end": 121.76,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 116.09,
-          "system": null
-        },
-        {
-          "end": 126.56,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 121.77,
-          "system": null
-        },
-        {
-          "end": 133.1,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 127.37,
-          "system": null
-        },
-        {
-          "end": 138.82,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 133.21,
-          "system": null
-        },
-        {
-          "end": 145.59,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 139.79,
-          "system": null
-        },
-        {
-          "end": 151.06,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 145.59,
-          "system": null
-        },
-        {
-          "end": 164.0,
-          "english": "As He spoke to our fathers, to Abraham and to his seed for ever.",
-          "latin": "Sicut locútus est ad patres nostros, Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 152.13,
-          "system": null
-        },
-        {
-          "end": 170.01,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 164.65,
-          "system": null
-        },
-        {
-          "end": 175.26,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 170.01,
-          "system": null
-        },
-        {
-          "end": 182.26,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 175.39,
-          "system": null
-        },
-        {
-          "end": 188.6,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 182.31,
-          "system": null
-        },
-        {
-          "end": 197.89,
-          "english": "O Day-Spring,",
-          "latin": "O Oriens,",
-          "part": 2,
-          "start": 190.01,
-          "system": 0
-        },
-        {
-          "end": 203.79,
-          "english": "brightness of the everlasting Light,",
-          "latin": "splendor lucis ætérnæ,",
-          "part": 2,
-          "start": 197.89,
-          "system": 0
-        },
-        {
-          "end": 218.05,
-          "english": "Sun of Righteousness; come, to give light",
-          "latin": "et sol justítiæ: veni, et illúmina",
-          "part": 2,
-          "start": 203.79,
-          "system": 0
-        },
-        {
-          "end": 225.18,
-          "english": "to them that sit in darkness,",
-          "latin": "sedéntes in ténebris",
-          "part": 2,
-          "start": 218.05,
-          "system": 1
-        },
-        {
-          "end": 232.42,
-          "english": "and in the shadow of death!",
-          "latin": "et umbra mortis.",
-          "part": 2,
-          "start": 225.53,
-          "system": 1
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 3.1826,
@@ -23209,30 +19707,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-oriens-magnificat-web-1-da78e45fa19a.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 3.1826,
-          "bytes": 19857,
-          "caption": "O Oriens",
-          "file": "chant-o-oriens-magnificat-web-3",
-          "sha256": "597735c8a5df38c4f241e97f32f4ff2a1ed32dec2cb21af48db361110b6999f8",
-          "system_ends": [
-            0.5083,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-oriens-magnificat-web-3-597735c8a5df.lvscore"
         }
       ],
       "setting": null,
@@ -23240,13 +19714,13 @@
     },
     {
       "audio": {
-        "bytes": 962238,
-        "sha256": "2b426c6c7b6f6dfa5beff5f242ecd09e689fe25c59e9cde487006e327fd638aa",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_rex_magnificat-2b426c6c7b6f.m4a"
+        "bytes": 181714,
+        "sha256": "2d3cfdc6851eec7d4efc951a96d96b8ec1c7ee7215312e3ab25fd9ef142a5766",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_rex_magnificat-2d3cfdc6851e.m4a"
       },
-      "detail": "Advent's “O” prayer for December 22, sung with Mary's song, the Magnificat",
-      "duration": 237,
-      "english_title": "O King of the Gentiles, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 22",
+      "duration": 44.4,
+      "english_title": "O King of the Gentiles",
       "group_id": "seasons",
       "id": "o_rex_magnificat",
       "latin_title": "O Rex Gentium",
@@ -23298,235 +19772,9 @@
           "part": 0,
           "start": 36.65,
           "system": 1
-        },
-        {
-          "end": 53.52,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 44.39,
-          "system": 0
-        },
-        {
-          "end": 59.09,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 53.89,
-          "system": 0
-        },
-        {
-          "end": 64.0,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 59.09,
-          "system": 0
-        },
-        {
-          "end": 71.13,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 64.73,
-          "system": null
-        },
-        {
-          "end": 78.98,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 71.13,
-          "system": null
-        },
-        {
-          "end": 85.37,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 79.45,
-          "system": null
-        },
-        {
-          "end": 90.2,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 85.37,
-          "system": null
-        },
-        {
-          "end": 98.18,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 90.51,
-          "system": null
-        },
-        {
-          "end": 102.84,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 98.19,
-          "system": null
-        },
-        {
-          "end": 109.23,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 103.53,
-          "system": null
-        },
-        {
-          "end": 115.22,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 109.23,
-          "system": null
-        },
-        {
-          "end": 121.47,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 115.79,
-          "system": null
-        },
-        {
-          "end": 126.44,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 121.47,
-          "system": null
-        },
-        {
-          "end": 132.82,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 127.09,
-          "system": null
-        },
-        {
-          "end": 138.52,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 132.91,
-          "system": null
-        },
-        {
-          "end": 145.29,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 139.49,
-          "system": null
-        },
-        {
-          "end": 150.78,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 145.29,
-          "system": null
-        },
-        {
-          "end": 163.72,
-          "english": "As He spoke to our fathers, to Abraham and to his seed for ever.",
-          "latin": "Sicut locútus est ad patres nostros, Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 151.83,
-          "system": null
-        },
-        {
-          "end": 169.71,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 164.37,
-          "system": null
-        },
-        {
-          "end": 174.98,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 169.71,
-          "system": null
-        },
-        {
-          "end": 181.98,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 175.09,
-          "system": null
-        },
-        {
-          "end": 188.32,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 182.03,
-          "system": null
-        },
-        {
-          "end": 196.96,
-          "english": "O King of the Gentiles,",
-          "latin": "O Rex géntium,",
-          "part": 2,
-          "start": 189.71,
-          "system": 0
-        },
-        {
-          "end": 203.23,
-          "english": "yea, and Desire thereof,",
-          "latin": "et desiderátus eárum,",
-          "part": 2,
-          "start": 197.07,
-          "system": 0
-        },
-        {
-          "end": 210.77,
-          "english": "O Cornerstone",
-          "latin": "lapísque anguláris,",
-          "part": 2,
-          "start": 203.23,
-          "system": 0
-        },
-        {
-          "end": 217.38,
-          "english": "that makest of twain one;",
-          "latin": "qui facis útraque unum:",
-          "part": 2,
-          "start": 210.77,
-          "system": 0
-        },
-        {
-          "end": 226.0,
-          "english": "come to save man,",
-          "latin": "veni, et salva hóminem,",
-          "part": 2,
-          "start": 217.65,
-          "system": 1
-        },
-        {
-          "end": 231.96,
-          "english": "whom thou hast made of the dust of the earth!",
-          "latin": "quem de limo formásti.",
-          "part": 2,
-          "start": 226.15,
-          "system": 1
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 2.2623,
@@ -23540,30 +19788,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-rex-gentium-magnificat-web-1-e6db0531b1c9.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 3.1826,
-          "bytes": 25262,
-          "caption": "O Rex Gentium",
-          "file": "chant-o-rex-gentium-magnificat-web-3",
-          "sha256": "9b2f6d76e24e418f4ff10d0a7daf76accd7c47b0219d4430823396989152ba11",
-          "system_ends": [
-            0.5083,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-rex-gentium-magnificat-web-3-9b2f6d76e24e.lvscore"
         }
       ],
       "setting": null,
@@ -23571,13 +19795,13 @@
     },
     {
       "audio": {
-        "bytes": 940816,
-        "sha256": "d74bdaba46e387d64a0438e8d739622d9ee34717dcdf6ddf8d54c73c0892dfe7",
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_emmanuel_magnificat-d74bdaba46e3.m4a"
+        "bytes": 169537,
+        "sha256": "d85cdd685e47f06458cbbabcb7a8a964f0b4539843ece61fbc01ca4f1a55bea8",
+        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/o_emmanuel_magnificat-d85cdd685e47.m4a"
       },
-      "detail": "Advent's “O” prayer for December 23, sung with Mary's song, the Magnificat",
-      "duration": 232.1,
-      "english_title": "O Emmanuel, with the Magnificat",
+      "detail": "Advent's “O” prayer for December 23",
+      "duration": 41.5,
+      "english_title": "O Emmanuel",
       "group_id": "seasons",
       "id": "o_emmanuel_magnificat",
       "latin_title": "O Emmanuel",
@@ -23621,235 +19845,9 @@
           "part": 0,
           "start": 33.01,
           "system": 1
-        },
-        {
-          "end": 50.46,
-          "english": "My soul doth magnify the Lord.",
-          "latin": "Magníficat ánima mea Dóminum.",
-          "part": 1,
-          "start": 41.43,
-          "system": 0
-        },
-        {
-          "end": 56.12,
-          "english": "And my spirit hath rejoiced",
-          "latin": "Et exsultávit spíritus meus",
-          "part": 1,
-          "start": 50.93,
-          "system": 0
-        },
-        {
-          "end": 61.02,
-          "english": "in God my Saviour.",
-          "latin": "in Deo salutári meo.",
-          "part": 1,
-          "start": 56.15,
-          "system": 0
-        },
-        {
-          "end": 68.17,
-          "english": "Because He hath regarded the humility of His handmaid:",
-          "latin": "Quia respéxit humilitátem ancíllæ suæ:",
-          "part": 1,
-          "start": 61.77,
-          "system": null
-        },
-        {
-          "end": 75.98,
-          "english": "for behold from henceforth all generations shall call me blessed.",
-          "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
-          "part": 1,
-          "start": 68.17,
-          "system": null
-        },
-        {
-          "end": 82.41,
-          "english": "Because He that is mighty hath done great things to me:",
-          "latin": "Quia fecit mihi magna qui potens est:",
-          "part": 1,
-          "start": 76.49,
-          "system": null
-        },
-        {
-          "end": 86.96,
-          "english": "and holy is His name.",
-          "latin": "et sanctum nomen ejus.",
-          "part": 1,
-          "start": 82.41,
-          "system": null
-        },
-        {
-          "end": 95.16,
-          "english": "And His mercy is from generation unto generations,",
-          "latin": "Et misericórdia ejus a progénie in progénies",
-          "part": 1,
-          "start": 87.55,
-          "system": null
-        },
-        {
-          "end": 99.78,
-          "english": "to them that fear Him.",
-          "latin": "timéntibus eum.",
-          "part": 1,
-          "start": 95.23,
-          "system": null
-        },
-        {
-          "end": 106.27,
-          "english": "He hath shewed might in His arm:",
-          "latin": "Fecit poténtiam in bráchio suo:",
-          "part": 1,
-          "start": 100.57,
-          "system": null
-        },
-        {
-          "end": 112.24,
-          "english": "He hath scattered the proud in the conceit of their heart.",
-          "latin": "dispérsit supérbos mente cordis sui.",
-          "part": 1,
-          "start": 106.27,
-          "system": null
-        },
-        {
-          "end": 118.5,
-          "english": "He hath put down the mighty from their seat,",
-          "latin": "Depósuit poténtes de sede,",
-          "part": 1,
-          "start": 112.83,
-          "system": null
-        },
-        {
-          "end": 123.28,
-          "english": "and hath exalted the humble.",
-          "latin": "et exaltávit húmiles.",
-          "part": 1,
-          "start": 118.51,
-          "system": null
-        },
-        {
-          "end": 129.82,
-          "english": "He hath filled the hungry with good things:",
-          "latin": "Esuriéntes implévit bonis:",
-          "part": 1,
-          "start": 124.13,
-          "system": null
-        },
-        {
-          "end": 135.54,
-          "english": "and the rich He hath sent empty away.",
-          "latin": "et dívites dimísit inánes.",
-          "part": 1,
-          "start": 129.95,
-          "system": null
-        },
-        {
-          "end": 142.35,
-          "english": "He hath received Israel His servant,",
-          "latin": "Suscépit Israël púerum suum,",
-          "part": 1,
-          "start": 136.55,
-          "system": null
-        },
-        {
-          "end": 147.78,
-          "english": "being mindful of His mercy.",
-          "latin": "recordátus misericórdiæ suæ.",
-          "part": 1,
-          "start": 142.35,
-          "system": null
-        },
-        {
-          "end": 154.77,
-          "english": "As He spoke to our fathers,",
-          "latin": "Sicut locútus est ad patres nostros,",
-          "part": 1,
-          "start": 148.89,
-          "system": null
-        },
-        {
-          "end": 160.66,
-          "english": "to Abraham and to his seed for ever.",
-          "latin": "Abraham et sémini ejus in sǽcula.",
-          "part": 1,
-          "start": 154.77,
-          "system": null
-        },
-        {
-          "end": 166.77,
-          "english": "Glory be to the Father, and to the Son,",
-          "latin": "Glória Patri, et Fílio,",
-          "part": 1,
-          "start": 161.41,
-          "system": null
-        },
-        {
-          "end": 171.8,
-          "english": "and to the Holy Spirit.",
-          "latin": "et Spirítui Sancto.",
-          "part": 1,
-          "start": 166.77,
-          "system": null
-        },
-        {
-          "end": 179.0,
-          "english": "As it was in the beginning, is now, and ever shall be,",
-          "latin": "Sicut erat in princípio, et nunc, et semper,",
-          "part": 1,
-          "start": 172.15,
-          "system": null
-        },
-        {
-          "end": 185.34,
-          "english": "world without end. Amen.",
-          "latin": "et in sǽcula sæculórum. Amen.",
-          "part": 1,
-          "start": 179.07,
-          "system": null
-        },
-        {
-          "end": 193.71,
-          "english": "O Emmanuel,",
-          "latin": "O Emmánuel,",
-          "part": 2,
-          "start": 186.77,
-          "system": 0
-        },
-        {
-          "end": 199.41,
-          "english": "our King and our Law-giver,",
-          "latin": "Rex et légifer noster,",
-          "part": 2,
-          "start": 193.71,
-          "system": 0
-        },
-        {
-          "end": 213.07,
-          "english": "Longing of the Gentiles, yea, and Salvation thereof;",
-          "latin": "exspectátio géntium, et Salvátor eárum:",
-          "part": 2,
-          "start": 199.41,
-          "system": 0
-        },
-        {
-          "end": 219.53,
-          "english": "come to save us,",
-          "latin": "veni ad salvándum nos,",
-          "part": 2,
-          "start": 213.07,
-          "system": 1
-        },
-        {
-          "end": 226.3,
-          "english": "O Lord our God!",
-          "latin": "Dómine Deus noster.",
-          "part": 2,
-          "start": 219.53,
-          "system": 1
         }
       ],
-      "prayer_ids": [
-        "magnificat"
-      ],
+      "prayer_ids": [],
       "score": [
         {
           "aspect_ratio": 3.4364,
@@ -23862,30 +19860,6 @@
             1.0
           ],
           "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-emmanuel-magnificat-web-1-60c489a76bf7.lvscore"
-        },
-        {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
-          "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
-          "system_ends": [
-            0.4691,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
-        },
-        {
-          "aspect_ratio": 3.1964,
-          "bytes": 23982,
-          "caption": "O Emmanuel",
-          "file": "chant-o-emmanuel-magnificat-web-3",
-          "sha256": "4658df590ee39740447fd569efbfc93657c8d4ca459dbc050aa6824a3c6459f0",
-          "system_ends": [
-            0.5105,
-            1.0
-          ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-emmanuel-magnificat-web-3-4658df590ee3.lvscore"
         }
       ],
       "setting": null,
@@ -30595,6 +26569,310 @@
       "source_url": "https://www.verbumgloriae.es/project/misa-xi-orbis-factor/"
     }
   ],
+  "groups": [
+    {
+      "id": "asperges",
+      "note": "Sung as the people are sprinkled with holy water before the Sunday Mass; Vidi aquam in the Easter season",
+      "parts": [
+        {
+          "chant_ids": [
+            "asperges_me",
+            "vidi_aquam"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Asperges me and Vidi aquam"
+    },
+    {
+      "id": "mass",
+      "note": "The parts of the Mass whose words never change. Their melody changes with the day: each Mass below says when it is sung",
+      "parts": [
+        {
+          "chant_ids": [
+            "kyrie_de_angelis",
+            "gloria_de_angelis",
+            "sanctus_de_angelis",
+            "agnus_de_angelis"
+          ],
+          "note": "The Mass of the Angels: for feasts, and any Sunday",
+          "title": "Mass VIII, De Angelis"
+        },
+        {
+          "chant_ids": [
+            "kyrie_orbis_factor",
+            "gloria_orbis_factor",
+            "sanctus_orbis_factor",
+            "agnus_orbis_factor"
+          ],
+          "note": "For the Sundays through the year",
+          "title": "Mass XI, Orbis factor"
+        }
+      ],
+      "title": "The Ordinary of the Mass"
+    },
+    {
+      "id": "creed",
+      "note": "The Nicene Creed, sung on Sundays and the greater feasts",
+      "parts": [
+        {
+          "chant_ids": [
+            "credo_iii"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "The Creed"
+    },
+    {
+      "id": "sequences",
+      "note": "Feast poems sung before the Gospel at Easter, Pentecost and Corpus Christi",
+      "parts": [
+        {
+          "chant_ids": [
+            "victimae_paschali",
+            "veni_sancte_spiritus",
+            "lauda_sion"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Sequences"
+    },
+    {
+      "id": "requiem",
+      "note": "Sung at a funeral, and for those who have died",
+      "parts": [
+        {
+          "chant_ids": [
+            "dies_irae"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "The Mass for the Dead"
+    },
+    {
+      "id": "hymns",
+      "note": "For any time of the year",
+      "parts": [
+        {
+          "chant_ids": [
+            "adoramus_te",
+            "adoro_te",
+            "anima_christi",
+            "ave_verum",
+            "christus_vincit",
+            "cor_jesu",
+            "da_pacem",
+            "ecce_panis",
+            "jesu_dulcis_memoria",
+            "lucis_creator",
+            "o_sacrum_convivium",
+            "panis_angelicus",
+            "salvete_christi_vulnera",
+            "sancte_michael",
+            "te_deum_simple",
+            "te_deum",
+            "te_joseph",
+            "te_saeculorum",
+            "ut_queant_laxis",
+            "veni_creator",
+            "veni_sancte_reple"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "General Hymns and Chants"
+    },
+    {
+      "id": "ourLady",
+      "note": "Her four songs through the year, then her other hymns",
+      "parts": [
+        {
+          "chant_ids": [
+            "alma_redemptoris_simple",
+            "alma_redemptoris",
+            "ave_regina_simple",
+            "ave_regina_solemn",
+            "regina_caeli_simple",
+            "regina_caeli_solemn",
+            "salve_regina_simple",
+            "salve_regina_solemn",
+            "angelus",
+            "ave_maria_antiphon",
+            "ave_maris_stella_feasts",
+            "ave_maris_stella",
+            "flos_carmeli",
+            "inviolata",
+            "memorare",
+            "o_gloriosa",
+            "omni_die",
+            "quem_terra",
+            "salve_mater",
+            "sub_tuum",
+            "te_matrem",
+            "tota_pulchra"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Hymns and Chants in Honor of the Blessed Virgin Mary"
+    },
+    {
+      "id": "seasons",
+      "note": "The Church's year, from Advent to the Ascension",
+      "parts": [
+        {
+          "chant_ids": [
+            "rorate_caeli",
+            "en_clara_vox",
+            "creator_alme",
+            "veni_emmanuel",
+            "o_sapientia_magnificat",
+            "o_adonai_magnificat",
+            "o_radix_magnificat",
+            "o_clavis_magnificat",
+            "o_oriens_magnificat",
+            "o_rex_magnificat",
+            "o_emmanuel_magnificat"
+          ],
+          "note": null,
+          "title": "Advent"
+        },
+        {
+          "chant_ids": [
+            "puer_natus",
+            "adeste_fideles",
+            "jesu_redemptor"
+          ],
+          "note": null,
+          "title": "Christmas"
+        },
+        {
+          "chant_ids": [
+            "attende_domine",
+            "parce_domine",
+            "media_vita",
+            "miserere",
+            "audi_benigne",
+            "stabat_mater"
+          ],
+          "note": null,
+          "title": "Lent"
+        },
+        {
+          "chant_ids": [
+            "ubi_caritas"
+          ],
+          "note": null,
+          "title": "Holy Thursday"
+        },
+        {
+          "chant_ids": [
+            "vexilla_regis",
+            "o_vos_omnes"
+          ],
+          "note": null,
+          "title": "Good Friday"
+        },
+        {
+          "chant_ids": [
+            "o_filii",
+            "salve_festa_dies",
+            "aurora_caelum",
+            "ad_regias",
+            "concordi_laetitia"
+          ],
+          "note": null,
+          "title": "Easter"
+        },
+        {
+          "chant_ids": [
+            "jesu_nostra_redemptio"
+          ],
+          "note": null,
+          "title": "Ascension"
+        }
+      ],
+      "title": "Seasonal Hymns and Chants"
+    },
+    {
+      "id": "canticles",
+      "note": "Mary's song at Evening Prayer, and the saints called on by name",
+      "parts": [
+        {
+          "chant_ids": [
+            "magnificat",
+            "litany_saints"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Gospel Canticles and Litany of Saints"
+    },
+    {
+      "id": "litanies",
+      "note": "Prayers of many short calls, each answered by all",
+      "parts": [
+        {
+          "chant_ids": [
+            "litany_loreto",
+            "litany_holy_name",
+            "litany_sacred_heart",
+            "litany_st_joseph"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Litanies"
+    },
+    {
+      "id": "benediction",
+      "note": "Adoration and Blessing: sung before Jesus in the Host",
+      "parts": [
+        {
+          "chant_ids": [
+            "o_salutaris",
+            "tantum_ergo",
+            "divine_praises",
+            "adoremus",
+            "pange_lingua"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "Benediction of the Blessed Sacrament"
+    },
+    {
+      "id": "rosary",
+      "note": "The prayers of the beads, chanted as a Latin Rosary is sung",
+      "parts": [
+        {
+          "chant_ids": [
+            "in_nomine_patris",
+            "credo_in_deum",
+            "pater_noster",
+            "ave_maria",
+            "gloria_patri",
+            "o_mi_jesu"
+          ],
+          "note": null,
+          "title": null
+        }
+      ],
+      "title": "The Rosary in Latin"
+    }
+  ],
   "feasts": [
     {
       "chant_id": "jesu_dulcis_memoria",
@@ -30943,310 +27221,6 @@
         "kind": "fixed",
         "month": 12
       }
-    }
-  ],
-  "groups": [
-    {
-      "id": "asperges",
-      "note": "Sung as the people are sprinkled with holy water before the Sunday Mass; Vidi aquam in the Easter season",
-      "parts": [
-        {
-          "chant_ids": [
-            "asperges_me",
-            "vidi_aquam"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Asperges me and Vidi aquam"
-    },
-    {
-      "id": "mass",
-      "note": "The parts of the Mass whose words never change. Their melody changes with the day: each Mass below says when it is sung",
-      "parts": [
-        {
-          "chant_ids": [
-            "kyrie_de_angelis",
-            "gloria_de_angelis",
-            "sanctus_de_angelis",
-            "agnus_de_angelis"
-          ],
-          "note": "The Mass of the Angels: for feasts, and any Sunday",
-          "title": "Mass VIII, De Angelis"
-        },
-        {
-          "chant_ids": [
-            "kyrie_orbis_factor",
-            "gloria_orbis_factor",
-            "sanctus_orbis_factor",
-            "agnus_orbis_factor"
-          ],
-          "note": "For the Sundays through the year",
-          "title": "Mass XI, Orbis factor"
-        }
-      ],
-      "title": "The Ordinary of the Mass"
-    },
-    {
-      "id": "creed",
-      "note": "The Nicene Creed, sung on Sundays and the greater feasts",
-      "parts": [
-        {
-          "chant_ids": [
-            "credo_iii"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "The Creed"
-    },
-    {
-      "id": "sequences",
-      "note": "Feast poems sung before the Gospel at Easter, Pentecost and Corpus Christi",
-      "parts": [
-        {
-          "chant_ids": [
-            "victimae_paschali",
-            "veni_sancte_spiritus",
-            "lauda_sion"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Sequences"
-    },
-    {
-      "id": "requiem",
-      "note": "Sung at a funeral, and for those who have died",
-      "parts": [
-        {
-          "chant_ids": [
-            "dies_irae"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "The Mass for the Dead"
-    },
-    {
-      "id": "hymns",
-      "note": "For any time of the year",
-      "parts": [
-        {
-          "chant_ids": [
-            "adoramus_te",
-            "adoro_te",
-            "anima_christi",
-            "ave_verum",
-            "christus_vincit",
-            "cor_jesu",
-            "da_pacem",
-            "ecce_panis",
-            "jesu_dulcis_memoria",
-            "lucis_creator",
-            "o_sacrum_convivium",
-            "panis_angelicus",
-            "salvete_christi_vulnera",
-            "sancte_michael",
-            "te_deum_simple",
-            "te_deum",
-            "te_joseph",
-            "te_saeculorum",
-            "ut_queant_laxis",
-            "veni_creator",
-            "veni_sancte_reple"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "General Hymns and Chants"
-    },
-    {
-      "id": "ourLady",
-      "note": "Her four songs through the year, then her other hymns",
-      "parts": [
-        {
-          "chant_ids": [
-            "alma_redemptoris_simple",
-            "alma_redemptoris",
-            "ave_regina_simple",
-            "ave_regina_solemn",
-            "regina_caeli_simple",
-            "regina_caeli_solemn",
-            "salve_regina_simple",
-            "salve_regina_solemn",
-            "angelus",
-            "ave_maria_antiphon",
-            "ave_maris_stella_feasts",
-            "ave_maris_stella",
-            "flos_carmeli",
-            "inviolata",
-            "memorare",
-            "o_gloriosa",
-            "omni_die",
-            "quem_terra",
-            "salve_mater",
-            "sub_tuum",
-            "te_matrem",
-            "tota_pulchra"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Hymns and Chants in Honor of the Blessed Virgin Mary"
-    },
-    {
-      "id": "seasons",
-      "note": "The Church's year, from Advent to the Ascension",
-      "parts": [
-        {
-          "chant_ids": [
-            "rorate_caeli",
-            "en_clara_vox",
-            "creator_alme",
-            "veni_emmanuel",
-            "o_sapientia_magnificat",
-            "o_adonai_magnificat",
-            "o_radix_magnificat",
-            "o_clavis_magnificat",
-            "o_oriens_magnificat",
-            "o_rex_magnificat",
-            "o_emmanuel_magnificat"
-          ],
-          "note": null,
-          "title": "Advent"
-        },
-        {
-          "chant_ids": [
-            "puer_natus",
-            "adeste_fideles",
-            "jesu_redemptor"
-          ],
-          "note": null,
-          "title": "Christmas"
-        },
-        {
-          "chant_ids": [
-            "attende_domine",
-            "parce_domine",
-            "media_vita",
-            "miserere",
-            "audi_benigne",
-            "stabat_mater"
-          ],
-          "note": null,
-          "title": "Lent"
-        },
-        {
-          "chant_ids": [
-            "ubi_caritas"
-          ],
-          "note": null,
-          "title": "Holy Thursday"
-        },
-        {
-          "chant_ids": [
-            "vexilla_regis",
-            "o_vos_omnes"
-          ],
-          "note": null,
-          "title": "Good Friday"
-        },
-        {
-          "chant_ids": [
-            "o_filii",
-            "salve_festa_dies",
-            "aurora_caelum",
-            "ad_regias",
-            "concordi_laetitia"
-          ],
-          "note": null,
-          "title": "Easter"
-        },
-        {
-          "chant_ids": [
-            "jesu_nostra_redemptio"
-          ],
-          "note": null,
-          "title": "Ascension"
-        }
-      ],
-      "title": "Seasonal Hymns and Chants"
-    },
-    {
-      "id": "canticles",
-      "note": "Mary's song at Evening Prayer, and the saints called on by name",
-      "parts": [
-        {
-          "chant_ids": [
-            "magnificat",
-            "litany_saints"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Gospel Canticles and Litany of Saints"
-    },
-    {
-      "id": "litanies",
-      "note": "Prayers of many short calls, each answered by all",
-      "parts": [
-        {
-          "chant_ids": [
-            "litany_loreto",
-            "litany_holy_name",
-            "litany_sacred_heart",
-            "litany_st_joseph"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Litanies"
-    },
-    {
-      "id": "benediction",
-      "note": "Adoration and Blessing: sung before Jesus in the Host",
-      "parts": [
-        {
-          "chant_ids": [
-            "o_salutaris",
-            "tantum_ergo",
-            "divine_praises",
-            "adoremus",
-            "pange_lingua"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "Benediction of the Blessed Sacrament"
-    },
-    {
-      "id": "rosary",
-      "note": "The prayers of the beads, chanted as a Latin Rosary is sung",
-      "parts": [
-        {
-          "chant_ids": [
-            "in_nomine_patris",
-            "credo_in_deum",
-            "pater_noster",
-            "ave_maria",
-            "gloria_patri",
-            "o_mi_jesu"
-          ],
-          "note": null,
-          "title": null
-        }
-      ],
-      "title": "The Rosary in Latin"
     }
   ],
   "months": [

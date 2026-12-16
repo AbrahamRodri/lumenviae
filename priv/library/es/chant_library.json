@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-25T17:40:00Z",
+  "updated_at": "2026-12-16T16:00:00Z",
   "groups": {
     "asperges": {
       "title": "Asperges me y Vidi aquam",
@@ -137,8 +137,7 @@
       "title": "Con gozo unánime"
     },
     "magnificat": {
-      "title": "Magnificat",
-      "setting": "Con aleluya"
+      "title": "Magnificat"
     },
     "tota_pulchra": {
       "title": "Toda hermosa eres"
@@ -312,25 +311,25 @@
       "title": "Oh ven, oh ven, Emmanuel"
     },
     "o_sapientia_magnificat": {
-      "title": "Oh Sabiduría, con el Magnificat"
+      "title": "Oh Sabiduría"
     },
     "o_adonai_magnificat": {
-      "title": "Oh Adonai, con el Magnificat"
+      "title": "Oh Adonai"
     },
     "o_radix_magnificat": {
-      "title": "Oh Raíz de Jesé, con el Magnificat"
+      "title": "Oh Raíz de Jesé"
     },
     "o_clavis_magnificat": {
-      "title": "Oh Llave de David, con el Magnificat"
+      "title": "Oh Llave de David"
     },
     "o_oriens_magnificat": {
-      "title": "Oh Oriente, con el Magnificat"
+      "title": "Oh Oriente"
     },
     "o_rex_magnificat": {
-      "title": "Oh Rey de las naciones, con el Magnificat"
+      "title": "Oh Rey de las naciones"
     },
     "o_emmanuel_magnificat": {
-      "title": "Oh Emmanuel, con el Magnificat"
+      "title": "Oh Emmanuel"
     },
     "puer_natus": {
       "title": "Ha nacido un Niño en Belén"
