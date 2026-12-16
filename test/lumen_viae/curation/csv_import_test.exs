@@ -495,7 +495,7 @@ defmodule LumenViae.Curation.CsvImportTest do
     test "closes a stray space before punctuation, and leaves an ellipsis" do
       raw =
         "Our Lord , though guilty of no sin ; said to His enemies . Look back now ... Evil. " <>
-          "Her delivery was come ,brought forth."
+          "Her delivery was come ,brought forth. And Joseph also went up . . . to be enrolled."
 
       content = csv(~w(mystery_name content), ["The Annunciation,#{quoted(raw)}"])
 
@@ -505,7 +505,7 @@ defmodule LumenViae.Curation.CsvImportTest do
 
       assert meditation.content ==
                "Our Lord, though guilty of no sin; said to His enemies. Look back now ... Evil. " <>
-                 "Her delivery was come, brought forth."
+                 "Her delivery was come, brought forth. And Joseph also went up . . . to be enrolled."
     end
 
     test "dry run validates marker content without writing" do
