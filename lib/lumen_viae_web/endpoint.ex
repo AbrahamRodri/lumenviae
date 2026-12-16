@@ -25,8 +25,8 @@ defmodule LumenViaeWeb.Endpoint do
   # a crawler from a person.
   #
   # Note that `:x_headers` collects only headers beginning with `x-`, so
-  # Fly's own `Fly-Client-IP` never reaches a socket and the address here
-  # comes from `X-Forwarded-For`. `LumenViaeWeb.ClientIP` reads both and
+  # a header such as `CF-Connecting-IP` never reaches a socket and the
+  # address here comes from `X-Forwarded-For`. `LumenViaeWeb.ClientIP` reads both and
   # takes whichever it is given.
   #
   # `compress: true` negotiates permessage-deflate, so the join reply (all

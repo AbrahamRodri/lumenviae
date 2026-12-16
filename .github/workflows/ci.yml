@@ -288,9 +288,8 @@ jobs:
   #
   # Production is the Droplet in deploy/vm/ (reports/rig/hosting-migration.md).
   # The repository variable HOSTING must be `vm` for this job to run; with it
-  # unset nothing deploys. The Fly deploy job and the root fly.toml were
-  # removed on 23 Nov 2026 (Abraham: "Remove them"), after Fly's database was
-  # destroyed; Fly keeps only the proxy in deploy/fly-proxy, deployed by hand.
+  # unset nothing deploys. No workflow deploys the old-iPhone proxy in
+  # deploy/fly-proxy; it is deployed by hand.
   # Takes the release image the Release build job pushed to GHCR for this
   # commit (never building it again), and on the VM migrates and restarts the stack with RELEASE_COMMIT set, then checks
   # production.

@@ -145,7 +145,7 @@ rehearsal uses a test name.
 ## Size, region and Droplet backups
 
 - **1 GB is enough with swap, but only just for Lumen Viae.** The app ran
-  out of memory at 512MB on Fly and runs in 1GB there today; on the Droplet
+  out of memory at 512MB on its old host and needed 1GB there; on the Droplet
   it shares 1GB with Postgres, Caddy and (Lumen Viae only) the Office
   engine. `cloud-init.yaml` adds a 2GB swap file, and Lumen Viae's Office
   engine runs 2 workers instead of 4, which its traffic (a few Rosaries a
@@ -155,8 +155,8 @@ rehearsal uses a test name.
   nothing to reinstall. Tornado Diet and ClipperHandz have no Office engine
   and more room.
 - **Region SFO3**, close to Fresno, unless a site's users are elsewhere.
-  Lumen Viae's are not known from anything a seat can read: Fly's logs name
-  only the machine's own region (dfw), and the completions' approximate
+  Lumen Viae's are not known from anything a seat can read: the old host's
+  logs named only the machine's own region (dfw), and the completions' approximate
   places are in the production database. The admin's completions page
   shows them, and Abraham can glance at it before the day. The iOS and
   Android apps call the API from wherever their users are, so if most of

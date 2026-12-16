@@ -3,7 +3,9 @@ defmodule LumenViaeWeb.Plugs.CanonicalHost do
   A Plug to redirect all requests to the canonical host.
 
   This ensures that all traffic is redirected to www.lumenviae.org,
-  regardless of whether they access via lumenviae.org or lumenviae.fly.dev.
+  when they arrive at lumenviae.org. (The old iPhones' proxy at
+  lumenviae.fly.dev sends `Host: www.lumenviae.org`, so it is never
+  redirected.)
   """
   import Plug.Conn
   import Phoenix.Controller, only: [redirect: 2]

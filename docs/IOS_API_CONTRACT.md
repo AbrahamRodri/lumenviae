@@ -49,8 +49,9 @@ no test pins.
   Walk `LumenViaeWeb.Router.__routes__()` and assert `:browser` is not in
   `pipe_through` for any path starting `/api`. In production `CanonicalHost`
   301s any other host to `www.lumenviae.org`. Builds up to 4.1 call
-  `lumenviae.fly.dev`, now a pass-through proxy to `www`
-  (`deploy/fly-proxy/`); 4.2 calls `www.lumenviae.org` itself. URLSession
+  `lumenviae.fly.dev`, a pass-through proxy to `www` on Fly.io and the one
+  thing still hosted there (`deploy/fly-proxy/`); 4.2 calls
+  `www.lumenviae.org` itself. URLSession
   follows a 301 on a POST as a GET:
   completions would vanish with no error anywhere. The test host is
   localhost, so nothing else can see this.

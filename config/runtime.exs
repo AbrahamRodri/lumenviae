@@ -88,17 +88,17 @@ config :lumen_viae,
        if(config_env() == :test, do: nil, else: System.get_env("OPS_STATUS_TOKEN"))
 
 # The header the proxy in front sets to the caller's address and overwrites
-# on the way in (LumenViaeWeb.ClientIP): Fly's own unless a host says
-# otherwise. The VM in deploy/vm/ sets x-real-ip, which its Caddy writes.
-config :lumen_viae, :client_ip_header, System.get_env("CLIENT_IP_HEADER", "fly-client-ip")
+# on the way in (LumenViaeWeb.ClientIP): x-real-ip, which Caddy writes on
+# the Droplet (deploy/vm/), unless a host says otherwise.
+config :lumen_viae, :client_ip_header, System.get_env("CLIENT_IP_HEADER", "x-real-ip")
 
 # Behind Cloudflare's proxy: read CF-Connecting-IP, but only on requests
 # from Cloudflare's published ranges (LumenViaeWeb.ClientIP.Cloudflare).
 # Off unless exactly "true".
 config :lumen_viae, :client_ip_cloudflare, System.get_env("CLIENT_IP_CLOUDFLARE") == "true"
 
-# The Fly pass-through (deploy/fly-proxy/) sends its caller's address with
-# this shared secret; unset, that address is never read (LumenViaeWeb.ClientIP).
+# The Fly pass-through for iPhones on 4.1 and earlier (deploy/fly-proxy/)
+# sends its caller's address with this shared secret; unset, that address is never read (LumenViaeWeb.ClientIP).
 config :lumen_viae,
        :fly_proxy_secret,
        if(config_env() == :test, do: nil, else: System.get_env("FLY_PROXY_SECRET"))
@@ -254,7 +254,7 @@ if config_env() == :prod do
       # for details about using IPv6 vs IPv4 and loopback vs public addresses.
       ip: {0, 0, 0, 0, 0, 0, 0, 0},
       port: port,
-      # Fly's proxy speaks HTTP/1.1 to the app, so HTTP/2 is never needed
+      # Caddy speaks HTTP/1.1 to the app, so HTTP/2 is never needed
       # here, and leaving it off keeps Bandit's HTTP/2 code unreachable.
       http_2_options: [enabled: false]
     ],
@@ -262,6 +262,8 @@ if config_env() == :prod do
     check_origin: [
       "https://www.lumenviae.org",
       "https://lumenviae.org",
+      # The pass-through for old iPhones (deploy/fly-proxy/) keeps the
+      # browser's Origin; drop this with that proxy.
       "https://lumenviae.fly.dev"
     ]
 

@@ -33,10 +33,11 @@ defmodule Mix.Tasks.LumenViae.Import do
 
   Recording requires ELEVEN_LABS_API_KEY plus AWS credentials for the S3 upload, as configured in runtime.exs.
   The task imports into the local database (`DEV_DATABASE` picks a copy;
-  `config/dev.exs` does not read `DATABASE_URL`). For production, import on
-  Fly with:
+  `config/dev.exs` does not read `DATABASE_URL`). For production, copy the file
+  into the app container and import it on the Droplet, in `/srv/lumenviae`:
 
-      fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.import_csv(\"/tmp/file.csv\")'"
+      docker compose cp file.csv app:/tmp/file.csv
+      docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.import_csv("/tmp/file.csv")'
 
   See docs/CSV_IMPORT_GUIDE.md for the CSV format.
   """

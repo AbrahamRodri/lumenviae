@@ -35,24 +35,26 @@ only wants to test database writes.
 
 ## Prod workflow
 
-1. Confirm the new import code is deployed; if in doubt, `fly deploy` first
-   (ask before deploying).
-2. `fly secrets list` - verify ELEVEN_LABS_API_KEY, AWS_ACCESS_KEY_ID, and
-   AWS_SECRET_ACCESS_KEY exist (names only).
-3. Upload the CSV: `fly ssh sftp shell`, then
-   `put <csv> /tmp/<basename>.csv`, then exit.
+Production is the DigitalOcean Droplet (docs/PROD_ACCESS.md). Only
+Abraham has a shell there (`ssh abraham@<the Droplet>`, then
+`cd /srv/lumenviae`), so steps 2 to 4 are his, or run with him watching.
+
+1. Confirm the new import code is deployed: `curl -s
+   https://www.lumenviae.org/healthz` names the commit. If it is behind,
+   merge and deploy first (docs/CI.md; ask before deploying).
+2. `grep -oE '^(ELEVEN_LABS_API_KEY|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY)=' .env`
+   - verify the three names exist (names only, never the values).
+3. Copy the CSV to the Droplet (`scp <csv> abraham@<the Droplet>:/tmp/`),
+   then into the app container:
+   `docker compose cp /tmp/<basename>.csv app:/tmp/<basename>.csv`.
 4. Dry run:
-   `fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.import_csv(\"/tmp/<basename>.csv\", dry_run: true)'"`
+   `docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.import_csv("/tmp/<basename>.csv", dry_run: true)'`
 5. Review dry-run output with the user. On explicit confirmation, run the
    same command without `dry_run: true`.
 6. Remind the user to verify at www.lumenviae.org/admin.
 
-Machines stay on (fly.toml sets auto_stop_machines = 'off' and
-min_machines_running = 1), so ssh should connect without starting one.
-Steps 3-5 must still run against the same machine since /tmp is
-per-machine. With more than one machine running, pin every step to the
-same one: `fly machine list` for the id, then add `--machine <id>` to
-both `fly ssh sftp shell` and `fly ssh console`.
+There is one app container, so steps 3 to 5 all reach the same `/tmp`. A
+deploy replaces the container and empties it: copy the CSV again after one.
 
 Known limitation: audio generation fails under `bin/lumen_viae eval`
 because the HTTP client applications (req, ex_aws, hackney) are not

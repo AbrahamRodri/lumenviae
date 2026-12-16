@@ -70,7 +70,7 @@ defmodule LumenViaeWeb.Live.Pray.CompletionContextTest do
 
     conn
     |> Plug.Conn.put_req_header("user-agent", @browser)
-    |> Plug.Conn.put_req_header("fly-client-ip", "203.0.113.44")
+    |> Plug.Conn.put_req_header("x-real-ip", "203.0.113.44")
     |> press_complete(set)
 
     assert last_completion().ip_prefix == "203.0.113.0"
@@ -81,11 +81,11 @@ defmodule LumenViaeWeb.Live.Pray.CompletionContextTest do
 
     conn
     |> Plug.Conn.put_req_header("user-agent", @browser)
-    |> Plug.Conn.put_req_header("fly-client-ip", "203.0.113.44")
+    |> Plug.Conn.put_req_header("x-real-ip", "203.0.113.44")
     |> Plug.Conn.put_req_header("x-forwarded-for", "8.8.8.8, 2a09:8280:1::")
     |> press_complete(set)
 
-    # Neither the caller's claim nor Fly's own proxy address. The second is
+    # Neither the caller's claim nor the old host's proxy address. The second is
     # what this used to record, for every Rosary prayed on the website.
     assert last_completion().ip_prefix == "203.0.113.0"
   end

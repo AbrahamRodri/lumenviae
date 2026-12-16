@@ -44,9 +44,10 @@ defmodule Mix.Tasks.LumenViae.RegenerateAudio do
   Real runs require ELEVEN_LABS_API_KEY plus AWS credentials, as configured
   in runtime.exs. The task runs against the local database
   (`DEV_DATABASE` picks a copy; `config/dev.exs` does not read
-  `DATABASE_URL`). For production, regenerate on Fly with:
+  `DATABASE_URL`). For production, regenerate on
+  the Droplet, in `/srv/lumenviae`:
 
-      fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(all: true, voices: [\\"female\\"])'"
+      docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(all: true, voices: ["female"])'
   """
 
   use Mix.Task

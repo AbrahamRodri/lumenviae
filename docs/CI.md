@@ -99,8 +99,7 @@ Every action is pinned to a full commit SHA with its version in a comment.
 ### Where it deploys: HOSTING
 
 The repository variable `HOSTING` must be `vm` for `Deploy to the VM` to
-run; unset, nothing deploys. (The `Deploy to Fly` job was removed on 23 Nov
-2026, after Fly's database was destroyed.) The release image goes to GHCR
+run; unset, nothing deploys. The release image goes to GHCR
 and the VM in `deploy/vm/` restarts on it, with the same tip check and the same two production
 checks. Each VM deploy also copies `deploy/vm/bin/` and
 `deploy/vm/systemd/` (the nightly backup to R2 and its restore test) to
@@ -230,5 +229,4 @@ time goes. What has mattered:
 - **The deploy key in a protected environment.** The VM's deploy secrets
   (`VM_SSH_KEY` and its pair) are readable by any workflow in the
   repository. Moving them to a `production` environment limited to `main`
-  is the owner's step. (The Fly deploy job and its `FLY_API_TOKEN` use were
-  removed on 23 Nov 2026; the secret itself is the owner's to delete.)
+  is the owner's step.

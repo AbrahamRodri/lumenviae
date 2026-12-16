@@ -28,7 +28,7 @@ defmodule LumenViaeWeb.JsonApi.RecordCompletionTest do
   end
 
   defp from_a_new_address(conn) do
-    put_req_header(conn, "fly-client-ip", Addresses.unique_ip())
+    put_req_header(conn, "x-real-ip", Addresses.unique_ip())
   end
 
   defp record(conn, attributes) do
@@ -301,7 +301,7 @@ defmodule LumenViaeWeb.JsonApi.RecordCompletionTest do
 
       conn =
         build_conn()
-        |> put_req_header("fly-client-ip", "198.51.#{rem(n, 250)}.#{rem(div(n, 250), 250) + 1}")
+        |> put_req_header("x-real-ip", "198.51.#{rem(n, 250)}.#{rem(div(n, 250), 250) + 1}")
         |> put_req_header("user-agent", "LumenViae-Android/1.0.0 (Android 14; Pixel 8)")
 
       before = Rosary.count_total_completions(actor: admin())

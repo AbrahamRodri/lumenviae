@@ -1,5 +1,12 @@
 # Moving the domain to Ash
 
+> **Hosting since November 2026.** This was written when production ran on
+> Fly.io. Production now runs on one DigitalOcean Droplet (`deploy/vm/`,
+> docs/PROD_ACCESS.md); the only thing left on Fly is the proxy that forwards
+> `lumenviae.fly.dev` for iPhones on 4.1 and earlier (`deploy/fly-proxy/`).
+> The Fly commands, machines and sizes below are a record of that time, not
+> how to do it today.
+
 What the branch `claude/ash-graphql-refactor-5d58e3` changes, what it
 deliberately does not, and how to deploy it. It began as the working plan
 for the sessions that did the work; the architecture it describes now

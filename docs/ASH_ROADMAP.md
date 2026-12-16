@@ -1,5 +1,12 @@
 # Ash audit and package roadmap
 
+> **Hosting since November 2026.** This was written when production ran on
+> Fly.io. Production now runs on one DigitalOcean Droplet (`deploy/vm/`,
+> docs/PROD_ACCESS.md); the only thing left on Fly is the proxy that forwards
+> `lumenviae.fly.dev` for iPhones on 4.1 and earlier (`deploy/fly-proxy/`).
+> The Fly commands, machines and sizes below are a record of that time, not
+> how to do it today.
+
 A read-only audit of the three Ash domains (`LumenViae.Rosary`,
 `LumenViae.Office`, `LumenViae.Accounts`), of the code merged in #40 to
 #44, and a survey of the Ash ecosystem. The first pass was taken on

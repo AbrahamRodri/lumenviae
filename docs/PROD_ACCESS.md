@@ -3,13 +3,10 @@
 How to inspect and edit production data. Since November 2026 production is
 one DigitalOcean Droplet, `lumenviae-prod-2`, running the Docker Compose
 stack `lumenviae` (services `app`, `db`, `office`, `caddy`) from
-`/srv/lumenviae` (deploy/vm). Fly keeps only the `lumenviae` app as a proxy
-that forwards `lumenviae.fly.dev` for installed apps (deploy/fly-proxy); the
-Fly database was destroyed on 23 Nov 2026.
-
-Some commands in the rules sections below ("Edits", "Console admins",
-"Seeding and imports") are still written for Fly; on the Droplet they run
-in the same form, inside the `app` service (see "Opening the shell").
+`/srv/lumenviae` (deploy/vm). The one thing left on Fly.io is the `lumenviae`
+app, a proxy that forwards `lumenviae.fly.dev` for iPhones on 4.1 and
+earlier (deploy/fly-proxy). Every command below runs on the Droplet, in
+`/srv/lumenviae`.
 
 The standing default for both reports and edits is a **remote IEx shell
 against the running release**, using the app's own domain module. There is
@@ -45,13 +42,9 @@ Since the hosting move (November 2026):
 | Where | What runs | About USD a month |
 |---|---|---|
 | DigitalOcean Droplet `lumenviae-prod-2` | the app, Postgres 17, the Office engine and Caddy (deploy/vm) | 6 |
-| Fly app `lumenviae` | the proxy for installed apps (deploy/fly-proxy) | see Fly's bill |
-| Fly app `lumenviae-db` | destroyed 23 Nov 2026 (final dump in R2, `site-backups/fly-final/`) | 0 |
-| Fly app `lumenviae-office` | stopped since the move, not destroyed | under 1 |
+| Fly app `lumenviae` | the proxy for iPhones on 4.1 and earlier (deploy/fly-proxy) | see Fly's bill |
+| Fly app `lumenviae-office` | nothing: the old Office engine, stopped since the move, to be destroyed (`fly apps destroy lumenviae-office`) | under 1 |
 | Cloudflare R2 | artwork, chants, narration and the nightly backups | see Cloudflare's bill |
-
-The Fly organisation also holds `carlosassist` and `weddpix`, which are not
-Lumen Viae: stopped, with a 1GB volume each (about 0.60 a month together).
 
 **One machine.** Everything runs on the one Droplet. A deploy replaces the
 app container (`docker compose up -d --wait`, deploy/vm/compose.yml), and a
@@ -65,10 +58,6 @@ On the Droplet, in `/srv/lumenviae`:
 ```
 docker compose exec app /app/bin/lumen_viae remote
 ```
-
-On Fly, before the move, the same ran after `fly ssh console --app
-lumenviae`; the commands below that still start with it run unchanged
-after `docker compose exec app` instead.
 
 This attaches to the running node. `Ctrl+C Ctrl+C` detaches. Detaching does
 not stop the app, but do not run `System.halt/0` - that kills the node.
@@ -174,14 +163,9 @@ work. It exists for this and goes through the same validations.
 
 Use the shell only when the admin UI cannot express the change. When you do:
 
-1. Confirm a recent snapshot exists on the Postgres app's volume (the
-   lumenviae app itself has no volumes, and the snapshots subcommand
-   requires a volume id):
-
-   ```
-   fly volumes list --app <postgres-app-name>
-   fly volumes snapshots list <volume-id> --app <postgres-app-name>
-   ```
+1. Confirm last night's backup to R2 succeeded: the console's System page
+   shows the backup timer's last result (`deploy/vm/bin/backup`,
+   docs/DEPLOY_WATCH.md).
 2. Read the current value first, so the change can be reversed by hand.
 3. Go through `LumenViae.Rosary`, never `Repo.update_all/2` or raw SQL. The
    domain functions run the same validations the admin UI does, and leave
@@ -212,8 +196,8 @@ shell. Both commands print a generated password once; nothing stores it in
 the clear, so copy it before closing the terminal.
 
 ```
-fly ssh console --app lumenviae -C "/app/bin/lumen_viae eval 'LumenViae.Release.create_admin(\"you@example.com\")'"
-fly ssh console --app lumenviae -C "/app/bin/lumen_viae rpc 'LumenViae.Release.reset_admin_password(\"you@example.com\")'"
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.create_admin("you@example.com")'
+docker compose exec app /app/bin/lumen_viae rpc 'LumenViae.Release.reset_admin_password("you@example.com")'
 ```
 
 A reset signs that admin out everywhere: it revokes every token they hold
@@ -236,8 +220,10 @@ release from before admin accounts is off the table. Those releases sign
 in with it, and fall back to the password `changeme` when it is missing.
 When you are sure:
 
+Remove the `ADMIN_PASSWORD=` line from `.env`, then:
+
 ```
-fly secrets unset ADMIN_PASSWORD --app lumenviae
+docker compose up -d --wait app
 ```
 
 If you ever roll back after that, set a strong `ADMIN_PASSWORD` first
@@ -248,7 +234,7 @@ If you ever roll back after that, set a strong `ADMIN_PASSWORD` first
 Seeding is idempotent (matched on category + order, existing rows skipped):
 
 ```
-fly ssh console --app lumenviae -C "/app/bin/seed"
+docker compose exec app /app/bin/seed
 ```
 
 Note: `rel/overlays/bin/seed` sets `RESET_DB=true FORCE_SEED=true`. Neither
@@ -272,7 +258,7 @@ docker compose exec db psql -U lumen_viae lumen_viae
 ```
 
 First confirm the actual database and app-role names rather than assuming
-them (the Droplet's are `lumen_viae`; Fly's old database was `lumenviae`):
+them (the Droplet's are `lumen_viae`):
 
 ```sql
 \l
@@ -336,7 +322,7 @@ future policy might add.
 
 | User | Used by | May | May not |
 | --- | --- | --- | --- |
-| `lumenviae-s3-access` | the Phoenix app (`.env`, Fly secrets) | `GetObject`, `PutObject` | delete anything, list buckets |
+| `lumenviae-s3-access` | the Phoenix app (the Droplet's `.env`) | `GetObject`, `PutObject` | delete anything, list buckets |
 | `lumenviae-agent` | local CLI and agent work | list the two buckets, `GetObject`, `PutObject`, `DeleteObject` | anything else |
 
 The app cannot delete, because it never needs to: a re-import overwrites an
@@ -345,7 +331,7 @@ which is why only `lumenviae-agent` has it.
 
 `lumenviae-s3-access` carried the AWS-managed `AmazonS3FullAccess` until
 19 August 2026. That granted every S3 action on every bucket in the account
-to a key that sits in a dotfile and in Fly secrets; it was replaced with the
+to a key that sits in a dotfile and in the server's secrets; it was replaced with the
 inline `LumenViaeAppBucketsOnly` policy above.
 
 ### Local profiles

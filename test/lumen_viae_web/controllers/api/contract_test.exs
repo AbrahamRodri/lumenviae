@@ -78,7 +78,7 @@ defmodule LumenViaeWeb.API.ContractTest do
   end
 
   describe "every /api route" do
-    # G1: production 301s lumenviae.fly.dev to www.lumenviae.org through
+    # G1: production 301s lumenviae.org to www.lumenviae.org through
     # CanonicalHost in the :browser pipeline. URLSession follows a 301 on a
     # POST as a GET, so a completion would vanish with no error anywhere.
     # The test host is localhost, so nothing but this can see it.

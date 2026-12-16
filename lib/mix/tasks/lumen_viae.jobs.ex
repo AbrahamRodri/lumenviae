@@ -24,9 +24,10 @@ defmodule Mix.Tasks.LumenViae.Jobs do
   This starts the app, so its own node runs the queues: a job made
   available here runs here, against the local database (`DEV_DATABASE`
   picks a copy). For production, the same acts are `LumenViae.Release`
-  functions run from a shell on Fly (docs/PROD_ACCESS.md):
+  functions run from a shell on the Droplet, in `/srv/lumenviae`
+  (docs/PROD_ACCESS.md):
 
-      fly ssh console -C "/app/bin/lumen_viae rpc 'LumenViae.Release.jobs_summary()'"
+      docker compose exec app /app/bin/lumen_viae rpc 'LumenViae.Release.jobs_summary()'
   """
   use Mix.Task
 

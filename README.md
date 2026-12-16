@@ -52,7 +52,7 @@ Built with:
 - **Tailwind CSS v4** - Traditional yet beautiful styling
 - **ElevenLabs & S3** - Narration and the spoken Rosary, recorded once per voice and served pre-signed
 - **Divinum Officium** - The rubrical engine behind the Office API, self-hosted
-- **Fly.io** - Production hosting, deployed from GitHub Actions once CI passes
+- **DigitalOcean** - Production hosting on one Droplet (`deploy/vm/`), deployed from GitHub Actions once CI passes. A small proxy on Fly.io (`deploy/fly-proxy/`) still forwards `lumenviae.fly.dev` for iPhones on 4.1 and earlier
 
 ### What the server serves
 

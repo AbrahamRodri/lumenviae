@@ -74,15 +74,16 @@ failed jobs (worker, queue, state, the first line of the error). It names
 no key, URL or argument.
 
 It answers only `authorization: Bearer <OPS_STATUS_TOKEN>`; without the
-variable set, or with a wrong token, it is a 404. Seats cannot set Fly
-secrets, so Abraham sets it once, and the same value for the scheduled
-check. `fly secrets set` restarts the app on a new release, so run it when
-a restart is fine (or add `--stage`, and the next deploy picks it up).
-The `gh` half runs as the personal account, since the active one cannot
-reach this repo:
+variable set, or with a wrong token, it is a 404. Seats cannot change the
+Droplet's `.env`, so Abraham sets it once, and the same value for the
+scheduled check: `OPS_STATUS_TOKEN=<the token>` in `/srv/lumenviae/.env`,
+then `docker compose up -d --wait app` (a restart), and the repository
+secret. The `gh` half runs as the personal account, since the active one
+cannot reach this repo:
 
 ```
-TOKEN=$(openssl rand -hex 32); fly secrets set OPS_STATUS_TOKEN=$TOKEN --app lumenviae && GH_TOKEN="$(gh auth token --user AbrahamRodri)" gh secret set OPS_STATUS_TOKEN --repo AbrahamRodri/lumenviae --body "$TOKEN"
+TOKEN=$(openssl rand -hex 32); echo "$TOKEN"   # into .env on the Droplet
+GH_TOKEN="$(gh auth token --user AbrahamRodri)" gh secret set OPS_STATUS_TOKEN --repo AbrahamRodri/lumenviae --body "$TOKEN"
 ```
 
 `bin/prod-feature-check` reads it when `OPS_STATUS_TOKEN` is in its
@@ -138,15 +139,16 @@ two hours.
 
 ## The watch: 15 to 30 minutes
 
-Read-only, with the agent token (`fly-ro`, or the `lumenviae-prod-logs`
-skill). No step here changes production.
+Read-only, through the read-only `droplet-ro` (docs/PROD_ACCESS.md). No
+step here changes production.
 
-1. `fly-ro status --app lumenviae`: one machine, started, on the new
-   release; the release number went up by one.
-2. `fly-ro logs --app lumenviae --no-tail`, then again every few minutes.
+1. `curl -s https://www.lumenviae.org/healthz`: the batch's commit, and
+   `"db":"ok"`.
+2. `journalctl -t lv-app --since -15min` on the Droplet, then again every
+   few minutes.
    Each request is one line, `request method= path= status= duration_ms=`,
    and every failure is an `[error]` line:
-   - `fly-ro logs --app lumenviae --no-tail | grep '\[error\]'`: nothing
+   - `journalctl -t lv-app --since -15min | grep '\[error\]'`: nothing
      new. The kinds: `request ... status=5xx`, `request_failed` (a request
      that raised, with its exception), `job_failed` (a job attempt, with its
      worker, attempt and error), and crash reports (`** (`,
@@ -164,9 +166,8 @@ skill). No step here changes production.
 Fifteen quiet minutes is enough for a docs or content batch; give a batch
 with a migration, a dependency upgrade or new routes the full thirty.
 
-Fly's own metrics (requests, response times, memory) are on the app's
-Metrics tab in the Fly dashboard, free, through Abraham's login; the agent
-token cannot read them.
+The Droplet's own graphs (CPU, memory, disk) are on its Graphs tab in the
+DigitalOcean dashboard, through Abraham's login.
 
 ## When it is broken
 
@@ -187,13 +188,13 @@ A revert does not undo a migration. If the batch migrated the database,
 check the revert still runs against the new schema before merging it; if it
 does not, fix forward instead.
 
-**An image rollback is Abraham's, never a seat's** (seats have no Fly write
-access). To put the previous release back without waiting for CI, he would
-run, from his own login:
+**An image rollback is Abraham's, never a seat's** (seats have no write
+access to the Droplet). To put the previous release back without waiting
+for CI, he would run, on the Droplet in `/srv/lumenviae`:
 
 ```
-fly releases --app lumenviae --image   # the last good release's image
-fly deploy --app lumenviae --image <that image>
+docker image ls ghcr.io/abrahamrodri/lumenviae   # tagged by commit
+IMAGE=ghcr.io/abrahamrodri/lumenviae:<good commit> RELEASE_COMMIT=<good commit> docker compose up -d --wait app
 ```
 
 `main` then still holds the broken commit, so revert it on `main` as well,
@@ -262,20 +263,8 @@ About 45 minutes to an hour, most of it the Droplet's first boot
 the time step 4 takes. Writes since the night's dump (a day's Rosary
 completions at most) are lost unless the old disk can still be read.
 
-### Back to Fly
-
-While Fly still has its machines and its database, Fly is the fallback:
-docs/CUTOVER_DIGITALOCEAN.md, "Rollback to Fly", in short, and
-`reports/rig/hosting-move-scripts/ROLLBACK-FLY.md` in the workspace as the
-whole procedure (about 45 to 75 minutes): bring the machines back from the
-saved scale-down commands, keep Fly's data (`fly-final.sh`, which stores
-the final dump in R2 `site-backups/fly-final/`), copy the Droplet's
-database into Fly, unset `HOSTING` so CI deploys to Fly again, then DNS.
-Installed iPhones on 4.1 and earlier call `lumenviae.fly.dev` directly, so
-their completions land on Fly whichever way DNS points.
-
-A rollback that moves the files off R2 (Fly reads AWS S3, or
-`switch-r2.sh rollback` on the Droplet) changes the hosts the production
+A rollback that moves the files off R2 (`switch-r2.sh rollback` on the
+Droplet) changes the hosts the production
 check expects. Set the repository variables before the next check runs, or
 it fails on hosts that are right:
 

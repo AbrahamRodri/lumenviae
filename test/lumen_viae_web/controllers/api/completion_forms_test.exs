@@ -27,7 +27,7 @@ defmodule LumenViaeWeb.API.CompletionFormsTest do
 
     conn =
       build_conn()
-      |> put_req_header("fly-client-ip", Addresses.unique_ip())
+      |> put_req_header("x-real-ip", Addresses.unique_ip())
       |> put_req_header("user-agent", @ios)
 
     %{set: set, conn: conn}

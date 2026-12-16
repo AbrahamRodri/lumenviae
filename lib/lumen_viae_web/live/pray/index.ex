@@ -732,7 +732,7 @@ defmodule LumenViaeWeb.Live.Pray.Index do
   # during the HTTP request. It cannot come from `connect_info`: the only
   # header a socket is given is `X-Forwarded-For`, and reading that without
   # knowing the proxy layout is what previously recorded every Rosary as
-  # having been prayed from Fly's proxy.
+  # having been prayed from the old host's proxy.
   #
   # The user agent does reach the socket, and is read here rather than at
   # the moment Complete is pressed because connect info belongs to the

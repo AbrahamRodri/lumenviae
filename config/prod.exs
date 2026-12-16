@@ -15,7 +15,7 @@ config :lumen_viae, LumenViaeWeb.Endpoint,
   # redirect. The max-age started at one day because HSTS is sticky in
   # browsers; it is a year since 23 Nov 2026, once the Droplet had run
   # with it and production alerts were live. No includeSubDomains: other
-  # names under lumenviae.org (media, the old Fly name) are not this app.
+  # names under lumenviae.org (media) are not this app.
   force_ssl: [
     rewrite_on: [:x_forwarded_proto],
     hsts: true,

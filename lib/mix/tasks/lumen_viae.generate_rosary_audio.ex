@@ -46,9 +46,10 @@ defmodule Mix.Tasks.LumenViae.GenerateRosaryAudio do
   database of wherever the task runs: a laptop's dev database, which is
   how a reworded prayer is recorded from its branch before that branch is
   deployed (docs/SPOKEN_ROSARY.md). Production's equivalent enqueues on
-  production's queue and lets the web app record:
+  production's queue and lets the web app record. On the Droplet, in
+  `/srv/lumenviae`:
 
-      fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.generate_rosary_audio()'"
+      docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.generate_rosary_audio()'
 
   A dry run needs no database.
   """

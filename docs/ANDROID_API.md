@@ -29,7 +29,8 @@ document says which of them the app uses and what it does with them.
 and the one the OpenAPI document names. The API also answers on
 `lumenviae.org` and `lumenviae.fly.dev` with no redirect (only the
 website's pages are redirected, 301, to `www`). `lumenviae.fly.dev` is a
-pass-through to `www`, kept only for older iPhone builds. A page redirect would turn a POST into a
+pass-through to `www` on Fly.io, kept only for iPhone builds 4.1 and
+earlier, and the one thing still hosted there. A page redirect would turn a POST into a
 GET, so a client must never rely on one.
 
 **Android calls `/api/v2` and nothing else.** v1 (`/api`) is frozen for

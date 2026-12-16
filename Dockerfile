@@ -15,7 +15,7 @@ ARG ELIXIR_VERSION=1.18.3
 ARG OTP_VERSION=27.2.4
 ARG DEBIAN_VERSION=bookworm-20251020-slim
 
-# Where the two base images are pulled from. Fly builds with the default,
+# Where the two base images are pulled from. A local build uses the default,
 # Docker Hub. CI sets mirror.gcr.io, Google's read-only cache of Docker Hub,
 # because GitHub's runners share IPs and hit Docker Hub's anonymous pull limit
 # (429 Too Many Requests). The mirror serves the same images under the same

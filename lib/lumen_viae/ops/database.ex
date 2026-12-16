@@ -4,7 +4,8 @@ defmodule LumenViae.Ops.Database do
   so, how many connections are open and how often a read is served from
   memory.
 
-  Production's database is one small Fly machine (docs/PROD_ACCESS.md), so
+  Production's database is one Postgres container on a small Droplet
+  (docs/PROD_ACCESS.md), so
   these are the numbers that say when it is outgrowing itself: the size
   against its volume, and the cache hit ratio, which falls once the
   working set no longer fits in its memory. Every query reads a catalog or

@@ -2,11 +2,11 @@ defmodule LumenViaeWeb.Plugs.PutClientIP do
   @moduledoc """
   Puts the caller's address in the session so a LiveView can read it.
 
-  A LiveView cannot see `Fly-Client-IP`: `connect_info`'s `:x_headers`
-  collects only headers beginning with `x-`, and the alternative -
+  A LiveView cannot rely on the proxy's header: `connect_info`'s
+  `:x_headers` collects only headers beginning with `x-`, and the alternative -
   `X-Forwarded-For` - cannot be read without knowing the proxy layout, which
   is exactly the assumption that previously attributed every Rosary prayed
-  on the website to Fly's own proxy in Chicago.
+  on the website to the old host's proxy in Chicago.
 
   So the authoritative header is read here, during the ordinary HTTP
   request where it does arrive, and carried to the socket in the session.

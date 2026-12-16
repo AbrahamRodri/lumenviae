@@ -154,7 +154,7 @@ defmodule LumenViaeWeb.PageViewsTest do
   test "an address over its hourly limit is served and not counted", %{conn: conn} do
     LumenViae.Test.HourWindow.clear_of_the_edge()
     LumenViae.Test.EnvStub.put_env(:lumen_viae, :page_views_per_hour, 2)
-    conn = put_req_header(conn, "fly-client-ip", LumenViae.Test.Addresses.unique_ip())
+    conn = put_req_header(conn, "x-real-ip", LumenViae.Test.Addresses.unique_ip())
 
     for _ <- 1..4, do: assert(conn |> get("/mysteries") |> html_response(200))
 

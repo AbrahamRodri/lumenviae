@@ -1,7 +1,6 @@
 defmodule LumenViae.Office.DivinumOfficiumTest do
   @moduledoc """
-  What the engine client decides on its own: how to connect to the base
-  URL it was given, and what it refuses to read (a redirect, a body past
+  What the engine client decides on its own: what it refuses to read (a redirect, a body past
   its cap). Everything else it does is exercised through
   `LumenViae.Office` against the Req.Test stub.
   """
@@ -9,21 +8,6 @@ defmodule LumenViae.Office.DivinumOfficiumTest do
   use ExUnit.Case, async: true
 
   alias LumenViae.Office.DivinumOfficium
-
-  describe "transport_options/1" do
-    test "a Fly private name is connected over IPv6, which is all it resolves to" do
-      assert DivinumOfficium.transport_options("http://lumenviae-office.flycast") ==
-               [transport_opts: [inet6: true]]
-
-      assert DivinumOfficium.transport_options("http://lumenviae-office.internal:8080") ==
-               [transport_opts: [inet6: true]]
-    end
-
-    test "the public site and a local engine keep the default" do
-      assert DivinumOfficium.transport_options("https://www.divinumofficium.com") == []
-      assert DivinumOfficium.transport_options("http://localhost:8080") == []
-    end
-  end
 
   describe "what it refuses to read" do
     test "a redirect is not followed" do

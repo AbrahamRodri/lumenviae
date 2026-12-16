@@ -39,7 +39,7 @@ services:
     # How long a deploy waits after SIGTERM before killing the app. Oban
     # gives running jobs 140 seconds (config/config.exs), because a
     # narration request killed mid-flight may still be billed; Docker's
-    # default is 10. Fly's kill_timeout was 150, kept here.
+    # default is 10.
     stop_grace_period: 150s
     # The log goes to the host's journal, tagged, so it outlives the
     # container: a deploy or a restart recreates the container and its own
@@ -77,8 +77,8 @@ services:
       timeout: 5s
       retries: 10
 
-  # The same image as deploy/divinum-officium/fly.toml, with 2 workers
-  # instead of 4: it shares a 1GB Droplet, and its traffic never fills 2.
+  # The Divinum Officium engine, pinned by digest (docs/OFFICE_API.md), with
+  # 2 workers instead of 4: it shares a 1GB Droplet, and its traffic never fills 2.
   # Pulled from our own GHCR copy, which the deploy fills from upstream
   # with the same digest, so upstream deleting it no longer matters.
   # docs/OFFICE_API.md ("Updating the engine") says how to change it.

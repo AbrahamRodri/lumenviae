@@ -449,8 +449,8 @@ has its own key prefix.
 of AshAuthentication's route. The per-email budget would move to the
 `:sign_in_with_password` action, but the per-address one cannot: AshAuthentication's
 dispatcher replaces the Ash context on the way to the strategy, so the action
-never sees a trustworthy address, only the socket peer, which behind Fly is
-Fly's proxy. Splitting one throttle across a plug and an action would be worse
+never sees a trustworthy address, only the socket peer, which behind Caddy is
+Caddy. Splitting one throttle across a plug and an action would be worse
 than either, so both budgets stay in the plug (the reasoning is in its
 moduledoc). It counts on the same `LumenViae.Hammer` table. If AshAuthentication
 ever lets a caller put context after its dispatcher, move it.
@@ -890,8 +890,8 @@ many requests want it at the same moment: `Office.Cache.fetch_or_load/2`
 lets the first caller load it and has the rest wait for that answer
 (`Office.Cache`'s moduledoc has the timeouts).
 
-The engine is its own Fly app and suspends when idle, so each run also
-wakes it, two or three times a day. A machine stops at its first failed
+The engine is its own container beside the app (`deploy/vm/compose.yml`),
+and a run two or three times a day keeps its cache warm. A machine stops at its first failed
 fetch (`Office.warm/1` counts the rest as skipped), so a dead engine is
 asked once per machine, not thirty-odd times; the job then logs one line
 naming every machine's result and fails, for Oban to try again 15 and 30
@@ -944,7 +944,7 @@ anything:
 A recording killed mid-request - a deploy, an out-of-memory restart - is
 the whole 10 to 120 seconds of the request, and ElevenLabs may bill it.
 Two things cover it. A deploy lets running jobs finish (140 seconds of
-`shutdown_grace_period` inside Fly's 150-second `kill_timeout`). And a job
+`shutdown_grace_period` inside Docker's 150-second `stop_grace_period`). And a job
 the lifeline frees after a kill has no error for that attempt, so its next
 attempt can tell (`Audio.Recording.orphaned?/1`); unless its own upload is
 already at the key, it is cancelled with "previous attempt was killed
@@ -978,9 +978,10 @@ kept by network block, and a /24 or a /48 is the finest block a provider
 places, so nothing is lost by it, and the provider now sees no more of an
 address than the database does.
 
-### Sized for a 256MB database
+### Sized for a small database
 
-Production's database is one 256MB Fly machine, and the app's pool is five
+Production's database is one Postgres container sharing a 1GB Droplet with
+the app (`deploy/vm/`), and the app's pool is five
 connections. Oban's defaults assume a database with room to spare, so each
 standing cost is set deliberately (`config/config.exs`):
 
@@ -1018,8 +1019,7 @@ standing cost is set deliberately (`config/config.exs`):
 - **Shutdown: 140 seconds of grace, inside Docker's 150.** At SIGTERM Oban
   stops taking jobs and gives the running ones 140 seconds
   (`shutdown_grace_period`), inside the 150 Docker waits before killing the
-  app container (`stop_grace_period` in `deploy/vm/compose.yml`; Fly's
-  `kill_timeout` before the move). An ElevenLabs request takes 10
+  app container (`stop_grace_period` in `deploy/vm/compose.yml`). An ElevenLabs request takes 10
   to 120 seconds and may be billed even if the machine dies before the
   answer arrives, so a deploy has to let it finish. One that is killed
   anyway (an out-of-memory restart) is recognised on its next attempt and
@@ -1038,7 +1038,8 @@ standing cost is set deliberately (`config/config.exs`):
 - **One log line per job event.** `Oban.Telemetry.attach_default_logger/1`
   (in `LumenViae.Application`) logs each job's start, finish, failure or
   cancellation, with its worker, queue, attempt, timings and arguments, so
-  `fly logs` says what the queues did. Job events only: the plugins'
+  `journalctl -t lv-app` on the Droplet says what the queues did. Job
+  events only: the plugins'
   (the pruner every five minutes, the cron every minute) would bury them.
 - **Lifeline: 30 minutes, every five.** A job left `executing` by a crash
   or a deploy is rescued after half an hour, far longer than any job runs
@@ -1965,27 +1966,29 @@ the number. That is fine for what the limit is for - stopping a script, not
 metering - but it is not a precise quota. Making it exact needs a shared store, not a smaller
 number. See "Rate limits" under the domain.
 
-`LumenViaeWeb.ClientIP` finds the address, and reads only `Fly-Client-IP`
-and the socket peer. `X-Forwarded-For` is deliberately not read from either
+`LumenViaeWeb.ClientIP` finds the address, and reads only the header the
+proxy in front writes (`X-Real-IP` from Caddy on the Droplet, set by
+`CLIENT_IP_HEADER`) and the socket peer. `X-Forwarded-For` is deliberately not read from either
 end.
 
 That is the correction to a bug worth keeping in mind. The header was read
-rightmost-first, on the reasoning that Fly appends the client's address so
-the left of it - which is caller-supplied and spoofable - could be ignored.
-Fly appends *its own* address. The first Rosary recorded in production came
-from `2a09:8280:1::`, which is `FLYIO-V6-ANYCAST`, and was duly reported as
-prayed in Chicago. Every completion would have agreed with every other, and
+rightmost-first, on the reasoning that the hosting proxy of the time
+appended the client's address so the left of it - which is caller-supplied
+and spoofable - could be ignored. It appended *its own* address. The first
+Rosary recorded in production came from that proxy's anycast range, and was
+duly reported as prayed in Chicago. Every completion would have agreed with every other, and
 the figures would have looked entirely plausible.
 
 The general lesson is that which entry in `X-Forwarded-For` is the client
 depends on the proxy layout, which this module cannot know. So it reads the
-two unambiguous things instead. **Moving off Fly, or putting a CDN in front
-of it, means revisiting this module** - `Fly-Client-IP` would stop arriving
-and every request would be attributed to the peer, which behind a proxy is
-the proxy.
+two unambiguous things instead. **Changing the proxy in front, or putting a
+CDN in front of it, means revisiting this setting** - the header would stop
+arriving and every request would be attributed to the peer, which behind a
+proxy is the proxy (`CLIENT_IP_CLOUDFLARE` covers Cloudflare's).
 
-A LiveView cannot see `Fly-Client-IP` at all, because `connect_info`'s
-`:x_headers` collects only headers beginning with `x-`. So
+A LiveView does not read that header from the socket: `connect_info`'s
+`:x_headers` collects only headers beginning with `x-`, which leaves out
+`CF-Connecting-IP`, and one route for every header is simpler. So
 `LumenViaeWeb.Plugs.PutClientIP` reads it during the ordinary HTTP request
 and puts it in the session, which is signed and therefore not editable by
 the caller, and the prayer LiveView reads it from there.

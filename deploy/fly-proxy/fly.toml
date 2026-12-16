@@ -1,7 +1,6 @@
 # The Fly app "lumenviae" as a pass-through to https://www.lumenviae.org
 # (README.md). Deployed by hand from this folder, never by CI:
 #   fly deploy --config deploy/fly-proxy/fly.toml --local-only
-# The repository's own fly.toml is the full app, for a rollback to Fly.
 app = 'lumenviae'
 primary_region = 'dfw'
 
@@ -9,7 +8,7 @@ primary_region = 'dfw'
   dockerfile = 'Dockerfile'
 
 [deploy]
-  # One machine: bluegreen boots the proxy beside the old app machine and
+  # One machine: bluegreen boots the new machine beside the running one and
   # moves traffic once the proxy's check passes, so the switch drops nothing.
   strategy = 'bluegreen'
 
