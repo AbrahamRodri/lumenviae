@@ -83,10 +83,17 @@ export default {
     }
     document.addEventListener("visibilitychange", this.onVisibility)
     this.keepAwake()
+
+    // The stillness the page opens in (stillness-rise in app.css) plays
+    // once: once it has risen the flag goes, so the controls shown again
+    // after a sheet closes do not fade up a second time. The flag is
+    // ignored by patches, so the server never puts it back.
+    this.opening = setTimeout(() => this.el.removeAttribute("data-opening"), 2600)
   },
 
   destroyed() {
     this.dead = true
+    clearTimeout(this.opening)
     window.removeEventListener("keydown", this.onKey)
     document.removeEventListener("visibilitychange", this.onVisibility)
     document.documentElement.style.removeProperty("--prayer-text-scale")
