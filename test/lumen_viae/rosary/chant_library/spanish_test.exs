@@ -11,7 +11,7 @@ defmodule LumenViae.Rosary.ChantLibrary.SpanishTest do
 
   # Change the file: bump its updated_at and set the new pair here. The
   # names are the team's own Spanish, listed in priv/library/es/SOURCES.md.
-  @pinned {~U[2026-11-25 17:40:00Z], "33df8fe8b74efa16"}
+  @pinned {~U[2026-12-16 16:00:00Z], "456dfc75f973f08e"}
 
   defp english(section), do: Library.served(:chant_library, section)
 
@@ -53,7 +53,8 @@ defmodule LumenViae.Rosary.ChantLibrary.SpanishTest do
     assert %{title: "Señor, ten piedad", setting: "Misa de los Ángeles"} =
              chants["kyrie_de_angelis"]
 
-    assert %{title: "Magnificat", setting: "Con aleluya"} = chants["magnificat"]
+    # Sung as the canticle alone, with no other setting beside it
+    assert %{title: "Magnificat", setting: nil} = chants["magnificat"]
   end
 
   test "a name kept in Latin is the Latin title exactly, so a client shows it once" do
