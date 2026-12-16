@@ -80,7 +80,7 @@ defmodule LumenViaeWeb.Live.Pray.CraftedInputTest do
 
       html = render_click(view, "complete", %{})
 
-      refute html =~ "The Rosary is offered"
+      refute html =~ "You have prayed"
       refute has_element?(view, "#prayer-complete")
     end
 

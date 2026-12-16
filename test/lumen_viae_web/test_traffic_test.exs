@@ -89,7 +89,7 @@ defmodule LumenViaeWeb.TestTrafficTest do
     {:ok, view, _html} =
       conn |> tested() |> live("/meditation-sets/#{set.id}/pray?mystery=closing&step=999")
 
-    assert view |> element("#prayer-next") |> render_click() =~ ~r/offered/i
+    assert view |> element("#prayer-next") |> render_click() =~ ~r/you have prayed/i
     assert completions() == 0
   end
 
