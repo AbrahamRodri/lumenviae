@@ -635,6 +635,9 @@ type ChantAudio {
 }
 
 type ChantLine {
+  "The row of that score page its first word is engraved on (an index into the page's `system_ends`, counting from 0), so a client can bring it into view as it is sung. Null when its words are engraved nowhere, or the chant has not been placed on its score."
+  system: Int
+
   "When it begins, in seconds."
   start: Float!
 
@@ -654,6 +657,9 @@ type ChantLine {
 type ChantScorePart {
   "A public, unsigned URL that never changes what it serves: a new drawing is a new URL. Cache by it."
   url: String!
+
+  "Where each row of the page ends (a staff with its words, or a row of words alone), from top to bottom, as a fraction of the page's height: the first row begins at 0, each next one where the row before it ended, and the last ends at 1. Empty when the page's rows have not been measured."
+  systemEnds: [Float!]!
 
   "The file's SHA-256, lowercase hex, to check a download against."
   sha256: String!

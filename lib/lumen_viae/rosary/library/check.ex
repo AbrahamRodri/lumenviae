@@ -889,7 +889,8 @@ defmodule LumenViae.Rosary.Library.Check do
     Enum.flat_map(score, fn
       %{"file" => file, "caption" => caption, "aspect_ratio" => ratio} = part
       when is_binary(file) and is_binary(caption) and is_number(ratio) and ratio > 0 ->
-        file_errors("its score #{file}", part, "chants/scores/#{file}", ".lvscore")
+        file_errors("its score #{file}", part, "chants/scores/#{file}", ".lvscore") ++
+          system_ends_errors(file, part["system_ends"])
 
       part ->
         ["a score part needs a file, a caption and an aspect ratio above zero: #{inspect(part)}"]
@@ -897,6 +898,20 @@ defmodule LumenViae.Rosary.Library.Check do
   end
 
   defp score_errors(_chant), do: ["it needs a list of score parts"]
+
+  # A page's rows tile it from top to bottom: each ends lower than the one
+  # before it, and the last at the page's foot. None measured is [].
+  defp system_ends_errors(_file, ends) when ends in [nil, []], do: []
+
+  defp system_ends_errors(file, ends) when is_list(ends) do
+    rising = Enum.all?(ends, &is_number/1) and ends == Enum.uniq(Enum.sort(ends))
+
+    if rising and hd(ends) > 0 and List.last(ends) == 1.0,
+      do: [],
+      else: ["its score #{file}'s system_ends rise from above 0 to 1"]
+  end
+
+  defp system_ends_errors(file, _ends), do: ["its score #{file} needs its system_ends, a list"]
 
   # A chant file is content-addressed: its URL ends in its name and the
   # first twelve characters of its checksum, so a changed file is a new
@@ -929,7 +944,8 @@ defmodule LumenViae.Rosary.Library.Check do
       Enum.all?(lines, fn
         %{"latin" => latin, "english" => english, "start" => start, "end" => finish} = line ->
           is_binary(latin) and is_binary(english) and is_number(start) and is_number(finish) and
-            (is_nil(line["part"]) or is_integer(line["part"]))
+            (is_nil(line["part"]) or is_integer(line["part"])) and
+            (is_nil(line["system"]) or is_integer(line["system"]))
 
         _line ->
           false
@@ -937,7 +953,7 @@ defmodule LumenViae.Rosary.Library.Check do
 
     cond do
       not shaped ->
-        ["every line needs its latin, english, start, end and a part or null"]
+        ["every line needs its latin, english, start, end, a part or null and a system or null"]
 
       Enum.any?(lines, &(&1["start"] < 0 or &1["start"] > &1["end"] or &1["end"] > duration)) ->
         ["every line starts before it ends, within the recording"]
@@ -949,6 +965,10 @@ defmodule LumenViae.Rosary.Library.Check do
       Enum.any?(lines, &(&1["part"] && &1["part"] not in 0..(length(list(score)) - 1)//1)) ->
         ["a line's part is one of its score pages, counting from 0"]
 
+      # A line's system is a row of the page it is sung from.
+      Enum.any?(lines, &(&1["system"] && not system_on_page?(&1, list(score)))) ->
+        ["a line's system is one of the rows of its score page, counting from 0"]
+
       true ->
         []
     end
@@ -956,6 +976,15 @@ defmodule LumenViae.Rosary.Library.Check do
 
   defp lines_errors(%{"lines" => lines}) when is_list(lines), do: []
   defp lines_errors(_chant), do: ["it needs a list of lines"]
+
+  defp system_on_page?(%{"part" => part, "system" => system}, score) when is_integer(part) do
+    case Enum.at(score, part) do
+      %{"system_ends" => ends} when is_list(ends) -> system in 0..(length(ends) - 1)//1
+      _page -> false
+    end
+  end
+
+  defp system_on_page?(_line, _score), do: false
 
   # Every chant file's URL, without its `/chants/...` path: one base for
   # all, and `base` when given.

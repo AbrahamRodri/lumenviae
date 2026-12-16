@@ -67,7 +67,8 @@ defmodule LumenViae.Rosary.LibraryTest do
       {~U[2026-11-15 11:30:00Z], "403c36b37aa571db"},
       {~U[2026-11-17 15:30:00Z], "c28e6aab600be3fe"},
       {~U[2026-11-17 16:30:00Z], "dccba069b1dc672a"},
-      {~U[2026-11-17 18:30:00Z], "8b823ca989d49485"}
+      {~U[2026-11-17 18:30:00Z], "8b823ca989d49485"},
+      {~U[2026-12-16 08:30:00Z], "18dccc65d7b2148b"}
     ],
     "consecration.json" => [
       {~U[2026-10-28 02:30:43Z], "fc067fd951512d2c"},
@@ -1241,6 +1242,39 @@ defmodule LumenViae.Rosary.LibraryTest do
                "a score part needs"
     end
 
+    test "refuses system_ends that do not rise to the page's foot" do
+      [page] = hd(library()["chants"])["score"]
+
+      for ends <- [[0.5, 0.4, 1.0], [0.5, 0.9], [0.0, 1.0], "1.0"] do
+        assert errors(update_chant(library(), "score", [Map.put(page, "system_ends", ends)])) =~
+                 "system_ends"
+      end
+
+      assert errors(update_chant(library(), "score", [Map.put(page, "system_ends", [])])) == ""
+    end
+
+    test "refuses a line on a row its score page lacks" do
+      chant = hd(library()["chants"])
+      [line | rest] = chant["lines"]
+
+      for line <- [Map.put(line, "system", 99), Map.merge(line, %{"part" => nil, "system" => 0})] do
+        assert errors(update_chant(library(), "lines", [line | rest])) =~
+                 "a line's system is one of the rows of its score page"
+      end
+    end
+
+    test "takes a line on the last row of its score page, and refuses the row after it" do
+      chant = hd(library()["chants"])
+      [page] = chant["score"]
+      [line | rest] = chant["lines"]
+      rows = update_chant(library(), "score", [Map.put(page, "system_ends", [0.5, 1.0])])
+
+      assert errors(update_chant(rows, "lines", [Map.put(line, "system", 1) | rest])) == ""
+
+      assert errors(update_chant(rows, "lines", [Map.put(line, "system", 2) | rest])) =~
+               "a line's system is one of the rows of its score page"
+    end
+
     test "refuses a chant id or score file that is not letters, digits, _ and -" do
       [page] = hd(library()["chants"])["score"]
 
@@ -1551,6 +1585,7 @@ defmodule LumenViae.Rosary.LibraryTest do
               "file" => "chant-salve-regina-simple",
               "caption" => "Salve Regina",
               "aspect_ratio" => 1.0797,
+              "system_ends" => [],
               "url" => "#{@base}/chants/scores/chant-salve-regina-simple-8748a1058c7c.lvscore",
               "bytes" => 62_390,
               "sha256" => @score_sha
@@ -1566,7 +1601,14 @@ defmodule LumenViae.Rosary.LibraryTest do
   end
 
   defp line(latin, start, finish, part),
-    do: %{"latin" => latin, "english" => latin, "start" => start, "end" => finish, "part" => part}
+    do: %{
+      "latin" => latin,
+      "english" => latin,
+      "start" => start,
+      "end" => finish,
+      "part" => part,
+      "system" => nil
+    }
 
   defp update_chant(library, key, value) do
     [first | rest] = library["chants"]

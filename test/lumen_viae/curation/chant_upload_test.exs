@@ -283,7 +283,14 @@ defmodule LumenViae.Curation.ChantUploadTest do
       "audio" => %{"url" => nil, "bytes" => 1, "sha256" => nil},
       "score" => score,
       "lines" => [
-        %{"latin" => "Salve", "english" => "Hail", "start" => 0, "end" => 5, "part" => 0}
+        %{
+          "latin" => "Salve",
+          "english" => "Hail",
+          "start" => 0,
+          "end" => 5,
+          "part" => 0,
+          "system" => nil
+        }
       ]
     }
   end
@@ -293,6 +300,7 @@ defmodule LumenViae.Curation.ChantUploadTest do
       "file" => file,
       "caption" => file,
       "aspect_ratio" => 2.0,
+      "system_ends" => [],
       "url" => nil,
       "bytes" => 1,
       "sha256" => nil

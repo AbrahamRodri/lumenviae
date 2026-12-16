@@ -450,6 +450,10 @@
                           "start": {
                             "format": "float",
                             "type": "number"
+                          },
+                          "system": {
+                            "nullable": true,
+                            "type": "integer"
                           }
                         },
                         "required": [
@@ -487,6 +491,13 @@
                           "sha256": {
                             "type": "string"
                           },
+                          "system_ends": {
+                            "items": {
+                              "format": "float",
+                              "type": "number"
+                            },
+                            "type": "array"
+                          },
                           "url": {
                             "type": "string"
                           }
@@ -495,6 +506,7 @@
                           "file",
                           "caption",
                           "aspect_ratio",
+                          "system_ends",
                           "url",
                           "bytes",
                           "sha256"

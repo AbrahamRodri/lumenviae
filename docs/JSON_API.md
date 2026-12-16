@@ -870,11 +870,27 @@ GraphQL: `prayerBook(lang: "es") { translations { id title text aiTranslated } }
   `latin_title`, `english_title`, `setting` (or null), `detail`,
   `prayer_ids` (prayers of the Prayer Book), `duration` (seconds),
   `source_url`, `audio` `{url, bytes, sha256}`, `score` (its pages in
-  order, each `{file, caption, aspect_ratio, url, bytes, sha256}`) and
-  `lines` (the words as sung, each `{latin, english, start, end, part}`,
-  in order and within the recording; `part` is the score page it is sung
-  from, counting from 0, or null; `lines` is empty for a chant not yet
-  timed).
+  order, each `{file, caption, aspect_ratio, system_ends, url, bytes,
+  sha256}`) and `lines` (the words as sung, each `{latin, english, start,
+  end, part, system}`, in order and within the recording; `part` is the
+  score page it is sung from, counting from 0, or null; `lines` is empty
+  for a chant not yet timed).
+  - **`system_ends`** is where each row of the page ends (a staff with
+    its words, or a row of words alone), top to bottom, as a fraction of
+    the page's height: the first row begins at 0, each next one where the
+    row before it ended, the last ends at 1. `[]` for a page not
+    measured.
+  - **`system`** is the row of its page a line's first word is engraved
+    on, an index into that page's `system_ends`, so an app can bring the
+    row into view as the line is sung. Null for a line engraved nowhere
+    (a litany's invocations after the first, a canticle's later verses):
+    the app stays where it was. A line with a `system` has a `part`,
+    and a line engraved nowhere carries the `part` of the line before
+    it (null only before the first placed line), because builds from
+    before `system` turn to page `part ?? 0`: a null between two lines
+    of page 2 would send them to the first page and back.
+    Both come from the iOS repo's `Tools/ChantLines/place`, never from a
+    guess.
 - **`feasts`**: the days the library sings a chant for, in the order of
   the year (the iOS app's `ChantLibraryData.feasts`): `id`, `name`,
   `chant_id`, `painting` and `rule`, `{kind, month, day,
