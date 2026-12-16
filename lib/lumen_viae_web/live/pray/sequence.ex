@@ -305,14 +305,13 @@ defmodule LumenViaeWeb.Live.Pray.Sequence do
 
   @doc """
   The streak's devotional milestones, by days ascending, as the app's
-  `StreakMilestone` names them: `%{days, name, blessing}`. The completion
+  `StreakMilestone` words them: `%{days, blessing}`. The completion
   screen shows one only on the day it is reached.
   """
   def milestones do
     for milestone <- Content.milestones() do
       %{
         days: milestone["days"],
-        name: "#{milestone["days"]} days",
         blessing: milestone["blessing"]
       }
     end

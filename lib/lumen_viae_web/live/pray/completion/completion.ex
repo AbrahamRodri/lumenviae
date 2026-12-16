@@ -103,8 +103,7 @@ defmodule LumenViaeWeb.Live.Pray.Completion do
 
       <.link
         navigate={~p"/mysteries/#{@category}"}
-        class="finish-rise mt-3 inline-flex items-center min-h-11 px-4 kicker text-gilt hover:text-gilt-light"
-        style="--at: 4.8s"
+        class="mt-3 inline-flex items-center min-h-11 px-4 kicker text-gilt hover:text-gilt-light"
       >
         Back to the {Categories.devotion_title(@category)}
       </.link>

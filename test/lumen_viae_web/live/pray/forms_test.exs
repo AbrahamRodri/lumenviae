@@ -89,7 +89,7 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
       refute has_element?(view, "button[phx-value-form=meditation]")
     end
 
-    test "Complete shows the Rosary offered and records its form and mysteries once",
+    test "Complete shows what was prayed and records its form and mysteries once",
          %{conn: conn} do
       for {path, form, category} <- [
             {"/mysteries/glorious/pray?", "scriptural", "glorious"},
@@ -288,7 +288,7 @@ defmodule LumenViaeWeb.Live.Pray.FormsTest do
       assert status(view) =~ "The Glory Be"
     end
 
-    test "a completed chaplet is offered as the Seven Sorrows", %{conn: conn} do
+    test "a completed chaplet is named as the Seven Sorrows", %{conn: conn} do
       set = create_set("seven_sorrows", 7)
       {:ok, view, _html} = live(conn, "/meditation-sets/#{set.id}/pray?mystery=closing&step=999")
 

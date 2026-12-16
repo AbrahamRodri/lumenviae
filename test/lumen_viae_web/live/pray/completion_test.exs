@@ -77,7 +77,7 @@ defmodule LumenViaeWeb.Live.Pray.CompletionTest do
     assert Rosary.count_total_completions(actor: admin()) == before
   end
 
-  test "pressing Complete records one, and shows the Rosary offered", %{conn: conn} do
+  test "pressing Complete records one, and shows what was prayed", %{conn: conn} do
     set = create_set()
     before = Rosary.count_total_completions(actor: admin())
 
@@ -128,5 +128,19 @@ defmodule LumenViaeWeb.Live.Pray.CompletionTest do
 
     {:ok, view, _html} = live(conn, "/meditation-sets/#{set.id}/pray?mystery=closing&step=999")
     assert has_element?(view, "button[phx-click=complete]")
+  end
+
+  test "the end page stands under the first mystery's painting, or under none", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/mysteries/joyful/pray?mystery=closing&step=999")
+    view |> element("button[phx-click=complete]") |> render_click()
+
+    assert view |> element(".finish-painting.prayer-plate img") |> render() =~
+             "joyful_annunciation"
+
+    # A set whose mysteries have no painting keeps no room for one.
+    set = create_set()
+    {:ok, view, _html} = live(conn, "/meditation-sets/#{set.id}/pray?mystery=closing&step=999")
+    view |> element("button[phx-click=complete]") |> render_click()
+    refute has_element?(view, ".finish-painting")
   end
 end
