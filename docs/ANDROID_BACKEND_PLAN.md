@@ -572,6 +572,14 @@ of focused work), M, L. Model and effort are recommendations.
 
 ## Rules for every worker
 
+> **A record of October 2026, not today's rules.** This block was written
+> for the manager and worker sessions of that time. Several lines no longer
+> hold: commits and PRs now carry the AI attribution, reviewed work is
+> merged and shipped by the session that made it, commits from a session
+> are unsigned, and the PR text is the workspace's `pr-text.md`. Today's
+> rules are Abraham's core rules and the `feature-cycle` skill (dev-infra),
+> and this repository's CLAUDE.md.
+
 The manager pastes this block into every worker's first message, above
 the brief.
 
