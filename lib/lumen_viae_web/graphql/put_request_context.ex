@@ -2,7 +2,7 @@ defmodule LumenViaeWeb.Graphql.PutRequestContext do
   @moduledoc """
   Puts what the server knows about a GraphQL request, and the client must
   not be allowed to say, into the Ash context every action receives: the
-  caller's address (`LumenViaeWeb.ClientIP`, so `Fly-Client-IP` and the
+  caller's address (`LumenViaeWeb.ClientIP`, so the header Caddy writes and the
   peer, never `X-Forwarded-For`), its user agent, and whether it says it is
   a test (`LumenViaeWeb.TestTraffic`).
 

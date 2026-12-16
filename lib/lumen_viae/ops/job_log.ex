@@ -2,7 +2,8 @@ defmodule LumenViae.Ops.JobLog do
   @moduledoc """
   One error line for every job attempt that fails, beside Oban's own
   info-level line for every job event (`LumenViae.Application`), so
-  `fly logs` filtered on `[error]` shows the failures alone:
+  `journalctl -t lv-app` on the Droplet filtered on `[error]` shows the
+  failures alone:
 
       job_failed worker=LumenViae.Curation.Jobs.NarrateMeditation queue=elevenlabs id=42 attempt=2/5 state=failure error=...
 

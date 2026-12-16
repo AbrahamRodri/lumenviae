@@ -123,11 +123,11 @@ one category; add set_category", and the preview shows the same error.
 Note: the database is the source of truth, because `mystery_name` has to
 match a stored name character for character. `priv/repo/seeds.exs` is kept
 in step with it, but if this list ever disagrees with what is deployed,
-trust the database:
+trust the database (on the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says):
 
 ```
-fly ssh console -C "/app/bin/lumen_viae eval \
-  'LumenViae.Rosary.list_mysteries!() |> Enum.each(&IO.puts(&1.name))'"
+docker compose exec app /app/bin/lumen_viae rpc \
+  'LumenViae.Rosary.list_mysteries!() |> Enum.each(&IO.puts(&1.name))'
 ```
 
 ## Sample CSV File
@@ -331,11 +331,11 @@ import has no `audio_url` yet; regeneration records it under the
 `narration_filename` the import gave it.
 
 Always dry-run first: it lists each recording with its pause plan and
-spends no ElevenLabs credits. On Fly:
+spends no ElevenLabs credits. On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
 ```
-fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(set: \"Set Name\")'"
-fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(all: true, voices: [\"female\"], only_missing: true)'"
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(set: "Set Name")'
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.regenerate_audio(all: true, voices: ["female"], only_missing: true)'
 ```
 
 ### Updating meditations that already exist
@@ -359,10 +359,11 @@ mix lumen_viae.update priv/repo/imports/fixes.csv
 
 Every voice's narration is regenerated from the new words, as recording
 jobs the task waits for (`--skip-audio` to leave the recordings, `--voice`
-to limit them). On Fly:
+to limit them). On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says, after
+`docker compose cp fixes.csv app:/tmp/fixes.csv`:
 
 ```
-fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.update_csv(\"/tmp/fixes.csv\", dry_run: true)'"
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.update_csv("/tmp/fixes.csv", dry_run: true)'
 ```
 
 ### Set names repeat across categories
@@ -384,7 +385,7 @@ key; the objects are moved there (server-side copies, originals left in
 place) by:
 
 ```
-fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.copy_narration_to_voice_prefix()'"
+docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.copy_narration_to_voice_prefix()'
 ```
 
 It is idempotent - re-run it after any failure - and reports a meditation

@@ -142,7 +142,7 @@ defmodule LumenViaeWeb.API.CompletionContextTest do
 
   test "the address is truncated before it is stored", %{conn: conn, set: set} do
     assert conn
-           |> Plug.Conn.put_req_header("fly-client-ip", "203.0.113.99")
+           |> Plug.Conn.put_req_header("x-real-ip", "203.0.113.99")
            |> post(~p"/api/completions", %{meditation_set_id: set.id})
            |> json_response(201)
 

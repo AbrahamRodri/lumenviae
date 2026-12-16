@@ -44,7 +44,7 @@ defmodule LumenViaeWeb.Graphql.RecordCompletionTest do
   end
 
   defp from_a_new_address(conn) do
-    put_req_header(conn, "fly-client-ip", Addresses.unique_ip())
+    put_req_header(conn, "x-real-ip", Addresses.unique_ip())
   end
 
   defp as(conn, agent), do: put_req_header(conn, "user-agent", agent)

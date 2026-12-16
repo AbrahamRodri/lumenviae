@@ -16,9 +16,9 @@ defmodule Mix.Tasks.LumenViae.Update do
     * `--skip-audio` - write the text but leave the recordings alone
     * `--voice SLUG` - re-record only this voice (repeatable)
 
-  Always dry-run first. On Fly:
+  Always dry-run first. On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
-      fly ssh console -C "/app/bin/lumen_viae eval 'LumenViae.Release.update_csv(\\"/tmp/fixes.csv\\", dry_run: true)'"
+      docker compose exec app /app/bin/lumen_viae eval 'LumenViae.Release.update_csv("/tmp/fixes.csv", dry_run: true)'
   """
 
   use Mix.Task

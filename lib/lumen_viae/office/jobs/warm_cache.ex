@@ -21,8 +21,8 @@ defmodule LumenViae.Office.Jobs.WarmCache do
 
   ## When the engine cannot be reached
 
-  The engine is its own Fly app, suspended while idle, so a run also wakes
-  it. A machine stops warming at its first failed fetch (the engine
+  The engine is its own container beside the app (`deploy/vm/compose.yml`),
+  and can be down while the app runs. A machine stops warming at its first failed fetch (the engine
   client's own warning for that one request is the only other line), so a
   run against a dead engine asks once per machine, not thirty-odd times.
   A run with any failure - an engine that did not answer, or a machine

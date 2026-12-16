@@ -6,14 +6,14 @@ defmodule LumenViaeWeb.RequestLog do
       request method=GET path=/api/v2/prayer-book status=200 duration_ms=4.2
 
   The path never carries the query string, which can hold a signed link or
-  a search. A 5xx is logged as an error, so `fly logs` filtered on
-  `[error]` shows it; the request id (`Plug.RequestId`) rides in the line's
-  metadata, as on every other line of that request. A request that raises
+  a search. A 5xx is logged as an error, so `journalctl -t lv-app` on the
+  Droplet filtered on `[error]` shows it; the request id (`Plug.RequestId`)
+  rides in the line's metadata, as on every other line of that request. A request that raises
   is logged as `request_failed` with the exception, since it never reaches
   the line above.
 
   `/healthz` and `/robots.txt` are left out unless they fail: an uptime
-  monitor and Fly's own check ask every few seconds. Phoenix's own lines
+  monitor asks every few seconds. Phoenix's own lines
   are switched off in `LumenViaeWeb.Endpoint.log_level/1`.
   """
   require Logger

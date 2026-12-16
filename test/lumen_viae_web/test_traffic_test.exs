@@ -35,7 +35,7 @@ defmodule LumenViaeWeb.TestTrafficTest do
     conn =
       build_conn()
       |> put_req_header("user-agent", @browser)
-      |> put_req_header("fly-client-ip", Addresses.unique_ip())
+      |> put_req_header("x-real-ip", Addresses.unique_ip())
 
     {:ok, conn: conn, set: set}
   end
@@ -115,7 +115,7 @@ defmodule LumenViaeWeb.TestTrafficTest do
       record = fn conn ->
         conn
         |> from_app()
-        |> put_req_header("fly-client-ip", "203.0.77.21")
+        |> put_req_header("x-real-ip", "203.0.77.21")
         |> post_v2("/completions", %{
           data: %{type: "completion", attributes: %{meditation_set_id: set.id}}
         })

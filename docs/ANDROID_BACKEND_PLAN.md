@@ -1,5 +1,12 @@
 # Android backend plan
 
+> **Hosting since November 2026.** This was written when production ran on
+> Fly.io. Production now runs on one DigitalOcean Droplet (`deploy/vm/`,
+> docs/PROD_ACCESS.md); the only thing left on Fly is the proxy that forwards
+> `lumenviae.fly.dev` for iPhones on 4.1 and earlier (`deploy/fly-proxy/`).
+> The Fly commands, machines and sizes below are a record of that time, not
+> how to do it today.
+
 *Prepared 3 October 2026 from the iOS app's `main` (94c1f7e, 4.0 unreleased)
 and this repository's `main` (dc51eba). Every count, path and line number
 was read out of the two repositories, not assumed. Line numbers drift;

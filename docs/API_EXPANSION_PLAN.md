@@ -1,5 +1,12 @@
 # Lumen Viae API expansion — implementation plan
 
+> **Hosting since November 2026.** This was written when production ran on
+> Fly.io. Production now runs on one DigitalOcean Droplet (`deploy/vm/`,
+> docs/PROD_ACCESS.md); the only thing left on Fly is the proxy that forwards
+> `lumenviae.fly.dev` for iPhones on 4.1 and earlier (`deploy/fly-proxy/`).
+> The Fly commands, machines and sizes below are a record of that time, not
+> how to do it today.
+
 *Prepared 19 August 2026. Every file path, count and code fact below was read out of the two repositories or queried from `lumen_viae_dev`, not assumed.*
 
 ---

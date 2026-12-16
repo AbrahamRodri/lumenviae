@@ -35,7 +35,7 @@ defmodule LumenViaeWeb.Plugs.ThrottleSignIn do
   context with its own on the way to the strategy, so nothing a plug puts
   there first (as `LumenViaeWeb.Graphql.PutRequestContext` does for GraphQL)
   survives, and the one address the dispatcher does supply is the socket
-  peer, which behind Fly is Fly's proxy - the bug `LumenViaeWeb.ClientIP`
+  peer, which behind Caddy is Caddy - the bug `LumenViaeWeb.ClientIP`
   describes. Keying on that would give every admin one shared budget.
 
   Splitting the two budgets between a plug and an action would be worse

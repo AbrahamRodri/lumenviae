@@ -499,8 +499,9 @@ defmodule LumenViae.Release do
   # `eval` node, and returns its result.
   @doc """
   The job queues, by state, as the console's System screen counts them.
+  On the Droplet, in a shell set up as docs/PROD_ACCESS.md, "Opening the shell", says:
 
-      fly ssh console --app lumenviae -C "/app/bin/lumen_viae rpc 'LumenViae.Release.jobs_summary()'"
+      docker compose exec app /app/bin/lumen_viae rpc 'LumenViae.Release.jobs_summary()'
 
   `rpc` runs it inside the app; `eval` works too, starting the repo itself.
   The other job functions below take the same two routes. Prints, and

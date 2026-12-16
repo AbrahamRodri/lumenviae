@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.ClientIPHeaderTest do
   @moduledoc """
   `CLIENT_IP_HEADER` names the one header `LumenViaeWeb.ClientIP` trusts:
-  Fly's by default, Caddy's `X-Real-IP` on the VM in `deploy/vm/`. Not
+  Caddy's `X-Real-IP` by default, as on the Droplet in `deploy/vm/`. Not
   async: the header is application config.
   """
   use ExUnit.Case, async: false
@@ -17,20 +17,20 @@ defmodule LumenViaeWeb.ClientIPHeaderTest do
     end)
   end
 
-  test "behind Caddy, reads the header Caddy writes, and no longer Fly's" do
+  test "behind Caddy, reads the header Caddy writes and no other" do
     put_env(:lumen_viae, :client_ip_header, "X-Real-IP")
 
-    conn = conn_with([{"x-real-ip", "203.0.113.7"}, {"fly-client-ip", "198.51.100.1"}])
+    conn = conn_with([{"x-real-ip", "203.0.113.7"}, {"cf-connecting-ip", "198.51.100.1"}])
     assert ClientIP.from_conn(conn) == "203.0.113.7"
 
-    # A Fly header a caller sends to the VM is only a header: the peer stands.
-    assert ClientIP.from_conn(conn_with([{"fly-client-ip", "198.51.100.1"}])) == "10.0.0.2"
+    # Another proxy's header a caller sends is only a header: the peer stands.
+    assert ClientIP.from_conn(conn_with([{"true-client-ip", "198.51.100.1"}])) == "10.0.0.2"
   end
 
-  test "unset, it is Fly's, as it always was" do
-    put_env(:lumen_viae, :client_ip_header, "fly-client-ip")
+  test "another header, when a host names one" do
+    put_env(:lumen_viae, :client_ip_header, "cf-connecting-ip")
 
-    assert ClientIP.from_conn(conn_with([{"fly-client-ip", "203.0.113.7"}])) == "203.0.113.7"
+    assert ClientIP.from_conn(conn_with([{"cf-connecting-ip", "203.0.113.7"}])) == "203.0.113.7"
     assert ClientIP.from_conn(conn_with([{"x-real-ip", "203.0.113.7"}])) == "10.0.0.2"
   end
 
@@ -39,26 +39,26 @@ defmodule LumenViaeWeb.ClientIPHeaderTest do
     @edge "172.70.1.2"
 
     setup do
-      put_env(:lumen_viae, :client_ip_header, "fly-client-ip")
+      put_env(:lumen_viae, :client_ip_header, "x-real-ip")
       :ok
     end
 
     test "off, as by default, CF-Connecting-IP is just a header" do
       put_env(:lumen_viae, :client_ip_cloudflare, false)
 
-      conn = conn_with([{"fly-client-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}])
+      conn = conn_with([{"x-real-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}])
       assert ClientIP.from_conn(conn) == @edge
     end
 
     test "on, a request from Cloudflare's edge is the visitor it carried" do
       put_env(:lumen_viae, :client_ip_cloudflare, true)
 
-      conn = conn_with([{"fly-client-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}])
+      conn = conn_with([{"x-real-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}])
       assert ClientIP.from_conn(conn) == "203.0.113.7"
 
       ipv6 =
         conn_with([
-          {"fly-client-ip", "2606:4700:10::ac43:1"},
+          {"x-real-ip", "2606:4700:10::ac43:1"},
           {"cf-connecting-ip", "2001:db8::1"}
         ])
 
@@ -68,16 +68,16 @@ defmodule LumenViaeWeb.ClientIPHeaderTest do
     test "on, a caller who reaches the origin directly cannot choose their address" do
       put_env(:lumen_viae, :client_ip_cloudflare, true)
 
-      forged = conn_with([{"fly-client-ip", "198.51.100.9"}, {"cf-connecting-ip", "203.0.113.7"}])
+      forged = conn_with([{"x-real-ip", "198.51.100.9"}, {"cf-connecting-ip", "203.0.113.7"}])
       assert ClientIP.from_conn(forged) == "198.51.100.9"
     end
 
     test "on, an edge request without the header, or with a blank one, keeps the edge address" do
       put_env(:lumen_viae, :client_ip_cloudflare, true)
 
-      assert ClientIP.from_conn(conn_with([{"fly-client-ip", @edge}])) == @edge
+      assert ClientIP.from_conn(conn_with([{"x-real-ip", @edge}])) == @edge
 
-      blank = conn_with([{"fly-client-ip", @edge}, {"cf-connecting-ip", " "}])
+      blank = conn_with([{"x-real-ip", @edge}, {"cf-connecting-ip", " "}])
       assert ClientIP.from_conn(blank) == @edge
     end
 
@@ -95,7 +95,7 @@ defmodule LumenViaeWeb.ClientIPHeaderTest do
       put_env(:lumen_viae, :client_ip_cloudflare, true)
 
       conn =
-        [{"fly-client-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}]
+        [{"x-real-ip", @edge}, {"cf-connecting-ip", "203.0.113.7"}]
         |> conn_with()
         |> Plug.Test.init_test_session(%{})
         |> LumenViaeWeb.Plugs.PutClientIP.call([])

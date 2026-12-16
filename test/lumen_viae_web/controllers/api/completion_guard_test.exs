@@ -31,7 +31,7 @@ defmodule LumenViaeWeb.API.CompletionGuardTest do
   # A fresh address per test, so one test's spending is never another's
   # failure.
   defp from_a_new_address(conn) do
-    Plug.Conn.put_req_header(conn, "fly-client-ip", Addresses.unique_ip())
+    Plug.Conn.put_req_header(conn, "x-real-ip", Addresses.unique_ip())
   end
 
   defp as(conn, agent), do: Plug.Conn.put_req_header(conn, "user-agent", agent)
@@ -86,7 +86,7 @@ defmodule LumenViaeWeb.API.CompletionGuardTest do
 
       request = fn ->
         conn
-        |> Plug.Conn.put_req_header("fly-client-ip", ip)
+        |> Plug.Conn.put_req_header("x-real-ip", ip)
         |> as(agent)
         |> complete(set)
       end
@@ -104,7 +104,7 @@ defmodule LumenViaeWeb.API.CompletionGuardTest do
       spent = Addresses.unique_ip()
 
       for _ <- 1..(@limit + 1) do
-        conn |> Plug.Conn.put_req_header("fly-client-ip", spent) |> as(agent) |> complete(set)
+        conn |> Plug.Conn.put_req_header("x-real-ip", spent) |> as(agent) |> complete(set)
       end
 
       assert conn |> from_a_new_address() |> as(agent) |> complete(set) |> json_response(201)
@@ -114,11 +114,11 @@ defmodule LumenViaeWeb.API.CompletionGuardTest do
       agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/17.2 Safari/605.1.15"
       real = Addresses.unique_ip()
 
-      # The caller claims a different address each time. Only Fly's header
-      # counts, and Fly overwrites it on the way in.
+      # The caller claims a different address each time. Only the header
+      # Caddy writes counts, and Caddy overwrites it on the way in.
       request = fn claimed ->
         conn
-        |> Plug.Conn.put_req_header("fly-client-ip", real)
+        |> Plug.Conn.put_req_header("x-real-ip", real)
         |> Plug.Conn.put_req_header("x-forwarded-for", claimed)
         |> as(agent)
         |> complete(set)

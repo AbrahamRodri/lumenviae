@@ -14,7 +14,7 @@ database with `PHX_HOST=www.lumenviae.org`.
 
 The release forces HTTPS and only accepts websockets from
 `https://www.lumenviae.org`, so a small local TLS proxy (a Node script, about
-40 lines) stood in for Fly's edge: it ended TLS for that name, added
+40 lines) stood in for the production edge (Caddy on the Droplet today): it ended TLS for that name, added
 `X-Forwarded-Proto: https`, and forwarded to the container. Chrome reached it
 with `--host-resolver-rules="MAP www.lumenviae.org 127.0.0.1:8443"` and
 `--ignore-certificate-errors`.

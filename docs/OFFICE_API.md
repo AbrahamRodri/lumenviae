@@ -23,20 +23,15 @@ By default the fetch goes to the public site with an identifying
 User-Agent, and that is how the API shipped. It is not how it runs:
 since September 2026 divinumofficium.com sits behind a Cloudflare rule
 that answers 403 on `/cgi-bin/horas/officium.pl` to datacenter IPs -
-Fly's included - whatever the User-Agent, while `kalendar.pl` still
+ours included - whatever the User-Agent, while `kalendar.pl` still
 passes. So every hour 503'd `office_unavailable` while the day and
 calendar endpoints kept working, and no client-side change could help.
 
 Production therefore runs the project's own Docker image
 (`ghcr.io/divinumofficium/divinum-officium`, pinned by digest) as the
-private Fly app `lumenviae-office` - `deploy/divinum-officium/fly.toml`,
-deployed with `fly deploy -c deploy/divinum-officium/fly.toml`. It has a
-Flycast address and no public IPs, suspends when idle and wakes on the
-first request, and `DIVINUM_OFFICIUM_BASE_URL` in the root `fly.toml`
-pointed the API at it. Since the hosting move the Droplet runs the same
-image as the `office` service (deploy/vm/compose.yml), and the Fly app is
-stopped; the root `fly.toml` was removed on 23 Nov 2026. Fly private names resolve to IPv6 only, which
-`LumenViae.Office.DivinumOfficium` allows for. Attribution in the
+`office` service beside the app on the Droplet (deploy/vm/compose.yml),
+with no public port; `DIVINUM_OFFICIUM_BASE_URL=http://office:8080` points
+the API at it. Attribution in the
 responses still names the public site, where the same office can be
 read; keep it that way.
 
@@ -164,16 +159,14 @@ Production pulls the engine from our own copy,
 did, in November), so the VM deploy (`.github/workflows/ci.yml`, "Mirror
 the Office engine image") copies the pinned digest from upstream into our
 copy the first time it sees it, unchanged. Once copied, upstream deleting
-it no longer matters. `deploy/divinum-officium/fly.toml`, the engine as
-it ran on Fly before the move, names the same digest at upstream.
+it no longer matters.
 
 To take an upstream update, pin `master`'s current digest and check the
 parser against it:
 
 1. `docker buildx imagetools inspect ghcr.io/divinumofficium/divinum-officium:master`
-   gives the digest. Put it in both files, keeping each file's registry:
-   ours in `compose.yml`, upstream's in `fly.toml`. The next deploy
-   copies it, which works only while upstream still has it.
+   gives the digest. Put it in `deploy/vm/compose.yml`, keeping our
+   registry's name. The next deploy copies it, which works only while upstream still has it.
 2. Run upstream's image at that digest locally:
    `docker run -d --rm --name do-check --platform linux/amd64 -p 127.0.0.1:18090:8080 <image@digest> starman --port 8080 --host 0.0.0.0 --workers 2 --preload-app --user www-data --group www-data /var/www/app.psgi`
    (the image is amd64 only; Docker on an Apple Silicon Mac emulates it).

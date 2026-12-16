@@ -1,5 +1,11 @@
 # Lumen Viae: moving from Fly to a DigitalOcean Droplet
 
+> **Done.** The move finished in November 2026, and Fly's database was
+> destroyed on 23 Nov 2026, so the rollback to Fly below can no longer be
+> done. This file is the record of the move. The only thing left on Fly is
+> the proxy for iPhones on 4.1 and earlier (`deploy/fly-proxy/`). Where each
+> `.env` value comes from (step 3) still holds for a new Droplet.
+
 Abraham, 2 November 2026: "move lumen viae to digital ocean guide me
 through using chrome". This is the order of the move, step by step. The
 server's setup is `docs/HOSTING_RECIPE.md`; this file adds what is Lumen

@@ -15,17 +15,12 @@ defmodule LumenViae.Office.DivinumOfficium do
   the public site is the default. Production does exactly that: since
   September 2026 divinumofficium.com's Cloudflare answers 403 on
   `officium.pl` to datacenter IPs whatever the User-Agent, so the engine
-  runs as the private Fly app in `deploy/divinum-officium/fly.toml` and
-  `DIVINUM_OFFICIUM_BASE_URL` (config/runtime.exs) names it. `:req_options`
+  runs beside the app on the Droplet, the `office` service of
+  `deploy/vm/compose.yml`, and `DIVINUM_OFFICIUM_BASE_URL`
+  (config/runtime.exs) names it. `:req_options`
   is the test seam - the suite injects
   `plug: {Req.Test, LumenViae.Office.DivinumOfficium}` through it, the
   same arrangement `LumenViae.Services.Geolocation` uses.
-
-  Fly's private names (`*.flycast`, `*.internal`) resolve to IPv6 only,
-  and Erlang's resolver asks for IPv4 unless told otherwise - the symptom
-  is a bare "non-existing domain". So a base URL on one of those names is
-  connected over IPv6 explicitly (`transport_options/1`); the public site
-  and a local engine keep the default.
 
   The public site refuses requests whose User-Agent does not begin with
   "Mozilla/5.0", so the client sends the standard well-behaved-bot form:
@@ -96,7 +91,7 @@ defmodule LumenViae.Office.DivinumOfficium do
         params: params,
         headers: [user_agent: @user_agent],
         receive_timeout: @receive_timeout_ms,
-        connect_options: [timeout: @connect_timeout_ms] ++ transport_options(base_url),
+        connect_options: [timeout: @connect_timeout_ms],
         retry: false,
         redirect: false,
         compressed: false,
@@ -144,19 +139,6 @@ defmodule LumenViae.Office.DivinumOfficium do
   def max_body_bytes, do: @max_body_bytes
 
   defp format_date(date), do: Calendar.strftime(date, "%m-%d-%Y")
-
-  @private_name_suffixes [".flycast", ".internal"]
-
-  @doc false
-  # The extra `connect_options` a base URL needs: IPv6 for a Fly private
-  # name, which has no IPv4 address to find, and nothing otherwise.
-  def transport_options(base_url) do
-    host = URI.parse(base_url).host || ""
-
-    if String.ends_with?(host, @private_name_suffixes),
-      do: [transport_opts: [inet6: true]],
-      else: []
-  end
 
   defp base_url, do: config(:base_url, "https://www.divinumofficium.com")
 

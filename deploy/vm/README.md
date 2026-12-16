@@ -5,13 +5,13 @@ Production runs here: a DigitalOcean Droplet, `lumenviae-prod-2`
 `reports/rig/hosting-migration.md` in the workspace), switched on in
 November 2026 with the repository variable `HOSTING=vm`. One small VM runs
 the app, Postgres 17, the Divine Office engine and Caddy, about $6 a month.
-Fly keeps only a proxy for installed apps (deploy/fly-proxy); its database
-was destroyed on 23 Nov 2026.
+The one thing left elsewhere is a small proxy on Fly.io that forwards
+`lumenviae.fly.dev` here for iPhones on 4.1 and earlier (deploy/fly-proxy).
 
 ## What is here
 
-- `compose.yml`: the four services. The app is the same release image as
-  Fly's, started with `/app/bin/server`; only Caddy publishes ports.
+- `compose.yml`: the four services. The app is the release image CI builds,
+  started with `/app/bin/server`; only Caddy publishes ports.
 - `Caddyfile`: HTTPS for `lumenviae.org` and `www.lumenviae.org`, with
   certificates by DNS-01 through Cloudflare, and `X-Real-IP` replaced
   with the real peer.
@@ -48,27 +48,22 @@ change.
 The deploy lives in `.github/workflows/ci.yml`. The repository variable
 `HOSTING` picks the job:
 
-- unset: `deploy`, to Fly, as before the move (it can no longer work:
-  Fly's database is gone);
+- unset: nothing deploys;
 - `vm`: `deploy-vm`, which takes the release image the `docker` job built
   from main's commit and pushed to GHCR (docs/CI.md, "A fast deploy"), copies the pinned Office engine image into our own
   GHCR copy if it is not there yet (docs/OFFICE_API.md, "Updating the
   engine"), and over SSH (user `deploy`, folder
   `/srv/lumenviae`) migrates and restarts the stack with
   `RELEASE_COMMIT` set, then runs `bin/post-deploy-check` and
-  `bin/prod-feature-check` as Fly's job does.
+  `bin/prod-feature-check`.
 
 `HOSTING` is `vm` today. `deploy-vm` uses three repository secrets:
 `VM_HOST`, `VM_SSH_KEY` and `VM_SSH_KNOWN_HOSTS`. The order of the switch
 (rehearsal under the real name, the database copy, the DNS flip, setting
-`HOSTING=vm`, the watch and the rollback) is the runbook in the hosting
-plan. Unsetting `HOSTING` would send the next deploy back to Fly, which no
-longer has a database; whether to remove that path is on Desk card
-lv-fly-deploy-leftovers.
+`HOSTING=vm`, the watch and the rollback) is docs/CUTOVER_DIGITALOCEAN.md.
 
 ## The one code change it needed
 
 `LumenViaeWeb.ClientIP` reads the caller's address from one header the
-proxy overwrites. On Fly that is `Fly-Client-IP`, the default; on the VM
-the compose file sets `CLIENT_IP_HEADER=x-real-ip`, the header Caddy
-writes. Without it every completion would be placed at Caddy.
+proxy overwrites: `X-Real-IP`, the header Caddy writes, the default (the
+compose file also sets `CLIENT_IP_HEADER=x-real-ip`). Without it every completion would be placed at Caddy.

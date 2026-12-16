@@ -56,7 +56,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
 
     conn =
       build_conn()
-      |> Plug.Conn.put_req_header("fly-client-ip", ip)
+      |> Plug.Conn.put_req_header("x-real-ip", ip)
       |> Plug.Conn.put_req_header("user-agent", @browser)
 
     %{set: set, conn: conn, ip: ip}
@@ -124,7 +124,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
 
   test "all three surfaces allow exactly the limit and then refuse", %{conn: conn, set: set} do
     for surface <- @surfaces do
-      conn = Plug.Conn.put_req_header(conn, "fly-client-ip", Addresses.unique_ip())
+      conn = Plug.Conn.put_req_header(conn, "x-real-ip", Addresses.unique_ip())
 
       for _ <- 1..@limit, do: assert(complete(surface, conn, set) == :recorded)
       assert {:refused, _} = complete(surface, conn, set)
@@ -170,7 +170,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
       network = Addresses.unique_ipv6_network()
 
       from = fn host ->
-        Plug.Conn.put_req_header(conn, "fly-client-ip", network <> "::" <> host)
+        Plug.Conn.put_req_header(conn, "x-real-ip", network <> "::" <> host)
       end
 
       # One address each time, as a phone with privacy extensions presents.
@@ -185,7 +185,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
     test "does not hold up another network", %{conn: conn, set: set} do
       one = Addresses.unique_ipv6_network()
       other = Addresses.unique_ipv6_network()
-      from = fn network -> Plug.Conn.put_req_header(conn, "fly-client-ip", network <> "::1") end
+      from = fn network -> Plug.Conn.put_req_header(conn, "x-real-ip", network <> "::1") end
 
       for _ <- 1..@limit, do: assert(complete(:rest, from.(one), set) == :recorded)
 
@@ -243,7 +243,7 @@ defmodule LumenViaeWeb.CompletionRateLimitTest do
 
       assert Plug.Conn.get_resp_header(
                v2_conn(
-                 Plug.Conn.put_req_header(conn, "fly-client-ip", Addresses.unique_ip()),
+                 Plug.Conn.put_req_header(conn, "x-real-ip", Addresses.unique_ip()),
                  set
                ),
                "retry-after"
