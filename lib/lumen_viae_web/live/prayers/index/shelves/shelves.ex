@@ -149,26 +149,36 @@ defmodule LumenViaeWeb.Live.Prayers.Index.Shelves do
   attr :cards, :list, required: true
 
   @doc """
-  This season, in Advent only (`Book.advent_cards/2`): the season's own
-  prayers as square cards, each naming today's part and opening at it.
+  Advent, in its season only (`Book.advent_cards/2`): the apps' Advent
+  cards. A card for each of the season's prayers, its name and today's
+  part beside its painting's face, which dissolves in from the trailing
+  edge so no edge of it shows; each opens the prayer at today's part.
   """
   def this_season(assigns) do
     ~H"""
     <section aria-labelledby="season-heading" class="min-w-0" data-role="this-season-shelf">
-      <h2 id="season-heading" class="section-label">This season · Advent</h2>
-      <ul class="book-shelf mt-3">
+      <h2 id="season-heading" class="section-label">Advent</h2>
+      <ul class="season-cards">
         <li :for={card <- @cards}>
-          <.square_card
-            to={card.path}
-            title={Book.list_name(card.prayer)}
-            note={card.note}
-            painting={card.painting}
-            role="advent-card"
-          />
+          <.link navigate={card.path} class="season-card" data-role="advent-card">
+            <span class="season-card__painting" style={face_style(card.painting)} aria-hidden="true">
+              <.painting painting={card.painting} sizes="(min-width: 640px) 240px, 168px" />
+            </span>
+            <span class="season-card__title">{Book.list_name(card.prayer)}</span>
+            <span class="season-card__note">{card.note}</span>
+          </.link>
         </li>
       </ul>
     </section>
     """
+  end
+
+  # How far past filling its box an Advent card's painting is drawn, about
+  # its focal point, so the face alone shows: the apps' zooms
+  @face_zooms %{"psalm_king_david" => 1.25, "season_advent" => 1.9}
+
+  defp face_style({name, x, y}) do
+    "--face-zoom: #{Map.get(@face_zooms, name, 1)}; --face-origin: #{round(x * 100)}% #{round(y * 100)}%"
   end
 
   attr :cards, :list, required: true
