@@ -35,6 +35,7 @@ defmodule LumenViaeWeb.Live.Credits.Index do
         {chapters != [], "prayers", "Prayers"},
         {paintings != [] or woodcuts != [] or site_paintings != [], "paintings", "Paintings"},
         {chant != nil, "chant", "Chant"},
+        {true, "music", "Music"},
         {true, "books", "Books"},
         {true, "licences", "Licences"}
       ]
@@ -52,6 +53,7 @@ defmodule LumenViaeWeb.Live.Credits.Index do
      |> assign(:contact, @contact)
      |> assign(:last_checked, @last_checked)
      |> assign(:sections, sections)
+     |> assign(:music, Sources.music())
      |> assign(:chapters, chapters)
      |> assign(:paintings, paintings)
      |> assign(:woodcuts, woodcuts)

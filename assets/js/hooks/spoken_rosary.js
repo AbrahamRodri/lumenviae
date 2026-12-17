@@ -35,9 +35,15 @@
 // player remounted later, a tap on Play and every prayer after the first
 // keep their own timing.
 //
+// Quiet music may play under it (BackgroundMusic, chosen in the Voice
+// sheet's Music row and kept in this browser): it follows the voice, on
+// with Play, away with Pause, muted with the speaker, and fades out after
+// the last Amen.
+//
 // Clips play through an Audio element rather than fetch(): the audio bucket
 // sends no CORS headers, and a media element does not need them.
 import { relinquish as putAwayChant, session as chantSession } from "../chant_session"
+import { BackgroundMusic } from "../background_music"
 
 const MEDIA_ACTIONS = ["play", "pause", "previoustrack", "nexttrack"]
 const RATE_KEY = "lv:pray:prayer-rate"
@@ -112,6 +118,19 @@ export default {
       this.muteButton.addEventListener("click", this.onMuteClick)
     }
 
+    this.music = new BackgroundMusic()
+    this.music.setMuted(this.audio.muted)
+    // The music buttons sit in the Voice sheet, outside the player.
+    this.onMusicClick = (event) => {
+      const button = event.target.closest && event.target.closest("[data-prayer-music]")
+      if (!button) return
+      this.music.choose(button.dataset.prayerMusic)
+      if (this.playing) this.music.play()
+      this.showMusic()
+    }
+    document.addEventListener("click", this.onMusicClick)
+    this.showMusic()
+
     // The speed buttons sit in the settings pane, outside the player.
     this.onRateClick = (event) => {
       const button = event.target.closest && event.target.closest("[data-prayer-rate]")
@@ -162,6 +181,8 @@ export default {
   autostart() {
     if (this.dead || this.steps.length === 0) return
     if (this.loadedIndex !== this.index) this.load()
+    // The music comes up through the stillness, as in the apps.
+    this.music.play()
     const quiet = stillnessLeft(this.el)
     if (quiet > 0) {
       this.stillTimer = setTimeout(() => this.sound(), quiet)
@@ -179,9 +200,13 @@ export default {
       .then(() => {
         if (this.dead || this.playing) return
         this.playing = true
+        this.music.play()
         this.render()
       })
-      .catch(() => {})
+      .catch(() => {
+        // The browser held the voice back until a tap: so is the music.
+        if (!this.playing) this.music.pause()
+      })
   },
 
   destroyed() {
@@ -190,6 +215,8 @@ export default {
     clearTimeout(this.timer)
     clearTimeout(this.stillTimer)
     document.removeEventListener("click", this.onRateClick)
+    document.removeEventListener("click", this.onMusicClick)
+    this.music.destroy()
     if (this.muteButton) this.muteButton.removeEventListener("click", this.onMuteClick)
     this.unlight()
     this.audio.pause()
@@ -218,6 +245,7 @@ export default {
     this.audio.play().catch((error) => {
       if (this.dead || error?.name === "AbortError") return
       this.playing = false
+      this.music.pause()
       this.render()
     })
   },
@@ -233,6 +261,7 @@ export default {
     }
     if (this.loadedIndex !== this.index) this.load()
     this.playing = true
+    this.music.play()
     this.start()
     this.render()
   },
@@ -243,6 +272,7 @@ export default {
     clearTimeout(this.stillTimer)
     this.stillTimer = null
     this.audio.pause()
+    this.music.pause()
     this.render()
   },
 
@@ -268,6 +298,7 @@ export default {
     if (this.index >= this.steps.length) {
       this.playing = false
       this.finished = true
+      this.music.finish()
       this.render()
       return
     }
@@ -330,9 +361,16 @@ export default {
     }
   },
 
+  showMusic() {
+    for (const button of document.querySelectorAll("[data-prayer-music]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.prayerMusic === this.music.choice))
+    }
+  },
+
   toggleMute() {
     if (!this.muteButton) return
     this.audio.muted = !this.audio.muted
+    this.music.setMuted(this.audio.muted)
     this.muteButton.setAttribute("aria-pressed", String(this.audio.muted))
     this.muteButton.setAttribute("aria-label", this.audio.muted ? "Unmute" : "Mute")
     this.muteButton.querySelector("[data-speaker-on]").classList.toggle("hidden", this.audio.muted)

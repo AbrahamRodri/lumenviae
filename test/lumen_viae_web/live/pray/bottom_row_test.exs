@@ -149,6 +149,15 @@ defmodule LumenViaeWeb.Live.Pray.BottomRowTest do
       assert has_element?(view, "#sheet-voice legend", "Voice")
       assert has_element?(view, "#sheet-voice button[phx-click=set_voice]")
       assert has_element?(view, "#sheet-voice #prayer-speed button[data-prayer-rate='1.3']")
+      # The music beneath the voice, under the apps' raw values.
+      assert has_element?(view, "#sheet-voice #prayer-music button[data-prayer-music=none]")
+
+      assert has_element?(
+               view,
+               "#sheet-voice #prayer-music button[data-prayer-music=pianoStrings]"
+             )
+
+      assert has_element?(view, "#sheet-voice #prayer-music button[data-prayer-music=softPad]")
 
       # TEXT: the size, the prayers' language, the words, the reading page
       # and the images.

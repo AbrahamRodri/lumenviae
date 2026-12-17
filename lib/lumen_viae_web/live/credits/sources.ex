@@ -22,6 +22,32 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
   @cc0 %{label: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
   @public_domain %{label: "Public domain", url: nil}
 
+  @cc_by %{label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+
+  # The music beneath the Rosary said aloud (assets/js/background_music.js,
+  # priv/static/audio/music), credited as incompetech asks. Each file is
+  # looped with its seam crossfaded, which CC BY asks us to say.
+  @music [
+    %{
+      id: "piano-strings",
+      title: "Immersed",
+      name: "Piano and Strings",
+      url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010"
+    },
+    %{
+      id: "soft-pad",
+      title: "Soaring",
+      name: "Soft Pad",
+      url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600040"
+    }
+  ]
+
+  @doc """
+  The music that may play beneath the Rosary said aloud, each `%{id:,
+  title:, name:, url:, licence:}`: Kevin MacLeod's, under CC BY 4.0.
+  """
+  def music, do: Enum.map(@music, &Map.put(&1, :licence, @cc_by))
+
   @doc """
   The Prayer Book's chapters in the book's order, each `%{chapter:,
   prayers:}` with the prayers whose home it is, in the chapter's order.

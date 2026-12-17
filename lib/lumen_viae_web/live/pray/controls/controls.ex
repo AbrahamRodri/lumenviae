@@ -21,6 +21,11 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
   # them; the SpokenRosary hook keeps the choice in this browser.
   @rates ~w(0.8 0.9 1 1.1 1.2 1.3)
 
+  # The music beneath the voice, under the apps' raw values; the
+  # SpokenRosary hook (assets/js/background_music.js) plays it and keeps the
+  # choice in this browser.
+  @music [{"none", "No Music"}, {"pianoStrings", "Piano and Strings"}, {"softPad", "Soft Pad"}]
+
   @form_notes %{
     "meditation" => "A meditation from the saints for each mystery.",
     "scriptural" => "A verse of Scripture before every Hail Mary.",
@@ -66,6 +71,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       |> assign(:forms, Params.forms(assigns.route))
       |> assign(:closing_extras, Sequence.closing_extras())
       |> assign(:rates, @rates)
+      |> assign(:music, @music)
 
     ~H"""
     <div id="prayer-sheets" phx-hook="PrayerSheets" data-open={@sheet}>
@@ -120,6 +126,24 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
           </div>
           <p class="mt-2 font-garamond italic text-base text-ink-muted leading-snug">
             The prayers only; a meditation is always read at its own pace.
+          </p>
+        </fieldset>
+
+        <fieldset id="prayer-music" phx-update="ignore">
+          <legend class={legend_class()}>Music</legend>
+          <div class="mt-2 grid gap-2 sm:grid-cols-3" role="group" aria-label="Music">
+            <button
+              :for={{value, label} <- @music}
+              type="button"
+              data-prayer-music={value}
+              aria-pressed={to_string(value == "none")}
+              class="prayer-choice flex items-center justify-center h-11 px-4 rounded-full border font-garamond text-ink-light motion-safe:transition-colors"
+            >
+              {label}
+            </button>
+          </div>
+          <p class="mt-2 font-garamond italic text-base text-ink-muted leading-snug">
+            Quiet music beneath the voice, from Kevin MacLeod.
           </p>
         </fieldset>
       </.sheet>
