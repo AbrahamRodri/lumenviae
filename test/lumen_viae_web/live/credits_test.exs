@@ -99,7 +99,7 @@ defmodule LumenViaeWeb.Live.CreditsTest do
       assert has_element?(view, "#book-true-devotion", "Faber")
     end
 
-    test "the music beneath the Rosary credits Kevin MacLeod under CC BY 4.0", %{conn: conn} do
+    test "the music beneath the Rosary credits each maker and licence", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/credits")
 
       for id <- ~w(piano-strings soft-pad) do
@@ -107,6 +107,9 @@ defmodule LumenViaeWeb.Live.CreditsTest do
         assert has_element?(view, ~s(#music-#{id} a[href^="https://incompetech.com/"]))
         assert has_element?(view, "#music-#{id} [data-role=licence]", "CC BY 4.0")
       end
+
+      assert has_element?(view, "#music-sleepy-head", "Tsorthan Grove")
+      assert has_element?(view, "#music-sleepy-head [data-role=licence]", "CC0")
     end
 
     test "every shelf book names the printed edition its text comes from" do

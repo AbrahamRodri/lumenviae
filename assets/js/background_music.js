@@ -1,12 +1,13 @@
 // Quiet music under the Rosary said aloud, as the apps play it (Abraham,
 // 16 Dec 2026: "piano and strings 20db and soft pad 18db no dip").
 //
-// Two tracks by Kevin MacLeod (CC BY 4.0), each a loop with its seam
+// Two tracks by Kevin MacLeod (CC BY 4.0) and Tsorthan Grove's lofi "Sleepy
+// Head" (CC0; Abraham, 17 Dec 2026: "sleepy head add it"), each a loop with its seam
 // crossfaded into the file, served from priv/static/audio/music. The
 // reader's choice is kept in this browser ("none" by default), under the
 // apps' raw values. The level is fixed: the files are levelled to
 // -16 LUFS and the voice's recordings sit near -21, so a gain of 0.056
-// puts Piano and Strings 20 dB under the voice and 0.071 puts the Soft
+// puts Piano and Strings and Sleepy Head 20 dB under the voice and 0.071 puts the Soft
 // Pad 18 dB under. The music never dips under the words.
 //
 // Each track is a looping Audio element routed through one Web Audio gain:
@@ -24,7 +25,8 @@ const FADE_OUT = 4
 
 export const TRACKS = {
   pianoStrings: { url: "/audio/music/piano-strings.mp3", gain: 0.056 },
-  softPad: { url: "/audio/music/soft-pad.mp3", gain: 0.071 }
+  softPad: { url: "/audio/music/soft-pad.mp3", gain: 0.071 },
+  sleepyHead: { url: "/audio/music/sleepy-head.mp3", gain: 0.056 }
 }
 
 export function savedChoice() {
