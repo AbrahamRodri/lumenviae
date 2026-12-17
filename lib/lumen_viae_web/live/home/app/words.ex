@@ -180,7 +180,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"A Rosary of chant", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
         {"Consecration", "The 33 days of St Louis de Montfort."},
-        {"Offline, no account", "Pray without a connection. Everything stays on your phone."}
+        {"Offline, no account", "Pray without a connection, and with nothing to sign up for."}
       ],
       close_title: {"Begin today's", "Rosary"},
       close_body: "The app opens on today's mysteries. One tap, and you are praying.",
