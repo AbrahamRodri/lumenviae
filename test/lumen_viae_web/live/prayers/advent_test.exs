@@ -42,11 +42,12 @@ defmodule LumenViaeWeb.Live.Prayers.AdventTest do
     test "each card names today's part and opens at it", %{book: book} do
       [antiphons, wreath] = Book.advent_cards(book, ~D[2026-12-21])
 
-      assert antiphons.note == "December 21"
+      # The antiphon by its own opening words; the wreath by its Sunday
+      assert antiphons.note == "O Day-Spring"
       assert antiphons.path == "/prayers/o_antiphons?on=2026-12-21#today"
       assert wreath.note == "The Fourth Sunday of Advent"
-      assert {"advent_isaiah", _, _} = antiphons.painting
-      assert {"feast_annunciation", _, _} = wreath.painting
+      assert {"psalm_king_david", _, _} = antiphons.painting
+      assert {"season_advent", _, _} = wreath.painting
     end
   end
 
@@ -87,7 +88,7 @@ defmodule LumenViaeWeb.Live.Prayers.AdventTest do
 
       shelf = view |> element("[data-role=this-season-shelf]") |> render()
       assert shelf =~ "The O Antiphons"
-      assert shelf =~ "December 21"
+      assert shelf =~ "O Day-Spring"
       assert shelf =~ ~s(href="/prayers/o_antiphons?on=2026-12-21#today")
 
       [first | _] = Floki.find(Floki.parse_fragment!(shelf), "[data-role=advent-card]")

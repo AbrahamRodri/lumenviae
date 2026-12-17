@@ -393,7 +393,7 @@ defmodule LumenViaeWeb.PageMetaTest do
       doc = page(conn, "/prayers/o_antiphons")
 
       assert content(doc, ~s(meta[property="og:image"])) ==
-               @site <> "/images/paintings/advent_isaiah-share.jpg"
+               @site <> "/images/paintings/psalm_king_david-share.jpg"
 
       assert content(doc, ~s(meta[name="twitter:card"])) == "summary_large_image"
     end

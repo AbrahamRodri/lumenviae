@@ -400,12 +400,32 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
     for id <- ids, prayer = prayer(book, id), mark = season_mark(id, date) do
       %{
         prayer: prayer,
-        note: String.trim_trailing(mark, "."),
+        note: season_note(prayer, mark),
         painting: prayer_painting(book, id),
         path: prayer_path(id) <> "?on=#{Date.to_iso8601(date)}#today"
       }
     end
   end
+
+  # The line under a prayer on the Advent card (the apps' shelfNote): the
+  # O Antiphons' antiphon of the day by its own opening words, up to the
+  # first comma ("O Wisdom"), since its heading only repeats the date; else
+  # the part's heading without its stop.
+  defp season_note(%{id: "o_antiphons", english: english}, mark) when is_binary(english) do
+    paragraphs =
+      english |> String.split(~r/\n\s*\n/) |> Enum.map(&String.trim/1) |> Enum.reject(&(&1 == ""))
+
+    with at when is_integer(at) <- Enum.find_index(paragraphs, &(&1 == "[" <> mark <> "]")),
+         line when is_binary(line) <- Enum.at(paragraphs, at + 1),
+         [opening, _ | _] <- line |> String.split("\n") |> hd() |> String.split(","),
+         opening when opening != "" <- String.trim(opening) do
+      opening
+    else
+      _ -> String.trim_trailing(mark, ".")
+    end
+  end
+
+  defp season_note(_prayer, mark), do: String.trim_trailing(mark, ".")
 
   @doc """
   The heading of a prayer's part for `date`, as its text prints it
@@ -645,8 +665,10 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
               "st_francis_before_crucifix" => {"topic_short_prayers", 0.5, 0.3},
               # Advent (design, 15 Nov 2026): Isaiah for the Messiah's titles,
               # Fra Angelico's Annunciation for the waiting it begins
-              "o_antiphons" => {"advent_isaiah", 0.5, 0.3},
-              "advent_wreath_collects" => feast_annunciation,
+              # King David, as the apps' Advent card hangs it
+              "o_antiphons" => {"psalm_king_david", 0.4, 0.3},
+              # Murillo's Immaculate Conception, as the apps' Advent card hangs it
+              "advent_wreath_collects" => {"season_advent", 0.5, 0.2},
               # Thanksgiving
               "te_deum" => all_saints,
               # For the Church and the Living
