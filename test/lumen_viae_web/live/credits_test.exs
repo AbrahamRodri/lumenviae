@@ -27,7 +27,7 @@ defmodule LumenViaeWeb.Live.CreditsTest do
                ~s(a[data-role=contact][href="mailto:contact@lumenviae.org"])
              )
 
-      for anchor <- ~w(#prayers #paintings #chant #books #licences) do
+      for anchor <- ~w(#prayers #paintings #chant #music #books #licences) do
         assert has_element?(view, ~s(a[data-role=jump][href="#{anchor}"]))
       end
 
@@ -97,6 +97,16 @@ defmodule LumenViaeWeb.Live.CreditsTest do
 
       assert has_element?(view, "#book-story-of-a-soul", "LibriVox volunteers, audiobook #8021")
       assert has_element?(view, "#book-true-devotion", "Faber")
+    end
+
+    test "the music beneath the Rosary credits Kevin MacLeod under CC BY 4.0", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/credits")
+
+      for id <- ~w(piano-strings soft-pad) do
+        assert has_element?(view, "#music-#{id}", "Kevin MacLeod")
+        assert has_element?(view, ~s(#music-#{id} a[href^="https://incompetech.com/"]))
+        assert has_element?(view, "#music-#{id} [data-role=licence]", "CC BY 4.0")
+      end
     end
 
     test "every shelf book names the printed edition its text comes from" do

@@ -346,6 +346,15 @@ follows. Pressing Complete is still what records the Rosary, with
   kept in the browser as `lv:pray:prayer-rate`); a meditation always at 1x.
 - **Mute:** the speaker in the player mutes it without stopping it; the
   Rosary keeps moving at the recording's pace.
+- **Music beneath** (Abraham, 16 Dec 2026: "piano and strings 20db and
+  soft pad 18db no dip"): No Music, Piano and Strings or Soft Pad in the
+  voice sheet (`#prayer-music`), kept in the browser as `lv:pray:music`
+  (raw values `none`, `pianoStrings`, `softPad`, as the apps keep them),
+  off by default. Two of Kevin MacLeod's tracks (CC BY 4.0, credited at
+  `/credits#music`), served from `priv/static/audio/music`, looped through
+  Web Audio with a gain node (`assets/js/background_music.js`; iOS Safari
+  ignores `audio.volume`). In while the voice plays, out on a pause or a
+  mute, 4 s out after the last Amen; never ducked.
 - **The words lit:** where a recording is timed, the line being read is lit
   and kept in view, muted or not. `LumenViaeWeb.Live.Pray.TimedText` finds
   each timed line in the page's own words by the words it ends on, since the
