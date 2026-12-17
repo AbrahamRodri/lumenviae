@@ -4546,7 +4546,8 @@ html:has(#prayer) {
     justify-content: center;
     gap: 0.125rem;
     min-height: 5.75rem;
-    padding: 0.75rem 1.125rem;
+    /* The words stop where the face is still mostly dissolved */
+    padding: 0.75rem 6.875rem 0.75rem 1.125rem;
     overflow: hidden;
     border-radius: 1.125rem;
     border: 1px solid rgba(227, 188, 91, 0.28);
@@ -4583,7 +4584,6 @@ html:has(#prayer) {
   .season-card__title,
   .season-card__note {
     position: relative;
-    max-width: 15rem;
   }
 
   .season-card__title {
@@ -4606,6 +4606,10 @@ html:has(#prayer) {
   }
 
   @media (min-width: 640px) {
+    .season-card {
+      padding-right: 9.5rem;
+    }
+
     .season-card__painting {
       width: 15rem;
     }
