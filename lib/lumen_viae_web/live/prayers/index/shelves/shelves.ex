@@ -161,8 +161,12 @@ defmodule LumenViaeWeb.Live.Prayers.Index.Shelves do
       <ul class="season-cards">
         <li :for={card <- @cards}>
           <.link navigate={card.path} class="season-card" data-role="advent-card">
-            <span class="season-card__painting" style={face_style(card.painting)} aria-hidden="true">
-              <.painting painting={card.painting} sizes="(min-width: 640px) 240px, 168px" />
+            <span
+              class="season-card__painting"
+              style={face_style(face(card.painting))}
+              aria-hidden="true"
+            >
+              <.painting painting={face(card.painting)} sizes="(min-width: 640px) 240px, 168px" />
             </span>
             <span class="season-card__title">{Book.list_name(card.prayer)}</span>
             <span class="season-card__note">{card.note}</span>
@@ -173,9 +177,14 @@ defmodule LumenViaeWeb.Live.Prayers.Index.Shelves do
     """
   end
 
-  # How far past filling its box an Advent card's painting is drawn, about
-  # its focal point, so the face alone shows: the apps' zooms
+  # How far past filling its box an Advent card's painting is drawn, and
+  # how far down it the box is cut, so the whole head shows (King David's
+  # crown, Mary's head): the apps' faces. Cut at the painting's own focal
+  # point, so shallow a box loses the top of the head.
   @face_zooms %{"psalm_king_david" => 1.25, "season_advent" => 1.9}
+  @face_heights %{"psalm_king_david" => 0.15, "season_advent" => 0.12}
+
+  defp face({name, x, y}), do: {name, x, Map.get(@face_heights, name, y)}
 
   defp face_style({name, x, y}) do
     "--face-zoom: #{Map.get(@face_zooms, name, 1)}; --face-origin: #{round(x * 100)}% #{round(y * 100)}%"
