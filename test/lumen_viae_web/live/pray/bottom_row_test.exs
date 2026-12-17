@@ -158,6 +158,7 @@ defmodule LumenViaeWeb.Live.Pray.BottomRowTest do
              )
 
       assert has_element?(view, "#sheet-voice #prayer-music button[data-prayer-music=softPad]")
+      assert has_element?(view, "#sheet-voice #prayer-music button[data-prayer-music=sleepyHead]")
 
       # TEXT: the size, the prayers' language, the words, the reading page
       # and the images.

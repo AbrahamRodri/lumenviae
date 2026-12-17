@@ -275,12 +275,12 @@
         >
           <p class="font-garamond text-lg text-ink-light">{track.name}</p>
           <p class="font-garamond italic text-base text-ink-muted leading-snug mt-0.5">
-            "{track.title}", Kevin MacLeod (<a
+            "{track.title}", {track.maker} (<a
               href={track.url}
               rel="noopener"
               target="_blank"
               class="underline decoration-night-line underline-offset-4 hover:text-gilt"
-            >incompetech.com</a>). Looped for the Rosary said aloud.
+            >{track.site}</a>). Looped for the Rosary said aloud.
           </p>
           <p class="mt-2"><.licence_pill licence={track.licence} /></p>
         </li>

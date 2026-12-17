@@ -32,21 +32,37 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
       id: "piano-strings",
       title: "Immersed",
       name: "Piano and Strings",
+      maker: "Kevin MacLeod",
+      site: "incompetech.com",
+      licence: @cc_by,
       url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010"
     },
     %{
       id: "soft-pad",
       title: "Soaring",
       name: "Soft Pad",
+      maker: "Kevin MacLeod",
+      site: "incompetech.com",
+      licence: @cc_by,
       url: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600040"
+    },
+    %{
+      id: "sleepy-head",
+      title: "Sleepy Head",
+      name: "Sleepy Head",
+      maker: "Tsorthan Grove",
+      site: "opengameart.org",
+      licence: @cc0,
+      url: "https://opengameart.org/content/sleepy-head"
     }
   ]
 
   @doc """
   The music that may play beneath the Rosary said aloud, each `%{id:,
-  title:, name:, url:, licence:}`: Kevin MacLeod's, under CC BY 4.0.
+  title:, name:, maker:, site:, url:, licence:}`: Kevin MacLeod's under
+  CC BY 4.0, and Tsorthan Grove's under CC0.
   """
-  def music, do: Enum.map(@music, &Map.put(&1, :licence, @cc_by))
+  def music, do: @music
 
   @doc """
   The Prayer Book's chapters in the book's order, each `%{chapter:,
