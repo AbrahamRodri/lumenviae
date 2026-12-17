@@ -181,6 +181,8 @@ export default {
   autostart() {
     if (this.dead || this.steps.length === 0) return
     if (this.loadedIndex !== this.index) this.load()
+    // The music comes up through the stillness, as in the apps.
+    this.music.play()
     const quiet = stillnessLeft(this.el)
     if (quiet > 0) {
       this.stillTimer = setTimeout(() => this.sound(), quiet)
@@ -201,7 +203,10 @@ export default {
         this.music.play()
         this.render()
       })
-      .catch(() => {})
+      .catch(() => {
+        // The browser held the voice back until a tap: so is the music.
+        if (!this.playing) this.music.pause()
+      })
   },
 
   destroyed() {

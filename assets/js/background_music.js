@@ -9,10 +9,14 @@
 // puts Piano and Strings 20 dB under the voice and 0.071 puts the Soft
 // Pad 18 dB under. The music never dips under the words.
 //
-// Played through Web Audio, not an Audio element: a looping buffer has no
-// gap at its seam, and iOS Safari ignores an element's volume. The file is
-// fetched from this site, so no CORS question arises. The music always
-// plays at 1x, whatever the prayers' speed.
+// Each track is a looping Audio element routed through one Web Audio gain:
+// iOS Safari ignores an element's volume, and a decoded buffer of a
+// four-minute track would take some 90 MB on a phone. The files are served
+// from this site, so the routing raises no CORS question. Safari starts an
+// AudioContext only from a tap, so the one context is shared by every
+// player on the page and woken by any tap, and again when the page comes
+// back or a call ends. The music always plays at 1x, whatever the
+// prayers' speed.
 
 const KEY = "lv:pray:music"
 const FADE_IN = 3
@@ -40,17 +44,68 @@ function saveChoice(choice) {
   }
 }
 
-const buffers = new Map()
+// One context and one element per track for the whole page: an element can
+// be routed into Web Audio only once, and a context begun from a tap stays
+// usable across the LiveView's remounts.
+let shared = null
+const players = new Set()
+
+function context() {
+  if (shared) return shared
+  const Context = window.AudioContext || window.webkitAudioContext
+  if (!Context) return null
+  shared = { ctx: new Context(), tracks: new Map() }
+  const resume = () => {
+    if (shared.ctx.state !== "running") shared.ctx.resume().catch(() => {})
+  }
+  // Any tap may start the context; a page come back or a call ended
+  // ("interrupted" on iOS) needs it started again while music is wanted.
+  document.addEventListener("pointerdown", resume, true)
+  document.addEventListener("click", resume, true)
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && wanted()) resume()
+  })
+  shared.ctx.addEventListener("statechange", () => {
+    if (wanted()) resume()
+  })
+  return shared
+}
+
+function wanted() {
+  for (const player of players) if (player.wanted && player.choice !== "none") return true
+  return false
+}
+
+function track(choice) {
+  const page = context()
+  if (!page) return null
+  if (page.tracks.has(choice)) return page.tracks.get(choice)
+  const element = new Audio(TRACKS[choice].url)
+  element.loop = true
+  element.preload = "none"
+  element.playsInline = true
+  let gain = null
+  try {
+    const source = page.ctx.createMediaElementSource(element)
+    gain = page.ctx.createGain()
+    gain.gain.value = 0
+    source.connect(gain)
+    gain.connect(page.ctx.destination)
+  } catch (_unrouted) {
+    return null
+  }
+  const entry = { element, gain, stopAt: null }
+  page.tracks.set(choice, entry)
+  return entry
+}
 
 export class BackgroundMusic {
   constructor() {
     this.choice = savedChoice()
     this.wanted = false
     this.muted = false
-    this.ctx = null
-    this.source = null
-    this.gain = null
     this.playingChoice = null
+    players.add(this)
   }
 
   // The Rosary's voice is (or is about to be) heard.
@@ -80,106 +135,62 @@ export class BackgroundMusic {
     if (choice !== "none" && !(choice in TRACKS)) return
     this.choice = choice
     saveChoice(choice)
-    if (this.playingChoice !== choice) this.fadeOut(1.2)
+    if (this.playingChoice && this.playingChoice !== choice) this.fadeOut(1.2)
     this.sync()
   }
 
   destroy() {
     this.wanted = false
-    this.stopSource()
-    if (this.ctx) this.ctx.close().catch(() => {})
-    this.ctx = null
+    this.fadeOut(0.3)
+    players.delete(this)
   }
 
-  context() {
-    if (this.ctx) return this.ctx
-    const Context = window.AudioContext || window.webkitAudioContext
-    if (!Context) return null
-    this.ctx = new Context()
-    return this.ctx
-  }
-
-  async sync() {
+  // Called inside a tap where it can be, so Safari lets both the context
+  // and the element start.
+  sync() {
     if (!this.wanted || this.choice === "none") return
-    const ctx = this.context()
-    if (!ctx) return
-    if (ctx.state === "suspended") ctx.resume().catch(() => {})
-    if (this.source && this.playingChoice === this.choice) {
-      this.applyLevel(0.6)
-      return
+    const page = context()
+    if (!page) return
+    if (page.ctx.state !== "running") page.ctx.resume().catch(() => {})
+    const entry = track(this.choice)
+    if (!entry) return
+    if (entry.stopAt) {
+      clearTimeout(entry.stopAt)
+      entry.stopAt = null
     }
-    const choice = this.choice
-    const buffer = await this.load(choice)
-    if (!buffer || !this.wanted || this.choice !== choice || this.ctx !== ctx) return
-    if (this.source && this.playingChoice === choice) return
-
-    const gain = ctx.createGain()
-    gain.gain.value = 0
-    gain.connect(ctx.destination)
-    const source = ctx.createBufferSource()
-    source.buffer = buffer
-    source.loop = true
-    source.connect(gain)
-    source.start()
-    this.source = source
-    this.gain = gain
-    this.playingChoice = choice
-    this.applyLevel(FADE_IN / 3)
-  }
-
-  async load(choice) {
-    if (buffers.has(choice)) return buffers.get(choice)
-    try {
-      const response = await fetch(TRACKS[choice].url)
-      if (!response.ok) return null
-      const data = await response.arrayBuffer()
-      const ctx = this.context()
-      const buffer = await new Promise((resolve, reject) =>
-        ctx.decodeAudioData(data, resolve, reject)
-      )
-      buffers.set(choice, buffer)
-      return buffer
-    } catch (_failed) {
+    const fresh = this.playingChoice !== this.choice
+    this.playingChoice = this.choice
+    if (entry.element.paused) {
       // No music is better than a Rosary held up for it.
-      return null
+      entry.element.play().catch(() => {})
     }
+    this.applyLevel(fresh ? FADE_IN / 3 : 0.2)
   }
 
   // Eases the gain to where it belongs: the track's level, or nothing when
   // muted. The time constant is a third of the fade, so it is nearly there.
   applyLevel(seconds) {
-    if (!this.gain || !this.ctx || !this.playingChoice) return
+    if (!this.playingChoice || !shared) return
+    const entry = shared.tracks.get(this.playingChoice)
+    if (!entry) return
     const target = this.muted ? 0 : TRACKS[this.playingChoice].gain
-    const now = this.ctx.currentTime
-    this.gain.gain.cancelScheduledValues(now)
-    this.gain.gain.setTargetAtTime(target, now, Math.max(seconds, 0.01))
+    const now = shared.ctx.currentTime
+    entry.gain.gain.cancelScheduledValues(now)
+    entry.gain.gain.setTargetAtTime(target, now, Math.max(seconds, 0.01))
   }
 
   fadeOut(seconds) {
-    if (!this.source || !this.ctx) return
-    const { source, gain, ctx } = this
-    const now = ctx.currentTime
-    gain.gain.cancelScheduledValues(now)
-    gain.gain.setTargetAtTime(0, now, seconds / 3)
-    try {
-      source.stop(now + seconds)
-    } catch (_stopped) {
-      // Already stopped.
-    }
-    this.source = null
-    this.gain = null
+    if (!this.playingChoice || !shared) return
+    const entry = shared.tracks.get(this.playingChoice)
     this.playingChoice = null
-  }
-
-  stopSource() {
-    if (!this.source) return
-    try {
-      this.source.stop()
-    } catch (_stopped) {
-      // Already stopped.
-    }
-    this.source = null
-    this.gain = null
-    this.playingChoice = null
+    if (!entry) return
+    const now = shared.ctx.currentTime
+    entry.gain.gain.cancelScheduledValues(now)
+    entry.gain.gain.setTargetAtTime(0, now, seconds / 3)
+    if (entry.stopAt) clearTimeout(entry.stopAt)
+    entry.stopAt = setTimeout(() => {
+      entry.stopAt = null
+      entry.element.pause()
+    }, seconds * 1000 + 200)
   }
 }
