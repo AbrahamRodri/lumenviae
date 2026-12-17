@@ -96,6 +96,7 @@ defmodule LumenViaeWeb.Components.SiteTags do
 
   defp public?(request_path) do
     request_path
+    |> String.downcase()
     |> String.split("/", trim: true)
     |> List.first()
     |> then(&(&1 not in @private_paths))

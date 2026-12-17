@@ -122,8 +122,12 @@ path and the words below working.
   them and writes them with `textContent`. So the page must stay a plain
   controller page: LiveView sends the whole address, fragment included, when
   it joins, and the analytics tags may read it. It has no `app.js` and no
-  tag (`SiteTags` refuses the path as well), and an enforced Content Security
-  Policy of its own: one script by nonce, and no connection to anywhere.
+  tag, for anybody, whatever they accepted (`SiteTags` refuses the path as
+  well, its not found page included), and an enforced Content Security
+  Policy of its own: one script by nonce, and no connection to anywhere, so
+  a tag added by Cloudflare itself would not run either. Outside the LiveView
+  session it is always a full page load, so no script is left running from
+  the page before. The title and the meta tags name the mysteries alone.
 - **Nothing is stored.** No account, no list of who was asked or who came.
   The page view is counted as any page's is, by its route.
 - **Language.** Spanish when the browser asks for it first, else English.
