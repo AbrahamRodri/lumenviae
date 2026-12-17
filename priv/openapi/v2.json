@@ -6573,7 +6573,7 @@
                             "type": "string"
                           },
                           "meditation_set_id": {
-                            "description": "The meditation set prayed. Required unless `form` names another form.",
+                            "description": "The meditation set prayed. Required unless `form` names another form, or the set is one built into the app: then leave it out and send `form: meditation_set` with the `category`.",
                             "nullable": true,
                             "type": "integer"
                           },

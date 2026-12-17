@@ -339,7 +339,9 @@ neither does a Rosary abandoned before its Amen.
 Rosaries too, each at its Amen and under the same rules: `form`
 (`scriptural`, `no_meditation` for the Audio Rosary, `seven_sorrows` for
 the chaplet without a set, `guided` for "Your First Rosary"), the
-`category` prayed, and no `meditation_set_id`. Any completion may carry
+`category` prayed, and no `meditation_set_id`. A set the app carries itself
+(a negative id) goes as `form: meditation_set` with its `category`, and
+never its id. Any completion may carry
 `app_version`, the `versionName`'s numbers. `meditation_set_id` is null in
 the answer to a Rosary without a set. A `form` or `category` the API does
 not know is `400 invalid_argument`.

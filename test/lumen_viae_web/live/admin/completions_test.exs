@@ -49,6 +49,30 @@ defmodule LumenViaeWeb.Live.Admin.CompletionsTest do
     assert html =~ "Guided Rosary"
   end
 
+  test "a set built into the app is counted as a set, and named as built in", %{conn: conn} do
+    {:ok, _} =
+      Rosary.record_completion(nil, %{
+        form: "meditation_set",
+        category: "joyful",
+        source: "ios"
+      })
+
+    report = Rosary.completion_report(7, %{}, actor: admin())
+    assert report.forms == %{"meditation_set" => 1}
+    assert report.sets == []
+
+    assert [%{set_name: "Set built into the app", category: "joyful"}] =
+             Rosary.get_recent_completions(1, actor: admin())
+
+    for path <- ["/admin/completions", "/admin"] do
+      {:ok, _view, html} = live(conn, path)
+      assert html =~ "Set built into the app"
+    end
+
+    {:ok, view, _html} = live(conn, "/admin/analytics")
+    assert render_async(view) =~ "Meditation set"
+  end
+
   test "the report counts, ranks and narrows" do
     joyful = create_set("Report Joyful #{System.unique_integer([:positive])}")
     other = create_set("Report Other #{System.unique_integer([:positive])}")
