@@ -57,6 +57,11 @@ function context() {
   shared = { ctx: new Context(), tracks: new Map() }
   const resume = () => {
     if (shared.ctx.state !== "running") shared.ctx.resume().catch(() => {})
+    // A track the browser refused before a tap gets its chance now.
+    for (const player of players) {
+      const entry = player.wanted && player.playingChoice && shared.tracks.get(player.playingChoice)
+      if (entry && entry.owner === player && entry.element.paused) entry.element.play().catch(() => {})
+    }
   }
   // Any tap may start the context; a page come back or a call ended
   // ("interrupted" on iOS) needs it started again while music is wanted.
@@ -94,7 +99,7 @@ function track(choice) {
   } catch (_unrouted) {
     return null
   }
-  const entry = { element, gain, stopAt: null }
+  const entry = { element, gain, stopAt: null, owner: null }
   page.tracks.set(choice, entry)
   return entry
 }
@@ -160,6 +165,9 @@ export class BackgroundMusic {
     }
     const fresh = this.playingChoice !== this.choice
     this.playingChoice = this.choice
+    // The newest player on the page owns the track: an old one leaving
+    // after a remount must not fade it.
+    entry.owner = this
     if (entry.element.paused) {
       // No music is better than a Rosary held up for it.
       entry.element.play().catch(() => {})
@@ -172,7 +180,7 @@ export class BackgroundMusic {
   applyLevel(seconds) {
     if (!this.playingChoice || !shared) return
     const entry = shared.tracks.get(this.playingChoice)
-    if (!entry) return
+    if (!entry || entry.owner !== this) return
     const target = this.muted ? 0 : TRACKS[this.playingChoice].gain
     const now = shared.ctx.currentTime
     entry.gain.gain.cancelScheduledValues(now)
@@ -183,7 +191,7 @@ export class BackgroundMusic {
     if (!this.playingChoice || !shared) return
     const entry = shared.tracks.get(this.playingChoice)
     this.playingChoice = null
-    if (!entry) return
+    if (!entry || entry.owner !== this) return
     const now = shared.ctx.currentTime
     entry.gain.gain.cancelScheduledValues(now)
     entry.gain.gain.setTargetAtTime(0, now, seconds / 3)
