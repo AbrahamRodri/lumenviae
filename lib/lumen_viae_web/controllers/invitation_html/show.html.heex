@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang={@lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0A0A15" />
+    <meta name="apple-itunes-app" content="app-id=6760320749" />
+    <title>{title(@category, @lang, @t)} | Lumen Viae</title>
+    <meta name="description" content={@t.kicker} />
+    <% image = preview_image(@category) %>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lumen Viae" />
+    <meta property="og:title" content={title(@category, @lang, @t)} />
+    <meta property="og:description" content={@t.kicker} />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={image.width} />
+    <meta property="og:image:height" content={image.height} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href={~p"/fonts/eb-garamond-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={~p"/fonts/cinzel-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href={~p"/assets/css/app.css"} />
+  </head>
+  <body class="site text-ink-light">
+    <main class="invitation">
+      <div class="invitation__painting" aria-hidden="true">
+        <MysteryPainting.picture
+          category={@category || "joyful"}
+          sizes="(min-width: 40rem) 40rem, 100vw"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="invitation__words">
+        <p class="kicker">{@t.kicker}</p>
+        <h1 class="invitation__title">{title(@category, @lang, @t)}</h1>
+        <p :if={line = form_line(@form, @set, @t)} class="invitation__form">{line}</p>
+
+        <%!-- Both stand empty and hidden until the script finds them in the
+              link. They are written as text, never as markup. --%>
+        <section id="invitation-intention" class="invitation__part" hidden>
+          <h2 class="kicker">{@t.intention}</h2>
+          <p class="invitation__intention" data-text dir="auto"></p>
+        </section>
+
+        <section id="invitation-time" class="invitation__part" hidden>
+          <h2 class="kicker" data-kicker data-ahead={@t.ahead} data-past={@t.past}></h2>
+          <p class="invitation__time">
+            <time><span data-day></span> <span data-hour></span></time>
+          </p>
+          <p class="invitation__note">{@t.zone}</p>
+        </section>
+
+        <noscript>
+          <p class="invitation__note invitation__part">{@t.no_script}</p>
+        </noscript>
+
+        <div class="invitation__app">
+          <p>{@t.app}</p>
+          <a href={PageMeta.app_store_url()} class="invitation__badge">
+            <img src={@t.badge.src} alt={@t.badge.alt} width="168" height="56" />
+          </a>
+          <p class="invitation__note">{@t.again}</p>
+          <a
+            :if={path = app_path(@category, @form, @set)}
+            id="invitation-open"
+            class="btn-outline-gold"
+            data-app={path}
+            hidden
+          >
+            {@t.open}
+          </a>
+        </div>
+
+        <a href={here_path(@category, @set)} class="invitation__here">{@t.here}</a>
+        <p id="invitation-private" class="invitation__note" hidden>{@t.private}</p>
+      </div>
+    </main>
+
+    <%!-- The rules are the app's own (RosaryInvitation.swift and
+          RosaryIntention.swift); change both together. --%>
+    <script nonce={@nonce}>
+      (function () {
+        "use strict";
+        var LIMIT = 200, LONGEST = 2600, DAY = 86400;
+
+        function values() {
+          var found = Object.create(null), raw = location.hash.slice(1);
+          if (raw.length > LONGEST) return found;
+          raw.split("&").forEach(function (pair) {
+            var at = pair.indexOf("=");
+            if (at < 1) return;
+            var name = pair.slice(0, at);
+            if (!(name in found)) found[name] = pair.slice(at + 1);
+          });
+          return found;
+        }
+
+        // One line of text, or null: too long, badly written and empty
+        // are all no intention at all.
+        function intention(raw) {
+          if (!raw) return null;
+          var text;
+          try { text = decodeURIComponent(raw); } catch (_) { return null; }
+          text = text
+            .replace(/[^\S﻿]|\u0085/gu, " ")
+            .replace(/(?![‌‍])[\p{Cc}\p{Cf}]/gu, "")
+            .replace(/ +/g, " ")
+            .trim();
+          return text && Array.from(text).length <= LIMIT ? text : null;
+        }
+
+        function hour(raw) {
+          if (!/^[0-9]{10}$/.test(raw || "")) return null;
+          var left = Number(raw) - Date.now() / 1000;
+          return left >= -DAY && left <= 366 * DAY ? new Date(Number(raw) * 1000) : null;
+        }
+
+        function show() {
+          var found = values(), words = intention(found["for"]), time = hour(found.at);
+
+          var part = document.getElementById("invitation-intention");
+          part.querySelector("[data-text]").textContent = words || "";
+          part.hidden = !words;
+
+          part = document.getElementById("invitation-time");
+          part.hidden = !time;
+          if (time) {
+            var kicker = part.querySelector("[data-kicker]");
+            kicker.textContent = time > new Date() ? kicker.dataset.ahead : kicker.dataset.past;
+            part.querySelector("time").dateTime = time.toISOString();
+            part.querySelector("[data-day]").textContent = time.toLocaleDateString(navigator.language, {
+              weekday: "long", month: "long", day: "numeric"
+            });
+            part.querySelector("[data-hour]").textContent = time.toLocaleTimeString(navigator.language, {
+              hour: "numeric", minute: "2-digit", timeZoneName: "short"
+            });
+          }
+          document.getElementById("invitation-private").hidden = !words && !time;
+
+          // An iPhone or an iPad, which says it is a Mac with a touch screen
+          var open = document.getElementById("invitation-open");
+          if (open && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+              (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
+            open.href = open.dataset.app + (words || time ? location.hash : "");
+            open.hidden = false;
+          }
+        }
+
+        window.addEventListener("hashchange", show);
+        show();
+      })();
+    </script>
+  </body>
+</html>

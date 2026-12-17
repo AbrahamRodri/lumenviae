@@ -49,8 +49,9 @@ time, as its desktop version. The console
 | `/spiritual-reading` | `LumenViaeWeb.Live.SpiritualReading.Index` | The Spiritual Reading shelf, as the app's `SpiritualReadingView`: the open book, the shelf's name, "Classic Catholic books to read, or to listen to", Augustine's "Take up and read", the five books as covers in their own cloth (two across on a phone, five on a wide screen; the ribbon on a book with a reading under way in this browser), and the credit. Fetches no text. |
 | `/spiritual-reading/:book_id` | `LumenViaeWeb.Live.SpiritualReading.Book` | A book, as the app's `LibraryBookView`: its cover beside the title and author, Begin reading (or "Continue · III.V" where this browser left off), the contents ("Contents · 115 chapters") with each part's name pinned over its chapters and the parts' numerals down the edge, the chapter being read lit, the ones read dimmed and those more than two before it folded into "N earlier chapters", the listen chip on each row a LibriVox track opens on (its length; "31:05 in" where this browser left the voice), and the credit (Gutenberg's text, LibriVox's volunteers). From 1024px the head stands in a column beside the contents. `:book_id` is the catalogue's (`imitation-of-christ`). |
 | `/spiritual-reading/:book_id/:chapter` | `LumenViaeWeb.Live.SpiritualReading.Chapter` | A chapter read in place, as the app's `LibraryChapterReaderView`: the place in the book as a hairline, the part and heading over the title with "8 of 115", the text on night with the versal, the edition's footnote markers linked to the notes at the foot, the chapters either side by their headings, and the contents (a rail from 1024px, a list above the text on a phone); where a LibriVox track reads the chapter, Hear this read under the title, and the player. `:chapter` counts from 1. |
+| `/pray-together/:category/:form` | `LumenViaeWeb.InvitationController` | A Rosary somebody was asked to pray, for a reader without the iPhone app. Not a LiveView; see "The invitation". |
 
-All thirty-five are in the `:public` live session in `router.ex`. A set
+All but the last are in the `:public` live session in `router.ex`, thirty-five of them. A set
 that does not exist, or is hidden, answers 404, and so do an unknown
 category, an unknown chapter, an unknown order, an unknown prayer, an
 unknown chant section, an unknown sung set, an unknown chant and an
@@ -97,6 +98,49 @@ of `/meditation-sets/`, `/prayers/orders/*/pray` and a Consecration day's
 steps (`/consecration/days/*?step=`). A crawler that walked the
 prayer flow once pressed Complete often enough to leave Rosaries nobody had
 prayed; see `docs/COMPLETION_ANALYTICS.md`.
+
+## The invitation
+
+The iPhone app (4.6) sends a link that asks others to pray the same Rosary:
+
+    https://www.lumenviae.org/pray-together/<category>/<form>#for=<intention>&at=<seconds>
+
+With the app, the link opens the app; without it, this page. The app's side
+is `RosaryInvitation.swift`, and both read a link by the same rules, so
+change them together. The links are in people's messages for good: keep the
+path and the words below working.
+
+| Part | What it is | When it is wrong |
+| --- | --- | --- |
+| `<category>` | one of `LumenViae.Rosary.Categories.slugs/0` | "The Holy Rosary", with no more said |
+| `<form>` | `scriptural`, `aloud` (the Audio Rosary), `app` (the set the app carries itself), or a meditation set's id | the mysteries alone; so is a set that is hidden or of other mysteries |
+| `for` | the sender's intention, percent-encoded, only if they chose to send it. One line, at most 200 code points once control and format characters are out | not shown |
+| `at` | the hour to pray together, ten digits of Unix seconds, from a day ago to 366 days ahead | not shown |
+
+- **The server never has the intention or the hour.** They are in the
+  fragment, which a browser does not send. The page's one inline script reads
+  them and writes them with `textContent`. So the page must stay a plain
+  controller page: LiveView sends the whole address, fragment included, when
+  it joins, and the analytics tags may read it. It has no `app.js` and no
+  tag (`SiteTags` refuses the path as well), and an enforced Content Security
+  Policy of its own: one script by nonce, and no connection to anywhere.
+- **Nothing is stored.** No account, no list of who was asked or who came.
+  The page view is counted as any page's is, by its route.
+- **Language.** Spanish when the browser asks for it first, else English.
+- **Search.** `noindex`, and not in the sitemap. `robots.txt` leaves it open,
+  since the crawlers that draw a message's preview obey that file.
+- **"I have the app"** shows on an iPhone or iPad only. A browser inside
+  another app opens no universal link, so it is the same link in the app's
+  own scheme, `lumenviae://pray-together/...`.
+
+**What opens the app** is `/.well-known/apple-app-site-association`
+(`LumenViaeWeb.AppSiteAssociationController`): JSON, no redirect, for the app
+`UMW55JA6M2.com.lumenviae.app` and the paths under `/pray-together/` alone.
+Apple's servers fetch it and keep it for up to a day, then each phone asks
+Apple as it installs or updates the app. A new path that should open the app
+goes in that file and in the app's `RosaryInvitation` or `AppRouter`. The
+app's half is the associated domain `applinks:www.lumenviae.org` in its
+`Config/app.entitlements`: `www` only, as the bare host redirects.
 
 ## Archived pages
 

@@ -582,3 +582,8 @@ artwork, the chant recordings and score pages (public, content-addressed,
 downloaded in the background and checked against `sha256`; a recording
 not yet saved streams), Missale Meum, Gutenberg, LibriVox. The one requirement on the
 API: every URL it hands out must be GET-able with no headers and no auth.
+
+From 4.6 the app also sends people links to the website,
+`/pray-together/<category>/<form>`, and opens them itself through
+`/.well-known/apple-app-site-association`. Both must keep answering: see
+"The invitation" in [PUBLIC_SITE.md](PUBLIC_SITE.md).

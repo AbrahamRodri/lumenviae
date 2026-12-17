@@ -1207,7 +1207,7 @@ after a deploy is docs/DEPLOY_WATCH.md.
 lib/lumen_viae_web/
 ├── components/          shared function components
 ├── controllers/api/     JSON API for the iOS app
-├── controllers/         also the site's few non-page answers (security.txt, a chant's score pages)
+├── controllers/         also the site's few non-page answers (security.txt, apple-app-site-association, the invitation to pray, a chant's score pages)
 ├── live/                LiveViews, grouped by domain area
 ├── plugs/               canonical host, admin authentication
 └── router.ex
