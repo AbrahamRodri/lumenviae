@@ -134,7 +134,7 @@ defmodule LumenViae.Rosary.BookFaultsTest do
 
       # As the last release's words would have left it.
       LumenViae.Repo.query!(
-        "update library_editions set version = 'older', updated_at = now() + interval '1 hour' where document = 'prayer_book_es'"
+        "update library_editions set version = 'older', updated_at = timezone('utc', now()) + interval '1 hour' where document = 'prayer_book_es'"
       )
 
       assert Rosary.date_prayer_book_spanish(actor: admin()) == :ok

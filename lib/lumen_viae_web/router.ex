@@ -163,6 +163,14 @@ defmodule LumenViaeWeb.Router do
     # no header, no footer, not in the menu or sitemap.xml. See AdventHTML.
     get "/advent", AdventController, :show
 
+    # A Rosary somebody was asked to pray, for a reader without the iPhone
+    # app. A plain page with no site script: the link's fragment holds the
+    # sender's intention, which must not reach the server. The shorter
+    # paths are links cut short. See InvitationController.
+    get "/pray-together", InvitationController, :show
+    get "/pray-together/:category", InvitationController, :show
+    get "/pray-together/:category/:form", InvitationController, :show
+
     # The hook counts a page reached by a link inside the site, which never
     # goes through the pipeline above.
     live_session :public, on_mount: LumenViaeWeb.PageViews do
@@ -351,11 +359,15 @@ defmodule LumenViaeWeb.Router do
   # SecurityTxtController.
   scope "/", LumenViaeWeb do
     get "/.well-known/security.txt", SecurityTxtController, :show
+
+    # The links that open the iPhone app. Apple takes no redirect and wants
+    # JSON, so no pipeline here either.
+    get "/.well-known/apple-app-site-association", AppSiteAssociationController, :show
   end
 
   # Connecting Claude to the MCP server (docs/MCP.md): the page an admin
   # approves it on, behind the session, then the endpoints Claude itself
-  # calls. The second takes all of /.well-known, so security.txt stays above.
+  # calls. The second takes all of /.well-known, so the two above stay there.
   scope "/" do
     pipe_through [:browser, LumenViaeWeb.Plugs.KnownRedirect, LumenViaeWeb.Plugs.ActAsAdmin]
 

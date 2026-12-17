@@ -14,8 +14,8 @@ defmodule LumenViaeWeb.Components.SiteTags do
   Google's nor Clarity's the banner and the footer's link go too.
 
   Only the public root layout draws these. The console has a layout of its
-  own and the Advent pages have none, and `drawn?/1` refuses their paths as
-  well, so a route that reaches the public layout by mistake still carries
+  own and the Advent pages and the invitation to pray have none, and
+  `drawn?/1` refuses their paths as well, so a route that reaches the public layout by mistake still carries
   nothing. It also refuses a crawler, a test (`LumenViaeWeb.TestTraffic`)
   and a server opened at this machine's own address, unless development
   asked for the tags. See "Analytics tags" in docs/PUBLIC_SITE.md.
@@ -24,7 +24,7 @@ defmodule LumenViaeWeb.Components.SiteTags do
 
   alias LumenViaeWeb.TestTraffic
 
-  @private_paths ~w(admin advent api mcp)
+  @private_paths ~w(admin advent api mcp pray-together)
   @this_machine ~w(localhost 127.0.0.1 ::1 [::1])
 
   attr :conn, Plug.Conn, required: true
@@ -96,6 +96,7 @@ defmodule LumenViaeWeb.Components.SiteTags do
 
   defp public?(request_path) do
     request_path
+    |> String.downcase()
     |> String.split("/", trim: true)
     |> List.first()
     |> then(&(&1 not in @private_paths))

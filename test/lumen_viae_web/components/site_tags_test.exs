@@ -69,6 +69,39 @@ defmodule LumenViaeWeb.Components.SiteTagsTest do
       for host <- ~w(localhost 127.0.0.1), do: assert_untagged(%{conn | host: host}, "/")
     end
 
+    # The sender's intention is in this page's address, after the #, and each
+    # of these scripts reads the address. Nor may a script be left running
+    # from the page before: that takes a LiveView or the site's own script,
+    # so a page with neither is always a full load.
+    test "an invitation to pray carries none of it, whatever was accepted", %{conn: conn} do
+      conn = put_req_cookie(conn, "_ga", "GA1.1.1.1")
+
+      for path <- ~w(/pray-together /pray-together/joyful /pray-together/joyful/aloud
+                     /pray-together/cheerful/zzz) do
+        assert_untagged(conn, path)
+
+        html = conn |> get(path) |> html_response(200)
+        assert [script] = html |> Floki.parse_document!() |> Floki.find("script")
+        assert Floki.attribute(script, "src") == []
+        refute html =~ "data-phx-"
+        refute html =~ "gtag"
+      end
+    end
+
+    test "nor does the not found page of a broken invitation", %{conn: conn} do
+      for path <- ["/pray-together/joyful/aloud/more", "/Pray-Together/joyful/aloud"] do
+        body = conn |> get(path) |> html_response(404)
+        for host <- @hosts, do: refute(body =~ host, "#{path} names #{host}")
+        refute body =~ "site-consent"
+      end
+    end
+
+    test "an invitation's intention, sent by mistake in the query, is not repeated",
+         %{conn: conn} do
+      html = conn |> get("/pray-together/joyful/aloud?for=For%20Anna") |> html_response(200)
+      refute html =~ "Anna"
+    end
+
     # A request carries no answer to the banner (it is kept in the browser's
     # storage), so the server can never know of a yes.
     test "Google's and Clarity's scripts are never in the page", %{conn: conn} do
