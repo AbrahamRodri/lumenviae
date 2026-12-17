@@ -82,7 +82,7 @@ defmodule LumenViaeWeb.Live.Home.InfoPagesTest do
       {:ok, view, html} = live(conn, "/privacy-policy")
 
       assert page_title(view) =~ "Privacy Policy"
-      assert html =~ "Last updated: December 16, 2026"
+      assert html =~ "Last updated: December 17, 2026"
 
       for heading <- [
             "Information We Collect",
