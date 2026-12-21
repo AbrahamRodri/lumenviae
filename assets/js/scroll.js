@@ -1,8 +1,11 @@
 // The one way the site scrolls by itself. A page that follows a voice,
 // travels to a place or opens somewhere other than its top asks this for
-// it, and never calls scrollTo or scrollIntoView with the browser's own
+// it, in place of scrollTo or scrollIntoView with the browser's own
 // "smooth" (which differs by browser, cannot be tuned, and starts again
-// from a standstill whenever the target changes).
+// from a standstill whenever the target changes). The Rosary page is on
+// it; the book player and the two reading-place hooks (book_player.js,
+// spiritual_reading_place.js, true_devotion_place.js) still scroll their
+// own way and are to follow.
 //
 //   import { pageScroll, FOLLOW, GO_TO } from "../scroll"
 //
@@ -21,9 +24,11 @@
 //    lines of a prayer, FOLLOW.reading for a page of prose, GO_TO.section
 //    for a travel. Each says where the thing comes to rest, how quick the
 //    spring is, and how far is too far to travel (then it is a jump).
-// 3. One rule for the hand. A wheel, a finger or a scrolling key takes the
-//    page at once; following waits `resumeAfter` from the last of them,
-//    then goes back to the voice at its next line. A travel (goTo) is
+// 3. One rule for the hand. A wheel, a finger that drags or a key that
+//    scrolls takes the page at once; following waits `resumeAfter` from
+//    the last of them, then goes back to the voice: to the line that
+//    arrived meanwhile, or the next one. A tap, or a key that presses a
+//    button, scrolls nothing and is not the hand. A travel (goTo) is
 //    asked for by the reader, so it is not held back, only cancelled by a
 //    later touch.
 //
@@ -44,6 +49,14 @@ export const GO_TO = {
 }
 
 const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Spacebar"]
+// Where a scrolling key is the control's own: any of them in a field,
+// Space on what Space presses.
+const FIELDS = "input, select, textarea, [contenteditable]"
+const PRESSED_BY_SPACE = "button, summary, [role=button]"
+// The longest frame the spring is stepped by, in seconds (two frames at
+// 60 a second): after a stalled frame the travel slows, where the exact
+// step would cover the whole gap at once.
+const LONGEST_FRAME = 1 / 30
 
 // One frame of a critically damped spring, exact for any `dt` (seconds):
 // from `pos` moving at `vel` toward `target`. `response` is the spring's,
@@ -90,12 +103,13 @@ class Scroller {
     this.wrote = null
     this.touching = false
     this.handAt = -Infinity
+    this.waiting = null
+    this.waitTimer = null
 
-    const hand = () => this.hand()
-    window.addEventListener("wheel", hand, { passive: true })
-    window.addEventListener("touchmove", hand, { passive: true })
+    window.addEventListener("wheel", () => this.hand(), { passive: true })
+    // A finger is the hand once it drags: a tap scrolls nothing.
     window.addEventListener(
-      "touchstart",
+      "touchmove",
       () => {
         this.touching = true
         this.hand()
@@ -103,8 +117,10 @@ class Scroller {
       { passive: true }
     )
     const lifted = () => {
+      if (!this.touching) return
       this.touching = false
       this.handAt = performance.now()
+      this.wait()
     }
     window.addEventListener("touchend", lifted, { passive: true })
     window.addEventListener("touchcancel", lifted, { passive: true })
@@ -113,6 +129,9 @@ class Scroller {
     // every listener has run.
     window.addEventListener("keydown", (event) => {
       if (!SCROLL_KEYS.includes(event.key)) return
+      const on = event.target instanceof Element ? event.target : null
+      if (on?.closest(FIELDS)) return
+      if ((event.key === " " || event.key === "Spacebar") && on?.closest(PRESSED_BY_SPACE)) return
       setTimeout(() => {
         if (!event.defaultPrevented) this.hand()
       }, 0)
@@ -123,6 +142,23 @@ class Scroller {
   hand() {
     this.handAt = performance.now()
     this.halt()
+    this.wait()
+  }
+
+  // A line that arrived while the page was the reader's is gone back to
+  // when the hold runs out, if it is still on the page: a meditation's
+  // next line can be half a minute away.
+  wait() {
+    clearTimeout(this.waitTimer)
+    if (!this.waiting || this.touching) return
+    const left = this.waiting.how.resumeAfter - (performance.now() - this.handAt)
+    this.waitTimer = setTimeout(() => {
+      const waiting = this.waiting
+      if (!waiting) return
+      if (this.yielding(waiting.how)) return this.wait()
+      this.waiting = null
+      if (waiting.element.isConnected) this.follow(waiting.element, waiting.how)
+    }, Math.max(0, left) + 16)
   }
 
   // True while the page is the reader's: a finger on it, or `how.resumeAfter`
@@ -132,10 +168,15 @@ class Scroller {
   }
 
   // Keeps `element` (what the voice is on) in view: left alone inside the
-  // band, else brought to rest at `how.rest`. Does nothing while the page
-  // is the reader's.
+  // band, else brought to rest at `how.rest`. While the page is the
+  // reader's it waits (see `wait`).
   follow(element, how = FOLLOW.words) {
-    if (!element || this.yielding(how)) return
+    if (!element) return
+    this.waiting = null
+    if (this.yielding(how)) {
+      this.waiting = { element, how }
+      return this.wait()
+    }
     const target = followTarget(
       {
         top: element.getBoundingClientRect().top,
@@ -152,11 +193,13 @@ class Scroller {
   // Travels to a place: "top", a number of pixels, or an element (which
   // comes to rest at `how.rest`).
   goTo(place, how = GO_TO.section) {
+    this.waiting = null
     this.travel(this.resolve(place, how.rest), how)
   }
 
   // Is there, with no travel.
   jump(place, rest = 0) {
+    this.waiting = null
     this.halt()
     this.write(this.resolve(place, rest))
   }
@@ -202,7 +245,7 @@ class Scroller {
     if (Math.abs(at - this.wrote) > 2 && at < room - 1) return this.hand()
 
     const goal = clamp(this.goal, 0, room)
-    const dt = Math.max(0, (now - this.last) / 1000)
+    const dt = Math.min(Math.max(0, (now - this.last) / 1000), LONGEST_FRAME)
     this.last = now
     const next = springStep(this.pos, this.vel, goal, dt, this.how.response)
     this.pos = clamp(next.pos, 0, room)
