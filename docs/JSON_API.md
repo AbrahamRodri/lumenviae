@@ -464,7 +464,7 @@ at midnight in the device's own calendar: not the prayer day), then:
 - the home screen's quotation is `items[(day_of_year + home_offset) mod
   count]`;
 - the one shown after praying is `items[(day_of_year + count div
-  after_prayer_offset_divisor) mod count]`, which with 17 quotations and a
+  after_prayer_offset_divisor) mod count]`, which with 16 quotations and a
   divisor of 2 is eight away from the home screen's, so a single session
   never shows the same line twice.
 
