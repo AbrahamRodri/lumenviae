@@ -141,7 +141,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalText do
         rail_name: name,
         proper?: false,
         posture: nil,
-        passages: Enum.map(section.body, &passage(&1, language))
+        passages: Enum.map(section.body, &(&1 |> passage(language) |> speakers()))
       }
     end)
   end
@@ -154,7 +154,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalText do
       rail_name: part.name,
       proper?: false,
       posture: @postures[part.posture],
-      passages: Enum.map(part.body, &passage(&1, language))
+      passages: Enum.map(part.body, &(&1 |> passage(language) |> speakers()))
     }
   end
 
@@ -272,6 +272,33 @@ defmodule LumenViaeWeb.Live.Missal.MissalText do
   end
 
   defp runs(line), do: PrayerText.runs(line)
+
+  # The Order of Mass names who speaks a line by a letter and a stop: "S."
+  # and "M." in English, "P." and "S." in Latin. Each is set in red, as ℣
+  # and ℟ are. Only in the Ordinary: a day's own text has no such marks,
+  # and a line there may open on "S. Paul".
+  @speaker ~r/\A([SMP]\.)(\s+\p{Lu}.*)\z/su
+
+  defp speakers({:single, side, items}), do: {:single, side, Enum.map(items, &speaker_item/1)}
+  defp speakers({:paired, items}), do: {:paired, Enum.map(items, &speaker_item/1)}
+
+  defp speakers({:blocks, latin, english}),
+    do: {:blocks, Enum.map(latin, &speaker_item/1), Enum.map(english, &speaker_item/1)}
+
+  defp speakers(passage), do: passage
+
+  defp speaker_item({:line, runs}), do: {:line, speaker(runs)}
+  defp speaker_item({:pair, latin, english}), do: {:pair, speaker(latin), speaker(english)}
+  defp speaker_item(item), do: item
+
+  defp speaker([{:text, text} | rest] = runs) do
+    case Regex.run(@speaker, text) do
+      [_, mark, said] -> [{:glyph, mark}, {:text, said} | rest]
+      nil -> runs
+    end
+  end
+
+  defp speaker(runs), do: runs
 
   # The versal on the first line of the first passage that has one.
   defp with_versal(section) do
