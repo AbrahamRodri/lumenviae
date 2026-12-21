@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-23T22:45:00Z",
+  "updated_at": "2026-12-21T23:45:00Z",
   "prayers": {
     "nicene_creed": {
       "title": "Credo Niceno-Constantinopolitano",
@@ -159,20 +159,20 @@
     },
     "actiones_nostras": {
       "title": "Te suplicamos, Señor",
-      "origin": "Misal y Breviario romanos · según el Misal diario y vesperal de Lefebvre (1962)",
-      "foot_credit": "Misal y Breviario romanos · según el Misal diario y vesperal de Lefebvre (1962)",
+      "origin": "Misal y Breviario romanos · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
+      "foot_credit": "Misal y Breviario romanos · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
       "text": "Te suplicamos, Señor, que con santas inspiraciones prevengas nuestras acciones, y con tus auxilios las continúes, para que todas nuestras oraciones y nuestras obras por ti empiecen y en ti terminen. Por Cristo nuestro Señor. Amén."
     },
     "visita_quaesumus": {
       "title": "Visita, Señor, esta morada",
-      "origin": "Oficio Divino, Completas · según el Misal diario y vesperal de Lefebvre (1962)",
-      "foot_credit": "Según el Misal diario y vesperal de Lefebvre (1962)",
+      "origin": "Oficio Divino, Completas · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
+      "foot_credit": "Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
       "text": "[Oremos.]\n\nVisita, Señor, esta morada; arroja de ella todas las asechanzas del enemigo; habiten en ella tus santos ángeles para que nos guarden en paz, y tu bendición permanezca siempre sobre nosotros. Por nuestro Señor Jesucristo.\n\n℟. Amén."
     },
     "fidelium_deus": {
       "title": "Oh Dios, creador y redentor de todos los fieles",
-      "origin": "La Misa · según el Misal diario y vesperal de Lefebvre (1962)",
-      "foot_credit": "Según el Misal diario y vesperal de Lefebvre (1962)",
+      "origin": "La Misa · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
+      "foot_credit": "Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
       "text": "Oh Dios, creador y redentor de todos los fieles; concede a las almas de tus siervos y siervas la remisión de todos sus pecados, para que, por nuestras fervorosas súplicas, consigan el perdón que siempre han deseado. Tú que vives y reinas con Dios Padre en unidad del Espíritu Santo."
     },
     "domine_non_sum_dignus": {
@@ -195,8 +195,8 @@
     },
     "confiteor": {
       "title": "Yo, pecador",
-      "origin": "La Misa · según el Misal diario y vesperal de Lefebvre (1962)",
-      "foot_credit": "Según el Misal diario y vesperal de Lefebvre (1962)",
+      "origin": "La Misa · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
+      "foot_credit": "Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
       "text": "Yo, pecador, me confieso a Dios todopoderoso,\na la bienaventurada siempre Virgen María,\nal bienaventurado san Miguel arcángel,\nal bienaventurado san Juan Bautista,\na los santos apóstoles Pedro y Pablo,\na todos los santos,\nque pequé gravemente con el pensamiento, palabra y obra;\n\npor mi culpa, por mi culpa, por mi gravísima culpa.\n\nPor tanto, ruego a la bienaventurada siempre Virgen María,\nal bienaventurado san Miguel arcángel,\nal bienaventurado san Juan Bautista,\na los santos apóstoles Pedro y Pablo,\na todos los santos,\nque roguéis por mí a Dios nuestro Señor."
     },
     "o_salutaris": {
@@ -273,8 +273,8 @@
     },
     "alma_redemptoris": {
       "title": "Madre del Redentor",
-      "origin": "Atribuida a Hermann de Reichenau, siglo XI · según Juan Pablo II (1995) y el Misal de Lefebvre (1962)",
-      "foot_credit": "Atribuida a Hermann de Reichenau, siglo XI · según Juan Pablo II (1995) y el Misal de Lefebvre (1962)",
+      "origin": "Atribuida a Hermann de Reichenau, siglo XI · según Juan Pablo II (1995) · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
+      "foot_credit": "Atribuida a Hermann de Reichenau, siglo XI · según Juan Pablo II (1995) · Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962",
       "text": "Madre del Redentor, Virgen fecunda, puerta del cielo siempre abierta,\nestrella del mar, ven a librar al pueblo que cae y se quiere levantar.\nAnte el asombro de cielo y tierra, engendraste a tu santo Creador\ny permaneces siempre virgen.\nRecibe el saludo del ángel Gabriel\ny ten piedad de nosotros, pecadores.\n\n[Durante el Adviento.]\n\n℣. El ángel del Señor anunció a María.\n℟. Y concibió por obra del Espíritu Santo.\n\n[Oración.]\n\nTe suplicamos, Señor, infundas tu gracia en nuestras almas, para que los que hemos conocido por el anuncio del ángel la encarnación de Jesucristo, tu Hijo, consigamos por su Pasión y su cruz participar de la gloria de la resurrección. Por el mismo Cristo, Señor nuestro.\n\n℟. Amén.\n\n[Desde el día de la Natividad hasta el de la Purificación.]\n\n℣. Después del parto, oh Virgen, has permanecido inmaculada.\n℟. Madre de Dios, intercede por nosotros.\n\n[Oración.]\n\n¡Oh Dios!, que por la fecunda virginidad de la bienaventurada siempre Virgen María has concedido al género humano los bienes de la salvación eterna, haznos sentir la intercesión de aquella, por quien hemos merecido recibir al autor de la vida, Jesucristo, tu Hijo y Señor nuestro.\n\n℟. Amén."
     },
     "litany_st_joseph": {

@@ -932,8 +932,9 @@ on the site's own night and gilt:
   Joyful, Sorrowful, Glorious), the words, and one phone, the fan and the
   phone at equal distances from the words. Under 78em it is the words over
   the fan, and the phone is left to the first band.
-- **The saints.** The five core authors as gilded holy cards, Sheen in the
-  middle: Augustine, Aquinas, Sheen, Liguori, Emmerich. Their portraits are
+- **The saints.** Five authors as gilded holy cards, Newman in the
+  middle: Augustine, Aquinas, Newman, Ignatius, Emmerich, each from a
+  painting known to be in the public domain. Their portraits are
   `priv/static/images/app/authors/<name>.webp` and `.jpg` (524x840, cut
   from the authors' own pictures in the console). The quotation under them
   is verbatim and English only: the Spanish page has none.

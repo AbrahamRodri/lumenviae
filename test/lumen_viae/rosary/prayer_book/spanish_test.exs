@@ -13,7 +13,7 @@ defmodule LumenViae.Rosary.PrayerBook.SpanishTest do
   # Change the file: bump its updated_at and set the new pair here. Every
   # text's source, or its marking as the team's translation, is listed in
   # priv/library/es/SOURCES.md.
-  @pinned {~U[2026-11-23 22:45:00Z], "6cfa4b4dcfbfa5c7"}
+  @pinned {~U[2026-12-21 23:45:00Z], "472d9f0b0f72cea8"}
 
   # The team's own translations, marked for the app's notice
   # (priv/library/es/SOURCES.md, the third list), plus the Seven Sorrows
@@ -238,9 +238,18 @@ defmodule LumenViae.Rosary.PrayerBook.SpanishTest do
 
     for {id, prayer} <- spanish, Map.has_key?(prayer, :origin) do
       cond do
-        english[id].origin_credit -> assert prayer.foot_credit == prayer.origin, id
-        prayer.origin =~ " · según " -> assert prayer.foot_credit =~ ~r/^Según /, id
-        true -> refute Map.has_key?(prayer, :foot_credit), id
+        english[id].origin_credit ->
+          assert prayer.foot_credit == prayer.origin, id
+
+        # Desclée De Brouwer's permission (15 Dec 2026) asks for its own words.
+        prayer.origin =~ " · Citas extraídas " ->
+          assert prayer.foot_credit =~ ~r/^Citas extraídas /, id
+
+        prayer.origin =~ " · según " ->
+          assert prayer.foot_credit =~ ~r/^Según /, id
+
+        true ->
+          refute Map.has_key?(prayer, :foot_credit), id
       end
     end
 
@@ -248,7 +257,7 @@ defmodule LumenViae.Rosary.PrayerBook.SpanishTest do
              "Según el Compendio del Catecismo de la Iglesia Católica"
 
     assert spanish["confiteor"].foot_credit ==
-             "Según el Misal diario y vesperal de Lefebvre (1962)"
+             "Citas extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España 1962"
 
     assert spanish["hail_mary"].foot_credit ==
              "Según el Compendio del Catecismo de la Iglesia Católica"

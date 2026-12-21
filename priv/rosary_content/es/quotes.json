@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:55:00Z",
+  "updated_at": "2026-12-21T23:45:00Z",
   "quotes": [
     {
       "author": "St. Pius X",
@@ -81,13 +81,6 @@
       "author": "St. Padre Pio",
       "name": "San Pío de Pietrelcina",
       "text": "El Rosario es el arma para estos tiempos."
-    },
-    {
-      "author": "Bl. Fulton J. Sheen",
-      "name": "Beato Fulton J. Sheen",
-      "text": "El Rosario es el libro de los ciegos, en el que las almas ven y viven el mayor drama de amor que el mundo haya conocido jamás.",
-      "source": "El primer amor del mundo",
-      "ai_translated": true
     },
     {
       "author": "St. Francis de Sales",

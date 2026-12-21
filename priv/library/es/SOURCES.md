@@ -209,6 +209,11 @@ form is used and the difference is listed.
 13. Dom Gaspar Lefebvre, *Misal diario y vesperal*, translated by P. Germán
     Prado and the monks of Silos (Desclée de Brouwer, 1962), on
     [archive.org](https://archive.org/details/misal-diario-y-vesperal-1962-gaspar-lefebvre).
+    Desclée De Brouwer gave permission on 15 December 2026, on condition of
+    its credit line, which each prayer taken from it prints: "Citas
+    extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la
+    traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España
+    1962". Do not reword it.
 14. P. Remigio Vilariño, S.J., *Devocionario completo (El Caballero
     Cristiano)* (El Mensajero del Corazón de Jesús, Bilbao, 1923, with
     imprimatur), p. 336, on
