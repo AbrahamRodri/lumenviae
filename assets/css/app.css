@@ -6063,8 +6063,10 @@ html:has(#prayer) {
   }
 
   @media (min-width: 768px) {
+    /* Every cell of a week as tall as its longest title. */
     .hours-day {
       align-items: flex-start;
+      height: 100%;
       min-height: 6.75rem;
       padding: 0.5rem 0.625rem;
       border-color: rgba(227, 188, 91, 0.1);
@@ -6077,11 +6079,10 @@ html:has(#prayer) {
       gap: 0.5rem;
     }
 
+    /* A feast's name is never cut: the week's row grows to hold it. */
     .hours-day__title {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: block;
+      overflow-wrap: anywhere;
       font-family: var(--font-garamond);
       font-size: 0.875rem;
       line-height: 1.25;
