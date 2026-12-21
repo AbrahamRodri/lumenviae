@@ -9356,10 +9356,16 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
     width: 120px;
   }
 
+  /* Capped: the cover does not grow with the reader's text size, and the
+     book's name stands in full beside it. */
   .sr-cover--book .td-cover__title {
     padding: 0 9px;
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 13px);
     letter-spacing: 0.5px;
+  }
+
+  .sr-cover--book .td-cover__author {
+    font-size: min(0.75rem, 13px);
   }
 
   .sr-book__about {
@@ -9371,7 +9377,11 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
     gap: 0.25rem;
   }
 
+  /* At a large text size a long word ("Confessions") breaks before it
+     pushes the page sideways. */
   .sr-book__title {
+    max-width: 100%;
+    overflow-wrap: break-word;
     font-family: var(--font-display);
     font-size: 1.5rem;
     line-height: 1.2;
