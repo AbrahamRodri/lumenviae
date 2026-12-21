@@ -2688,6 +2688,33 @@ html:has(#prayer) {
   pointer-events: none;
 }
 
+/* The strength of the pray-along head's ground, at its top and where its
+   fade begins (`.pray-along__head::before`): registered so the gradient
+   can move between its look at rest and solid as the page scrolls. */
+@property --pray-head-top {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --pray-head-low {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes pray-head-ground {
+  from {
+    --pray-head-top: 0.9;
+    --pray-head-low: 0.75;
+  }
+
+  to {
+    --pray-head-top: 1;
+    --pray-head-low: 1;
+  }
+}
+
 @keyframes prayer-fade {
   from {
     opacity: 0;
@@ -5106,18 +5133,34 @@ html:has(#prayer) {
     pointer-events: none;
   }
 
-  /* The head is pinned and the words pass beneath it: its ground is night
-     enough to hide them behind the beads and the count, and it reaches a
-     little below the head, fading out, so a line slips under it rather
-     than printing through. */
+  /* The head is pinned and the words pass beneath it. Once the page has
+     scrolled its ground is solid night, so no line can be read behind the
+     beads and the count, and it reaches a little below the head, fading
+     out, so a line slips under it rather than printing through. At rest
+     nothing is beneath it, and it stays as light as it was, the
+     painting's glow running up behind it: the ground's strength follows
+     the first 2.5rem of the page's scroll. A browser without scroll
+     timelines shows the solid ground throughout. */
   .pray-along__head::before {
     bottom: -1.5rem;
     background: linear-gradient(
       to bottom,
-      rgba(10, 10, 21, 0.97),
-      rgba(10, 10, 21, 0.95) calc(100% - 2.25rem),
+      rgba(10, 10, 21, var(--pray-head-top)),
+      rgba(10, 10, 21, var(--pray-head-low)) calc(100% - 2.25rem),
       rgba(10, 10, 21, 0)
     );
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .pray-along__head::before {
+      /* The look at rest is also the look of a page too short to scroll,
+         whose timeline never runs. */
+      --pray-head-top: 0.9;
+      --pray-head-low: 0.75;
+      animation: pray-head-ground linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 2.5rem;
+    }
   }
 
   @media (min-width: 1024px) {
