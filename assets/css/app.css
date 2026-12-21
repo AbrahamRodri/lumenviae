@@ -4003,6 +4003,16 @@ html:has(#prayer) {
     object-fit: cover;
   }
 
+  /* On a wide screen the band is a shallow strip of an upright painting,
+     so a topic may say how far down the strip is cut (`--book-hero-y`,
+     `Book.topic_wide_focus/1`). The painting's own focal point is an inline
+     style, hence the !important. */
+  @media (min-width: 768px) {
+    .book-hero__painting--wide img {
+      object-position: 50% var(--book-hero-y) !important;
+    }
+  }
+
   .book-hero__inner {
     position: relative;
     display: flex;
