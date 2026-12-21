@@ -22,6 +22,8 @@
 // paragraph, keeps the place as the reader scrolls, and marks the chapter
 // read at its foot or on stepping on.
 
+import { pageScroll } from "../scroll"
+
 const PREFIX = "lv:spiritual-reading:"
 // How many chapters before the one being read the list still shows
 // (LibraryBookPlace.leadIn).
@@ -227,7 +229,7 @@ export default {
     if (resume) {
       this.resumeFrame = requestAnimationFrame(() => {
         this.resumeFrame = requestAnimationFrame(() => {
-          resume.scrollIntoView({ block: "start" })
+          pageScroll().jump(resume)
           this.resumeFrame = requestAnimationFrame(() => {
             this.resumeFrame = null
             window.addEventListener("scroll", this.onScroll, { passive: true })

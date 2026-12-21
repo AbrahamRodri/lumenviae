@@ -99,6 +99,10 @@ function clamp(value, low, high) {
   return Math.min(Math.max(value, low), Math.max(low, high))
 }
 
+function px(length) {
+  return Number.parseFloat(length) || 0
+}
+
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
@@ -219,13 +223,18 @@ class Scroller {
     this.write(this.resolve(place, rest))
   }
 
+  // An element comes to rest `rest` of the view down; at 0 it sits where
+  // the browser would put it, clear of what the page keeps at its top
+  // (its own scroll-margin-top and the page's scroll-padding-top).
   resolve(place, rest) {
     if (place === "top") return 0
-    const top =
-      typeof place === "number"
-        ? place
-        : window.scrollY + place.getBoundingClientRect().top - rest * window.innerHeight
-    return clamp(top, 0, this.room())
+    if (typeof place === "number") return clamp(place, 0, this.room())
+    const clear =
+      rest > 0
+        ? rest * window.innerHeight
+        : px(getComputedStyle(place).scrollMarginTop) +
+          px(getComputedStyle(document.documentElement).scrollPaddingTop)
+    return clamp(window.scrollY + place.getBoundingClientRect().top - clear, 0, this.room())
   }
 
   room() {
