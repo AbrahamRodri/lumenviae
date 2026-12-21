@@ -1780,10 +1780,14 @@
   outline-offset: 3px;
 }
 
+/* The name and its line grow with the text only so far on a phone, where
+   a tile is half the screen: past that "Sorrowful" ran off the tile and
+   the words climbed under the arrow. */
 .paint-tile__title {
   display: block;
+  overflow-wrap: break-word;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: min(1.0625rem, 5vw);
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-ink-light);
@@ -1792,7 +1796,7 @@
 .paint-tile__line {
   display: block;
   font-style: italic;
-  font-size: 0.9375rem;
+  font-size: min(0.9375rem, 4.4vw);
   line-height: 1.3;
   color: rgba(246, 241, 228, 0.88);
 }
