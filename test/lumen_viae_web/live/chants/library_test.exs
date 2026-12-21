@@ -110,6 +110,16 @@ defmodule LumenViaeWeb.Live.Chants.LibraryTest do
       assert Library.search(library, "  ", names) == []
     end
 
+    test "St typed with or without its full stop finds the same chants", %{
+      library: library,
+      names: names
+    } do
+      plain = library |> Library.search("st michael", names) |> Enum.map(& &1.id)
+
+      assert plain != []
+      assert library |> Library.search("St. Michael", names) |> Enum.map(& &1.id) == plain
+    end
+
     test "by the prayer it sings, by its Prayer Book names, a work's settings together", %{
       library: library,
       names: names
