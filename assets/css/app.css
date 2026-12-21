@@ -5106,8 +5106,18 @@ html:has(#prayer) {
     pointer-events: none;
   }
 
+  /* The head is pinned and the words pass beneath it: its ground is night
+     enough to hide them behind the beads and the count, and it reaches a
+     little below the head, fading out, so a line slips under it rather
+     than printing through. */
   .pray-along__head::before {
-    background: linear-gradient(to bottom, rgba(10, 10, 21, 0.9), rgba(10, 10, 21, 0.75) 70%, rgba(10, 10, 21, 0));
+    bottom: -1.5rem;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 10, 21, 0.97),
+      rgba(10, 10, 21, 0.95) calc(100% - 2.25rem),
+      rgba(10, 10, 21, 0)
+    );
   }
 
   @media (min-width: 1024px) {
@@ -5117,6 +5127,10 @@ html:has(#prayer) {
       inset: 0 -6rem;
       -webkit-mask-image: linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
       mask-image: linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
+    }
+
+    .pray-along__head::before {
+      bottom: -1.5rem;
     }
   }
 
