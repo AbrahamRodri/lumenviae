@@ -2,10 +2,8 @@
 // travels to a place or opens somewhere other than its top asks this for
 // it, in place of scrollTo or scrollIntoView with the browser's own
 // "smooth" (which differs by browser, cannot be tuned, and starts again
-// from a standstill whenever the target changes). The Rosary page is on
-// it; the book player and the two reading-place hooks (book_player.js,
-// spiritual_reading_place.js, true_devotion_place.js) still scroll their
-// own way and are to follow.
+// from a standstill whenever the target changes). The Rosary page, the
+// book player and the two reading-place hooks are on it.
 //
 //   import { pageScroll, FOLLOW, GO_TO } from "../scroll"
 //
@@ -174,6 +172,13 @@ class Scroller {
       this.waiting = null
       if (waiting.element.isConnected) this.follow(waiting.element, waiting.how)
     }, Math.max(0, left) + 16)
+  }
+
+  // The voice stopped: a line that was waiting for the hold to run out is
+  // let go, so a reader who scrolled back and paused is not pulled away.
+  forget() {
+    clearTimeout(this.waitTimer)
+    this.waiting = null
   }
 
   // True while the page is the reader's: a finger on it, or `how.resumeAfter`

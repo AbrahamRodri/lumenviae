@@ -119,7 +119,10 @@ const session = {
     for (const event of ["play", "pause", "waiting", "playing", "durationchange", "ratechange"]) {
       audio.addEventListener(event, () => this.render())
     }
-    audio.addEventListener("pause", () => this.persist(true))
+    audio.addEventListener("pause", () => {
+      this.persist(true)
+      pageScroll().forget()
+    })
     // One voice at a time, as the app's one player: a reading puts the
     // chant away, and a chant pauses the reading (this <audio> is held
     // here, not in the page, so the chant's page-wide listener can't hear

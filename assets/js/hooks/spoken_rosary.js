@@ -147,6 +147,9 @@ export default {
     this.showRate()
 
     this.audio.addEventListener("timeupdate", () => this.light())
+    // A line held back for the reader's hand is not gone back to once the
+    // voice has stopped.
+    this.audio.addEventListener("pause", () => pageScroll().forget())
 
     this.audio.addEventListener("ended", () => this.advance())
     // The Rosary aloud takes the speakers: a chant still singing from the
