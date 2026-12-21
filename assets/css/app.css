@@ -12304,12 +12304,14 @@ html:has(#prayer) {
     flex-direction: column;
   }
 
+  /* A name too long for its tile takes a second line, never an ellipsis,
+     and at a large text size it stops growing at 22px, so two lines and
+     the note still stand inside the tile. */
   .explore-tile__title {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+    text-wrap: balance;
     font-family: var(--font-garamond);
-    font-size: 1.0625rem;
+    font-size: min(1.0625rem, 22px);
     line-height: 1.25;
     color: var(--color-ink-light);
   }
