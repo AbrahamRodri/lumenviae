@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T15:47:32Z",
+  "updated_at": "2026-12-21T23:55:00Z",
   "chants": [
     {
       "audio": {
@@ -2268,7 +2268,7 @@
           "latin": "Et exsultávit spíritus meus",
           "part": 0,
           "start": 9.6,
-          "system": 0
+          "system": 1
         },
         {
           "end": 19.69,
@@ -2276,7 +2276,7 @@
           "latin": "in Deo salutári meo.",
           "part": 0,
           "start": 14.82,
-          "system": 0
+          "system": 2
         },
         {
           "end": 26.86,
@@ -2284,7 +2284,7 @@
           "latin": "Quia respéxit humilitátem ancíllæ suæ:",
           "part": 0,
           "start": 20.44,
-          "system": null
+          "system": 3
         },
         {
           "end": 34.65,
@@ -2292,7 +2292,7 @@
           "latin": "ecce enim ex hoc beátam me dicent omnes generatiónes.",
           "part": 0,
           "start": 26.86,
-          "system": null
+          "system": 4
         },
         {
           "end": 41.08,
@@ -2300,7 +2300,7 @@
           "latin": "Quia fecit mihi magna qui potens est:",
           "part": 0,
           "start": 35.16,
-          "system": null
+          "system": 5
         },
         {
           "end": 45.63,
@@ -2308,7 +2308,7 @@
           "latin": "et sanctum nomen ejus.",
           "part": 0,
           "start": 41.08,
-          "system": null
+          "system": 6
         },
         {
           "end": 53.85,
@@ -2316,7 +2316,7 @@
           "latin": "Et misericórdia ejus a progénie in progénies",
           "part": 0,
           "start": 46.24,
-          "system": null
+          "system": 7
         },
         {
           "end": 58.39,
@@ -2324,7 +2324,7 @@
           "latin": "timéntibus eum.",
           "part": 0,
           "start": 53.9,
-          "system": null
+          "system": 8
         },
         {
           "end": 64.94,
@@ -2332,7 +2332,7 @@
           "latin": "Fecit poténtiam in bráchio suo:",
           "part": 0,
           "start": 59.24,
-          "system": null
+          "system": 9
         },
         {
           "end": 70.91,
@@ -2340,7 +2340,7 @@
           "latin": "dispérsit supérbos mente cordis sui.",
           "part": 0,
           "start": 64.94,
-          "system": null
+          "system": 10
         },
         {
           "end": 77.19,
@@ -2348,7 +2348,7 @@
           "latin": "Depósuit poténtes de sede,",
           "part": 0,
           "start": 71.52,
-          "system": null
+          "system": 11
         },
         {
           "end": 81.97,
@@ -2356,7 +2356,7 @@
           "latin": "et exaltávit húmiles.",
           "part": 0,
           "start": 77.2,
-          "system": null
+          "system": 12
         },
         {
           "end": 88.53,
@@ -2364,7 +2364,7 @@
           "latin": "Esuriéntes implévit bonis:",
           "part": 0,
           "start": 82.8,
-          "system": null
+          "system": 13
         },
         {
           "end": 94.21,
@@ -2372,7 +2372,7 @@
           "latin": "et dívites dimísit inánes.",
           "part": 0,
           "start": 88.64,
-          "system": null
+          "system": 14
         },
         {
           "end": 101.02,
@@ -2380,7 +2380,7 @@
           "latin": "Suscépit Israël púerum suum,",
           "part": 0,
           "start": 95.22,
-          "system": null
+          "system": 15
         },
         {
           "end": 106.47,
@@ -2388,7 +2388,7 @@
           "latin": "recordátus misericórdiæ suæ.",
           "part": 0,
           "start": 101.02,
-          "system": null
+          "system": 16
         },
         {
           "end": 113.44,
@@ -2396,7 +2396,7 @@
           "latin": "Sicut locútus est ad patres nostros,",
           "part": 0,
           "start": 107.56,
-          "system": null
+          "system": 17
         },
         {
           "end": 119.37,
@@ -2404,7 +2404,7 @@
           "latin": "Abraham et sémini ejus in sǽcula.",
           "part": 0,
           "start": 113.48,
-          "system": null
+          "system": 18
         },
         {
           "end": 125.44,
@@ -2412,7 +2412,7 @@
           "latin": "Glória Patri, et Fílio,",
           "part": 0,
           "start": 120.08,
-          "system": null
+          "system": 19
         },
         {
           "end": 130.49,
@@ -2420,7 +2420,7 @@
           "latin": "et Spirítui Sancto.",
           "part": 0,
           "start": 125.44,
-          "system": null
+          "system": 20
         },
         {
           "end": 137.69,
@@ -2428,7 +2428,7 @@
           "latin": "Sicut erat in princípio, et nunc, et semper,",
           "part": 0,
           "start": 130.8,
-          "system": null
+          "system": 21
         },
         {
           "end": 144.03,
@@ -2436,7 +2436,7 @@
           "latin": "et in sǽcula sæculórum. Amen.",
           "part": 0,
           "start": 137.74,
-          "system": null
+          "system": 22
         }
       ],
       "prayer_ids": [
@@ -2444,16 +2444,37 @@
       ],
       "score": [
         {
-          "aspect_ratio": 3.806,
-          "bytes": 19295,
+          "aspect_ratio": 0.3033,
+          "bytes": 190835,
           "caption": "Magnificat",
-          "file": "chant-o-sapientia-magnificat-2",
-          "sha256": "282596698eb6452cbc4907531f6452c002976bf63b80e6bdd397ba5480977eef",
+          "file": "chant-magnificat-tone-ii",
+          "sha256": "18108edf33f6f23818f838bfabd645448c160bb6616d8dd7cf4486db7ff1fb19",
           "system_ends": [
-            0.4691,
+            0.0403,
+            0.0842,
+            0.1269,
+            0.1721,
+            0.2161,
+            0.2601,
+            0.304,
+            0.348,
+            0.3906,
+            0.4359,
+            0.4799,
+            0.5238,
+            0.5665,
+            0.6117,
+            0.6544,
+            0.6997,
+            0.7423,
+            0.7876,
+            0.8316,
+            0.8748,
+            0.9195,
+            0.9634,
             1.0
           ],
-          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-o-sapientia-magnificat-2-282596698eb6.lvscore"
+          "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/scores/chant-magnificat-tone-ii-18108edf33f6.lvscore"
         }
       ],
       "setting": null,
