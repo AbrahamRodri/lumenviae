@@ -583,7 +583,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
           phx-click={JS.push("resume") |> JS.focus(to: "#prayer-next")}
           class="btn-gold !py-2.5 min-h-11"
         >
-          Continue where you left off
+          Continue
         </button>
         <button
           type="button"
