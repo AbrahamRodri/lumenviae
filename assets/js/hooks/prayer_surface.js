@@ -15,6 +15,7 @@
 // reading page and the images are kept the same way (display_choices.js).
 
 import { applyDisplay, clearDisplay } from "./display_choices"
+import { pageScroll } from "../scroll"
 
 const ADVANCE = ["ArrowRight", "ArrowDown", " ", "Spacebar", "Enter"]
 const BACK = ["ArrowLeft", "ArrowUp"]
@@ -73,10 +74,7 @@ export default {
     this.el.addEventListener("touchstart", this.onTouchStart, { passive: true })
     this.el.addEventListener("touchend", this.onTouchEnd, { passive: true })
 
-    this.handleEvent("prayer:top", () => {
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" })
-    })
+    this.handleEvent("prayer:top", () => pageScroll().goTo("top"))
 
     this.onVisibility = () => {
       if (document.visibilityState === "visible") this.keepAwake()
