@@ -225,6 +225,12 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
   failures held, no redirects, a 2 MB cap (`LumenViae.Office.Missal`).
   Keep the privacy policy's paragraph on it current
 - Traditional Latin Mass aesthetic (Navy/Gold color scheme)
+- Event registration (`Signup`, `lib/signup/` and `lib/signup_web/`): a
+  module walled off from the rest so it can become its own app, with its
+  own Postgres schema `signup`, its own look and three seams. Public pages
+  at `/e/:slug`, `/t/:token` and `/retreat`; organizers at `/organize`.
+  Never name a Lumen Viae module from inside it outside `Signup.Host` and
+  `SignupWeb.Host`. See docs/SIGNUP.md
 
 ### Database Structure
 - `mysteries` - The mysteries of the Rosary, grouped by category, each with
