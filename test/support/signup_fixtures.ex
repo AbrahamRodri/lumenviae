@@ -22,10 +22,7 @@ defmodule Signup.Test.Fixtures do
       price_cents: 2500,
       venmo_handle: "organizer-handle",
       code_prefix: "UNV",
-      questions: [
-        %{"key" => "parish", "label" => "Parish", "required" => false},
-        %{"key" => "needs", "label" => "Food allergies or access needs", "required" => false}
-      ]
+      questions: [%{"key" => "parish", "label" => "Parish", "required" => false}]
     }
 
     {:ok, event} = Signup.create_event(Map.merge(defaults, attrs), actor: @organizer)

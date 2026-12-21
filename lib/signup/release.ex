@@ -45,10 +45,7 @@ defmodule Signup.Release do
       cash_instructions: "After Sunday Mass, or at check-in on March 20",
       code_prefix: "UNV",
       waitlist_enabled: true,
-      questions: [
-        %{"key" => "parish", "label" => "Parish", "required" => false},
-        %{"key" => "needs", "label" => "Food allergies or access needs", "required" => false}
-      ],
+      questions: [%{"key" => "parish", "label" => "Parish", "required" => false}],
       theme: "marian",
       flyer_quote:
         "But we all beholding the glory of the Lord with open face, are transformed into the same image from glory to glory.",

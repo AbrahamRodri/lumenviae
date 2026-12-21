@@ -201,7 +201,7 @@ defmodule SignupWeb.PagesTest do
             ends_at: "2027-03-20T18:00",
             capacity: "60",
             price: "25",
-            questions: "Parish\nFood allergies or access needs *"
+            questions: "Parish\nHow did you hear about it? *"
           }
         )
         |> render_submit()
@@ -213,7 +213,7 @@ defmodule SignupWeb.PagesTest do
 
       assert [
                %{"key" => "parish", "required" => false},
-               %{"key" => "food_allergies_or_access_needs", "required" => true}
+               %{"key" => "how_did_you_hear_about_it", "required" => true}
              ] =
                event.questions
     end
