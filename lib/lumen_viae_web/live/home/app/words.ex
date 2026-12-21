@@ -83,7 +83,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"Un Rosario cantado", "Todas las oraciones del Rosario, cantadas en latín."},
         {"Novenas", "Un día a la vez; la app lleva tu día."},
         {"Consagración", "Los 33 días de san Luis María."},
-        {"Sin conexión, sin cuenta", "Reza sin internet. Todo queda en tu teléfono."}
+        {"Sin conexión, sin cuenta", "Reza sin internet y sin registrarte."}
       ],
       close_title: {"Comienza el Rosario", "de hoy"},
       close_body: "La app se abre en los misterios de hoy. Un toque, y estás rezando.",
