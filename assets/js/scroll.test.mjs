@@ -2,7 +2,7 @@
 // Run it with: node --test assets/js/scroll.test.mjs
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { FOLLOW, followTarget, springStep } from "./scroll.js"
+import { FOLLOW, followTarget, placeRead, springStep } from "./scroll.js"
 
 test("the spring arrives without passing its target", () => {
   let state = { pos: 0, vel: 0 }
@@ -47,4 +47,16 @@ test("a line the page is already travelling to is not asked for twice", () => {
 test("the foot of the page holds the target", () => {
   const page = { view: 800, scrollTop: 100, goal: null, room: 150 }
   assert.equal(followTarget({ ...page, top: 600 }, FOLLOW.words), 150)
+})
+
+test("a tall sentence is followed down as its time passes", () => {
+  const tall = { top: 200, height: 900, view: 800, start: 10, end: 40 }
+  assert.equal(placeRead({ ...tall, time: 10 }, FOLLOW.reading), 200)
+  assert.equal(placeRead({ ...tall, time: 25 }, FOLLOW.reading), 650)
+  assert.equal(placeRead({ ...tall, time: 99 }, FOLLOW.reading), 1100)
+})
+
+test("a short line is followed by its top alone", () => {
+  const short = { top: 200, height: 60, view: 800, start: 10, end: 14, time: 12 }
+  assert.equal(placeRead(short, FOLLOW.words), null)
 })
