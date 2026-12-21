@@ -6090,6 +6090,18 @@ html:has(#prayer) {
     }
   }
 
+  /* A tablet upright: the cells are narrow, so the name gets more of the
+     cell and a slightly smaller hand, and a long word stays whole. */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .hours-day {
+      padding-inline: 0.25rem;
+    }
+
+    .hours-day__title {
+      font-size: 0.8125rem;
+    }
+  }
+
   .hours-today-line {
     margin-top: 1.5rem;
     text-align: center;
