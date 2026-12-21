@@ -679,7 +679,8 @@ Two slips in Missale Meum's own text are mended as the server reads it
 (`LumenViae.Office.Missal`, `@errata`): "afflictech" for "afflicteth" in
 Psalm 42 at the foot of the altar, and the Order of Mass's placeholders,
 "– Introit in today Mass –", which read "in today's Mass". The apps read
-Missale Meum themselves and mend their own.
+Missale Meum themselves, so this mends nothing there: the iOS app leaves
+the placeholders out and still shows "afflictech".
 
 There is no link in the header (its eight links fill it): the Missal is
 reached from Today's Prayer on Home, from Explore's Mass & Hours (The
