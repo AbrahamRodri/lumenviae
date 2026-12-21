@@ -54,4 +54,31 @@ defmodule LumenViaeWeb.Live.Admin.AshAdminTokensTest do
       live(conn, @tokens <> "&action_type=read&action=read")
     end
   end
+
+  # Storing, revoking and expunging tokens are AshAuthentication's alone.
+  # The policies refuse them to an admin, so a link to one could only fail.
+  test "the page offers no way to store, revoke or delete a session", %{conn: conn} do
+    {:ok, view, _html} = live(conn, @tokens)
+    html = render_async(view)
+
+    for action <-
+          ~w(store_token revoke_token revoke_jti revoke_all_stored_for_subject expunge_expired revoked?) do
+      refute html =~ "action=#{action}"
+    end
+
+    refute html =~ "action_type=create"
+    refute html =~ "action_type=update"
+    refute html =~ "action_type=destroy"
+
+    # By address there is no such action to open: no form, and no error.
+    for {type, action} <- [
+          {"create", "store_token"},
+          {"update", "revoke_all_stored_for_subject"},
+          {"destroy", "expunge_expired"},
+          {"action", "revoked?"}
+        ] do
+      {:ok, addressed, _html} = live(conn, @tokens <> "&action_type=#{type}&action=#{action}")
+      refute render_async(addressed) =~ "<form"
+    end
+  end
 end
