@@ -12719,6 +12719,21 @@ html:has(#prayer) {
     mask-image: linear-gradient(to bottom, #000 25%, transparent);
   }
 
+  /* On a screen wider than the painting its sides are feathered too, as
+     an order's painting is (.order-hero), so it never ends on a cut. */
+  @media (min-width: 768px) {
+    .invitation__painting {
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 25%, transparent),
+        linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 25%, transparent),
+        linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
   .invitation__painting img {
     object-position: 50% 25%;
     opacity: 0.75;
