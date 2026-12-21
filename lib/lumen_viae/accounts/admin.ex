@@ -25,13 +25,20 @@ defmodule LumenViae.Accounts.Admin do
     domain: LumenViae.Accounts,
     data_layer: AshPostgres.DataLayer,
     authorizers: [Ash.Policy.Authorizer],
-    extensions: [AshAuthentication, AshRateLimiter]
+    extensions: [AshAuthentication, AshRateLimiter, AshAdmin.Resource]
 
   @password_constraints [min_length: 12, max_length: 72]
 
   postgres do
     table "admins"
     repo LumenViae.Repo
+  end
+
+  # The data browser at /admin/data. The password hash is never sent to it
+  # (HidePasswordHash), so it gets no column there: a column brings a
+  # filter box and a sort arrow, and those reads are refused.
+  admin do
+    table_columns [:id, :email, :inserted_at, :updated_at]
   end
 
   authentication do
