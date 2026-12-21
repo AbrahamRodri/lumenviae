@@ -169,7 +169,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
           body: "#{prayers} prayers, from the Angelus to the Litany of Loreto."
         }
       ],
-      hours: ~w(Matins Lauds Prime Terce Sext None Vespers Compline),
+      hours: ~w(Matins Lauds Prime Terce Sext Nones Vespers Compline),
       hours_label: "The eight hours of the day, from Matins to Compline",
       score_alt: "The Salve Regina's score in chant notation, with its Latin words.",
       tiles_kicker: "And around the Rosary",
@@ -177,7 +177,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       tiles: [
         {"The Scriptural Rosary", "A verse of Scripture before each Hail Mary."},
         {"Learn a chant", "Listen, read along, sing along, then on your own."},
-        {"A Rosary of chant", "Every prayer of the Rosary, sung in Latin."},
+        {"A Sung Rosary", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
         {"Consecration", "The 33 days of St Louis de Montfort."},
         {"Offline, no account", "Pray without a connection, and with nothing to sign up for."}
