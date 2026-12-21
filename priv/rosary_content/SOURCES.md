@@ -153,28 +153,26 @@ English says, and otherwise the team's translation, marked
 | 10 | St. Louis de Montfort | the team's translation |
 | 11 | St. Padre Pio | the team's translation |
 | 12 | St. Padre Pio | [Ascension Press](https://ascensionpress.com/es/blogs/articles/tips-and-saintly-wisdom-for-praying-the-rosary-well), Spanish |
-| 13 | Bl. Fulton J. Sheen | the team's translation (the Spanish edition is not online) |
-| 14 | St. Francis de Sales | the team's translation |
-| 15 | Bl. Pius IX | the team's translation |
-| 16 | Pope Leo XIII | the team's translation |
+| 13 | St. Francis de Sales | the team's translation |
+| 14 | Bl. Pius IX | the team's translation |
+| 15 | Pope Leo XIII | the team's translation |
 
 With `lang=es` each quote also names its author as Spanish speakers do
 (San Pío X, Beato Pío IX, San Pío de Pietrelcina, Beato Alano de la
 Rupe, Papa Adriano VI, Nuestra Señora de Fátima, San Luis María Grignion
-de Montfort, Beato Fulton J. Sheen, San Francisco de Sales, Papa León
-XIII), and a cited work by its Spanish title: "13 de octubre de 1917",
-"El secreto del Rosario" and "El primer amor del mundo".
+de Montfort, San Francisco de Sales, Papa León XIII), and a cited work by
+its Spanish title: "13 de octubre de 1917" and "El secreto del Rosario".
 
 Changes to the copied texts: quotation marks and a leading dash removed,
 and a final period added. Our Lady speaks to the children in ustedes;
 the rest use tú.
 
-Fulton J. Sheen's quote (13) stays, with its credit only in the app's
-sources and credits, not under the quote: Abraham, 5 November 2026, "keep
-it credit in the credit menu only". *The World's First Love* (1952) is
-under copyright (Sheen died in 1979), quoted briefly with credit. Its
-entry in `quotes.json` carries `"credit_in_credits_only": true`, which
-the api serves on that quote in English and Spanish.
+Fulton J. Sheen's quote ("The Rosary is the book of the blind") was taken
+out on 21 December 2026: *The World's First Love* (1952) is under
+copyright and nobody has given permission. Abraham, 18 December 2026: "The
+stuff we have no explicitly given permission for copyright archive for
+now". Both languages' words are in this repository's history, to put back
+if permission comes.
 
 Noticed while sourcing, not changed in the English: 2 is
 elsewhere credited to Pius XI, 3 is Montfort's own words in *The Secret
