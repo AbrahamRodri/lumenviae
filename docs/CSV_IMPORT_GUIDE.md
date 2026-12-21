@@ -392,6 +392,32 @@ It is idempotent - re-run it after any failure - and reports a meditation
 whose original object is missing as a warning. Once the new keys have been
 verified to play, the root-level originals can be deleted by hand.
 
+### Timing a new recording
+
+The apps light each line of a meditation as its recording says it, and
+follow the page, from the narration's `lines` (docs/JSON_API.md, "A
+narration can carry its lines"). Nothing makes them at import: a recording
+has none until it is timed on a Mac, and a recording made again loses
+them. So after an import, or a regeneration, time what was recorded:
+
+1. List the recordings in a CSV under `priv/narration_scripts/`
+   (`meditation_id,set_id,set,audio_file`, as `december_recordings.csv`).
+2. For each voice, run
+   `python3 scripts/narration_lines.py --fetch --list <the list> --voice <voice> --out priv/narration_lines/<voice>_<name>.json`.
+   It downloads the live recordings through the app's signed links and
+   times them with a local Whisper model: free, nothing is recorded, and
+   ElevenLabs is not called. The script's head says what it needs and what
+   it checks; a recording that fails a check is listed and left untimed,
+   never guessed.
+3. Add a data migration that loads the files, a copy of
+   `priv/repo/migrations/20261221180000_time_december_lines.exs` with the
+   new file names, and add the files to
+   `test/lumen_viae/rosary/narration_lines_data_test.exs`.
+
+To see which recordings production serves untimed, ask
+`POST /api/v2/meditations/audio` for every meditation in each voice and
+keep the answers whose `lines` is null.
+
 ### Requirements for Audio Generation
 
 To enable audio generation, ensure the following environment variables are configured:

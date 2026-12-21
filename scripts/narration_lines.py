@@ -3,6 +3,7 @@
 
     python3 scripts/narration_lines.py --audio DIR [--ids 121,122] [--cache DIR]
         [--list CSV --voice VOICE --out JSON]
+    python3 scripts/narration_lines.py --fetch --list CSV --voice VOICE --out JSON
 
 For each meditation in the list (by default
 priv/narration_scripts/female_v3_meditations.csv, the 75 Arabella recordings
@@ -13,17 +14,25 @@ what is heard in each, aligns that with the meditation's stored text word by
 word, and cuts the text into lines: a sentence, or several when the narrator
 did not pause between them, each starting and ending where the recording falls
 silent; a line under a second (a closing "Amen.") joins the one before it.
-Writes the --out file.
+A sentence longer than a line may be (45 seconds) is cut at its semicolons
+too, where the narrator paused. Writes the --out file.
+
+With --fetch there is no DIR: each recording is downloaded through the app's
+own signed link (`POST /api/v2/meditations/audio`) and kept only when its
+bytes match the ETag it was served with. Use it for a meditation added since
+the last timings: docs/CSV_IMPORT_GUIDE.md, "Timing a new recording".
 
 A recording gets lines only when it passes every check: the MP3 is the one
-live in S3 (same MD5 as its ETag; skipped with --no-etag), at least 90% of the
-text's words are heard, and every line has at least 70% of its words heard in
+live one (same MD5 as its ETag; skipped with --no-etag), at least 90% of the
+text's words are heard ("O" and "Oh", "for ever" and "forever" are one word
+said two ways), and every line has at least 70% of its words heard in
 its own span (aligned from the phrases, and heard again from the line's window
-alone), is 1 to 45 seconds long and is read at 6 to 25 characters a second.
+alone; a line of under five words that is not heard alone joins the line
+before it and is heard again with it), is 1 to 45 seconds long and is read at 6 to 25 characters a second.
 Anything else is listed as a failure, never guessed.
 
 Free and local: no ElevenLabs, no recording. Needs ffmpeg, the AWS CLI with
-the lumenviae-agent profile (for the ETag), and numpy, soundfile, rapidfuzz and
+the lumenviae-agent profile (for the ETag; not with --fetch), and numpy, soundfile, rapidfuzz and
 sherpa-onnx with the whisper-small model (WHISPER_DIR, by default the iOS
 repo's Tools/ChantLines/cache/models/sherpa-onnx-whisper-small).
 """
@@ -36,6 +45,9 @@ LIST = ROOT / "priv/narration_scripts/female_v3_meditations.csv"
 OUT = ROOT / "priv/narration_lines/female.json"
 VOICE = "female"
 API = "https://www.lumenviae.org/api/meditation-sets/"
+AUDIO_API = "https://www.lumenviae.org/api/v2/meditations/audio"
+# Our own requests stay out of the analytics (LumenViaeWeb.TestTraffic).
+AGENT = {"User-Agent": "Mozilla/5.0 LumenViae narration_lines", "x-lumenviae-test": "1"}
 BUCKET = "lumenviae-audio"
 WHISPER = Path(os.environ.get("WHISPER_DIR", Path.home() /
     "Developer/lumenviae/ios/Tools/ChantLines/cache/models/sherpa-onnx-whisper-small"))
@@ -46,9 +58,13 @@ GAP = 0.25            # the shortest silence that parts two phrases, in seconds
 LEAD = 0.08           # a line starts this much before its sound
 TAIL = 0.12           # and ends this much after it
 MIN_LINE, MAX_LINE = 1.0, 45.0
+SHORT_LINE = 5        # words: fewer are too little to be heard on their own
 MIN_RATE, MAX_RATE = 6.0, 25.0     # characters of text a second
 HEARD_ALL, HEARD_LINE = 0.90, 0.70
 ABBREVIATIONS = {"st", "sts", "mt", "mr", "mrs", "dr", "ch", "cf", "viz", "vs", "ps", "lk", "jn"}
+# One sound spelled two ways: the old books write "O" and "for ever", and
+# Whisper writes "Oh" and "forever". Both sides are read as the first.
+SAME = {"oh": ("o",), "forever": ("for", "ever")}
 
 _recognizer = None
 
@@ -64,8 +80,9 @@ def norm(word):
 
 def words_of(text):
     """(normalized word, start offset, end offset) for every word."""
-    return [(norm(m.group(0)), m.start(), m.end())
-            for m in re.finditer(r"[A-Za-z0-9À-ɏ]+(?:['’][A-Za-z]+)*", text)]
+    return [(word, m.start(), m.end())
+            for m in re.finditer(r"[A-Za-z0-9À-ɏ]+(?:['’][A-Za-z]+)*", text)
+            for word in SAME.get(norm(m.group(0)), (norm(m.group(0)),))]
 
 
 def sentence_ends(text):
@@ -79,6 +96,11 @@ def sentence_ends(text):
     if not ends or ends[-1] < len(text.rstrip()):
         ends.append(len(text.rstrip()))
     return ends
+
+
+def clause_ends(text, begin, end):
+    """Offsets just past each semicolon inside text[begin:end], then end."""
+    return [begin + m.end() for m in re.finditer(r";(?=\s)", text[begin:end])] + [end]
 
 
 def wav_of(mp3, cache):
@@ -181,10 +203,24 @@ def lines_for(content, spans, heard, total):
         first_span[i] = after
     starts = [s for _, s, _ in text_words]
     def first_word(offset): return next(i for i, s in enumerate(starts) if s >= offset)
+    def piece(b, e): return (b, e, first_word(b), max(i for i, s in enumerate(starts) if s < e))
+    def heard_for(p): return spans[last_span[p[3]]][1] - spans[first_span[p[2]]][0]
     sentences, begin = [], 0
     for end in sentence_ends(content):
         if any(begin <= s < end for s in starts):
-            sentences.append((begin, end, first_word(begin), max(i for i, s in enumerate(starts) if s < end)))
+            whole = piece(begin, end)
+            # A sentence too long to be one line is cut at its semicolons;
+            # clauses the narrator did not pause between are joined below.
+            if heard_for(whole) > MAX_LINE:
+                b = begin
+                for e in clause_ends(content, begin, end):
+                    if any(b <= s < e for s in starts):
+                        sentences.append(piece(b, e)); b = e
+            else:
+                sentences.append(whole)
+        elif sentences:
+            # Marks with no word (the rest of ". . .") stay with the sentence before.
+            sentences[-1] = (sentences[-1][0], end) + sentences[-1][2:]
         begin = end
     lines, group = [], None
     for n, (b, e, wa, wz) in enumerate(sentences):
@@ -219,21 +255,72 @@ def lines_for(content, spans, heard, total):
     return out, None
 
 
-def recheck(name, wav, lines, cache):
+def unheard(name, wav, lines, cache):
     """Hears each line's own window again, on its own: at least HEARD_LINE of
-    its words must be there. None when every line passes, else why not."""
+    its words must be there. None when every line passes, else the first
+    line that does not, as (its index, why)."""
     heard = hear(name + ".lines", wav, [(l["start"], l["end"]) for l in lines], cache)
-    for line, h in zip(lines, heard):
+    for i, (line, h) in enumerate(zip(lines, heard)):
         want = [w for w, _, _ in words_of(line["text"])]
         got = [w for w, _, _ in words_of(h)]
         found = sum(b.size for b in difflib.SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks())
         if found < HEARD_LINE * len(want):
-            return f"line '{line['text'][:40]}' heard on its own as '{h[:40]}'"
+            return i, f"line '{line['text'][:40]}' heard on its own as '{h[:40]}'"
     return None
 
 
+def recheck(name, wav, lines, cache):
+    """None when every line is heard on its own (`unheard`), else why not."""
+    failed = unheard(name, wav, lines, cache)
+    return failed[1] if failed else None
+
+
+def settle(name, wav, lines, cache):
+    """The lines once each is heard on its own, as (lines, None), or
+    (None, why not). A line of under SHORT_LINE words is too little for
+    Whisper to hear alone ("our homage and submission!"): it joins the line
+    before it, and the two are heard again as one, within MAX_LINE."""
+    while True:
+        failed = unheard(name, wav, lines, cache)
+        if failed is None:
+            return lines, None
+        i, why = failed
+        if i == 0 or len(lines[i]["text"].split()) >= SHORT_LINE:
+            return None, why
+        before, line = lines[i - 1], lines[i]
+        if line["end"] - before["start"] > MAX_LINE:
+            return None, why
+        joined = {"text": before["text"] + " " + line["text"], "start": before["start"], "end": line["end"]}
+        lines = lines[:i - 1] + [joined] + lines[i + 1:]
+
+
+def fetch(ids, voice, cache):
+    """The voice's live recordings of these meditations, through the app's
+    signed links: {meditation id: (mp3 path or None, file name or why not)}."""
+    body = json.dumps({"data": {"meditation_ids": [int(i) for i in ids], "voice": voice}}).encode()
+    asked = urllib.request.Request(AUDIO_API, data=body, headers={
+        **AGENT, "Content-Type": "application/vnd.api+json", "Accept": "application/vnd.api+json"})
+    found = {}
+    for answer in json.load(urllib.request.urlopen(asked)):
+        mid, url = str(answer["meditation_id"]), answer["audio"]["url"]
+        if answer["voice"] != voice:
+            found[mid] = (None, f"not recorded in {voice}"); continue
+        name = url.split("?")[0].rsplit("/", 1)[1]
+        mp3 = cache / "mp3" / voice / name
+        if not mp3.exists():
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT["User-Agent"]}))
+            data, etag = r.read(), (r.headers.get("ETag") or "").strip('"')
+            if etag != hashlib.md5(data).hexdigest():
+                found[mid] = (None, "download differs from its ETag"); continue
+            mp3.parent.mkdir(parents=True, exist_ok=True)
+            mp3.write_bytes(data)
+        found[mid] = (mp3, name)
+    return found
+
+
 def main():
-    audio_dir = Path(opt("--audio") or sys.exit("--audio DIR (the recordings) is required"))
+    fetching = "--fetch" in sys.argv
+    audio_dir = None if fetching else Path(opt("--audio") or sys.exit("--audio DIR (the recordings) or --fetch is required"))
     cache = Path(opt("--cache", os.path.join(os.environ.get("TMPDIR", "/tmp"), "narration_lines")))
     only = set(opt("--ids", "").split(",")) - {""}
     listed = Path(opt("--list", LIST))
@@ -242,25 +329,34 @@ def main():
     rows = [r for r in csv.DictReader(open(listed)) if not only or r["meditation_id"] in only]
     live = {}
     for set_id in sorted({r["set_id"] for r in rows}):
-        for m in json.load(urllib.request.urlopen(API + set_id))["data"]["meditations"]:
+        for m in json.load(urllib.request.urlopen(urllib.request.Request(API + set_id, headers=AGENT)))["data"]["meditations"]:
             live[str(m["id"])] = m["content"]
+    fetched = fetch([r["meditation_id"] for r in rows], voice, cache) if fetching else {}
     result = json.loads(out.read_text()) if out.exists() else {}
     failures = []
     for r in rows:
-        mid, mp3 = r["meditation_id"], audio_dir / r["audio_file"]
+        mid = r["meditation_id"]
+        if fetching:
+            mp3, name = fetched.get(mid, (None, "no recording"))
+            if mp3 is None:
+                failures.append((mid, name)); result.pop(mid, None); continue
+            if name != r["audio_file"]:
+                failures.append((mid, f"the live recording is {name}")); result.pop(mid, None); continue
+        else:
+            mp3 = audio_dir / r["audio_file"]
         if not mp3.exists():
             failures.append((mid, "no recording")); continue
-        if "--no-etag" not in sys.argv:
+        if not fetching and "--no-etag" not in sys.argv:
             ok, why = etag_matches(mp3, f"voices/{voice}/{r['audio_file']}")
             if not ok:
                 failures.append((mid, f"recording {why}")); result.pop(mid, None); continue
-        wav = wav_of(mp3, cache)
+        # A voice's cache of its own: both voices name their files alike.
+        wav = wav_of(mp3, cache / voice if fetching else cache)
         spans, total = phrases(wav)
-        heard = hear(mp3.stem, wav, spans, cache)
+        heard = hear(f"{voice}-{mp3.stem}" if fetching else mp3.stem, wav, spans, cache)
         lines, why = lines_for(live[mid], spans, heard, total)
         if lines is not None:
-            why = recheck(mp3.stem, wav, lines, cache)
-            if why: lines = None
+            lines, why = settle(f"{voice}-{mp3.stem}" if fetching else mp3.stem, wav, lines, cache)
         if lines is None:
             failures.append((mid, why)); result.pop(mid, None); continue
         result[mid] = {"audio_file": r["audio_file"], "lines": lines}
