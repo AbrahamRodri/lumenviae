@@ -9262,9 +9262,18 @@ html:has(#prayer) {
     gap: 1rem;
   }
 
+  /* Beside the book's name on a phone the cover is small, so its
+     lettering is set at the site's 12px floor: at the shelf's 15px
+     "Confessions" ran past both edges of the binding. */
   .sr-cover--book {
     flex-shrink: 0;
-    width: 104px;
+    width: 120px;
+  }
+
+  .sr-cover--book .td-cover__title {
+    padding: 0 9px;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
   }
 
   .sr-book__about {
@@ -9314,6 +9323,12 @@ html:has(#prayer) {
 
     .sr-cover--book {
       width: 168px;
+    }
+
+    .sr-cover--book .td-cover__title {
+      padding: 0 14px;
+      font-size: 0.9375rem;
+      letter-spacing: 1px;
     }
 
     .sr-book__title {
