@@ -6398,6 +6398,11 @@ html:has(#prayer) {
     color: var(--color-ink-muted);
   }
 
+  /* Latin beside English: the rule runs over both columns. */
+  .missal-section:has(.book-text--both) .missal-posture {
+    max-width: none;
+  }
+
   .missal-posture::before,
   .missal-posture::after {
     content: "";
