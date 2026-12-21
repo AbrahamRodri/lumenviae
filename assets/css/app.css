@@ -12317,6 +12317,16 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
     }
   }
 
+  /* The orders of prayer: eight cards, so from 640px they stand four to a
+     row and both rows are full (Abraham, 21 December 2026). On a phone
+     they are the Prayer Book's shelf, scrolling sideways. */
+  @media (min-width: 640px) {
+    .explore-orders {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .explore-shelf-head {
     display: flex;
     align-items: center;

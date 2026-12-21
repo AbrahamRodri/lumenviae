@@ -76,7 +76,7 @@ defmodule LumenViaeWeb.Live.Explore.Index.Browse do
           title="Prayers"
           link={{"All prayers", "/prayers"}}
         />
-        <ul class="book-shelf">
+        <ul class="book-shelf explore-orders">
           <li :for={order <- @orders}>
             <.link
               navigate={Orders.order_path(order.id)}
@@ -86,7 +86,7 @@ defmodule LumenViaeWeb.Live.Explore.Index.Browse do
               <span class="book-card__painting" aria-hidden="true">
                 <.painting
                   painting={Orders.painting(order, @date)}
-                  sizes="(min-width: 640px) 160px, 138px"
+                  sizes="(min-width: 1280px) 280px, (min-width: 640px) 25vw, 138px"
                 />
               </span>
               <span class="book-card__title">{Orders.title(order, @date)}</span>
