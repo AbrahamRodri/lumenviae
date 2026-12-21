@@ -6281,17 +6281,27 @@ html:has(#prayer) {
   }
 
   .missal-choice .prayers-language__option {
-    padding: 0 0.625rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     white-space: nowrap;
     cursor: pointer;
   }
 
   @media (min-width: 640px) {
     .missal-choice .prayers-language__option {
-      font-size: 0.75rem;
+      padding: 0 0.625rem;
       letter-spacing: 0.12em;
+    }
+  }
+
+  /* On a phone the three choices are one width, each the column's. */
+  @media (max-width: 639px) {
+    .missal-choices > .prayers-language,
+    .missal-choices > .missal-choice,
+    .missal-choices > .missal-choice--short {
+      flex: 1 1 100%;
+      max-width: none;
     }
   }
 
