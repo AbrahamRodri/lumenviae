@@ -675,6 +675,12 @@ read); the week kept for offline and the calendar's Save the month.
 Missale Meum's English descriptions were empty on every day checked, so
 About This Day shows only where one is served.
 
+Two slips in Missale Meum's own text are mended as the server reads it
+(`LumenViae.Office.Missal`, `@errata`): "afflictech" for "afflicteth" in
+Psalm 42 at the foot of the altar, and the Order of Mass's placeholders,
+"– Introit in today Mass –", which read "in today's Mass". The apps read
+Missale Meum themselves and mend their own.
+
 There is no link in the header (its eight links fill it): the Missal is
 reached from Today's Prayer on Home, from Explore's Mass & Hours (The
 Mass, Daily Missal) and its search (Today's Mass, found by "missal"), as
