@@ -9431,7 +9431,8 @@ html:has(#prayer) {
     padding: 0.625rem 0;
     border-top: 1px solid rgba(227, 188, 91, 0.14);
     border-bottom: 1px solid rgba(227, 188, 91, 0.14);
-    background: color-mix(in srgb, var(--color-night-raised) 97%, transparent);
+    /* Solid: the rows pass under it, and showed through as ghost words. */
+    background: var(--color-night-raised);
   }
 
   /* Under the phone's sticky header (60px tall). */
@@ -9441,11 +9442,11 @@ html:has(#prayer) {
     }
   }
 
+  /* A long part's name takes a second line before it loses its end. */
   .sr-part__name {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.5;
+    text-wrap: balance;
     font-family: var(--font-display);
     font-size: 0.75rem;
     letter-spacing: 0.2em;
