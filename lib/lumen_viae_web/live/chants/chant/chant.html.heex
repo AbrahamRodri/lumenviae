@@ -165,7 +165,12 @@
 
       <section :if={@chant.lines != []} class="chant-words" aria-labelledby="words-heading">
         <div class="chant-words__head">
-          <h2 id="words-heading" class="section-label !mb-0 flex-1 min-w-0">The Words</h2>
+          <h2
+            id="words-heading"
+            class="section-label !mb-0 basis-full sm:basis-0 sm:flex-1 min-w-0 whitespace-nowrap"
+          >
+            The Words
+          </h2>
           <nav class="prayers-language" aria-label="Words" data-role="words-choice">
             <.link
               :for={{value, label} <- @words_choices}
