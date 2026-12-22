@@ -505,6 +505,20 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
     "needs" => {"topic_needs", 0.5, 0.35}
   }
 
+  # Where a topic's painting sits, top to bottom, at the head of its page on
+  # a wide screen. The band there is three times as wide as it is tall, and
+  # the app's focal point, set for a phone's upright crop, leaves these
+  # seven without a face.
+  @wide_topic_focus %{
+    "day" => 0.12,
+    "our_lady" => 0.12,
+    "st_joseph" => 0.28,
+    "saints" => 0.16,
+    "short" => 0.1,
+    "thanks" => 0.08,
+    "departed" => 0.16
+  }
+
   # Over a prayer with no topic, as iOS hangs Our Lady at prayer.
   @saved {"glorious_assumption", 0.5, 0.3}
 
@@ -737,6 +751,12 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
   @doc "A topic's painting, `{painting name, focal x, focal y}`, by the topic's id."
   def topic_painting(chapter_id),
     do: resolve(@topics[chapter_id] || @topics[@first_chapter])
+
+  @doc """
+  How far down its painting a topic's page opens on a wide screen (0 the
+  top, 1 the foot), or nil where the phone's focal point serves there too.
+  """
+  def topic_wide_focus(chapter_id), do: @wide_topic_focus[chapter_id]
 
   @doc """
   A prayer's painting on a row, a shelf or its page: its scene where the
