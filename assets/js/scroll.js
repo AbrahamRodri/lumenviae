@@ -84,6 +84,17 @@ export function followTarget({ top, view, scrollTop, goal, room }, how) {
   return Math.abs(target - resting) < 1 ? null : target
 }
 
+// Where a voice has reached in a block it reads from `start` to `end`
+// (seconds), in pixels below the top of the view: the block's `top` plus
+// the share of its `height` that the share of its time gives. Null for a
+// block no taller than the band, which is followed by its top alone.
+export function placeRead({ top, height, view, start, end, time }, how) {
+  if (height <= (how.band[1] - how.band[0]) * view) return null
+  const span = end - start
+  const read = span > 0 ? clamp((time - start) / span, 0, 1) : 0
+  return top + read * height
+}
+
 function clamp(value, low, high) {
   return Math.min(Math.max(value, low), Math.max(low, high))
 }
@@ -167,19 +178,23 @@ class Scroller {
     return this.touching || performance.now() - this.handAt < how.resumeAfter
   }
 
-  // Keeps `element` (what the voice is on) in view: left alone inside the
-  // band, else brought to rest at `how.rest`. While the page is the
-  // reader's it waits (see `wait`).
-  follow(element, how = FOLLOW.words) {
-    if (!element) return
+  // Keeps what the voice is on in view: left alone inside the band, else
+  // brought to rest at `how.rest`. `what` is an element, or a place given
+  // in pixels below the top of the view (where in a tall block the voice
+  // has reached). While the page is the reader's an element waits (see
+  // `wait`); a place does not, since it is stale by then and its caller
+  // asks again as the voice moves.
+  follow(what, how = FOLLOW.words) {
+    if (!what && what !== 0) return
     this.waiting = null
     if (this.yielding(how)) {
-      this.waiting = { element, how }
+      if (typeof what === "number") return
+      this.waiting = { element: what, how }
       return this.wait()
     }
     const target = followTarget(
       {
-        top: element.getBoundingClientRect().top,
+        top: typeof what === "number" ? what : what.getBoundingClientRect().top,
         view: window.innerHeight,
         scrollTop: window.scrollY,
         goal: this.goal,
