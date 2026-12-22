@@ -2312,14 +2312,12 @@ html[data-prayer-images="off"] .prayer-plate {
 
 /* The settings pane's client-side choices (reading page, images) show
    their state through aria-pressed, which the DisplayChoice hook keeps. */
-/* Not chosen, they wear the border of the sheets' other options (the
-   voice, the language, how to pray), which the server draws. */
 .prayer-choice {
-  border-color: var(--color-night-border);
+  border-color: var(--color-night-line);
 }
 
 .prayer-choice:hover {
-  border-color: var(--color-night-line);
+  border-color: var(--color-gilt);
 }
 
 .prayer-choice[aria-pressed="true"] {
@@ -2336,11 +2334,11 @@ html[data-prayer-images="off"] .prayer-plate {
 /* "Show Words and Beads" in the settings pane: a switch, on while
    aria-checked is true. */
 .prayer-switch {
-  border-color: var(--color-night-border);
+  border-color: var(--color-night-line);
 }
 
 .prayer-switch:hover {
-  border-color: var(--color-night-line);
+  border-color: var(--color-gilt);
 }
 
 .prayer-switch__track {
