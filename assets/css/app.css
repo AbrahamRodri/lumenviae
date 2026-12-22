@@ -1780,10 +1780,14 @@
   outline-offset: 3px;
 }
 
+/* The name and its line grow with the text only so far on a phone, where
+   a tile is half the screen: past that "Sorrowful" ran off the tile and
+   the words climbed under the arrow. */
 .paint-tile__title {
   display: block;
+  overflow-wrap: break-word;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: min(1.0625rem, 5vw);
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-ink-light);
@@ -1792,7 +1796,7 @@
 .paint-tile__line {
   display: block;
   font-style: italic;
-  font-size: 0.9375rem;
+  font-size: min(0.9375rem, 4.4vw);
   line-height: 1.3;
   color: rgba(246, 241, 228, 0.88);
 }
@@ -2661,9 +2665,15 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
    that fade. The nav is sticky with a z-index, so the backdrop at -1 sits
    behind its buttons and over the text. */
 /* A control tabbed to near the bottom of the page scrolls clear of the
-   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11). */
-html:has(#prayer) {
-  scroll-padding-bottom: 8rem;
+   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11).
+   The room is asked for by the controls of the page, not by the page for
+   everything: the bar's own buttons are pinned in view already, and a
+   page-wide scroll padding made the browser scroll for each of them (Tab
+   to READ threw a long meditation to its foot). The sheets scroll
+   themselves, above the bar. The room is the bar at its tallest: Back and
+   Next, the row under them and, on a wide screen, the line about keys. */
+#prayer :is(a, button, summary, input, select, [tabindex]):not(.prayer-bottom-nav *, #prayer-sheets *) {
+  scroll-margin-bottom: 11.5rem;
 }
 
 .prayer-bottom-nav {
@@ -3161,7 +3171,7 @@ html:has(#prayer) {
     background: var(--color-night);
   }
 
-  /* The saints: five gilded holy cards on a shallow arc, Sheen in the
+  /* The saints: five gilded holy cards on a shallow arc, Newman in the
      middle and in front. */
   .app-c__saints {
     position: relative;
@@ -4028,6 +4038,16 @@ html:has(#prayer) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* On a wide screen the band is a shallow strip of an upright painting,
+     so a topic may say how far down the strip is cut (`--book-hero-y`,
+     `Book.topic_wide_focus/1`). The painting's own focal point is an inline
+     style, hence the !important. */
+  @media (min-width: 768px) {
+    .book-hero__painting--wide img {
+      object-position: 50% var(--book-hero-y) !important;
+    }
   }
 
   .book-hero__inner {
@@ -6120,8 +6140,10 @@ html:has(#prayer) {
   }
 
   @media (min-width: 768px) {
+    /* Every cell of a week as tall as its longest title. */
     .hours-day {
       align-items: flex-start;
+      height: 100%;
       min-height: 6.75rem;
       padding: 0.5rem 0.625rem;
       border-color: rgba(227, 188, 91, 0.1);
@@ -6134,15 +6156,26 @@ html:has(#prayer) {
       gap: 0.5rem;
     }
 
+    /* A feast's name is never cut: the week's row grows to hold it. */
     .hours-day__title {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: block;
+      overflow-wrap: anywhere;
       font-family: var(--font-garamond);
       font-size: 0.875rem;
       line-height: 1.25;
       color: var(--color-ink-muted);
+    }
+  }
+
+  /* A tablet upright: the cells are narrow, so the name gets more of the
+     cell and a slightly smaller hand, and a long word stays whole. */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .hours-day {
+      padding-inline: 0.25rem;
+    }
+
+    .hours-day__title {
+      font-size: 0.8125rem;
     }
   }
 
@@ -6747,11 +6780,10 @@ html:has(#prayer) {
     margin-top: 0.375rem;
   }
 
+  /* Both names in full: a long one takes another line, never an ellipsis. */
   .chant-card__latin {
     display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
     font-family: var(--font-garamond);
     font-size: 1.0625rem;
     line-height: 1.25;
@@ -6760,10 +6792,7 @@ html:has(#prayer) {
   }
 
   .chant-card__english {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
     font-family: var(--font-garamond);
     font-style: italic;
     font-size: 0.875rem;
@@ -9503,7 +9532,8 @@ html:has(#prayer) {
     padding: 0.625rem 0;
     border-top: 1px solid rgba(227, 188, 91, 0.14);
     border-bottom: 1px solid rgba(227, 188, 91, 0.14);
-    background: color-mix(in srgb, var(--color-night-raised) 97%, transparent);
+    /* Solid: the rows pass under it, and showed through as ghost words. */
+    background: var(--color-night-raised);
   }
 
   /* Under the phone's sticky header (60px tall). */
@@ -9513,11 +9543,11 @@ html:has(#prayer) {
     }
   }
 
+  /* A long part's name takes a second line before it loses its end. */
   .sr-part__name {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.5;
+    text-wrap: balance;
     font-family: var(--font-display);
     font-size: 0.75rem;
     letter-spacing: 0.2em;

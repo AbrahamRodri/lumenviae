@@ -40,11 +40,11 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       saints: [
         {"augustine", "San Agustín"},
         {"aquinas", "Santo Tomás de Aquino"},
-        {"sheen", "Beato Fulton J. Sheen"},
-        {"liguori", "San Alfonso María de Ligorio"},
+        {"newman", "San John Henry Newman"},
+        {"ignatius", "San Ignacio de Loyola"},
         {"emmerich", "Beata Ana Catalina Emmerick"}
       ],
-      # Sheen wrote in English, and a translation is never invented.
+      # Newman wrote in English, and a translation is never invented.
       quote: nil,
       bands: [
         %{
@@ -132,16 +132,17 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       saints: [
         {"augustine", "St. Augustine"},
         {"aquinas", "St. Thomas Aquinas"},
-        {"sheen", "Bl. Fulton J. Sheen"},
-        {"liguori", "St. Alphonsus Liguori"},
+        {"newman", "St. John Henry Newman"},
+        {"ignatius", "St. Ignatius of Loyola"},
         {"emmerich", "Bl. Anne Catherine Emmerich"}
       ],
-      # Verbatim from his meditation on the fourth Sorrowful Mystery, as
-      # the app shows it.
+      # Verbatim from his meditation on the second Glorious Mystery, as the
+      # app shows it (Meditations and Devotions, 1893: public domain).
       quote: %{
-        from: "The Carrying of the Cross",
-        text: "Any cross would be easy to bear if we could only tailor it to fit ourselves.",
-        by: "Blessed Fulton J. Sheen"
+        from: "The Ascension",
+        text:
+          "My Lord, I follow Thee up to heaven; as Thou goest up, my heart and mind go with Thee.",
+        by: "St. John Henry Newman"
       },
       bands: [
         %{
@@ -169,7 +170,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
           body: "#{prayers} prayers, from the Angelus to the Litany of Loreto."
         }
       ],
-      hours: ~w(Matins Lauds Prime Terce Sext None Vespers Compline),
+      hours: ~w(Matins Lauds Prime Terce Sext Nones Vespers Compline),
       hours_label: "The eight hours of the day, from Matins to Compline",
       score_alt: "The Salve Regina's score in chant notation, with its Latin words.",
       tiles_kicker: "And around the Rosary",
@@ -177,7 +178,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       tiles: [
         {"The Scriptural Rosary", "A verse of Scripture before each Hail Mary."},
         {"Learn a chant", "Listen, read along, sing along, then on your own."},
-        {"A Rosary of chant", "Every prayer of the Rosary, sung in Latin."},
+        {"A Sung Rosary", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
         {"Consecration", "The 33 days of St Louis de Montfort."},
         {"Offline, no account", "Pray without a connection, and with nothing to sign up for."}

@@ -30,6 +30,13 @@ defmodule LumenViae.Accounts.Token do
   admin do
     table_columns([:subject, :created_at])
     read_actions([:sign_ins])
+
+    # Storing, revoking and expunging are AshAuthentication's, and the
+    # policies refuse them to an admin: on the page they could only fail.
+    create_actions([])
+    update_actions([])
+    destroy_actions([])
+    generic_actions([])
   end
 
   actions do

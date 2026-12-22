@@ -33,7 +33,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       assert doc |> Floki.find(".app-c__tile h3") |> Enum.map(&Floki.text/1) == [
                "The Scriptural Rosary",
                "Learn a chant",
-               "A Rosary of chant",
+               "A Sung Rosary",
                "Novenas",
                "Consecration",
                "Offline, no account"
@@ -60,8 +60,8 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       assert Enum.flat_map(saints, &Floki.attribute(&1, "alt")) == [
                "St. Augustine",
                "St. Thomas Aquinas",
-               "Bl. Fulton J. Sheen",
-               "St. Alphonsus Liguori",
+               "St. John Henry Newman",
+               "St. Ignatius of Loyola",
                "Bl. Anne Catherine Emmerich"
              ]
 
@@ -78,7 +78,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       {:ok, _view, spanish} = live(conn, "/app?lang=es")
 
       assert english =~
-               "Any cross would be easy to bear if we could only tailor it to fit ourselves."
+               "My Lord, I follow Thee up to heaven; as Thou goest up, my heart and mind go with Thee."
 
       refute spanish =~ "app-quote"
     end
