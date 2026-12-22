@@ -933,10 +933,10 @@ on the site's own night and gilt:
   phone at equal distances from the words. Under 78em it is the words over
   the fan, and the phone is left to the first band.
 - **The saints.** Five authors as gilded holy cards, Sheen in the
-  middle: Augustine, Aquinas, Sheen, Ignatius, Emmerich. Sheen's is a
-  photograph Abraham chose to keep (22 December 2026); the rest are from
-  paintings in the public domain (Ignatius by Rubens, from Wikimedia
-  Commons, in place of a Liguori portrait nobody could place). Their portraits are
+  middle: Augustine, Aquinas, Sheen, Liguori, Emmerich. Abraham chose to
+  keep Sheen's photograph and the Liguori portrait, whose painter is not
+  known (22 December 2026); the rest are from paintings in the public
+  domain. Their portraits are
   `priv/static/images/app/authors/<name>.webp` and `.jpg` (524x840, cut
   from the authors' own pictures in the console). The quotation under them
   is verbatim and English only: the Spanish page has none.

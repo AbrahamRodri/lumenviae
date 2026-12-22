@@ -41,7 +41,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"augustine", "San Agustín"},
         {"aquinas", "Santo Tomás de Aquino"},
         {"sheen", "Beato Fulton J. Sheen"},
-        {"ignatius", "San Ignacio de Loyola"},
+        {"liguori", "San Alfonso María de Ligorio"},
         {"emmerich", "Beata Ana Catalina Emmerick"}
       ],
       # Sheen wrote in English, and a translation is never invented.
@@ -133,11 +133,11 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"augustine", "St. Augustine"},
         {"aquinas", "St. Thomas Aquinas"},
         {"sheen", "Bl. Fulton J. Sheen"},
-        {"ignatius", "St. Ignatius of Loyola"},
+        {"liguori", "St. Alphonsus Liguori"},
         {"emmerich", "Bl. Anne Catherine Emmerich"}
       ],
-      # Verbatim from his meditation on the fourth Sorrowful Mystery. His
-      # sets are archived; Abraham, 22 December 2026: "sheen quote and his
+      # Verbatim from his meditation on the fourth Sorrowful Mystery, as
+      # the app shows it. Abraham, 22 December 2026: "sheen quote and his
       # image is fine".
       quote: %{
         from: "The Carrying of the Cross",

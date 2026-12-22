@@ -61,7 +61,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
                "St. Augustine",
                "St. Thomas Aquinas",
                "Bl. Fulton J. Sheen",
-               "St. Ignatius of Loyola",
+               "St. Alphonsus Liguori",
                "Bl. Anne Catherine Emmerich"
              ]
 
