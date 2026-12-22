@@ -33,7 +33,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       assert doc |> Floki.find(".app-c__tile h3") |> Enum.map(&Floki.text/1) == [
                "The Scriptural Rosary",
                "Learn a chant",
-               "A Rosary of chant",
+               "A Sung Rosary",
                "Novenas",
                "Consecration",
                "Offline, no account"
