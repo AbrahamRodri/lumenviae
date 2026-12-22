@@ -15,7 +15,7 @@ defmodule LumenViaeWeb.Live.Prayers.NovenaTest do
     test "opens on day 1 with a chip a day, each a link", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/prayers/st_joseph_novena")
 
-      assert view |> element("h1") |> render() =~ "St Joseph"
+      assert view |> element("h1") |> render() =~ "St. Joseph"
       assert view |> element("[data-role=day-count]") |> render() =~ "Day 1 of 9"
       assert view |> element("#novena-day-heading") |> render() =~ "The First Day"
 
@@ -44,7 +44,7 @@ defmodule LumenViaeWeb.Live.Prayers.NovenaTest do
       assert has_element?(view, "[data-role=day-chip][aria-current=page]", "5")
       refute html =~ "The First Day"
       assert html =~ "Novena Prayer"
-      assert html =~ "The Memorare to St Joseph"
+      assert html =~ "The Memorare to St. Joseph"
       assert view |> element("[data-role=rubric]") |> render() =~ "Here name your request."
 
       assert has_element?(
