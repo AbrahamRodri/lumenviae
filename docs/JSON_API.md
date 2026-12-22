@@ -1403,6 +1403,12 @@ here, with a new `version`, instead of in an app release.
     (the Confessions' thirteen books), or null; a printed title wins;
   - `heading_overrides`: `{chapter, heading}` pairs, chapter by index from
     0, replacing a printed heading (the Glories of Mary's chapter 54).
+    Usually empty;
+  - `title_overrides`: `{chapter, title}` pairs, chapter by index from 0,
+    correcting a title the edition misprints (the Glories of Mary's
+    chapter 9, printed "Hast the Hope of Sinners", is "Mary, the Hope of
+    Sinners", as the book's own contents page has it). Added 22 December
+    2026; a client that does not read it shows the title as printed.
     Usually empty.
 
 A changed rule changes the `version`, so a device that kept a parsed book

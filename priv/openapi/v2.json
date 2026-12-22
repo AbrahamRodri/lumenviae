@@ -5599,6 +5599,24 @@
                     "title": {
                       "type": "string"
                     },
+                    "title_overrides": {
+                      "items": {
+                        "properties": {
+                          "chapter": {
+                            "type": "integer"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "chapter",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "track_mapping": {
                       "properties": {
                         "kind": {
@@ -5635,7 +5653,8 @@
                     "track_mapping",
                     "preferred_rate",
                     "parsing",
-                    "heading_overrides"
+                    "heading_overrides",
+                    "title_overrides"
                   ],
                   "type": "object"
                 },
