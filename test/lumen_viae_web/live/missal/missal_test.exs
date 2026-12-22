@@ -544,6 +544,21 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
       assert Enum.map_join(runs, &elem(&1, 1)) == "P. Dóminus vobíscum."
     end
 
+    test "the Order of Mass's speakers are marks, a day's own text is not" do
+      body = [["S. Judge me, O God.\nM. For Thou art my strength.", "x"]]
+
+      [%{passages: [{:single, :english, [{:line, first}, {:line, second}]}]}] =
+        MissalText.ordo_sections([%{id: nil, label: "Kyrie", body: body}], "english")
+
+      assert first == [{:glyph, "S."}, {:text, " Judge me, O God."}]
+      assert [{:glyph, "M."} | _] = second
+
+      [%{passages: [{:single, :english, [{_kind, own} | _]}]}] =
+        MissalText.day_sections([%{id: "Epistola", label: "Epistle", body: body}], "english")
+
+      assert own == [{:text, "S. Judge me, O God."}]
+    end
+
     test "a Mass with no class says none, unless its title names a weekday" do
       assert Days.class(%{rank: nil, title: "St. Test", tempora: nil}) == nil
       assert Days.class(%{rank: nil, title: "Feria", tempora: nil}) == "Weekday"
