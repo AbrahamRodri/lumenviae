@@ -149,8 +149,8 @@ defmodule LumenViaeWeb.Live.Pray.Completion do
   @doc """
   The line for after praying, with its author under it, except on a quote
   marked `credit_in_credits_only` (Fulton J. Sheen's): that one is credited
-  in the app's sources and credits only, and the website has no credits
-  page, so it shows the words alone.
+  in the sources and credits only (`/credits`, and the apps' own), so the
+  words stand alone here.
   """
   def after_prayer_quote(assigns) do
     ~H"""
