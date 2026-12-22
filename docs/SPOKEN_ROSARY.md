@@ -444,21 +444,21 @@ clip, `reading`, recorded by Frederick alone (Dec 2026):
 
 Each clip's `lines` come from `priv/rosary_audio/lines/<voice>.json`, one
 file per voice that recorded, keyed by the recording's file name, with
-the recording's duration. `scripts/retime.py clips` makes them from the
+the recording's duration. `scripts/rosary_lines.py` makes them from the
 live recordings, fetched through the app's own signed URLs and checked
-against their ETags, exactly as it times the meditations
-(docs/CSV_IMPORT_GUIDE.md, "Timing a new recording"). One rule cuts every
-text, by the text alone (`scripts/timed_pieces.py`): a piece ends at a
-line of the prayer or a sentence, and a piece over 150 characters is cut
-again at its marks, so every voice has the same pieces: the Hail Mary is
-six and the Creed twelve in each. Each piece is timed from its own words
-in the recording (`scripts/piece_timings.py`), its boundary the narrator's
-pause where there is one. A clip that fails a check is left as it was,
-never guessed. Free and local: nothing is recorded or paid for.
+against their ETags, the way `scripts/narration_lines.py` times the
+meditations (it imports that script): phrases split at the narrator's
+silences, heard by a local Whisper model, aligned word by word with the
+clip's text. A line ends at a line of the prayer or a sentence, and lines
+the narrator did not pause between are one, so the Hail Mary is four
+lines and the Creed eight to twelve rather than one block. A clip that
+fails a check (90% of its words heard, 70% of each line's, lines of 1 to
+45 seconds read at 6 to 25 characters a second) is left untimed, never
+guessed. Free and local: nothing is recorded or paid for.
 
 ```
 mix run --no-start scripts/rosary_clips.exs > "$TMPDIR/rosary_clips.json"
-WHISPER_SMALL=<folder with small.pt> python3 scripts/retime.py clips --clips "$TMPDIR/rosary_clips.json" --voice <voice>
+python3 scripts/rosary_lines.py --clips "$TMPDIR/rosary_clips.json"
 ```
 
 A reworded or re-recorded clip has a new file name, so it is untimed until

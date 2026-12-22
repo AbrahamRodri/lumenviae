@@ -394,38 +394,25 @@ verified to play, the root-level originals can be deleted by hand.
 
 ### Timing a new recording
 
-The apps light each piece of a meditation as its recording says it, and
+The apps light each line of a meditation as its recording says it, and
 follow the page, from the narration's `lines` (docs/JSON_API.md, "A
 narration can carry its lines"). Nothing makes them at import: a recording
 has none until it is timed on a Mac, and a recording made again loses
-them. So after an import, or a regeneration, time what was recorded.
+them. So after an import, or a regeneration, time what was recorded:
 
-One rule cuts every spoken text, a meditation or a prayer, and it reads
-the text alone, so every voice's recording has the same pieces
-(`scripts/timed_pieces.py`): a paragraph, a line of the text or a sentence
-ends a piece; a piece over 150 characters is cut at the mark nearest its
-middle (a semicolon or colon, else a dash, else a comma); fewer than three
-words join a neighbour. Each piece is then timed in each recording
-(`scripts/piece_timings.py`): Whisper hears every word with its time, and
-a piece runs from its first word to its last, its boundary the narrator's
-pause where there is one.
-
-1. For each voice, run
-   `WHISPER_SMALL=<folder with small.pt> python3 scripts/retime.py meditations --voice <voice> --ids <the new ids>`.
-   It downloads the live recordings through the app's signed links, times
-   them and adds them to `priv/narration_lines/pieces_<voice>.json`. Free
-   and local: nothing is recorded and ElevenLabs is not called. The
-   scripts' heads say what they need (ffmpeg, and the Python packages
-   numpy, soundfile, sherpa-onnx, torch and openai-whisper with OpenAI's
-   Whisper "small" model) and what they check; a recording that fails a
-   check is listed and left as it was, never guessed.
-2. Add a data migration that stores the new entries, a copy of
-   `priv/repo/migrations/20261221200000_time_narrations_under_one_rule.exs`
-   (it updates by meditation, voice and exact S3 key, so loading the whole
-   file again is safe).
-
-The spoken Rosary's clips are timed the same way by
-`scripts/retime.py clips` (docs/SPOKEN_ROSARY.md, "Lines").
+1. List the recordings in a CSV under `priv/narration_scripts/`
+   (`meditation_id,set_id,set,audio_file`, as `december_recordings.csv`).
+2. For each voice, run
+   `python3 scripts/narration_lines.py --fetch --list <the list> --voice <voice> --out priv/narration_lines/<voice>_<name>.json`.
+   It downloads the live recordings through the app's signed links and
+   times them with a local Whisper model: free, nothing is recorded, and
+   ElevenLabs is not called. The script's head says what it needs and what
+   it checks; a recording that fails a check is listed and left untimed,
+   never guessed.
+3. Add a data migration that loads the files, a copy of
+   `priv/repo/migrations/20261221180000_time_december_lines.exs` with the
+   new file names, and add the files to
+   `test/lumen_viae/rosary/narration_lines_data_test.exs`.
 
 To see which recordings production serves untimed, ask
 `POST /api/v2/meditations/audio` for every meditation in each voice and
