@@ -488,7 +488,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
             %{
               id: "Introitus",
               label: "Introit",
-              body: [["*Ps 1:1*\nBlessed", "*Ps 1:1*\nBeatus"]]
+              body: [["*Ps 1:1.*\nBlessed", "*Ps 1:1.*\nBeatus"]]
             },
             %{id: "Prefatio", label: "Preface", body: [["It is truly meet", "Vere dignum"]]}
           ],
@@ -501,6 +501,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
       assert introit.proper?
       refute preface.proper?
 
+      # Served with a full stop, printed without.
       assert [{:paired, [{:citation, "Ps 1:1"}, {:versal_pair, _la, _en}]}] = introit.passages
     end
 
