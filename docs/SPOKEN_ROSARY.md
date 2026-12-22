@@ -396,7 +396,7 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   see no change.
 - **Recorded** with `mix lumen_viae.generate_rosary_audio --kind book`
   (dry-run first; about 55,000 characters a voice). The longest prayers
-  (the Examination of Conscience, the Litany of the Holy Name) can take
+  (the Litany of the Holy Name) can take
   eleven_v3 longer than the default 120 s; record the stragglers with a
   longer receive timeout, e.g.
   `mix run -e 'Application.put_env(:lumen_viae, :eleven_labs_req_options, receive_timeout: 300_000); LumenViae.Curation.RosaryAudioGeneration.run(kinds: [:book])'`.
@@ -404,6 +404,12 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   recorded before deploying, as with the Rosary's prayers. A prayer
   reworded in the console is served at once and is spoken with its old
   words until this is done; its page there says so.
+- **Not recorded**: the Examination of Conscience. Its words became
+  *Blessed Be God*'s (1925) on 22 December 2026, so its two recordings, of
+  the old words, were taken out of the catalogue; the apps say it has none
+  and pray it in silence. To record it, take it off the app's
+  `NOT_RECORDED` list and export again, with Abraham's go-ahead for the
+  cost.
 
 ---
 

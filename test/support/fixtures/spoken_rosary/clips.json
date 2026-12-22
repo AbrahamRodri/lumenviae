@@ -315,7 +315,6 @@
         "voices/female/rosary/books/divine_praises-3e1916a5c6.mp3",
         "voices/female/rosary/books/en_ego-7a2eec2da8.mp3",
         "voices/female/rosary/books/examen-a639f06708.mp3",
-        "voices/female/rosary/books/examination_of_conscience-6d9f86320e.mp3",
         "voices/female/rosary/books/fidelium_deus-0ca376cc90.mp3",
         "voices/female/rosary/books/flos_carmeli-45e2446e1f.mp3",
         "voices/female/rosary/books/grace_after-c0c64e844e.mp3",
@@ -373,14 +372,14 @@
         "prayer,verse": "90c7e6c8f5",
         "announcement,verse": "cdf0c88d44",
         "prayer,announcement,verse": "308262dd09",
-        "book": "36e858a85e",
-        "prayer,book": "693710fb00",
-        "announcement,book": "ad3c7a7f03",
-        "prayer,announcement,book": "00e4478b50",
-        "verse,book": "76881921de",
-        "prayer,verse,book": "34bccd9d37",
-        "announcement,verse,book": "82b4ace645",
-        "prayer,announcement,verse,book": "b9af411683"
+        "book": "bfa49971ff",
+        "prayer,book": "73986ef20c",
+        "announcement,book": "4feb650037",
+        "prayer,announcement,book": "3bdd2b087e",
+        "verse,book": "5707f918e4",
+        "prayer,verse,book": "45c2e63b4a",
+        "announcement,verse,book": "b43f5fd7e2",
+        "prayer,announcement,verse,book": "f23bece52e"
       }
     },
     {
@@ -698,7 +697,6 @@
         "voices/female/rosary/books/divine_praises-3e1916a5c6.mp3",
         "voices/female/rosary/books/en_ego-7a2eec2da8.mp3",
         "voices/female/rosary/books/examen-a639f06708.mp3",
-        "voices/female/rosary/books/examination_of_conscience-6d9f86320e.mp3",
         "voices/female/rosary/books/fidelium_deus-0ca376cc90.mp3",
         "voices/female/rosary/books/flos_carmeli-45e2446e1f.mp3",
         "voices/female/rosary/books/grace_after-c0c64e844e.mp3",
@@ -756,14 +754,14 @@
         "prayer,verse": "daf6b1eea7",
         "announcement,verse": "2a8321d807",
         "prayer,announcement,verse": "5fd2a0ae33",
-        "book": "36e858a85e",
-        "prayer,book": "a691263e1a",
-        "announcement,book": "9e94f1821f",
-        "prayer,announcement,book": "4d5f02d26e",
-        "verse,book": "58c5d7a2cc",
-        "prayer,verse,book": "03c3ed1d94",
-        "announcement,verse,book": "edd5770e0e",
-        "prayer,announcement,verse,book": "851c17a6e0"
+        "book": "bfa49971ff",
+        "prayer,book": "6671c1f3e0",
+        "announcement,book": "aafb40172a",
+        "prayer,announcement,book": "7607b4f8f6",
+        "verse,book": "fbff55c2a9",
+        "prayer,verse,book": "7add94f66f",
+        "announcement,verse,book": "8068a8e79c",
+        "prayer,announcement,verse,book": "298af7d031"
       }
     },
     {
@@ -1081,7 +1079,6 @@
         "voices/male/rosary/books/divine_praises-071fba50c2.mp3",
         "voices/male/rosary/books/en_ego-9a5d7d9c51.mp3",
         "voices/male/rosary/books/examen-7d897b4c30.mp3",
-        "voices/male/rosary/books/examination_of_conscience-71f7d2bc06.mp3",
         "voices/male/rosary/books/fidelium_deus-6a94abc389.mp3",
         "voices/male/rosary/books/flos_carmeli-97c9e8aa20.mp3",
         "voices/male/rosary/books/grace_after-dc2039230d.mp3",
@@ -1139,14 +1136,14 @@
         "prayer,verse": "8afc59a882",
         "announcement,verse": "f2e4f62436",
         "prayer,announcement,verse": "2ab7bd903a",
-        "book": "dd25e97143",
-        "prayer,book": "cb8710ee35",
-        "announcement,book": "1ebd9d2fdd",
-        "prayer,announcement,book": "bd72875f81",
-        "verse,book": "6773fde047",
-        "prayer,verse,book": "011671c4ad",
-        "announcement,verse,book": "56c28a9dbe",
-        "prayer,announcement,verse,book": "947d1cd51b"
+        "book": "239791b970",
+        "prayer,book": "6f30f9cc4e",
+        "announcement,book": "b247915a9f",
+        "prayer,announcement,book": "c72501fd6c",
+        "verse,book": "f48e41573a",
+        "prayer,verse,book": "91f74333e0",
+        "announcement,verse,book": "67c3dddd29",
+        "prayer,announcement,verse,book": "c41e1a648e"
       }
     }
   ]
