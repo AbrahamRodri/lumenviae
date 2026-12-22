@@ -2,10 +2,8 @@
 // travels to a place or opens somewhere other than its top asks this for
 // it, in place of scrollTo or scrollIntoView with the browser's own
 // "smooth" (which differs by browser, cannot be tuned, and starts again
-// from a standstill whenever the target changes). The Rosary page is on
-// it; the book player and the two reading-place hooks (book_player.js,
-// spiritual_reading_place.js, true_devotion_place.js) still scroll their
-// own way and are to follow.
+// from a standstill whenever the target changes). The Rosary page, the
+// book player and the two reading-place hooks are on it.
 //
 //   import { pageScroll, FOLLOW, GO_TO } from "../scroll"
 //
@@ -99,6 +97,10 @@ function clamp(value, low, high) {
   return Math.min(Math.max(value, low), Math.max(low, high))
 }
 
+function px(length) {
+  return Number.parseFloat(length) || 0
+}
+
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
@@ -172,6 +174,13 @@ class Scroller {
     }, Math.max(0, left) + 16)
   }
 
+  // The voice stopped: a line that was waiting for the hold to run out is
+  // let go, so a reader who scrolled back and paused is not pulled away.
+  forget() {
+    clearTimeout(this.waitTimer)
+    this.waiting = null
+  }
+
   // True while the page is the reader's: a finger on it, or `how.resumeAfter`
   // not yet past since their last move.
   yielding(how) {
@@ -219,13 +228,18 @@ class Scroller {
     this.write(this.resolve(place, rest))
   }
 
+  // An element comes to rest `rest` of the view down; at 0 it sits where
+  // the browser would put it, clear of what the page keeps at its top
+  // (its own scroll-margin-top and the page's scroll-padding-top).
   resolve(place, rest) {
     if (place === "top") return 0
-    const top =
-      typeof place === "number"
-        ? place
-        : window.scrollY + place.getBoundingClientRect().top - rest * window.innerHeight
-    return clamp(top, 0, this.room())
+    if (typeof place === "number") return clamp(place, 0, this.room())
+    const clear =
+      rest > 0
+        ? rest * window.innerHeight
+        : px(getComputedStyle(place).scrollMarginTop) +
+          px(getComputedStyle(document.documentElement).scrollPaddingTop)
+    return clamp(window.scrollY + place.getBoundingClientRect().top - clear, 0, this.room())
   }
 
   room() {
