@@ -284,6 +284,50 @@ defmodule LumenViae.Release do
   end
 
   @doc """
+  Writes "St." with its full stop in the Prayer Book's own words, once,
+  for the book already in the database
+  (`LumenViae.Curation.SaintFullStops`): titles, names, notes, origins,
+  credits and details, never a prayer's own text. Each entry changes as an
+  admin's edit does, so the book's version and date move and the apps
+  fetch it again. Always dry-run first:
+
+      /app/bin/lumen_viae eval 'LumenViae.Release.saint_full_stops(dry_run: true)'
+      /app/bin/lumen_viae eval 'LumenViae.Release.saint_full_stops()'
+
+  Prints every line with its old and new words, then the picture credits
+  it cannot change, and returns the counts. A second run changes nothing.
+  """
+  def saint_full_stops(opts \\ []) do
+    load_app()
+
+    {:ok, {results, left}, _} =
+      Ecto.Migrator.with_repo(LumenViae.Repo, fn _repo ->
+        opts = [dry_run: Keyword.get(opts, :dry_run, false)] ++ @operator
+
+        {LumenViae.Curation.SaintFullStops.run(opts),
+         LumenViae.Curation.SaintFullStops.left(opts)}
+      end)
+
+    for %{entry: entry, lines: lines, result: result} <- results do
+      IO.puts("#{entry}: #{full_stop_result(result)}")
+      for {field, old, new} <- lines, do: IO.puts("  #{field}\n    - #{old}\n    + #{new}")
+    end
+
+    for {entry, credit} <- left, do: IO.puts("#{entry}: left, change by hand\n    #{credit}")
+
+    %{
+      entries: length(results),
+      lines: results |> Enum.map(&length(&1.lines)) |> Enum.sum(),
+      failed: Enum.count(results, &match?(%{result: {:error, _}}, &1)),
+      left: length(left)
+    }
+  end
+
+  defp full_stop_result(:dry_run), do: "would change"
+  defp full_stop_result(:ok), do: "changed"
+  defp full_stop_result({:error, message}), do: "REFUSED, #{message}"
+
+  @doc """
   Replaces the painting the sets in `set_ids` show with the JPEG at
   `path`, a file on the machine the release runs in (see
   `LumenViae.Curation.ArtworkReplacement`). A set whose painting comes
