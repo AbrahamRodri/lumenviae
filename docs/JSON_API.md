@@ -450,13 +450,13 @@ is stated here because a client applies it on its own. A word changed is
 a change to the file and its dated entry in `content_test.exs`, or for
 `labels` to `Labels` and the entry `labels_test.exs` prints.
 
-**`quotes`**: `{rotation, items}`. `items` are 17 quotations, each
+**`quotes`**: `{rotation, items}`. `items` are 16 quotations, each
 `{text, author, source}`; `source` is null unless the work or the occasion
-can be cited with confidence (five are). One quote, Fulton J. Sheen's,
-also carries `credit_in_credits_only: true`: show it with no author or
-source under it, and credit it in the app's sources and credits instead
-(Abraham, 5 November 2026: "keep it credit in the credit menu only").
-The key is absent on every other quote; it is the same with `lang=es`.
+can be cited with confidence (four are). A quote may
+also carry `credit_in_credits_only: true`: show it with no author or
+source under it, and credit it in the app's sources and credits instead.
+The key is absent on every other quote, and no quote carries it since
+Fulton J. Sheen's was taken out (21 December 2026, no permission).
 The order is the rotation's, so keep it. `rotation` is `{home_offset, after_prayer_offset_divisor}`.
 Take the device's calendar day of the year (January 1 is 1, the day turning
 at midnight in the device's own calendar: not the prayer day), then:
@@ -464,7 +464,7 @@ at midnight in the device's own calendar: not the prayer day), then:
 - the home screen's quotation is `items[(day_of_year + home_offset) mod
   count]`;
 - the one shown after praying is `items[(day_of_year + count div
-  after_prayer_offset_divisor) mod count]`, which with 17 quotations and a
+  after_prayer_offset_divisor) mod count]`, which with 16 quotations and a
   divisor of 2 is eight away from the home screen's, so a single session
   never shows the same line twice.
 
@@ -1374,7 +1374,17 @@ here, with a new `version`, instead of in an app release.
   - `parsing`: `chapter_pattern` (required), `part_pattern`,
     `start_pattern`, `stop_pattern`, `note_pattern`, `drop_pattern` (each
     a regular expression or null), `title_runs_to_blank_gap`,
-    `minimum_chapter_length` (500) and `maximum_title_length` (140). The
+    `minimum_chapter_length` (500) and `maximum_title_length` (140), and
+    `group_pattern` (a regular expression or null, added 22 December
+    2026): a line that opens a chapter of sections where the sections
+    are what `chapter_pattern` cuts (the Glories of Mary's `CHAPTER
+    III.`, over its `SECTION I.` and `SECTION II.`). The lines under it,
+    up to the next cut, name it (the last block: "Hail, our hope"), and
+    are no longer the tail of the section before; the sections after it
+    belong to it until a part, another such line, or a cut this pattern
+    also matches (that book's chapters IX and X, which have no sections).
+    No chapter is added, removed or renumbered. A client that does not
+    read it cuts the book as before. The
     patterns are ICU syntax, read the same by `java.util.regex`, each
     matched against one line at a time with its surrounding spaces
     trimmed. The cutting itself is the iOS app's `LibraryBookParser`;
@@ -1403,6 +1413,12 @@ here, with a new `version`, instead of in an app release.
     (the Confessions' thirteen books), or null; a printed title wins;
   - `heading_overrides`: `{chapter, heading}` pairs, chapter by index from
     0, replacing a printed heading (the Glories of Mary's chapter 54).
+    Usually empty;
+  - `title_overrides`: `{chapter, title}` pairs, chapter by index from 0,
+    correcting a title the edition misprints (the Glories of Mary's
+    chapter 9, printed "Hast the Hope of Sinners", is "Mary, the Hope of
+    Sinners", as the book's own contents page has it). Added 22 December
+    2026; a client that does not read it shows the title as printed.
     Usually empty.
 
 A changed rule changes the `version`, so a device that kept a parsed book

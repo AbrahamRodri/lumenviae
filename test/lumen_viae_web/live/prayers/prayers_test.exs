@@ -109,7 +109,7 @@ defmodule LumenViaeWeb.Live.Prayers.PrayersTest do
       view |> form("#prayer-search", q: "joseph") |> render_change()
 
       assert_patched(view, "/prayers?q=joseph")
-      assert has_element?(view, "[data-role=result-row]", "St Joseph")
+      assert has_element?(view, "[data-role=result-row]", "St. Joseph")
     end
 
     test "a search that names a topic shows it as a card", %{conn: conn} do
@@ -236,7 +236,7 @@ defmodule LumenViaeWeb.Live.Prayers.PrayersTest do
       refute has_element?(view, "header [data-role=origin]")
 
       assert view |> element("[data-role=source]") |> render() =~
-               "Attributed to St Bernard of Clairvaux · 12th century"
+               "Attributed to St. Bernard of Clairvaux · 12th century"
     end
 
     test "a named author is credited under the title, the book at the foot",

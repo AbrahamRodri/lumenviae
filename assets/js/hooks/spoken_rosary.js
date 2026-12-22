@@ -44,6 +44,7 @@
 // sends no CORS headers, and a media element does not need them.
 import { relinquish as putAwayChant, session as chantSession } from "../chant_session"
 import { BackgroundMusic } from "../background_music"
+import { FOLLOW, pageScroll, placeRead } from "../scroll"
 
 const MEDIA_ACTIONS = ["play", "pause", "previoustrack", "nexttrack"]
 const RATE_KEY = "lv:pray:prayer-rate"
@@ -405,25 +406,33 @@ export default {
     }
     for (const word of words) word.classList.add("is-read")
 
-    if (key !== this.litLine && words.length > 0) {
-      this.litLine = key
-      this.keepInView(words[0])
-    }
+    if (words.length === 0) return
+    const fresh = key !== this.litLine
+    this.litLine = key
+    this.keepInView(words, step.lines[line], time, step.kind, fresh)
   },
 
   // A long prayer is not shrunk to fit: the page moves with the line, as
   // the app's does, so the lit line stays in the upper half of the screen.
-  // A line already there is left alone, so short prayers never move.
-  // Reduce Motion jumps instead of gliding.
-  keepInView(word) {
-    const top = word.getBoundingClientRect().top
-    const view = window.innerHeight
-    if (top >= view * 0.15 && top <= view * 0.5) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({
-      top: Math.max(0, window.scrollY + top - view * 0.3),
-      behavior: reduce ? "auto" : "smooth"
-    })
+  // A line already there is left alone, so short prayers never move. The
+  // travel, Reduce Motion and giving way to the reader's hand are the
+  // site's one scroll (scroll.js): a prayer's lines at its quicker
+  // setting, a meditation's prose at its calmer one.
+  //
+  // A line is lit whole, and a meditation's line is a sentence that can
+  // run past the foot of a phone. One taller than the band is followed
+  // down as it is read: the place the voice has reached is taken from how
+  // much of the line's time has passed, and kept in view like a line.
+  keepInView(words, timed, time, kind, fresh) {
+    const how = kind === "meditation" ? FOLLOW.reading : FOLLOW.words
+    const top = words[0].getBoundingClientRect().top
+    const height = words[words.length - 1].getBoundingClientRect().bottom - top
+    const place = placeRead(
+      { top, height, view: window.innerHeight, start: timed.start, end: timed.end, time },
+      how
+    )
+    if (place !== null) pageScroll().follow(place, how)
+    else if (fresh) pageScroll().follow(words[0], how)
   },
 
   unlight() {

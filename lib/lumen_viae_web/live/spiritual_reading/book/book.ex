@@ -193,6 +193,23 @@ defmodule LumenViaeWeb.Live.SpiritualReading.Book do
   attr :book, :map, required: true
   attr :runs, :list, required: true
   attr :numbered?, :boolean, required: true
+  attr :recording, :any, required: true
+
+  # A chapter in the contents: its row, and its listen chip where the book
+  # has a recording.
+  defp chapter_item(assigns) do
+    ~H"""
+    <li class="sr-rows__item" data-role="row-item">
+      <.chapter_row chapter={@chapter} book={@book} runs={@runs} numbered?={@numbered?} />
+      <.listen_chip :if={@recording} chapter={@chapter} book={@book} recording={@recording} />
+    </li>
+    """
+  end
+
+  attr :chapter, :map, required: true
+  attr :book, :map, required: true
+  attr :runs, :list, required: true
+  attr :numbered?, :boolean, required: true
 
   # One row (LibraryChapterRow's page row): the numeral in a column of its
   # own, the title. The hook lights the chapter being read (with a dot by

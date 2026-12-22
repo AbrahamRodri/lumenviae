@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T22:20:00Z",
+  "updated_at": "2026-12-22T00:30:00Z",
   "chapters": [
     {
       "id": "first",
@@ -191,7 +191,7 @@
             "jmj",
             "jmj_heart_and_soul"
           ],
-          "title": "To Mary and St Joseph"
+          "title": "To Mary and St. Joseph"
         },
         {
           "prayer_ids": [
@@ -694,11 +694,11 @@
             "jmj",
             "st_joseph_novena"
           ],
-          "title": "Prayers to St Joseph"
+          "title": "Prayers to St. Joseph"
         }
       ],
-      "title": "St Joseph",
-      "topic": "Prayers to St Joseph"
+      "title": "St. Joseph",
+      "topic": "Prayers to St. Joseph"
     },
     {
       "id": "saints",
@@ -1388,7 +1388,7 @@
       "latin_title": "Creator ineffabilis",
       "list_title": null,
       "note": "Said before study, reading or any work of the mind, asking God for light to learn.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [
         "study",
@@ -1396,7 +1396,7 @@
         "exams"
       ],
       "short_credit": null,
-      "title": "Prayer of St Thomas Aquinas before Study"
+      "title": "Prayer of St. Thomas Aquinas before Study"
     },
     {
       "english": "God has created me to do Him some definite service; He has committed some work to me which He has not committed to another. I have my mission. I may never know it in this life, but I shall be told it in the next.\n\nI am a link in a chain, a bond of connexion between persons. He has not created me for naught. I shall do good, I shall do His work; I shall be an angel of peace, a preacher of truth in my own place, while not intending it, if I do but keep His commandments and serve Him in my calling.\n\nTherefore I will trust Him. Whatever, wherever I am, I can never be thrown away. If I am in sickness, my sickness may serve Him; in perplexity, my perplexity may serve Him; if I am in sorrow, my sorrow may serve Him. My sickness, or perplexity, or sorrow may be necessary causes of some great end, which is quite beyond us. He does nothing in vain; He may prolong my life, He may shorten it; He knows what He is about. He may take away my friends, He may throw me among strangers, He may make me feel desolate, make my spirits sink, hide the future from me; still He knows what He is about.",
@@ -1406,7 +1406,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "A meditation to pray over when a life's purpose is hidden, trusting that God knows what He is about.",
-      "origin": "St John Henry Newman · Meditations and Devotions, 1893",
+      "origin": "St. John Henry Newman · Meditations and Devotions, 1893",
       "origin_credit": true,
       "search_words": [
         "newman",
@@ -1423,7 +1423,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Written at sea becalmed on the way home from Italy; prayed in darkness and uncertainty, asking only for the next step.",
-      "origin": "St John Henry Newman · 1833",
+      "origin": "St. John Henry Newman · 1833",
       "origin_credit": true,
       "search_words": [
         "newman"
@@ -1439,7 +1439,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Made each night at bedtime: a few quiet minutes looking back over the day, in five steps.",
-      "origin": "After St Ignatius of Loyola",
+      "origin": "After St. Ignatius of Loyola",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1551,7 +1551,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "The words Our Lord asked to be written beneath His image of Divine Mercy.",
-      "origin": "St Faustina Kowalska · 1931",
+      "origin": "St. Faustina Kowalska · 1931",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1578,8 +1578,8 @@
       "latin": "Dominus meus et Deus meus.",
       "latin_title": "Dominus meus et Deus meus",
       "list_title": null,
-      "note": "St Thomas's words to the risen Christ, said in silence at the elevation of the Host at Mass.",
-      "origin": "St Thomas the Apostle · John 20:28",
+      "note": "St. Thomas's words to the risen Christ, said in silence at the elevation of the Host at Mass.",
+      "origin": "St. Thomas the Apostle · John 20:28",
       "origin_credit": false,
       "search_words": [],
       "short_credit": null,
@@ -1592,8 +1592,8 @@
       "latin": "Deus meus et omnia.",
       "latin_title": "Deus meus et omnia",
       "list_title": null,
-      "note": "St Francis's prayer, said over and over through a whole night, in a breath at any hour.",
-      "origin": "St Francis of Assisi · 13th century",
+      "note": "St. Francis's prayer, said over and over through a whole night, in a breath at any hour.",
+      "origin": "St. Francis of Assisi · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1635,7 +1635,7 @@
       "latin_title": "O Maria, sine labe concepta",
       "list_title": null,
       "note": "The words set round Mary on the Miraculous Medal, as she showed it in the chapel of the Rue du Bac.",
-      "origin": "Our Lady to St Catherine Labouré · Paris, 1830",
+      "origin": "Our Lady to St. Catherine Labouré · Paris, 1830",
       "origin_credit": false,
       "search_words": [],
       "short_credit": null,
@@ -1662,8 +1662,8 @@
       "latin": "Totus tuus ego sum, et omnia mea tua sunt,\nO amantissime Iesu, per Mariam, Matrem tuam sanctissimam.",
       "latin_title": "Totus Tuus",
       "list_title": null,
-      "note": "St Louis de Montfort's short renewal of the consecration to Jesus through Mary, said often through the day.",
-      "origin": "St Louis de Montfort · 18th century",
+      "note": "St. Louis de Montfort's short renewal of the consecration to Jesus through Mary, said often through the day.",
+      "origin": "St. Louis de Montfort · 18th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1677,11 +1677,11 @@
       "latin_title": "Sancte Ioseph, ora pro nobis",
       "list_title": null,
       "note": "Said in any need, and especially on Wednesdays and through March.",
-      "origin": "The Raccolta · 1910, no. 489, the Litany of St Joseph · Pope Pius X, 1909",
+      "origin": "The Raccolta · 1910, no. 489, the Litany of St. Joseph · Pope Pius X, 1909",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "St Joseph, Pray for Us"
+      "title": "St. Joseph, Pray for Us"
     },
     {
       "english": "Jesus, Mary and Joseph, I give you my heart and my soul.\n\nJesus, Mary and Joseph, assist me in my last agony.\n\nJesus, Mary and Joseph, may I breathe forth my soul in peace with you.",
@@ -1747,11 +1747,11 @@
       "latin_title": "Omnipotens sempiterne Deus, ecce accedo",
       "list_title": null,
       "note": "Said to get ready for Mass or Holy Communion, among the prayers the Church gives priests to say before Mass.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Thomas Aquinas before Mass"
+      "title": "Prayer of St. Thomas Aquinas before Mass"
     },
     {
       "english": "O High Priest and true Pontiff, Who didst offer Thyself to God the Father, a pure and spotless victim, upon the altar of the cross for us miserable sinners; Who didst give us Thy flesh to eat and Thy blood to drink, and didst ordain this mystery in the power of the Holy Spirit, saying: As often as you do these things, you shall do them in memory of Me:\n\nI beseech Thee by that same blood of Thine, the great price of our salvation; I beseech Thee by that wonderful and unspeakable love with which Thou didst vouchsafe so to love us, miserable and unworthy as we are, that Thou didst wash us from our sins in Thy blood:\n\nteach me, Thine unworthy servant, whom, among Thy other gifts, Thou hast vouchsafed to call to the priestly office, by no merits of mine but by the sole condescension of Thy mercy; teach me, by Thy Holy Spirit, to handle so great a mystery with that reverence and honour, that devotion and fear, which are due and fitting. Amen.",
@@ -1761,11 +1761,11 @@
       "latin_title": "Summe sacerdos et vere pontifex",
       "list_title": null,
       "note": "Said in preparation for Mass; the Missal divides the long prayer over the days of the week, and this is its first part.",
-      "origin": "Attributed to St Ambrose · the Roman Missal",
+      "origin": "Attributed to St. Ambrose · the Roman Missal",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Ambrose before Mass"
+      "title": "Prayer of St. Ambrose before Mass"
     },
     {
       "english": "Come, Holy Ghost, fill the hearts of Thy faithful,\nand kindle in them the fire of Thy love.\n\n℣. Send forth Thy Spirit, and they shall be created.\n℟. And Thou shalt renew the face of the earth.\n\n[Let us pray.]\n\nO God, who didst instruct the hearts of the faithful by the light of the Holy Ghost, grant us in the same Spirit to be truly wise, and ever to rejoice in His consolation. Through Christ our Lord. Amen.",
@@ -1803,7 +1803,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said by one who cannot receive Communion, at Mass or before the tabernacle (where the Host is kept in church), to receive Him in desire.",
-      "origin": "St Alphonsus Liguori · 18th century",
+      "origin": "St. Alphonsus Liguori · 18th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1816,7 +1816,7 @@
       "latin": "Anima Christi, sanctifica me.\nCorpus Christi, salva me.\nSanguis Christi, inebria me.\nAqua lateris Christi, lava me.\nPassio Christi, conforta me.\nO bone Iesu, exaudi me.\nIntra tua vulnera absconde me.\nNe permittas me separari a te.\nAb hoste maligno defende me.\nIn hora mortis meae voca me,\net iube me venire ad te,\nut cum Sanctis tuis laudem te\nin saecula saeculorum. Amen.",
       "latin_title": "Anima Christi",
       "list_title": null,
-      "note": "Said after Holy Communion, and set by St Ignatius at the start of his retreat book, the Spiritual Exercises.",
+      "note": "Said after Holy Communion, and set by St. Ignatius at the start of his retreat book, the Spiritual Exercises.",
       "origin": "Traditional · 14th century",
       "origin_credit": false,
       "search_words": [
@@ -1847,11 +1847,11 @@
       "latin_title": "Gratias tibi ago, Domine sancte",
       "list_title": null,
       "note": "Said in thanksgiving after Mass and Holy Communion, among the Church's prayers of thanks after Mass.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Thomas Aquinas after Mass"
+      "title": "Prayer of St. Thomas Aquinas after Mass"
     },
     {
       "english": "Pierce, O most sweet Lord Jesus, the inmost marrow of my soul with the most sweet and healing wound of Thy love, with true, serene and most holy apostolic charity, that my soul may ever languish and melt with love and longing for Thee alone; that it may yearn for Thee and faint for Thy courts, and long to be dissolved and to be with Thee.\n\nGrant that my soul may hunger after Thee, the Bread of Angels, the refreshment of holy souls, our daily and supersubstantial bread, having all sweetness and savour and every delight of taste.\n\nMay my heart ever hunger after and feed upon Thee, upon Whom the angels desire to look, and may my inmost soul be filled with the sweetness of Thy savour; may it ever thirst for Thee, the fountain of life, the fountain of wisdom and knowledge, the fountain of eternal light, the torrent of pleasure, the fulness of the house of God;\n\nmay it ever seek Thee, ever find Thee, tend to Thee, come to Thee, meditate upon Thee, speak of Thee, and do all things to the praise and glory of Thy name, with humility and discretion, with love and delight, with readiness and affection, and with perseverance unto the end;\n\nand be Thou alone ever my hope, my whole confidence, my riches, my delight, my pleasure, my joy, my rest and tranquillity, my peace, my sweetness, my fragrance, my sweet savour, my food, my refreshment, my refuge, my help, my wisdom, my portion, my possession and my treasure, in Whom may my mind and my heart be ever fixed and firm and rooted immovably. Amen.",
@@ -1861,11 +1861,11 @@
       "latin_title": "Transfige, dulcissime Domine Iesu",
       "list_title": null,
       "note": "Said in thanksgiving after Holy Communion; the Missal sets it among the prayers after Mass.",
-      "origin": "St Bonaventure · 13th century",
+      "origin": "St. Bonaventure · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Bonaventure after Mass"
+      "title": "Prayer of St. Bonaventure after Mass"
     },
     {
       "english": "O Mary, most holy Virgin Mother, behold, I have received thy most dear Son, whom thou didst conceive in thy immaculate womb, bring forth, nurse, and embrace most tenderly.\n\nBehold Him at whose sight thou didst rejoice and wast filled with all delight; Him do I humbly and lovingly present and offer to thee, to be clasped in thine arms, to be loved by thy heart, and to be offered up to the Most Holy Trinity in supreme worship of adoration, for thine own honour and glory, and for my needs and those of the whole world.\n\nI ask thee therefore, most loving Mother, to obtain for me the forgiveness of all my sins, and abundant grace to serve Him hereafter more faithfully; and lastly, the grace of final perseverance, that with thee I may praise Him for ever and ever. Amen.",
@@ -1888,8 +1888,8 @@
       "latin": "Suscipe, Domine, universam meam libertatem.\nAccipe memoriam, intellectum atque voluntatem omnem.\nQuidquid habeo vel possideo mihi largitus es;\nid tibi totum restituo,\nac tuae prorsus voluntati trado gubernandum.\nAmorem tui solum cum gratia tua mihi dones,\net dives sum satis, nec aliud quidquam ultra posco. Amen.",
       "latin_title": "Suscipe",
       "list_title": null,
-      "note": "St Ignatius's prayer giving himself wholly to God, from his retreat book, the Spiritual Exercises; often said after Holy Communion.",
-      "origin": "St Ignatius of Loyola · 16th century",
+      "note": "St. Ignatius's prayer giving himself wholly to God, from his retreat book, the Spiritual Exercises; often said after Holy Communion.",
+      "origin": "St. Ignatius of Loyola · 16th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -1917,8 +1917,8 @@
       "id": "st_michael_prayer",
       "latin": "Sancte Michael Archangele, defende nos in proelio;\ncontra nequitiam et insidias diaboli esto praesidium.\nImperet illi Deus, supplices deprecamur:\ntuque, Princeps militiae caelestis,\nSatanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo,\ndivina virtute in infernum detrude. Amen.",
       "latin_title": "Oratio ad Sanctum Michaelem",
-      "list_title": "St Michael",
-      "note": "Once said kneeling at the end of every spoken Mass, asking St Michael to defend the Church.",
+      "list_title": "St. Michael",
+      "note": "Once said kneeling at the end of every spoken Mass, asking St. Michael to defend the Church.",
       "origin": "Pope Leo XIII · 1886",
       "origin_credit": true,
       "search_words": [
@@ -2033,8 +2033,8 @@
       "latin": null,
       "latin_title": null,
       "list_title": null,
-      "note": "Said at every visit to Jesus in the tabernacle, as St Alphonsus set it before each of his Visits.",
-      "origin": "St Alphonsus Liguori · 1745",
+      "note": "Said at every visit to Jesus in the tabernacle, as St. Alphonsus set it before each of his Visits.",
+      "origin": "St. Alphonsus Liguori · 1745",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2048,7 +2048,7 @@
       "latin_title": "Adoro te devote",
       "list_title": null,
       "note": "Said in thanksgiving after Holy Communion, and in adoration before Jesus present in the Host.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2075,8 +2075,8 @@
       "latin": "O salutaris Hostia,\nquae caeli pandis ostium,\nbella premunt hostilia:\nda robur, fer auxilium.\n\nUni trinoque Domino\nsit sempiterna gloria;\nqui vitam sine termino\nnobis donet in patria.\nAmen.",
       "latin_title": "O salutaris Hostia",
       "list_title": null,
-      "note": "The last two verses of a hymn by St Thomas Aquinas, sung at the start of Benediction as the Host is set out for adoration.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "note": "The last two verses of a hymn by St. Thomas Aquinas, sung at the start of Benediction as the Host is set out for adoration.",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2089,8 +2089,8 @@
       "latin": "Tantum ergo Sacramentum\nveneremur cernui:\net antiquum documentum\nnovo cedat ritui:\npraestet fides supplementum\nsensuum defectui.\n\nGenitori, Genitoque\nlaus et iubilatio,\nsalus, honor, virtus quoque\nsit et benedictio:\nprocedenti ab utroque\ncompar sit laudatio.\nAmen.\n\n℣. Panem de caelo praestitisti eis.\n℟. Omne delectamentum in se habentem.\n\n[Oremus.]\n\nDeus, qui nobis sub Sacramento mirabili passionis tuae memoriam reliquisti: tribue, quaesumus, ita nos Corporis et Sanguinis tui sacra mysteria venerari, ut redemptionis tuae fructum in nobis iugiter sentiamus. Qui vivis et regnas in saecula saeculorum.\n\n℟. Amen.",
       "latin_title": "Tantum Ergo",
       "list_title": null,
-      "note": "The last two verses of a longer hymn by St Thomas Aquinas, sung at Benediction just before the priest blesses the people with the Host.",
-      "origin": "St Thomas Aquinas · 13th century",
+      "note": "The last two verses of a longer hymn by St. Thomas Aquinas, sung at Benediction just before the priest blesses the people with the Host.",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2118,7 +2118,7 @@
       "latin_title": "O sacrum convivium",
       "list_title": null,
       "note": "A short sung prayer from Vespers on the feast of the Body of Christ, often sung at Benediction (adoration of the Host, ending in a blessing).",
-      "origin": "St Thomas Aquinas · 13th century",
+      "origin": "St. Thomas Aquinas · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2160,11 +2160,11 @@
       "latin_title": null,
       "list_title": null,
       "note": "The heart of a longer prayer for protection, said on waking and before setting out.",
-      "origin": "Attributed to St Patrick · 5th century",
+      "origin": "Attributed to St. Patrick · 5th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "St Patrick's Breastplate"
+      "title": "St. Patrick's Breastplate"
     },
     {
       "english": "Come, Holy Ghost, Creator blest,\nand in our souls take up Thy rest;\ncome with Thy grace and heavenly aid\nto fill the hearts which Thou hast made.\n\nO Comforter, to Thee we cry,\nThou heavenly gift of God most high,\nThou fount of life and fire of love,\nand sweet anointing from above.\n\nThou in Thy sevenfold gifts art known;\nThou, finger of God's hand we own;\nThou, promise of the Father, Thou\nWho dost the tongue with power endow.\n\nKindle our senses from above,\nand make our hearts o'erflow with love;\nwith patience firm and virtue high\nthe weakness of our flesh supply.\n\nFar from us drive the foe we dread,\nand grant us Thy true peace instead;\nso shall we not, with Thee for guide,\nturn from the path of life aside.\n\nOh, may Thy grace on us bestow\nthe Father and the Son to know;\nand Thee, through endless times confessed,\nof both the eternal Spirit blest.\n\nNow to the Father and the Son,\nWho rose from death, be glory given,\nwith Thee, O holy Comforter,\nhenceforth by all in earth and heaven. Amen.",
@@ -2202,7 +2202,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "A prayer to the Holy Spirit for holiness of thought, work, love and life.",
-      "origin": "Attributed to St Augustine",
+      "origin": "Attributed to St. Augustine",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2258,7 +2258,7 @@
       "latin_title": "Litaniæ Sanctíssimi Nóminis Jesu",
       "list_title": null,
       "note": "A litany to the Holy Name, approved for the whole Church in 1862.",
-      "origin": "St Bernardine of Siena · 15th century",
+      "origin": "St. Bernardine of Siena · 15th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2314,7 +2314,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "A giving of one's whole self to the Heart of Jesus, said on the feast of the Sacred Heart and on first Fridays.",
-      "origin": "St Margaret Mary Alacoque · 17th century",
+      "origin": "St. Margaret Mary Alacoque · 17th century",
       "origin_credit": true,
       "search_words": [
         "sacred heart",
@@ -2345,13 +2345,13 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said on nine days together for a grace much needed, resting each petition on a promise Our Lord made in the Gospel.",
-      "origin": "Attributed to St Margaret Mary Alacoque · said every day by St Padre Pio for all who asked his prayers · as printed by EWTN",
+      "origin": "Attributed to St. Margaret Mary Alacoque · said every day by St. Padre Pio for all who asked his prayers · as printed by EWTN",
       "origin_credit": true,
       "search_words": [
         "novena",
         "padre pio"
       ],
-      "short_credit": "Attributed to St Margaret Mary Alacoque · as printed by EWTN",
+      "short_credit": "Attributed to St. Margaret Mary Alacoque · as printed by EWTN",
       "title": "The Efficacious Novena to the Sacred Heart"
     },
     {
@@ -2362,7 +2362,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "A prayer of praise in reparation for blasphemy against the Holy Name, given to a Carmelite of Tours.",
-      "origin": "Sr Marie of St Peter · 1843",
+      "origin": "Sr Marie of St. Peter · 1843",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2376,7 +2376,7 @@
       "latin_title": "Litaniæ Pretiosissimi Sanguinis",
       "list_title": null,
       "note": "Said especially through July, the month of the Precious Blood, whose feast falls on its first day.",
-      "origin": "Approved by St John XXIII · 1960",
+      "origin": "Approved by St. John XXIII · 1960",
       "origin_credit": false,
       "search_words": [],
       "short_credit": null,
@@ -2403,12 +2403,12 @@
       "latin": "Summe, gloriose Deus,\nillumina tenebras cordis mei,\net da mihi fidem rectam, spem certam et caritatem perfectam,\nsensum et cognitionem, Domine,\nut faciam tuum sanctum et verax mandatum. Amen.",
       "latin_title": "Summe, gloriose Deus",
       "list_title": null,
-      "note": "Prayed by St Francis before the crucifix of San Damiano, and said before a crucifix to ask for light to know God's will.",
-      "origin": "St Francis of Assisi · c. 1205",
+      "note": "Prayed by St. Francis before the crucifix of San Damiano, and said before a crucifix to ask for light to know God's will.",
+      "origin": "St. Francis of Assisi · c. 1205",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Francis before the Crucifix"
+      "title": "Prayer of St. Francis before the Crucifix"
     },
     {
       "english": "[A devotion long attributed to St. Bridget of Sweden: each day, seven Our Fathers and seven Hail Marys in honor of the seven times Our Lord shed His Blood, traditionally kept for twelve years.]\n\n[The first shedding of His Blood: the Circumcision. Luke 2:21.]\n\nAnd after eight days were accomplished, that the child should be circumcised, his name was called JESUS, which was called by the angel, before he was conceived in the womb.\n\n[Our Father. Hail Mary.]\n\n[The second shedding of His Blood: the Agony in the Garden. Luke 22:44.]\n\nAnd his sweat became as drops of blood trickling down upon the earth.\n\n[Our Father. Hail Mary.]\n\n[The third shedding of His Blood: the Scourging. Matthew 27:26.]\n\nThen he released to them Barabbas, and having scourged Jesus, delivered him unto them for to be crucified.\n\n[Our Father. Hail Mary.]\n\n[The fourth shedding of His Blood: the Crowning with Thorns. Matthew 27:29.]\n\nAnd platting a crown of thorns, put it upon his head, and a reed in his right hand. And bowing the knee before him, they mocked him, saying: Hail King of the Jews.\n\n[Our Father. Hail Mary.]\n\n[The fifth shedding of His Blood: the Carrying of the Cross. John 19:17.]\n\nAnd bearing his own cross he went forth into that which is called the place of Calvary, in Hebrew Golgotha.\n\n[Our Father. Hail Mary.]\n\n[The sixth shedding of His Blood: the Crucifixion. Luke 23:33.]\n\nAnd after they came to the place which is called Calvary, there they crucified him: and the thieves, one on the right hand and the other on the left.\n\n[Our Father. Hail Mary.]\n\n[The seventh shedding of His Blood: the Piercing of the Side. John 19:34.]\n\nBut one of the soldiers with a spear opened his side, and incontinent there came forth blood and water.\n\n[Our Father. Hail Mary.]",
@@ -2418,7 +2418,7 @@
       "latin_title": null,
       "list_title": null,
       "note": null,
-      "origin": "Devotion attributed to St Bridget; Scripture Douay-Rheims.",
+      "origin": "Devotion attributed to St. Bridget; Scripture Douay-Rheims.",
       "origin_credit": true,
       "search_words": [
         "bridget",
@@ -2428,7 +2428,7 @@
         "precious blood"
       ],
       "short_credit": null,
-      "title": "The Prayers of St Bridget (for twelve years)"
+      "title": "The Prayers of St. Bridget (for twelve years)"
     },
     {
       "english": "O most sweet Jesus, Redeemer of the human race, look down upon us, most humbly prostrate before Thine altar. We are Thine, and Thine we wish to be; and that we may be bound to Thee more firmly, behold, each one of us today freely dedicates himself to Thy most Sacred Heart.\n\nMany indeed have never known Thee; many, despising Thy commandments, have rejected Thee. Have mercy on them all, O most gracious Jesus, and draw them all to Thy holy Heart.\n\nBe Thou King, O Lord, not only of the faithful who have never gone away from Thee, but also of the prodigal children who have forsaken Thee: grant that they may soon return to their Father's house, lest they perish of misery and hunger.\n\nBe Thou King of those whom error of opinion has deceived, or whom discord keeps apart, and call them back to the harbour of truth and the unity of faith, so that soon there may be one fold and one shepherd.\n\nGrant, O Lord, to Thy Church a sure freedom and safety; grant to all nations the tranquillity of order; bring it about that from one end of the earth to the other one voice may resound: Praise be to the divine Heart, through which our salvation was won; to It be glory and honour for ever. Amen.",
@@ -2454,7 +2454,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said on the beads of the Rosary, above all at three in the afternoon, the hour of Our Lord's death.",
-      "origin": "Prayers given to St Faustina Kowalska (Diary, 476) · 1935",
+      "origin": "Prayers given to St. Faustina Kowalska (Diary, 476) · 1935",
       "origin_credit": true,
       "search_words": [
         "divine mercy",
@@ -2472,11 +2472,11 @@
       "latin_title": null,
       "list_title": null,
       "note": "The bishop's own prayer, which his confessor recorded him saying on his deathbed in 1253.",
-      "origin": "St Richard of Chichester · 13th century",
+      "origin": "St. Richard of Chichester · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer of St Richard of Chichester"
+      "title": "Prayer of St. Richard of Chichester"
     },
     {
       "english": "O Jesus living in Mary,\ncome and live in Thy servants,\nin the spirit of Thy holiness,\nin the fullness of Thy might,\nin the truth of Thy virtues,\nin the perfection of Thy ways,\nin the communion of Thy mysteries.\nSubdue every hostile power\nin Thy Spirit, for the glory of the Father. Amen.",
@@ -2500,7 +2500,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said to ask for a heart that gives itself to God's service without counting the cost.",
-      "origin": "Attributed to St Ignatius of Loyola · in its French form, 20th century",
+      "origin": "Attributed to St. Ignatius of Loyola · in its French form, 20th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2514,7 +2514,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Drawn from his meditation on Our Lord's last words on the Cross, and said to give oneself wholly into the Father's hands.",
-      "origin": "St Charles de Foucauld · 1896",
+      "origin": "St. Charles de Foucauld · 1896",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2528,7 +2528,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said after Holy Communion, asking that Christ may shine through one's life to everyone one meets.",
-      "origin": "After St John Henry Newman · 19th century, as the Missionaries of Charity pray it",
+      "origin": "After St. John Henry Newman · 19th century, as the Missionaries of Charity pray it",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2542,7 +2542,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said to ask that one's whole life be made a channel of God's peace to others.",
-      "origin": "Anonymous · 1912, long attributed to St Francis of Assisi",
+      "origin": "Anonymous · 1912, long attributed to St. Francis of Assisi",
       "origin_credit": false,
       "search_words": [
         "prayer of st francis",
@@ -2642,8 +2642,8 @@
       "id": "st_andrew_novena",
       "latin": null,
       "latin_title": null,
-      "list_title": "St Andrew Christmas Novena",
-      "note": "Said fifteen times a day from the feast of St Andrew, November 30, until Christmas.",
+      "list_title": "St. Andrew Christmas Novena",
+      "note": "Said fifteen times a day from the feast of St. Andrew, November 30, until Christmas.",
       "origin": "Author unknown, 19th century · The Little Treasury of Leaflets, vol. II (Dublin: M. H. Gill), approved by Archbishop William Walsh, 1914",
       "origin_credit": true,
       "search_words": [
@@ -2653,7 +2653,7 @@
         "christmas anticipation prayer"
       ],
       "short_credit": null,
-      "title": "The St Andrew Christmas Novena"
+      "title": "The St. Andrew Christmas Novena"
     },
     {
       "english": "[December 17.]\n\nO Wisdom, that comest out of the mouth of the Most High, that reachest from one end to another, and dost mightily and sweetly order all things; come, to teach us the way of prudence!\n\n[December 18.]\n\nO Adonai, and Ruler of the house of Israel, who didst appear unto Moses in the burning bush, and gavest him the law in Sinai; come, to redeem us with an outstretched arm!\n\n[December 19.]\n\nO Root of Jesse, which standest for an ensign of the people, at whom the kings shall shut their mouths, to whom the Gentiles shall seek; come to deliver us, make no tarrying!\n\n[December 20.]\n\nO Key of David, and Sceptre of the house of Israel that openest, and no man shutteth; and shuttest and no man openeth; come to bring out the prisoners from the prison, and them that sit in darkness, and in the shadow of death!\n\n[December 21.]\n\nO Day-Spring, brightness of the everlasting Light, Sun of Righteousness; come, to give light to them that sit in darkness, and in the shadow of death!\n\n[December 22.]\n\nO King of the Gentiles, yea, and Desire thereof, O Cornerstone that makest of twain one; come to save man, whom thou hast made of the dust of the earth!\n\n[December 23.]\n\nO Emmanuel, our King and our Law-giver, Longing of the Gentiles, yea, and Salvation thereof; come to save us, O Lord our God!",
@@ -2766,7 +2766,7 @@
       "latin_title": "Flos Carmeli",
       "list_title": null,
       "note": "The opening verses of the Carmelites' hymn to their Mother, sung on her feast, July 16.",
-      "origin": "Attributed to St Simon Stock · 13th century",
+      "origin": "Attributed to St. Simon Stock · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2794,7 +2794,7 @@
       "latin_title": "Memorare",
       "list_title": "Memorare",
       "note": "Spread by Fr Claude Bernard in the seventeenth century, who owed his own conversion to it.",
-      "origin": "Attributed to St Bernard of Clairvaux · 12th century",
+      "origin": "Attributed to St. Bernard of Clairvaux · 12th century",
       "origin_credit": true,
       "search_words": [
         "remember o most gracious"
@@ -2824,7 +2824,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said on waking and again at bedtime, asking Mary's help to be kept from mortal sin.",
-      "origin": "St Mechtilde · 13th century · St Alphonsus Liguori · 18th century",
+      "origin": "St. Mechtilde · 13th century · St. Alphonsus Liguori · 18th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2838,7 +2838,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said before the icon of Our Mother of Perpetual Help, kept by the Redemptorists in Rome since 1866.",
-      "origin": "After St Alphonsus Liguori · 18th century",
+      "origin": "After St. Alphonsus Liguori · 18th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2893,8 +2893,8 @@
       "latin": null,
       "latin_title": "Auxilium Christianorum",
       "list_title": null,
-      "note": "St John Bosco's prayer to Our Lady under the title he gave his church in Turin, said on the 24th of each month and on her feast on May 24.",
-      "origin": "St John Bosco · 19th century",
+      "note": "St. John Bosco's prayer to Our Lady under the title he gave his church in Turin, said on the 24th of each month and on her feast on May 24.",
+      "origin": "St. John Bosco · 19th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -2997,12 +2997,12 @@
       "latin": null,
       "latin_title": "Memento, o castissime sponse Virginis Mariæ",
       "list_title": null,
-      "note": "Said in any need, and above all on Wednesdays and through March, St Joseph's month.",
+      "note": "Said in any need, and above all on Wednesdays and through March, St. Joseph's month.",
       "origin": "The Raccolta · 19th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "The Memorare to St Joseph"
+      "title": "The Memorare to St. Joseph"
     },
     {
       "english": "Lord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\nChrist, hear us. ℟. Christ, graciously hear us.\n\nGod the Father of Heaven, ℟. have mercy on us.\nGod the Son, Redeemer of the world,\nGod the Holy Ghost,\nHoly Trinity, One God,\n\nHoly Mary, ℟. pray for us.\nSt Joseph,\nRenowned offspring of David,\nLight of Patriarchs,\n\nSpouse of the Mother of God, ℟. pray for us.\nGuardian of the Redeemer,\nChaste guardian of the Virgin,\nFoster-father of the Son of God,\nDiligent protector of Christ,\nServant of Christ,\nMinister of salvation,\nHead of the Holy Family,\n\nJoseph most just, ℟. pray for us.\nJoseph most chaste,\nJoseph most prudent,\nJoseph most strong,\nJoseph most obedient,\nJoseph most faithful,\n\nMirror of patience, ℟. pray for us.\nLover of poverty,\nModel of artisans,\nGlory of home life,\nGuardian of virgins,\nPillar of families,\n\nSupport in difficulties, ℟. pray for us.\nSolace of the wretched,\nHope of the sick,\nPatron of exiles,\nPatron of the afflicted,\nPatron of the poor,\nPatron of the dying,\nTerror of demons,\nProtector of Holy Church,\n\nLamb of God, Who takest away the sins of the world, ℟. spare us, O Lord.\nLamb of God, Who takest away the sins of the world, ℟. graciously hear us, O Lord.\nLamb of God, Who takest away the sins of the world, ℟. have mercy on us.\n\n℣. He made him the lord of his house,\n℟. And ruler of all his substance.\n\n[Let us pray.]\n\nO God, Who in Thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of Thy most holy Mother, grant, we beseech Thee, that we may be worthy to have him for our intercessor in heaven, whom we venerate as our protector on earth: Who livest and reignest world without end.\n\n℟. Amen.",
@@ -3011,12 +3011,12 @@
       "latin": "Kyrie, eleison.\nChriste, eleison.\nKyrie, eleison.\nChriste, audi nos. ℟. Christe, exaudi nos.\n\nPater de caelis, Deus, ℟. miserere nobis.\nFili, Redemptor mundi, Deus,\nSpiritus Sancte, Deus,\nSancta Trinitas, unus Deus,\n\nSancta Maria, ℟. ora pro nobis.\nSancte Ioseph,\nProles David inclyta,\nLumen Patriarcharum,\n\nDei Genitricis Sponse, ℟. ora pro nobis.\nCustos Redemptoris,\nCustos pudice Virginis,\nFilii Dei nutritie,\nChristi defensor sedule,\nServe Christi,\nMinister salutis,\nAlmae Familiae praeses,\n\nIoseph iustissime, ℟. ora pro nobis.\nIoseph castissime,\nIoseph prudentissime,\nIoseph fortissime,\nIoseph obedientissime,\nIoseph fidelissime,\n\nSpeculum patientiae, ℟. ora pro nobis.\nAmator paupertatis,\nExemplar opificum,\nDomesticae vitae decus,\nCustos virginum,\nFamiliarum columen,\n\nFulcimen in difficultatibus, ℟. ora pro nobis.\nSolatium miserorum,\nSpes aegrotantium,\nPatrone exsulum,\nPatrone afflictorum,\nPatrone pauperum,\nPatrone morientium,\nTerror daemonum,\nProtector sanctae Ecclesiae,\n\nAgnus Dei, qui tollis peccata mundi, ℟. parce nobis, Domine.\nAgnus Dei, qui tollis peccata mundi, ℟. exaudi nos, Domine.\nAgnus Dei, qui tollis peccata mundi, ℟. miserere nobis.\n\n℣. Constituit eum dominum domus suae.\n℟. Et principem omnis possessionis suae.\n\n[Oremus.]\n\nDeus, qui ineffabili providentia beatum Ioseph sanctissimae Genitricis tuae Sponsum eligere dignatus es: praesta, quaesumus; ut quem protectorem veneramur in terris, intercessorem habere mereamur in caelis: Qui vivis et regnas in saecula saeculorum.\n\n℟. Amen.",
       "latin_title": "Litaniæ Sancti Ioseph",
       "list_title": null,
-      "note": "Said especially on Wednesdays, the day given to St Joseph, and through March, his month.",
-      "origin": "Approved by Pope St Pius X · 1909; invocations added 2021 (Congregation for Divine Worship, Prot. N. 133/21; English of the new lines: USCCB)",
+      "note": "Said especially on Wednesdays, the day given to St. Joseph, and through March, his month.",
+      "origin": "Approved by Pope St. Pius X · 1909; invocations added 2021 (Congregation for Divine Worship, Prot. N. 133/21; English of the new lines: USCCB)",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Litany of St Joseph"
+      "title": "Litany of St. Joseph"
     },
     {
       "english": "Glorious St Joseph, model of all who are given to labour, obtain for me the grace to work in a spirit of penance, in expiation of my many sins;\n\nto work with a good conscience, putting the call of duty above my own inclinations;\n\nto work with thankfulness and joy, counting it an honour to use and to increase, by my labour, the gifts I have received from God;\n\nto work with order, peace, moderation and patience, never shrinking from weariness or trouble;\n\nto work above all with a pure intention and with detachment from self, keeping always before my eyes death, and the account I must give of time lost, of talents unused, of good left undone, and of empty pride in success, so fatal to the work of God.\n\nAll for Jesus, all through Mary, all after thine example, O Patriarch Joseph. Such shall be my watchword in life and in death. Amen.",
@@ -3025,12 +3025,12 @@
       "latin": null,
       "latin_title": null,
       "list_title": null,
-      "note": "Said before the day's work begins, and on May 1, the feast of St Joseph the Worker.",
-      "origin": "St Pius X · 1906",
+      "note": "Said before the day's work begins, and on May 1, the feast of St. Joseph the Worker.",
+      "origin": "St. Pius X · 1906",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "To St Joseph, Model of Workers"
+      "title": "To St. Joseph, Model of Workers"
     },
     {
       "english": "O blessed Joseph, who didst breathe thy last in the arms of Jesus and Mary, obtain for me this grace, I beseech thee: that I may die as thou didst, with Jesus and Mary beside me.\n\nBe with me in my last struggle, keep me from the snares of the enemy, and when my soul goes forth from this life, present it to my Saviour, that I may praise Him with thee for ever. Amen.\n\nJesus, Mary and Joseph, I give you my heart and my soul.\n\nJesus, Mary and Joseph, assist me in my last agony.\n\nJesus, Mary and Joseph, may I breathe forth my soul in peace with you.",
@@ -3039,12 +3039,12 @@
       "latin": null,
       "latin_title": null,
       "list_title": null,
-      "note": "St Joseph died with Jesus and Mary beside him, and is asked for the same grace at the hour of death.",
+      "note": "St. Joseph died with Jesus and Mary beside him, and is asked for the same grace at the hour of death.",
       "origin": "Traditional, author unknown · its closing three ejaculations: the Raccolta · Woodstock, 1878, no. 181 · Pope Pius VII, 1807",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "To St Joseph for a Happy Death"
+      "title": "To St. Joseph for a Happy Death"
     },
     {
       "english": "Lord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\nChrist, hear us. ℟. Christ, graciously hear us.\n\nGod the Father of heaven, ℟. have mercy on us.\nGod the Son, Redeemer of the world,\nGod the Holy Spirit,\nHoly Trinity, one God,\n\nHoly Mary, ℟. pray for us.\nHoly Mother of God,\nHoly Virgin of virgins,\nSt Michael,\nSt Gabriel,\nSt Raphael,\n\nAll ye holy Angels and Archangels, ℟. pray for us.\nAll ye holy orders of blessed Spirits,\n\nSt John the Baptist, ℟. pray for us.\nSt Joseph,\n\nAll ye holy Patriarchs and Prophets, ℟. pray for us.\n\nSt Peter, ℟. pray for us.\nSt Paul,\nSt Andrew,\nSt James,\nSt John,\nSt Thomas,\nSt James,\nSt Philip,\nSt Bartholomew,\nSt Matthew,\nSt Simon,\nSt Thaddeus,\nSt Matthias,\nSt Barnabas,\nSt Luke,\nSt Mark,\n\nAll ye holy Apostles and Evangelists, ℟. pray for us.\nAll ye holy Disciples of the Lord,\nAll ye holy Innocents,\n\nSt Stephen, ℟. pray for us.\nSt Lawrence,\nSt Vincent,\n\nSts Fabian and Sebastian, ℟. pray for us.\nSts John and Paul,\nSts Cosmas and Damian,\nSts Gervase and Protase,\nAll ye holy Martyrs,\n\nSt Sylvester, ℟. pray for us.\nSt Gregory,\nSt Ambrose,\nSt Augustine,\nSt Jerome,\nSt Martin,\nSt Nicholas,\n\nAll ye holy Bishops and Confessors, ℟. pray for us.\nAll ye holy Doctors,\n\nSt Anthony, ℟. pray for us.\nSt Benedict,\nSt Bernard,\nSt Dominic,\nSt Francis,\n\nAll ye holy Priests and Levites, ℟. pray for us.\nAll ye holy Monks and Hermits,\n\nSt Mary Magdalen, ℟. pray for us.\nSt Agatha,\nSt Lucy,\nSt Agnes,\nSt Cecilia,\nSt Catherine,\nSt Anastasia,\n\nAll ye holy Virgins and Widows, ℟. pray for us.\n\nAll ye holy men and women, Saints of God, ℟. make intercession for us.\n\nBe merciful, ℟. spare us, O Lord.\nBe merciful, ℟. graciously hear us, O Lord.\n\nFrom all evil, ℟. O Lord, deliver us.\nFrom all sin,\nFrom Thy wrath,\nFrom a sudden and unprovided death,\nFrom the snares of the devil,\nFrom anger, and hatred, and every evil will,\nFrom the spirit of fornication,\nFrom lightning and tempest,\nFrom the scourge of earthquake,\nFrom pestilence, famine and war,\nFrom everlasting death,\nThrough the mystery of Thy holy Incarnation,\nThrough Thy coming,\nThrough Thy birth,\nThrough Thy baptism and holy fasting,\nThrough Thy Cross and Passion,\nThrough Thy death and burial,\nThrough Thy holy Resurrection,\nThrough Thy wonderful Ascension,\nThrough the coming of the Holy Spirit, the Paraclete,\nIn the day of judgement,\n\nWe sinners, ℟. we beseech Thee, hear us.\nThat Thou spare us,\nThat Thou pardon us,\nThat Thou vouchsafe to bring us to true penance,\nThat Thou vouchsafe to rule and keep Thy holy Church,\nThat Thou vouchsafe to keep the Apostolic Lord and every order of the Church in holy religion,\nThat Thou vouchsafe to humble the enemies of holy Church,\nThat Thou vouchsafe to give peace and true concord to Christian kings and princes,\nThat Thou vouchsafe to grant peace and unity to all the Christian people,\nThat Thou vouchsafe to strengthen and keep us in Thy holy service,\nThat Thou lift up our minds to heavenly desires,\nThat Thou render everlasting good things to all our benefactors,\nThat Thou snatch from everlasting damnation our souls, and those of our brethren, kinsfolk and benefactors,\nThat Thou vouchsafe to give and keep the fruits of the earth,\nThat Thou vouchsafe to give eternal rest to all the faithful departed,\nThat Thou vouchsafe graciously to hear us,\nSon of God,\n\nLamb of God, Who takest away the sins of the world, ℟. spare us, O Lord.\nLamb of God, Who takest away the sins of the world, ℟. graciously hear us, O Lord.\nLamb of God, Who takest away the sins of the world, ℟. have mercy on us.\n\nChrist, hear us. ℟. Christ, graciously hear us.\n\nLord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\n\n[Our Father, in silence.]\n\n℣. And lead us not into temptation.\n℟. But deliver us from evil.\n\n℣. O Lord, hear my prayer.\n℟. And let my cry come unto Thee.\n\n[Let us pray.]\n\nAlmighty and everlasting God, Who hast dominion over the living and the dead alike, and hast mercy on all whom Thou foreknowest shall be Thine by faith and works: we humbly beseech Thee that those for whom we have purposed to pour forth our prayers, whether this present world still holds them in the flesh, or the world to come has already received them freed from the body, may, by the intercession of all Thy Saints and the kindness of Thy mercy, obtain the pardon of all their sins. Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Spirit, God, world without end.\n\n℟. Amen.",
@@ -3053,7 +3053,7 @@
       "latin": "Kyrie, eleison.\nChriste, eleison.\nKyrie, eleison.\nChriste, audi nos. ℟. Christe, exaudi nos.\n\nPater de caelis, Deus, ℟. miserere nobis.\nFili, Redemptor mundi, Deus,\nSpiritus Sancte, Deus,\nSancta Trinitas, unus Deus,\n\nSancta Maria, ℟. ora pro nobis.\nSancta Dei Genetrix,\nSancta Virgo virginum,\nSancte Michael,\nSancte Gabriel,\nSancte Raphael,\n\nOmnes sancti Angeli et Archangeli, ℟. orate pro nobis.\nOmnes sancti beatorum Spirituum ordines,\n\nSancte Ioannes Baptista, ℟. ora pro nobis.\nSancte Ioseph,\n\nOmnes sancti Patriarchae et Prophetae, ℟. orate pro nobis.\n\nSancte Petre, ℟. ora pro nobis.\nSancte Paule,\nSancte Andrea,\nSancte Iacobe,\nSancte Ioannes,\nSancte Thoma,\nSancte Iacobe,\nSancte Philippe,\nSancte Bartholomaee,\nSancte Matthaee,\nSancte Simon,\nSancte Thaddaee,\nSancte Matthia,\nSancte Barnaba,\nSancte Luca,\nSancte Marce,\n\nOmnes sancti Apostoli et Evangelistae, ℟. orate pro nobis.\nOmnes sancti Discipuli Domini,\nOmnes sancti Innocentes,\n\nSancte Stephane, ℟. ora pro nobis.\nSancte Laurenti,\nSancte Vincenti,\n\nSancti Fabiane et Sebastiane, ℟. orate pro nobis.\nSancti Ioannes et Paule,\nSancti Cosma et Damiane,\nSancti Gervasi et Protasi,\nOmnes sancti Martyres,\n\nSancte Silvester, ℟. ora pro nobis.\nSancte Gregori,\nSancte Ambrosi,\nSancte Augustine,\nSancte Hieronyme,\nSancte Martine,\nSancte Nicolae,\n\nOmnes sancti Pontifices et Confessores, ℟. orate pro nobis.\nOmnes sancti Doctores,\n\nSancte Antoni, ℟. ora pro nobis.\nSancte Benedicte,\nSancte Bernarde,\nSancte Dominice,\nSancte Francisce,\n\nOmnes sancti Sacerdotes et Levitae, ℟. orate pro nobis.\nOmnes sancti Monachi et Eremitae,\n\nSancta Maria Magdalena, ℟. ora pro nobis.\nSancta Agatha,\nSancta Lucia,\nSancta Agnes,\nSancta Caecilia,\nSancta Catharina,\nSancta Anastasia,\n\nOmnes sanctae Virgines et Viduae, ℟. orate pro nobis.\n\nOmnes Sancti et Sanctae Dei, ℟. intercedite pro nobis.\n\nPropitius esto, ℟. parce nobis, Domine.\nPropitius esto, ℟. exaudi nos, Domine.\n\nAb omni malo, ℟. libera nos, Domine.\nAb omni peccato,\nAb ira tua,\nA subitanea et improvisa morte,\nAb insidiis diaboli,\nAb ira, et odio, et omni mala voluntate,\nA spiritu fornicationis,\nA fulgure et tempestate,\nA flagello terraemotus,\nA peste, fame et bello,\nA morte perpetua,\nPer mysterium sanctae Incarnationis tuae,\nPer adventum tuum,\nPer nativitatem tuam,\nPer baptismum et sanctum ieiunium tuum,\nPer crucem et passionem tuam,\nPer mortem et sepulturam tuam,\nPer sanctam resurrectionem tuam,\nPer admirabilem ascensionem tuam,\nPer adventum Spiritus Sancti Paracliti,\nIn die iudicii,\n\nPeccatores, ℟. te rogamus, audi nos.\nUt nobis parcas,\nUt nobis indulgeas,\nUt ad veram paenitentiam nos perducere digneris,\nUt Ecclesiam tuam sanctam regere et conservare digneris,\nUt domnum Apostolicum et omnes ecclesiasticos ordines in sancta religione conservare digneris,\nUt inimicos sanctae Ecclesiae humiliare digneris,\nUt regibus et principibus christianis pacem et veram concordiam donare digneris,\nUt cuncto populo christiano pacem et unitatem largiri digneris,\nUt nosmetipsos in tuo sancto servitio confortare et conservare digneris,\nUt mentes nostras ad caelestia desideria erigas,\nUt omnibus benefactoribus nostris sempiterna bona retribuas,\nUt animas nostras, fratrum, propinquorum et benefactorum nostrorum ab aeterna damnatione eripias,\nUt fructus terrae dare et conservare digneris,\nUt omnibus fidelibus defunctis requiem aeternam donare digneris,\nUt nos exaudire digneris,\nFili Dei,\n\nAgnus Dei, qui tollis peccata mundi, ℟. parce nobis, Domine.\nAgnus Dei, qui tollis peccata mundi, ℟. exaudi nos, Domine.\nAgnus Dei, qui tollis peccata mundi, ℟. miserere nobis.\n\nChriste, audi nos. ℟. Christe, exaudi nos.\n\nKyrie, eleison.\nChriste, eleison.\nKyrie, eleison.\n\n[Pater noster, secreto.]\n\n℣. Et ne nos inducas in tentationem.\n℟. Sed libera nos a malo.\n\n℣. Domine, exaudi orationem meam.\n℟. Et clamor meus ad te veniat.\n\n[Oremus.]\n\nOmnipotens sempiterne Deus, qui vivorum dominaris simul et mortuorum, omniumque misereris, quos tuos fide et opere futuros esse praenoscis: te supplices exoramus; ut, pro quibus effundere preces decrevimus, quosque vel praesens saeculum adhuc in carne retinet, vel futurum iam exutos corpore suscepit, intercedentibus omnibus Sanctis tuis, pietatis tuae clementia omnium delictorum suorum veniam consequantur. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.\n\n℟. Amen.",
       "latin_title": "Litaniae Sanctorum",
       "list_title": null,
-      "note": "Sung on St Mark's day and the Rogation days, and in the Church's great supplications; the Ritual's further collects after it are left out here.",
+      "note": "Sung on St. Mark's day and the Rogation days, and in the Church's great supplications; the Ritual's further collects after it are left out here.",
       "origin": "The Roman Ritual · in its form before 1969",
       "origin_credit": true,
       "search_words": [
@@ -3075,7 +3075,7 @@
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "Prayer to St Anne"
+      "title": "Prayer to St. Anne"
     },
     {
       "english": "O holy St Anthony, gentlest of saints, for the love thou didst bear to God and the charity thou didst show His creatures, thou wast given on earth the power to work wonders. Thy word was ready for all who came to thee in sorrow or in need, and the Lord answered it. Trusting in this, I come to thee and beg thee to obtain for me what I ask.\n\n[Here name the favour asked.]\n\nIf what I seek should need a miracle, thou art the saint of miracles. O kind and loving St Anthony, whose heart was ever tender to men, speak my request to the Child Jesus, whom thou didst hold in thine arms, and my thanks shall be thine for ever. Amen.",
@@ -3085,14 +3085,14 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said to the Wonder-worker of Padua in any need, and above all for something lost.",
-      "origin": "A traditional prayer · St Anthony of Padua, d. 1231",
+      "origin": "A traditional prayer · St. Anthony of Padua, d. 1231",
       "origin_credit": false,
       "search_words": [
         "lost things",
         "anthony of padua"
       ],
       "short_credit": null,
-      "title": "Prayer to St Anthony"
+      "title": "Prayer to St. Anthony"
     },
     {
       "english": "O holy St Jude, Apostle and Martyr, kinsman of our Lord, great in virtue and rich in miracles, faithful helper of all who call on thee in need: to thee I come from the depth of my heart, and humbly ask thee, to whom God has given so great a power, to come to my aid. Help me now in my present and urgent trouble.\n\n[Here name the need.]\n\nIn return I promise to make thy name known, and to have thee honoured and invoked. Pray for me, that I may never lose hope. Amen.",
@@ -3102,14 +3102,14 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said to the Apostle Jude, patron of things despaired of, when every other help seems gone.",
-      "origin": "A traditional prayer · St Jude Thaddeus, Apostle",
+      "origin": "A traditional prayer · St. Jude Thaddeus, Apostle",
       "origin_credit": false,
       "search_words": [
         "hopeless cases",
         "desperate cases"
       ],
       "short_credit": null,
-      "title": "Prayer to St Jude"
+      "title": "Prayer to St. Jude"
     },
     {
       "english": "[Each of the nine days.]\n\n[The Sign of the Cross.]\n\nMost holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.\n\n℣. St. Jude, pray for us,\n℟. And for all who invoke thy aid.\n\n[Our Father, Hail Mary and Glory Be, three times each.]",
@@ -3129,7 +3129,7 @@
         "novena"
       ],
       "short_credit": null,
-      "title": "The Novena to St Jude"
+      "title": "The Novena to St. Jude"
     },
     {
       "english": "[Each day: the Prayer for Each Day, the prayer of the day, an Our Father, a Hail Mary and a Glory Be, the Act of Oblation and the invocations.]\n\n[Prayer for Each Day.]\n\nO glorious Teresa of the Infant Jesus, through whose unshaken confidence God was so glorified, obtain for me the same filial trust and love which animated thy innocent heart and soul. Grant that I may practice self-abnegation, patience and confidence, and that my confidence may be a fountain of blessings which God pours out upon me. As confidence was for thee the key to the greatest treasures of God, so it may induce me to throw myself into my Saviour’s arms and say with David: “In Thee, O my God, I put my trust, let me not be confounded.” Amen.\n\n[The First Day.]\n\nO Almighty God and Creator of all things, Who to banish from human hearts lukewarmness in Thy service and inflame souls in divine love, hast enriched the soul of Thy Little Flower with such unshaken faith that she desired most ardently to give her life for Thee: I beseech Thee, by the merits of the lively faith of Saint Teresa of the Infant Jesus, to infuse into my soul such an ardent faith that I may firmly believe all the truths taught by the Holy Catholic Church, and practice all the virtues until death.\n\n[The Second Day.]\n\nO Almighty God, Who art admirable in Thy saints, grant me the gift of hope with which Saint Teresa of the Infant Jesus was endowed, that I may believe firmly Thy words, “Whatsoever you shall ask in My Name, it shall be given to you,” and as Saint Teresa abandoned all the vanities of the world and consecrated herself to Thee with unshaken faith and confidence, may I also despise all that the world appreciates, and seek Thee alone Who art my love and my all. Amen.\n\n[The Third Day.]\n\nO my Jesus, grant that I may love Thee, as much as Saint Teresa, Thy Little Flower, loved Thee, and that I may say with her: “O my Jesus, I beg Thee only for Thy love without limits and without bounds. Grant, O my Jesus, that for love of Thee I may be a martyr. I wish to love Thee as Thou hast never been loved.” And thou, O little Saint, succor and assist me that I may never show myself ungrateful to Him who loved me so much. Amen.\n\n[The Fourth Day.]\n\nO my God and my Lord, Thou givest me what is best for me, and as Thy Little Flower consecrated herself to Thee as a sacrificial victim to endure for love of Thee all sufferings and pains, so also may I accept whatever hardships and contradictions Thou hast destined for my sanctification with perfect submission and even with cheerful mind, that I may be able to say as Thy cherished spouse, “O Jesus, I am a victim of Thy love.” Amen.\n\n[The Fifth Day.]\n\nO my Lord, Innocence itself, Thou hast endured all manner of opprobrious treatment for love of me. Give me the grace of humility, self-abnegation, and patience that I may imitate Thy spouse, Saint Teresa of the Infant Jesus, and say with all my heart, O my despised Jesus, grant me the merits of Thy humility and patience to bear in tranquil spirit all the sufferings of this life, and then to enjoy Thy company with Thy spouse, the Little Flower. Amen.\n\n[The Sixth Day.]\n\nO my sweet Jesus, give me the charity and simplicity of Saint Teresa of the Infant Jesus, whose mission in heaven is to make others love the good God as she loved Him, to teach souls her little way. Give me such longings that I may not rest until my heart loves God with all my strength, until I arrive at the spiritual childhood of the Little Flower of Jesus. Amen.\n\n[The Seventh Day.]\n\nO my dear Jesus, give me grace to practise little virtues. It is sometimes difficult, but I trust in Thy goodness and love for little souls. I am too little and weak to climb the steep ladder of perfection, but I know that as much as I hope I shall obtain from Thee. I join then Thy Little Flower and implore Thee with her to make me one of the many little, humble victims, worthy of Thy love. Amen.\n\n[The Eighth Day.]\n\nO my God and my love, give me on this earth the same mission Thou gavest to Thy Little Flower in heaven, of passing life in doing good to my neighbor. O Jesus, help me to console little souls and encourage them to love Thee; let them love Thee as much as Thy Immaculate Mother, Thy foster-father St. Joseph, Thy holy angels and Thy cherished Little Teresa loved Thee. Allow me to pray with her: “Let Thy divine glance rest upon a vast number of little souls, worthy victims of Thy love.” Amen.\n\n[The Ninth Day.]\n\nO my dear Lord, grant me as much filial veneration and love for Thy faithful foster-father and Thy most holy and immaculate Mother, as Saint Teresa of the Infant Jesus cherished in her simple and child-like heart. And thou, O my little Saint, address thyself to my great protector and father St. Joseph, and my most holy Mother Mary, and entreat them to obtain for me the grace of dying in the arms of Jesus and uttering thy own words:\n\n“O, I love Him . . . My God . . . I . . . love Thee.” Amen.\n\n[Our Father, Hail Mary, Glory Be.]\n\n[Act of Oblation of Saint Teresa of the Infant Jesus.]\n\nMy Lord and my God! O Most Blessed Trinity! I desire to love Thee and to make Thee loved by mankind. Since Thou hast loved me so much as to give me Thy only begotten Son for my Saviour and my Spouse, the infinite treasures of His merits are mine. These merits I offer to Thee with joy, beseeching Thee to behold me only as in the Face of Jesus, and in His Sacred Heart burning with love. Moreover, I offer Thee all the merits of the saints — in heaven and on earth — together with their acts of love, and those of the holy Angels. Lastly, I offer Thee, O Blessed Trinity, the love and merits of the Blessed Virgin, my dearest Mother. To her I entrust this oblation, begging her to present it to Thee. Amen.\n\nHoly Child Jesus, ℟. have mercy on us.\nOur Lady of Victories, ℟. pray for us.\nSaint Teresa of the Infant Jesus, ℟. pray for us.\nLittle Flower of Jesus, ℟. pray for us. Amen.",
@@ -3150,7 +3150,7 @@
         "novena"
       ],
       "short_credit": "Blessed Be God · Fr Charles J. Callan and Fr John A. McHugh, 1925",
-      "title": "The Novena to St Thérèse"
+      "title": "The Novena to St. Thérèse"
     },
     {
       "english": "O glorious St Peregrine, who didst answer the call of Mary and leave the world to serve her Son in the Order of her Servants; who didst bear in patience a painful sickness, and wast healed by the hand of Christ reaching down from the Cross: look with pity on all who suffer.\n\nObtain for me, if it be God's will, relief from this illness, and grace to bear what I must bear with patience and with trust.\n\n[Here name the one who is sick.]\n\nPray for us, that in health and in sickness we may love God, and at the last come to praise Him with thee for ever. Amen.",
@@ -3160,13 +3160,13 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said for those who suffer from cancer or any grave illness, through the Servite friar whose own leg was healed before the Crucifix.",
-      "origin": "A traditional Servite prayer · St Peregrine Laziosi, d. 1345",
+      "origin": "A traditional Servite prayer · St. Peregrine Laziosi, d. 1345",
       "origin_credit": false,
       "search_words": [
         "cancer"
       ],
       "short_credit": null,
-      "title": "Prayer to St Peregrine"
+      "title": "Prayer to St. Peregrine"
     },
     {
       "english": "May the holy Cross be my light;\nlet not the dragon be my guide.\n\nBegone, Satan;\nnever counsel me to vanities.\nEvil is the cup thou offerest;\ndrink thou thine own poison.",
@@ -3175,8 +3175,8 @@
       "latin": "Crux sacra sit mihi lux,\nnon draco sit mihi dux.\n\nVade retro, Satana,\nnumquam suade mihi vana.\nSunt mala quæ libas,\nipse venena bibas.",
       "latin_title": "Crux sacra sit mihi lux",
       "list_title": null,
-      "note": "The verses whose first letters are struck round the cross on the St Benedict Medal, said against temptation and every evil.",
-      "origin": "The St Benedict Medal · 15th century",
+      "note": "The verses whose first letters are struck round the cross on the St. Benedict Medal, said against temptation and every evil.",
+      "origin": "The St. Benedict Medal · 15th century",
       "origin_credit": false,
       "search_words": [
         "vade retro satana",
@@ -3184,7 +3184,7 @@
         "exorcism"
       ],
       "short_credit": null,
-      "title": "The Verses of the St Benedict Medal"
+      "title": "The Verses of the St. Benedict Medal"
     },
     {
       "english": "O light of the Church,\nteacher of the truth,\nrose of patience,\nivory of chastity,\nthe water of wisdom\nthou hast poured freely;\npreacher of grace,\njoin us to the blessed.",
@@ -3193,7 +3193,7 @@
       "latin": "O lumen Ecclésiæ,\ndoctor veritátis,\nrosa patiéntiæ,\nebur castitátis,\naquam sapiéntiæ\npropinásti grátis,\nprædicátor grátiæ,\nnos iunge beátis.",
       "latin_title": "O lumen Ecclesiæ",
       "list_title": null,
-      "note": "The antiphon the Order of Preachers sings to St Dominic, its founder, at the close of Compline.",
+      "note": "The antiphon the Order of Preachers sings to St. Dominic, its founder, at the close of Compline.",
       "origin": "The Dominican Breviary · 13th century",
       "origin_credit": true,
       "search_words": [],
@@ -3208,11 +3208,11 @@
       "latin_title": null,
       "list_title": null,
       "note": "An offering of the Precious Blood for the souls in purgatory, said at any time and especially in November.",
-      "origin": "Attributed to St Gertrude the Great · 13th century",
+      "origin": "Attributed to St. Gertrude the Great · 13th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
-      "title": "St Gertrude's Offering for the Holy Souls"
+      "title": "St. Gertrude's Offering for the Holy Souls"
     },
     {
       "english": "We praise Thee, O God: we acknowledge Thee to be the Lord.\nThee, the eternal Father, all the earth doth worship.\nTo Thee all the Angels, to Thee the heavens and all the Powers,\nto Thee the Cherubim and Seraphim cry out with unceasing voice:\nHoly, Holy, Holy, Lord God of hosts.\nThe heavens and the earth are full of the majesty of Thy glory.\n\nThee the glorious choir of the Apostles,\nThee the praiseworthy company of the Prophets,\nThee the white-robed army of Martyrs doth praise.\nThee the holy Church throughout the whole world doth confess:\nthe Father of boundless majesty;\nThine adorable, true and only Son;\nand the Holy Ghost, the Paraclete.\n\nThou, O Christ, art the King of glory.\nThou art the everlasting Son of the Father.\nThou, when Thou wouldst take manhood upon Thee to set man free, didst not shrink from the Virgin's womb.\nThou, having overcome the sting of death, didst open the kingdom of heaven to them that believe.\nThou sittest at the right hand of God, in the glory of the Father.\nThou art believed to be the Judge who shall come.\n\n[Here all kneel.]\nWe beseech Thee, therefore, come to the help of Thy servants, whom Thou hast redeemed with Thy precious blood.\nMake them to be numbered with Thy Saints in glory everlasting.\n\nSave Thy people, O Lord, and bless Thine inheritance.\nRule them, and lift them up for ever.\nEvery day we bless Thee.\nAnd we praise Thy name for ever, and for ever and ever.\nDeign, O Lord, to keep us this day without sin.\nHave mercy on us, O Lord, have mercy on us.\nLet Thy mercy, O Lord, be upon us, as we have hoped in Thee.\nIn Thee, O Lord, have I hoped: let me not be confounded for ever.",
@@ -3366,7 +3366,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Said for the grace to die well, in the Church and with her Sacraments.",
-      "origin": "St John Henry Newman · Meditations and Devotions, 1893",
+      "origin": "St. John Henry Newman · Meditations and Devotions, 1893",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -3440,7 +3440,7 @@
       "latin_title": null,
       "list_title": null,
       "note": "Found written in her breviary after her death, and said in any trouble of mind.",
-      "origin": "St Teresa of Ávila · 16th century",
+      "origin": "St. Teresa of Ávila · 16th century",
       "origin_credit": true,
       "search_words": [],
       "short_credit": null,
@@ -3473,7 +3473,7 @@
       "latin": null,
       "latin_title": null,
       "list_title": null,
-      "note": "Nine days before his feast, March 10 to 18: each day a meditation, the prayer of the day, the Novena Prayer and the Memorare to St Joseph.",
+      "note": "Nine days before his feast, March 10 to 18: each day a meditation, the prayer of the day, the Novena Prayer and the Memorare to St. Joseph.",
       "origin": "Fr. Lawrence G. Lovasik, S.V.D., Saint Joseph: The Family Saint (Techny, Illinois: Divine Word Publications, 1956), as printed by EWTN",
       "origin_credit": true,
       "search_words": [
@@ -3483,7 +3483,7 @@
         "novena"
       ],
       "short_credit": "Fr. Lawrence G. Lovasik, S.V.D. · as printed by EWTN",
-      "title": "The Novena to St Joseph"
+      "title": "The Novena to St. Joseph"
     },
     {
       "english": "[Each day: nine Our Fathers and nine Hail Marys, with the first prayer on days 1 to 3, the second on days 4 to 6 and the third on days 7 to 9.]\n\n[The First Prayer.]\n\nBehold at thy feet, O Mother of Perpetual Help! a wretched sinner who has recourse to thee and confides in thee. O Mother of Mercy! have pity on me. I hear thee called by all, the refuge and the hope of sinners: be then my refuge and my hope. Assist me for the love of Jesus Christ; stretch forth thy hand to a miserable, fallen creature, who recommends himself to thee and who devotes himself to thy service forever.\n\nI bless and thank Almighty God, who in mercy has given me this confidence in thee, which I hold to be a pledge of my eternal salvation. It is true that in the past I have miserably fallen into sin because I had not recourse to thee. I know that with thy help I shall conquer. I know, too, that thou wilt assist me, if I recommend myself to thee; but I fear that, in time of danger, I may neglect to call on thee, and thus lose my soul.\n\nThis grace then I ask of thee, and this I beg, with all the powers of my soul, that, in all the attacks of hell, I may ever have recourse to thee. O Mary! help me. O Mother of Perpetual Help, never suffer me to lose my God.\n\n[The Second Prayer.]\n\nO Mother of Perpetual Help! grant that I may ever invoke thy most powerful name, which is the safeguard of the living and the salvation of the dying. O purest Mary! O sweetest Mary! let thy name henceforth be ever on my lips. Delay not, O Blessed Lady! to succor me, whenever I call on thee; for, in all my temptations, in all my needs, I shall never cease to call on thee, ever repeating thy sacred name, Mary, Mary.\n\nO what consolation, what sweetness, what confidence, what emotion fill my soul when I utter thy sacred name, or even only think of thee! I thank the Lord for having given thee, for my good, so sweet, so powerful, so lovely a name. But I will not be content with merely uttering thy name. Let my love for thee prompt me ever to hail thee, Mother of Perpetual Help.\n\n[The Third Prayer.]\n\nO Mother of Perpetual Help! thou art the dispenser of all the gifts which God grants to us, miserable sinners; and for this end He has made thee so powerful, so rich, and so bountiful, in order that thou mayest succor us in our misery. Thou art the advocate of the most wretched and abandoned sinners who have recourse to thee; come to my help, I commend myself to thee. In thy hands I place my eternal salvation, and to thee I entrust my soul. Count me among thy most devoted servants; take me under thy protection, and it is enough for me.\n\nFor, if thou protect me, I fear nothing; not for my sins, because thou wilt obtain for me the pardon of them; nor from the devils, because thou art more powerful than all hell together; nor even from Jesus, my Judge, because by one prayer from thee He will be appeased.\n\nBut one thing I fear; that in the hour of temptation, I may through negligence fail to have recourse to thee and thus perish miserably. Obtain for me therefore, the pardon of my sins, love for Jesus, final perseverance, and the grace ever to have recourse to thee, O Mother of Perpetual Help.",
@@ -3724,7 +3724,7 @@
     {
       "chapter_id": "needs",
       "closes_with_marian_antiphon": false,
-      "detail": "Prayers for help and protection, to Mary and to St Michael.",
+      "detail": "Prayers for help and protection, to Mary and to St. Michael.",
       "id": "trouble",
       "in_eastertide": null,
       "latin_title": "In Tribulatione",
@@ -4681,7 +4681,7 @@
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/novenas/art/novena_our_lady_of_guadalupe-d3909f7db712.jpg",
         "bytes": 219365,
         "sha256": "d3909f7db71286912da43579b4d3cb09c5831ba0eb2739eb9d832d88f79e3ffa",
-        "credit": "Our Lady of Guadalupe, the original image on St Juan Diego's tilma, 1531, Basilica of Our Lady of Guadalupe, Mexico City. Public domain, via Wikimedia Commons."
+        "credit": "Our Lady of Guadalupe, the original image on St. Juan Diego's tilma, 1531, Basilica of Our Lady of Guadalupe, Mexico City. Public domain, via Wikimedia Commons."
       },
       "chant_ids": [
         "salve_regina_simple",
@@ -5250,11 +5250,11 @@
     },
     {
       "id": "st_andrew_christmas",
-      "title": "St Andrew Christmas Novena",
+      "title": "St. Andrew Christmas Novena",
       "list_title": null,
       "latin_title": null,
-      "detail": "One prayer said 15 times a day for 25 days, from the feast of St Andrew, November 30, to Christmas Eve.",
-      "note": "Not a nine-day novena, though it bears the name, and not a prayer to St Andrew: his feast only marks the first day. The 15 times may be spread through the day.",
+      "detail": "One prayer said 15 times a day for 25 days, from the feast of St. Andrew, November 30, to Christmas Eve.",
+      "note": "Not a nine-day novena, though it bears the name, and not a prayer to St. Andrew: his feast only marks the first day. The 15 times may be spread through the day.",
       "origin": "Author unknown, 19th century · The Little Treasury of Leaflets, vol. II (Dublin: M. H. Gill), approved by Archbishop William Walsh, 1914",
       "prayer_id": "st_andrew_novena",
       "chapter_id": "seasons",
@@ -5715,10 +5715,10 @@
     },
     {
       "id": "st_joseph",
-      "title": "St Joseph",
+      "title": "St. Joseph",
       "list_title": null,
       "latin_title": null,
-      "detail": "Nine days before his feast, March 10 to 18: a meditation, the prayer of the day, the Novena Prayer and the Memorare to St Joseph.",
+      "detail": "Nine days before his feast, March 10 to 18: a meditation, the prayer of the day, the Novena Prayer and the Memorare to St. Joseph.",
       "note": null,
       "origin": "Fr. Lawrence G. Lovasik, S.V.D., Saint Joseph: The Family Saint (Techny, Illinois: Divine Word Publications, 1956), as printed by EWTN",
       "prayer_id": "st_joseph_novena",
@@ -7103,12 +7103,7 @@
         "days_from_easter": null
       },
       "painting": null,
-      "art": {
-        "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/novenas/art/novena_our_mother_of_perpetual_help-6cecee020429.jpg",
-        "bytes": 493195,
-        "sha256": "6cecee020429ae72e95f380bc226ffe080c1108180fba9e4275e3d2a7c596184",
-        "credit": "Our Mother of Perpetual Help, after the icon in Sant'Alfonso all'Esquilino, Rome; reproduction from a Redemptorist print (Baclaran), scan by LimosaCorel, via Wikimedia Commons. Public domain."
-      },
+      "art": null,
       "chant_ids": [
         "sub_tuum",
         "salve_regina_simple",
@@ -7482,7 +7477,7 @@
       "latin_title": null,
       "detail": "Nine days before the feast of the Sacred Heart, or at any time: three petitions resting on Our Lord's promises, the same each day, as Padre Pio said them.",
       "note": null,
-      "origin": "Attributed to St Margaret Mary Alacoque · said every day by St Padre Pio for all who asked his prayers · as printed by EWTN",
+      "origin": "Attributed to St. Margaret Mary Alacoque · said every day by St. Padre Pio for all who asked his prayers · as printed by EWTN",
       "prayer_id": "efficacious_novena",
       "chapter_id": "our_lord",
       "length": 9,
@@ -9352,7 +9347,7 @@
     },
     {
       "id": "st_jude",
-      "title": "St Jude",
+      "title": "St. Jude",
       "list_title": null,
       "latin_title": null,
       "detail": "Nine days before his feast, October 19 to 27: the novena prayer to the Apostle of things despaired of, then three Our Fathers, Hail Marys and Glory Bes.",
@@ -9407,7 +9402,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9479,7 +9474,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9551,7 +9546,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9623,7 +9618,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9695,7 +9690,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9767,7 +9762,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9839,7 +9834,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9911,7 +9906,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -9983,7 +9978,7 @@
               "or_prayer_id": null,
               "times": null,
               "id": "st_jude_novena_prayer",
-              "title": "Novena Prayer to St Jude",
+              "title": "Novena Prayer to St. Jude",
               "text": "Most holy Apostle, St. Jude, faithful servant and friend of Jesus, the name of the traitor who delivered thy beloved Master into the hands of His enemies has caused thee to be forgotten by many, but the Church honors and invokes thee universally as the patron of hopeless cases — of things despaired of. Pray for me who am so miserable; make use, I implore thee, of that particular privilege accorded to thee, to bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolations and succor of heaven in all my necessities, tribulations and sufferings, particularly . . .\n\n[Here name your request.]\n\nand that I may bless God with thee and all the elect throughout eternity.\n\nI promise thee, O blessed Jude, to be ever mindful of this great favor, and I will never cease to honor thee as my special and powerful patron and to do all in my power to encourage devotion to thee. Amen.",
               "source": null,
               "decades": null
@@ -10038,8 +10033,8 @@
     },
     {
       "id": "st_therese",
-      "title": "St Thérèse of the Child Jesus",
-      "list_title": "St Thérèse",
+      "title": "St. Thérèse of the Child Jesus",
+      "list_title": "St. Thérèse",
       "latin_title": null,
       "detail": "Nine days before her feast, September 22 to 30: the Prayer for Each Day, the prayer of the day, an Our Father, a Hail Mary and a Glory Be, and her Act of Oblation.",
       "note": null,
@@ -10058,7 +10053,7 @@
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/novenas/art/novena_st_therese-5520a27f3728.jpg",
         "bytes": 242386,
         "sha256": "5520a27f372802ecb0adf9af096acdf82c15b8dccda8bf6ad1f208da2b626707",
-        "credit": "Józef Mehoffer, St Therese of Lisieux, 1929, Mehoffer Museum, Krakow. Photo: Ablakok, via Wikimedia Commons, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), cropped."
+        "credit": "Józef Mehoffer, St. Therese of Lisieux, 1929, Mehoffer Museum, Krakow. Photo: Ablakok, via Wikimedia Commons, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), cropped."
       },
       "chant_ids": [
         "flos_carmeli"

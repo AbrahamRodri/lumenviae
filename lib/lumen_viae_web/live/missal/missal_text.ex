@@ -264,11 +264,12 @@ defmodule LumenViaeWeb.Live.Missal.MissalText do
     |> Enum.reject(&(&1 == ""))
   end
 
-  # A line wholly in asterisks: "*Ps 84:2*".
+  # A line wholly in asterisks: "*Ps 84:2*". Some are served with a full
+  # stop inside ("*Ps 2:7.*"); none is printed with one.
   defp citation(line) do
     if String.length(line) > 2 and String.starts_with?(line, "*") and
          String.ends_with?(line, "*"),
-       do: line |> String.slice(1..-2//1) |> String.trim()
+       do: line |> String.slice(1..-2//1) |> String.trim() |> String.trim_trailing(".")
   end
 
   defp runs(line), do: PrayerText.runs(line)

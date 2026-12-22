@@ -1780,10 +1780,14 @@
   outline-offset: 3px;
 }
 
+/* The name and its line grow with the text only so far on a phone, where
+   a tile is half the screen: past that "Sorrowful" ran off the tile and
+   the words climbed under the arrow. */
 .paint-tile__title {
   display: block;
+  overflow-wrap: break-word;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: min(1.0625rem, 5vw);
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-ink-light);
@@ -1792,7 +1796,7 @@
 .paint-tile__line {
   display: block;
   font-style: italic;
-  font-size: 0.9375rem;
+  font-size: min(0.9375rem, 4.4vw);
   line-height: 1.3;
   color: rgba(246, 241, 228, 0.88);
 }
@@ -2661,9 +2665,15 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
    that fade. The nav is sticky with a z-index, so the backdrop at -1 sits
    behind its buttons and over the text. */
 /* A control tabbed to near the bottom of the page scrolls clear of the
-   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11). */
-html:has(#prayer) {
-  scroll-padding-bottom: 8rem;
+   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11).
+   The room is asked for by the controls of the page, not by the page for
+   everything: the bar's own buttons are pinned in view already, and a
+   page-wide scroll padding made the browser scroll for each of them (Tab
+   to READ threw a long meditation to its foot). The sheets scroll
+   themselves, above the bar. The room is the bar at its tallest: Back and
+   Next, the row under them and, on a wide screen, the line about keys. */
+#prayer :is(a, button, summary, input, select, [tabindex]):not(.prayer-bottom-nav *, #prayer-sheets *) {
+  scroll-margin-bottom: 11.5rem;
 }
 
 .prayer-bottom-nav {
@@ -2686,6 +2696,33 @@ html:has(#prayer) {
     var(--color-night) 2rem
   );
   pointer-events: none;
+}
+
+/* The strength of the pray-along head's ground, at its top and where its
+   fade begins (`.pray-along__head::before`): registered so the gradient
+   can move between its look at rest and solid as the page scrolls. */
+@property --pray-head-top {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --pray-head-low {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes pray-head-ground {
+  from {
+    --pray-head-top: 0.9;
+    --pray-head-low: 0.75;
+  }
+
+  to {
+    --pray-head-top: 1;
+    --pray-head-low: 1;
+  }
 }
 
 @keyframes prayer-fade {
@@ -3134,7 +3171,7 @@ html:has(#prayer) {
     background: var(--color-night);
   }
 
-  /* The saints: five gilded holy cards on a shallow arc, Sheen in the
+  /* The saints: five gilded holy cards on a shallow arc, Newman in the
      middle and in front. */
   .app-c__saints {
     position: relative;
@@ -3854,6 +3891,33 @@ html:has(#prayer) {
     box-shadow: none;
   }
 
+  /* The cross that empties the field, drawn as Explore draws its own (a
+     circled cross in the page's ink, gilt under the pointer) and not in
+     the browser's blue; a full 44px to press. Chrome and Safari only:
+     Firefox draws none. */
+  .prayers-search__field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 -0.75rem 0 0;
+    background: var(--color-ink-muted);
+    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--cross) center / 1.25rem no-repeat;
+    mask: var(--cross) center / 1.25rem no-repeat;
+    cursor: pointer;
+  }
+
+  .prayers-search__field::-webkit-search-cancel-button:hover {
+    background: var(--color-gilt);
+  }
+
+  /* Explore has a cross of its own beside the field: one is enough. */
+  .explore-search .prayers-search__field::-webkit-search-cancel-button {
+    display: none;
+  }
+
   .prayers-topic-card {
     display: block;
     padding: 1rem 1.25rem;
@@ -4001,6 +4065,16 @@ html:has(#prayer) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* On a wide screen the band is a shallow strip of an upright painting,
+     so a topic may say how far down the strip is cut (`--book-hero-y`,
+     `Book.topic_wide_focus/1`). The painting's own focal point is an inline
+     style, hence the !important. */
+  @media (min-width: 768px) {
+    .book-hero__painting--wide img {
+      object-position: 50% var(--book-hero-y) !important;
+    }
   }
 
   .book-hero__inner {
@@ -4418,6 +4492,8 @@ html:has(#prayer) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: 3rem;
+      /* The smaller Latin on the English line's baseline, not its top. */
+      align-items: baseline;
     }
 
     .book-line--paired + .book-line--paired {
@@ -5106,8 +5182,34 @@ html:has(#prayer) {
     pointer-events: none;
   }
 
+  /* The head is pinned and the words pass beneath it. Once the page has
+     scrolled its ground is solid night, so no line can be read behind the
+     beads and the count, and it reaches a little below the head, fading
+     out, so a line slips under it rather than printing through. At rest
+     nothing is beneath it, and it stays as light as it was, the
+     painting's glow running up behind it: the ground's strength follows
+     the first 2.5rem of the page's scroll. A browser without scroll
+     timelines shows the solid ground throughout. */
   .pray-along__head::before {
-    background: linear-gradient(to bottom, rgba(10, 10, 21, 0.9), rgba(10, 10, 21, 0.75) 70%, rgba(10, 10, 21, 0));
+    bottom: -1.5rem;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 10, 21, var(--pray-head-top)),
+      rgba(10, 10, 21, var(--pray-head-low)) calc(100% - 2.25rem),
+      rgba(10, 10, 21, 0)
+    );
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .pray-along__head::before {
+      /* The look at rest is also the look of a page too short to scroll,
+         whose timeline never runs. */
+      --pray-head-top: 0.9;
+      --pray-head-low: 0.75;
+      animation: pray-head-ground linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 2.5rem;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -5117,6 +5219,10 @@ html:has(#prayer) {
       inset: 0 -6rem;
       -webkit-mask-image: linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
       mask-image: linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
+    }
+
+    .pray-along__head::before {
+      bottom: -1.5rem;
     }
   }
 
@@ -6063,8 +6169,10 @@ html:has(#prayer) {
   }
 
   @media (min-width: 768px) {
+    /* Every cell of a week as tall as its longest title. */
     .hours-day {
       align-items: flex-start;
+      height: 100%;
       min-height: 6.75rem;
       padding: 0.5rem 0.625rem;
       border-color: rgba(227, 188, 91, 0.1);
@@ -6077,15 +6185,26 @@ html:has(#prayer) {
       gap: 0.5rem;
     }
 
+    /* A feast's name is never cut: the week's row grows to hold it. */
     .hours-day__title {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: block;
+      overflow-wrap: anywhere;
       font-family: var(--font-garamond);
       font-size: 0.875rem;
       line-height: 1.25;
       color: var(--color-ink-muted);
+    }
+  }
+
+  /* A tablet upright: the cells are narrow, so the name gets more of the
+     cell and a slightly smaller hand, and a long word stays whole. */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .hours-day {
+      padding-inline: 0.25rem;
+    }
+
+    .hours-day__title {
+      font-size: 0.8125rem;
     }
   }
 
@@ -6281,17 +6400,27 @@ html:has(#prayer) {
   }
 
   .missal-choice .prayers-language__option {
-    padding: 0 0.625rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     white-space: nowrap;
     cursor: pointer;
   }
 
   @media (min-width: 640px) {
     .missal-choice .prayers-language__option {
-      font-size: 0.75rem;
+      padding: 0 0.625rem;
       letter-spacing: 0.12em;
+    }
+  }
+
+  /* On a phone the three choices are one width, each the column's. */
+  @media (max-width: 639px) {
+    .missal-choices > .prayers-language,
+    .missal-choices > .missal-choice,
+    .missal-choices > .missal-choice--short {
+      flex: 1 1 100%;
+      max-width: none;
     }
   }
 
@@ -6396,6 +6525,11 @@ html:has(#prayer) {
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--color-ink-muted);
+  }
+
+  /* Latin beside English: the rule runs over both columns. */
+  .missal-section:has(.book-text--both) .missal-posture {
+    max-width: none;
   }
 
   .missal-posture::before,
@@ -6687,14 +6821,14 @@ html:has(#prayer) {
 
   .chant-card__names {
     display: block;
+    min-height: 2.75rem;
     margin-top: 0.375rem;
   }
 
+  /* Both names in full: a long one takes another line, never an ellipsis. */
   .chant-card__latin {
     display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
     font-family: var(--font-garamond);
     font-size: 1.0625rem;
     line-height: 1.25;
@@ -6703,10 +6837,7 @@ html:has(#prayer) {
   }
 
   .chant-card__english {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
     font-family: var(--font-garamond);
     font-style: italic;
     font-size: 0.875rem;
@@ -7612,7 +7743,7 @@ html:has(#prayer) {
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    min-height: 2.25rem;
+    min-height: 2.75rem;
     padding: 0.375rem 0;
   }
 
@@ -9262,9 +9393,24 @@ html:has(#prayer) {
     gap: 1rem;
   }
 
+  /* Beside the book's name on a phone the cover is small, so its
+     lettering is set at the site's 12px floor: at the shelf's 15px
+     "Confessions" ran past both edges of the binding. */
   .sr-cover--book {
     flex-shrink: 0;
-    width: 104px;
+    width: 120px;
+  }
+
+  /* Capped: the cover does not grow with the reader's text size, and the
+     book's name stands in full beside it. */
+  .sr-cover--book .td-cover__title {
+    padding: 0 9px;
+    font-size: min(0.75rem, 13px);
+    letter-spacing: 0.5px;
+  }
+
+  .sr-cover--book .td-cover__author {
+    font-size: min(0.75rem, 13px);
   }
 
   .sr-book__about {
@@ -9276,7 +9422,11 @@ html:has(#prayer) {
     gap: 0.25rem;
   }
 
+  /* At a large text size a long word ("Confessions") breaks before it
+     pushes the page sideways. */
   .sr-book__title {
+    max-width: 100%;
+    overflow-wrap: break-word;
     font-family: var(--font-display);
     font-size: 1.5rem;
     line-height: 1.2;
@@ -9314,6 +9464,12 @@ html:has(#prayer) {
 
     .sr-cover--book {
       width: 168px;
+    }
+
+    .sr-cover--book .td-cover__title {
+      padding: 0 14px;
+      font-size: 0.9375rem;
+      letter-spacing: 1px;
     }
 
     .sr-book__title {
@@ -9431,7 +9587,8 @@ html:has(#prayer) {
     padding: 0.625rem 0;
     border-top: 1px solid rgba(227, 188, 91, 0.14);
     border-bottom: 1px solid rgba(227, 188, 91, 0.14);
-    background: color-mix(in srgb, var(--color-night-raised) 97%, transparent);
+    /* Solid: the rows pass under it, and showed through as ghost words. */
+    background: var(--color-night-raised);
   }
 
   /* Under the phone's sticky header (60px tall). */
@@ -9441,11 +9598,11 @@ html:has(#prayer) {
     }
   }
 
+  /* A long part's name takes a second line before it loses its end. */
   .sr-part__name {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.5;
+    text-wrap: balance;
     font-family: var(--font-display);
     font-size: 0.75rem;
     letter-spacing: 0.2em;
@@ -9462,6 +9619,37 @@ html:has(#prayer) {
 
   .sr-rows li + li {
     border-top: 1px solid rgba(227, 188, 91, 0.08);
+  }
+
+  /* A chapter that holds sections (the Glories of Mary's "Chapter III,
+     Hail, our hope"): its number and name over the rows that are its
+     sections. With every one of its rows folded into "earlier chapters",
+     it folds with them. */
+  .sr-group:not(:has([data-role="row-item"]:not([hidden]))) {
+    display: none;
+  }
+
+  .sr-group__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 1rem 0 0.375rem;
+  }
+
+  .sr-group__num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gilt);
+  }
+
+  .sr-group__name {
+    font-family: var(--font-garamond);
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
   }
 
   /* A row with its listen chip: the link takes the width, the chip (and
@@ -10286,6 +10474,8 @@ html:has(#prayer) {
   .cons-skip {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     padding: 0 0.375rem;
     font-family: var(--font-garamond);
@@ -12208,6 +12398,16 @@ html:has(#prayer) {
 
     .explore-browse__reading {
       order: 5;
+    }
+  }
+
+  /* The orders of prayer: eight cards, so from 640px they stand four to a
+     row and both rows are full (Abraham, 21 December 2026). On a phone
+     they are the Prayer Book's shelf, scrolling sideways. */
+  @media (min-width: 640px) {
+    .explore-orders {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 

@@ -43,6 +43,7 @@ defmodule LumenViaeWeb.Live.Prayers.Chapter do
      |> assign(:book, book)
      |> assign(:chapter, chapter)
      |> assign(:painting, Book.topic_painting(chapter.id))
+     |> assign(:wide_focus, Book.topic_wide_focus(chapter.id))
      |> assign(:sections, sections(book, chapter))
      |> assign(:headed?, length(chapter.sections) > 1)
      |> assign(:orders, Orders.chapter_orders(book, chapter.id))

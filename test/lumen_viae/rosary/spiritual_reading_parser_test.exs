@@ -157,6 +157,72 @@ defmodule LumenViae.Rosary.SpiritualReadingParserTest do
     assert second.title == "Curated Two"
   end
 
+  test "a title override corrects the printed title by index" do
+    info =
+      Map.put(info(), :title_overrides, [%{chapter: 1, title: "The Second Title, Corrected"}])
+
+    assert Enum.map(parse(info).chapters, & &1.title) == [
+             "The Dawn",
+             "The Second Title, Corrected"
+           ]
+  end
+
+  @grouped """
+  *** START OF THE PROJECT GUTENBERG EBOOK A TEST BOOK ***
+
+  CHAPTER I.
+
+  SALVE REGINA.
+
+  Hail, holy
+  queen.
+
+  SECTION I.
+
+  The First Section.
+
+  #{@prose}
+
+  SECTION II.
+
+  The Second Section.
+
+  #{@prose}
+
+  CHAPTER II.
+
+  ALONE.
+
+  #{@prose}
+
+  AFTERWORD
+
+  #{@prose}
+  *** END OF THE PROJECT GUTENBERG EBOOK A TEST BOOK ***
+  """
+
+  test "a group line names the sections after it, and is no part of the one before" do
+    info =
+      info(
+        chapter_pattern: "^(SECTION [IVX]+\\.|CHAPTER II\\.|AFTERWORD)$",
+        group_pattern: "^CHAPTER [IVX]+\\.$",
+        stop_pattern: nil
+      )
+
+    [first, second, alone, afterword] = parse(info, @grouped).chapters
+
+    assert {first.group, first.group_title} == {"Chapter I", "Hail, holy queen"}
+    assert {second.group, second.group_title} == {"Chapter I", "Hail, holy queen"}
+    assert first.title == "The First Section"
+
+    # A chapter the cut pattern also matches is its own row and ends the group.
+    assert {alone.heading, alone.group} == {"Chapter II", nil}
+    assert afterword.group == nil
+
+    # "CHAPTER II." does not trail the section printed before it.
+    refute Enum.any?(second.paragraphs, &String.contains?(inspect(&1), "CHAPTER"))
+  end
+
   test "a heading override replaces the printed heading by index" do
     info = %{info() | heading_overrides: [%{chapter: 1, heading: "Chapter LXI"}]}
     assert Enum.map(parse(info).chapters, & &1.heading) == ["Chapter I", "Chapter LXI"]

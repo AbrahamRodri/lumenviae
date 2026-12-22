@@ -415,8 +415,10 @@ defmodule LumenViaeWeb.PageMetaTest do
     end
 
     test "a novena whose art is not public domain keeps the site's own image", %{conn: conn} do
-      doc = page(conn, "/prayers/st_therese_novena")
-      assert content(doc, ~s(meta[property="og:image"])) == @site <> "/og-image.png"
+      for id <- ~w(st_therese_novena our_mother_of_perpetual_help_novena) do
+        doc = page(conn, "/prayers/#{id}")
+        assert content(doc, ~s(meta[property="og:image"])) == @site <> "/og-image.png", id
+      end
     end
   end
 

@@ -15,6 +15,7 @@
 // reading page and the images are kept the same way (display_choices.js).
 
 import { applyDisplay, clearDisplay } from "./display_choices"
+import { pageScroll } from "../scroll"
 
 const ADVANCE = ["ArrowRight", "ArrowDown", " ", "Spacebar", "Enter"]
 const BACK = ["ArrowLeft", "ArrowUp"]
@@ -73,10 +74,8 @@ export default {
     this.el.addEventListener("touchstart", this.onTouchStart, { passive: true })
     this.el.addEventListener("touchend", this.onTouchEnd, { passive: true })
 
-    this.handleEvent("prayer:top", () => {
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" })
-    })
+    this.handleEvent("prayer:top", () => pageScroll().goTo("top"))
+    this.screen = this.shownScreen()
 
     this.onVisibility = () => {
       if (document.visibilityState === "visible") this.keepAwake()
@@ -89,6 +88,20 @@ export default {
     // after a sheet closes do not fade up a second time. The flag is
     // ignored by patches, so the server never puts it back.
     this.opening = setTimeout(() => this.el.removeAttribute("data-opening"), 2600)
+  },
+
+  // A new bead is a new page, and a patch keeps the scroll of the last
+  // one: a bead reached after a long meditation opened part-way down. It
+  // opens at its top, with no travel, as its words fade in.
+  updated() {
+    const screen = this.shownScreen()
+    if (screen === this.screen) return
+    this.screen = screen
+    pageScroll().jump("top")
+  },
+
+  shownScreen() {
+    return this.el.querySelector("[data-screen]")?.dataset.screen
   },
 
   destroyed() {

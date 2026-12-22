@@ -2,7 +2,11 @@
   <Layouts.flash_group flash={@flash} variant={:public} />
 
   <section class="book-hero" aria-labelledby="chapter-heading">
-    <span class="book-hero__painting" aria-hidden="true">
+    <span
+      class={["book-hero__painting", @wide_focus && "book-hero__painting--wide"]}
+      style={@wide_focus && "--book-hero-y: #{round(@wide_focus * 100)}%"}
+      aria-hidden="true"
+    >
       <.painting painting={@painting} sizes="100vw" loading="eager" />
     </span>
     <div class="book-hero__inner">
@@ -116,7 +120,7 @@
         data-role="previous-topic"
         aria-label={"Topic before, #{@previous.title}"}
       >
-        or back to <span class="text-gilt-light">{@previous.title}</span>
+        <span>or back to <span class="text-gilt-light">{@previous.title}</span></span>
       </.link>
     </nav>
   </div>

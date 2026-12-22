@@ -32,8 +32,8 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
 
   @doc """
   Cuts `text` by `info`'s rules (a catalogue book: `parsing`,
-  `chapter_titles`, `heading_overrides`). Answers
-  `%{book_id:, chapters: [%{id:, part:, heading:, title:, paragraphs:, notes:}]}`,
+  `chapter_titles`, `heading_overrides`, `title_overrides`). Answers
+  `%{book_id:, chapters: [%{id:, part:, group:, group_title:, heading:, title:, paragraphs:, notes:}]}`,
   `id` the chapter's index from 0.
   """
   def parse(text, info) do
@@ -56,6 +56,7 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
         part: compile(rules.part_pattern),
         stop: compile(rules.stop_pattern),
         drop: compile(rules.drop_pattern),
+        group: compile(Map.get(rules, :group_pattern)),
         minimum: rules.minimum_chapter_length
       })
 
@@ -86,7 +87,7 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
   # heading has gathered more than a contents entry could), so a contents
   # page naming the epilogue cannot end it before it starts.
   defp walk(lines, regexes) do
-    state = %{raw: [], current: nil, part: nil, begun: false, open: 0}
+    state = %{raw: [], current: nil, part: nil, group: nil, begun: false, open: 0}
 
     state =
       Enum.reduce_while(lines, state, fn line, state ->
@@ -102,19 +103,37 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
           # opens with an exhortation that would otherwise be dropped.
           regexes.part && matches?(regexes.part, line) ->
             part = part_name(line)
-            {:cont, %{close(state) | part: part, current: {line, part, []}, open: 0}}
 
+            {:cont,
+             %{close(state) | part: part, group: nil, current: {line, part, nil, []}, open: 0}}
+
+          # A chapter that is its own row (the Glories of Mary's IX and X,
+          # which have no sections) ends the group before it.
           regexes.chapter && matches?(regexes.chapter, line) ->
-            {:cont, %{close(state) | current: {line, state.part, []}, open: 0}}
+            group =
+              if regexes.group && matches?(regexes.group, line), do: nil, else: state.group
+
+            {:cont,
+             %{close(state) | group: group, current: {line, state.part, group, []}, open: 0}}
+
+          # A chapter of sections: its heading and the lines that name it
+          # stand over the sections that follow, and are no part of the
+          # section before.
+          regexes.group && matches?(regexes.group, line) ->
+            {:cont, %{close(state) | group: {line, []}}}
+
+          is_nil(state.current) && state.group ->
+            {heading, named} = state.group
+            {:cont, %{state | group: {heading, [line | named]}}}
 
           state.current ->
-            {heading, part, under} = state.current
+            {heading, part, group, under} = state.current
             open = state.open + String.length(line)
 
             {:cont,
              %{
                state
-               | current: {heading, part, [line | under]},
+               | current: {heading, part, group, [line | under]},
                  open: open,
                  begun: state.begun or open >= regexes.minimum
              }}
@@ -129,12 +148,12 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
 
   defp close(%{current: nil} = state), do: state
 
-  defp close(%{current: {heading, part, under}} = state),
-    do: %{state | raw: [{heading, part, Enum.reverse(under)} | state.raw], current: nil}
+  defp close(%{current: {heading, part, group, under}} = state),
+    do: %{state | raw: [{heading, part, group, Enum.reverse(under)} | state.raw], current: nil}
 
   # One heading's chapter, or nil where its body runs too short to be one
   # (the contents page naming it).
-  defp cut({printed, part, lines}, rules, info, index) do
+  defp cut({printed, part, group, lines}, rules, info, index) do
     body_length = Enum.reduce(lines, 0, &(String.length(&1) + &2))
 
     if body_length < rules.minimum_chapter_length do
@@ -151,20 +170,51 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
 
       # An edition that prints no titles takes the curated ones; a
       # misprinted heading its correction.
-      title = curated_title(info, index, title)
+      title = corrected_title(info, index, curated_title(info, index, title))
       heading = corrected_heading(info, index, heading)
 
       {prose, notes} = split_notes(paragraphs(lines), rules.note_pattern)
 
+      {group, group_title} = group_name(group)
+
       %{
         id: index,
         part: part,
+        group: group,
+        group_title: group_title,
         heading: heading,
         title: title,
         paragraphs: prose,
         notes: notes
       }
     end
+  end
+
+  # A group's heading as a chapter's is read ("Chapter III"), and its name:
+  # the last block printed under it, the English where the edition sets
+  # the Latin first ("SPES NOSTRA SALVE." then "Hail, our hope.").
+  defp group_name(nil), do: {nil, nil}
+
+  defp group_name({printed, named}) do
+    {heading, inline} = split_heading(printed)
+
+    name =
+      named
+      |> Enum.reverse()
+      |> Enum.chunk_by(&(&1 == ""))
+      |> Enum.reject(&(hd(&1) == ""))
+      |> List.last()
+
+    title =
+      case name do
+        nil ->
+          inline
+
+        block ->
+          block |> Enum.join(" ") |> String.replace("_", "") |> String.replace_suffix(".", "")
+      end
+
+    {heading, title}
   end
 
   # No inline title: the first short block after the heading is the
@@ -228,6 +278,14 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
       titles when is_list(titles) -> Enum.at(titles, index)
       _none -> nil
     end
+  end
+
+  # A misprint in the edition's own title, put right by index. `Map.get`:
+  # a book cut by an older catalogue entry has no such list.
+  defp corrected_title(info, index, title) do
+    Enum.find_value(Map.get(info, :title_overrides) || [], title, fn override ->
+      if override.chapter == index, do: override.title
+    end)
   end
 
   defp corrected_heading(info, index, heading) do

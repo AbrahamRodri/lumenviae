@@ -25,7 +25,7 @@ defmodule LumenViae.Accounts.Admin do
     domain: LumenViae.Accounts,
     data_layer: AshPostgres.DataLayer,
     authorizers: [Ash.Policy.Authorizer],
-    extensions: [AshAuthentication, AshRateLimiter]
+    extensions: [AshAuthentication, AshRateLimiter, AshAdmin.Resource]
 
   @password_constraints [min_length: 12, max_length: 72]
 
@@ -67,6 +67,17 @@ defmodule LumenViae.Accounts.Admin do
   # The counters behind ConfirmActorPassword's attempt limit.
   rate_limit do
     backend LumenViae.Limits.Backend
+  end
+
+  # The data browser at /admin/data. The password hash is never sent to it
+  # (HidePasswordHash), so it gets no column there: a column brings a
+  # filter box and a sort arrow, and those reads are refused. It lists
+  # admins and nothing more: the reads that look one up or sign one in are
+  # AshAuthentication's, and a form for signing in there would be a way to
+  # guess passwords.
+  admin do
+    table_columns([:id, :email, :inserted_at, :updated_at])
+    read_actions([:read, :alphabetical])
   end
 
   actions do
