@@ -3,14 +3,19 @@
   "duration": 17.12,
   "lines": [
    {
-    "text": "O Lord God, I love Thee above all things, and my neighbour for Thy sake, because Thou art the highest, infinite and most perfect Good, worthy of all love.",
+    "text": "O Lord God, I love Thee above all things, and my neighbour for Thy sake,",
     "start": 0.0,
+    "end": 5.76
+   },
+   {
+    "text": "because Thou art the highest, infinite and most perfect Good, worthy of all love.",
+    "start": 5.8,
     "end": 12.18
    },
    {
     "text": "In this love I am resolved to live and die. Amen.",
     "start": 12.7,
-    "end": 17.12
+    "end": 17.08
    }
   ]
  },
@@ -18,18 +23,33 @@
   "duration": 26.24,
   "lines": [
    {
-    "text": "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because I dread the loss of heaven and the pains of hell;",
+    "text": "O my God, I am heartily sorry for having offended Thee,",
     "start": 0.0,
+    "end": 4.06
+   },
+   {
+    "text": "and I detest all my sins because I dread the loss of heaven and the pains of hell;",
+    "start": 4.44,
     "end": 10.0
    },
    {
-    "text": "but most of all because they offend Thee, my God, Who art all good and deserving of all my love.",
+    "text": "but most of all because they offend Thee, my God,",
     "start": 10.46,
+    "end": 13.44
+   },
+   {
+    "text": "Who art all good and deserving of all my love.",
+    "start": 13.96,
     "end": 17.22
    },
    {
-    "text": "I firmly resolve, with the help of Thy grace, to confess my sins, to do penance,",
+    "text": "I firmly resolve, with the help of Thy grace,",
     "start": 17.76,
+    "end": 20.56
+   },
+   {
+    "text": "to confess my sins, to do penance,",
+    "start": 20.56,
     "end": 23.68
    },
    {
@@ -43,14 +63,19 @@
   "duration": 22.08,
   "lines": [
    {
-    "text": "O Lord God, I firmly believe and profess each and every truth which the holy Catholic Church proposes, because Thou, O God, hast revealed them all, who art the eternal Truth and Wisdom, who canst neither deceive nor be deceived.",
+    "text": "O Lord God, I firmly believe and profess each and every truth which the holy Catholic Church proposes, because Thou,",
     "start": 0.0,
+    "end": 8.74
+   },
+   {
+    "text": "O God, hast revealed them all, who art the eternal Truth and Wisdom, who canst neither deceive nor be deceived.",
+    "start": 8.86,
     "end": 17.26
    },
    {
     "text": "In this faith I am resolved to live and die. Amen.",
     "start": 17.68,
-    "end": 22.08
+    "end": 22.0
    }
   ]
  },
@@ -58,14 +83,84 @@
   "duration": 20.24,
   "lines": [
    {
-    "text": "O Lord God, I hope by Thy grace for the pardon of all my sins, and after this life to gain eternal happiness, because Thou hast promised it, who art infinitely powerful, faithful, kind and merciful.",
+    "text": "O Lord God, I hope by Thy grace for the pardon of all my sins, and after this life to gain eternal happiness,",
     "start": 0.0,
-    "end": 15.68
+    "end": 8.32
+   },
+   {
+    "text": "because Thou hast promised it, who art infinitely powerful, faithful, kind and merciful.",
+    "start": 8.5,
+    "end": 15.36
    },
    {
     "text": "In this hope I am resolved to live and die. Amen.",
     "start": 15.86,
-    "end": 20.24
+    "end": 20.18
+   }
+  ]
+ },
+ "ad_te_beate_ioseph-6981fb08e2.mp3": {
+  "duration": 84.16,
+  "lines": [
+   {
+    "text": "To thee, O blessed Joseph, do we have recourse in our tribulation,",
+    "start": 0.0,
+    "end": 5.22
+   },
+   {
+    "text": "and having implored the help of thy most holy Spouse, we confidently invoke thy patronage also.",
+    "start": 5.52,
+    "end": 12.24
+   },
+   {
+    "text": "Through that charity which bound thee to the Immaculate Virgin Mother of God,",
+    "start": 13.18,
+    "end": 17.6
+   },
+   {
+    "text": "and through the fatherly love with which thou didst embrace the Child Jesus,",
+    "start": 17.86,
+    "end": 22.61
+   },
+   {
+    "text": "we humbly beseech thee graciously to regard the inheritance which Jesus Christ hath purchased by His Blood,",
+    "start": 22.64,
+    "end": 29.94
+   },
+   {
+    "text": "and with thy power and strength to aid us in our necessities.",
+    "start": 30.0,
+    "end": 34.08
+   },
+   {
+    "text": "O most watchful Guardian of the Divine Family, defend the chosen children of Jesus Christ;",
+    "start": 34.94,
+    "end": 41.26
+   },
+   {
+    "text": "O most loving father, ward off from us every contagion of error and corrupting influence;",
+    "start": 41.76,
+    "end": 48.18
+   },
+   {
+    "text": "O our most mighty protector, be propitious to us and from heaven assist us in our struggle with the power of darkness;",
+    "start": 48.34,
+    "end": 57.28
+   },
+   {
+    "text": "and as once thou didst rescue the Child Jesus from deadly peril, so now protect God's holy Church from the snares of the enemy and from all adversity;",
+    "start": 57.32,
+    "end": 67.7
+   },
+   {
+    "text": "shield, too, each one of us by thy constant protection, so that, supported by thy example and thy aid,",
+    "start": 67.9,
+    "end": 76.08
+   },
+   {
+    "text": "we may be able to live piously, to die holily, and to obtain eternal happiness in heaven. Amen.",
+    "start": 76.08,
+    "end": 84.04
    }
   ]
  },
@@ -73,23 +168,43 @@
   "duration": 91.44,
   "lines": [
    {
-    "text": "I adore Thee devoutly, O hidden Deity, Who under these figures art truly concealed; to Thee my whole heart subjects itself, for in contemplating Thee it wholly fails.",
+    "text": "I adore Thee devoutly, O hidden Deity, Who under these figures art truly concealed;",
     "start": 0.0,
+    "end": 6.6
+   },
+   {
+    "text": "to Thee my whole heart subjects itself, for in contemplating Thee it wholly fails.",
+    "start": 7.08,
     "end": 13.32
    },
    {
-    "text": "Sight, touch and taste are deceived in Thee, but by hearing alone is it safely believed; I believe whatever the Son of God has said: nothing is truer than this word of Truth.",
+    "text": "Sight, touch and taste are deceived in Thee, but by hearing alone is it safely believed;",
     "start": 14.28,
+    "end": 20.76
+   },
+   {
+    "text": "I believe whatever the Son of God has said: nothing is truer than this word of Truth.",
+    "start": 21.18,
     "end": 27.14
    },
    {
-    "text": "On the Cross the Godhead alone lay hidden, but here the manhood too lies hidden with it; yet believing and confessing both, I ask for what the penitent thief asked.",
+    "text": "On the Cross the Godhead alone lay hidden, but here the manhood too lies hidden with it;",
     "start": 28.12,
+    "end": 33.98
+   },
+   {
+    "text": "yet believing and confessing both, I ask for what the penitent thief asked.",
+    "start": 34.46,
     "end": 39.54
    },
    {
-    "text": "I do not look upon the wounds, as Thomas did; yet I confess Thee to be my God; make me ever more and more believe in Thee, have hope in Thee, and love Thee.",
+    "text": "I do not look upon the wounds, as Thomas did; yet I confess Thee to be my God;",
     "start": 40.4,
+    "end": 46.28
+   },
+   {
+    "text": "make me ever more and more believe in Thee, have hope in Thee, and love Thee.",
+    "start": 46.78,
     "end": 52.34
    },
    {
@@ -103,9 +218,14 @@
     "end": 76.18
    },
    {
-    "text": "Jesus, Whom now I look upon veiled, I pray that what I so thirst for may come to pass: that, seeing Thee with Thy face unveiled, I may be blessed in beholding Thy glory. Amen.",
+    "text": "Jesus, Whom now I look upon veiled, I pray that what I so thirst for may come to pass:",
     "start": 77.0,
-    "end": 91.44
+    "end": 84.04
+   },
+   {
+    "text": "that, seeing Thee with Thy face unveiled, I may be blessed in beholding Thy glory. Amen.",
+    "start": 84.18,
+    "end": 91.36
    }
   ]
  },
@@ -118,8 +238,23 @@
     "end": 4.96
    },
    {
-    "text": "O almighty and most merciful God, who, according to the multitude of Thy mercies, hast vouchsafed once more to receive me, after so many times going astray from Thee, and to admit me to the grace of reconciliation: I give Thee thanks with all the powers of my soul for this and for all the mercies, graces and blessings Thou hast bestowed upon me; and prostrating myself at Thy sacred feet, I offer myself to be henceforth for ever Thine.",
+    "text": "O almighty and most merciful God, who, according to the multitude of Thy mercies, hast vouchsafed once more to receive me,",
     "start": 5.84,
+    "end": 15.3
+   },
+   {
+    "text": "after so many times going astray from Thee, and to admit me to the grace of reconciliation:",
+    "start": 15.68,
+    "end": 21.84
+   },
+   {
+    "text": "I give Thee thanks with all the powers of my soul for this and for all the mercies, graces and blessings Thou hast bestowed upon me;",
+    "start": 22.4,
+    "end": 31.5
+   },
+   {
+    "text": "and prostrating myself at Thy sacred feet, I offer myself to be henceforth for ever Thine.",
+    "start": 31.52,
     "end": 38.8
    },
    {
@@ -128,8 +263,13 @@
     "end": 43.76
    },
    {
-    "text": "I renounce with my whole soul all my treasons against Thee, and all the sins of my past life; I renew the promises made for me in Baptism, and from this moment I dedicate myself for ever to Thy love and service.",
+    "text": "I renounce with my whole soul all my treasons against Thee, and all the sins of my past life;",
     "start": 44.42,
+    "end": 51.02
+   },
+   {
+    "text": "I renew the promises made for me in Baptism, and from this moment I dedicate myself for ever to Thy love and service.",
+    "start": 51.58,
     "end": 59.96
    },
    {
@@ -150,7 +290,7 @@
    {
     "text": "Through Jesus Christ our Lord. Amen.",
     "start": 86.96,
-    "end": 89.92
+    "end": 89.86
    }
   ]
  },
@@ -158,8 +298,18 @@
   "duration": 55.44,
   "lines": [
    {
-    "text": "Loving Mother of the Redeemer, who remainest the open gate of heaven, and star of the sea, succour the falling people who strive to rise again: thou who, while nature marvelled, didst bring forth thy holy Creator, Virgin before and after, who from the mouth of Gabriel didst receive that Ave, have mercy on sinners.",
+    "text": "Loving Mother of the Redeemer, who remainest the open gate of heaven, and star of the sea, succour the falling people who strive to rise again:",
     "start": 0.0,
+    "end": 10.44
+   },
+   {
+    "text": "thou who, while nature marvelled, didst bring forth thy holy Creator, Virgin before and after,",
+    "start": 10.76,
+    "end": 18.54
+   },
+   {
+    "text": "who from the mouth of Gabriel didst receive that Ave, have mercy on sinners.",
+    "start": 18.74,
     "end": 24.38
    },
    {
@@ -168,19 +318,34 @@
     "end": 29.0
    },
    {
-    "text": "And she conceived of the Holy Ghost. Let us pray.",
+    "text": "And she conceived of the Holy Ghost.",
     "start": 29.3,
+    "end": 31.74
+   },
+   {
+    "text": "Let us pray.",
+    "start": 32.94,
     "end": 33.98
    },
    {
-    "text": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel, may by His Passion and Cross be brought to the glory of His Resurrection.",
+    "text": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts;",
     "start": 35.2,
+    "end": 39.98
+   },
+   {
+    "text": "that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel,",
+    "start": 40.3,
+    "end": 46.78
+   },
+   {
+    "text": "may by His Passion and Cross be brought to the glory of His Resurrection.",
+    "start": 46.98,
     "end": 52.02
    },
    {
     "text": "Through the same Christ our Lord. Amen.",
     "start": 52.34,
-    "end": 55.44
+    "end": 55.32
    }
   ]
  },
@@ -190,7 +355,7 @@
    {
     "text": "Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen.",
     "start": 0.0,
-    "end": 12.56
+    "end": 12.46
    }
   ]
  },
@@ -210,7 +375,7 @@
    {
     "text": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
     "start": 6.52,
-    "end": 15.6
+    "end": 15.28
    },
    {
     "text": "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
@@ -263,13 +428,28 @@
     "end": 68.88
    },
    {
-    "text": "That we may be made worthy of the promises of Christ. Let us pray.",
+    "text": "That we may be made worthy of the promises of Christ.",
     "start": 69.22,
+    "end": 72.6
+   },
+   {
+    "text": "Let us pray.",
+    "start": 73.32,
     "end": 74.4
    },
    {
-    "text": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel, may by His Passion and Cross be brought to the glory of His Resurrection.",
+    "text": "Pour forth, we beseech Thee, O Lord, Thy grace into our hearts;",
     "start": 75.14,
+    "end": 79.58
+   },
+   {
+    "text": "that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel,",
+    "start": 79.96,
+    "end": 86.22
+   },
+   {
+    "text": "may by His Passion and Cross be brought to the glory of His Resurrection.",
+    "start": 86.52,
     "end": 91.3
    },
    {
@@ -330,7 +510,7 @@
    {
     "text": "In the hour of my death call me, and bid me come to Thee, that with Thy Saints I may praise Thee for ever and ever. Amen.",
     "start": 25.44,
-    "end": 34.48
+    "end": 34.4
    }
   ]
  },
@@ -343,8 +523,23 @@
     "end": 5.0
    },
    {
-    "text": "and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell;",
+    "text": "and in Jesus Christ, His only Son, our Lord,",
     "start": 5.18,
+    "end": 8.69
+   },
+   {
+    "text": "who was conceived by the Holy Spirit, born of the Virgin Mary,",
+    "start": 8.72,
+    "end": 13.3
+   },
+   {
+    "text": "suffered under Pontius Pilate, was crucified, died and was buried;",
+    "start": 13.52,
+    "end": 18.44
+   },
+   {
+    "text": "He descended into hell;",
+    "start": 18.48,
     "end": 20.46
    },
    {
@@ -373,8 +568,13 @@
     "end": 38.9
    },
    {
-    "text": "the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+    "text": "the forgiveness of sins, the resurrection of the body,",
     "start": 38.98,
+    "end": 42.65
+   },
+   {
+    "text": "and life everlasting. Amen.",
+    "start": 42.68,
     "end": 45.44
    }
   ]
@@ -383,8 +583,13 @@
   "duration": 86.72,
   "lines": [
    {
-    "text": "I give Thee thanks, O holy Lord, Father almighty, eternal God, who, for no merits of mine, but of the sole condescension of Thy mercy, hast vouchsafed to feed me, a sinner and Thine unworthy servant, with the precious Body and Blood of Thy Son, our Lord Jesus Christ.",
+    "text": "I give Thee thanks, O holy Lord, Father almighty, eternal God, who, for no merits of mine, but of the sole condescension of Thy mercy,",
     "start": 0.0,
+    "end": 10.0
+   },
+   {
+    "text": "hast vouchsafed to feed me, a sinner and Thine unworthy servant, with the precious Body and Blood of Thy Son, our Lord Jesus Christ.",
+    "start": 10.54,
     "end": 20.06
    },
    {
@@ -398,19 +603,44 @@
     "end": 33.58
    },
    {
-    "text": "May it be the emptying of my vices, the rooting out of concupiscence and lust, the increase of charity and patience, of humility and obedience, and of all the virtues; a firm defence against the snares of all my enemies, visible and invisible alike; the perfect stilling of all my motions, of the flesh and of the spirit alike; a firm cleaving to Thee, the one true God; and the happy fulfilment of my end.",
+    "text": "May it be the emptying of my vices, the rooting out of concupiscence and lust,",
     "start": 34.54,
+    "end": 39.9
+   },
+   {
+    "text": "the increase of charity and patience, of humility and obedience, and of all the virtues;",
+    "start": 40.2,
+    "end": 46.4
+   },
+   {
+    "text": "a firm defence against the snares of all my enemies, visible and invisible alike;",
+    "start": 46.88,
+    "end": 52.5
+   },
+   {
+    "text": "the perfect stilling of all my motions, of the flesh and of the spirit alike;",
+    "start": 53.0,
+    "end": 58.06
+   },
+   {
+    "text": "a firm cleaving to Thee, the one true God; and the happy fulfilment of my end.",
+    "start": 58.6,
     "end": 64.82
    },
    {
-    "text": "And I pray Thee that Thou vouchsafe to bring me, a sinner, to that ineffable banquet where Thou, with Thy Son and the Holy Ghost, art to Thy Saints true light, full satisfaction, everlasting joy, consummate gladness, and perfect happiness.",
+    "text": "And I pray Thee that Thou vouchsafe to bring me, a sinner, to that ineffable banquet where Thou, with Thy Son and the Holy Ghost,",
     "start": 65.8,
+    "end": 74.28
+   },
+   {
+    "text": "art to Thy Saints true light, full satisfaction, everlasting joy, consummate gladness, and perfect happiness.",
+    "start": 74.76,
     "end": 83.26
    },
    {
     "text": "Through the same Christ our Lord. Amen.",
     "start": 83.58,
-    "end": 86.72
+    "end": 86.66
    }
   ]
  },
@@ -418,13 +648,38 @@
   "duration": 109.6,
   "lines": [
    {
-    "text": "Almighty and everlasting God, behold, I draw near to the sacrament of Thine only-begotten Son, our Lord Jesus Christ: I come as one sick to the physician of life, as one unclean to the fountain of mercy, as one blind to the light of eternal brightness, as one poor and needy to the Lord of heaven and earth.",
+    "text": "Almighty and everlasting God, behold, I draw near to the sacrament of Thine only-begotten Son, our Lord Jesus Christ:",
     "start": 0.0,
+    "end": 9.46
+   },
+   {
+    "text": "I come as one sick to the physician of life, as one unclean to the fountain of mercy,",
+    "start": 10.04,
+    "end": 16.54
+   },
+   {
+    "text": "as one blind to the light of eternal brightness, as one poor and needy to the Lord of heaven and earth.",
+    "start": 17.06,
     "end": 24.8
    },
    {
-    "text": "I beseech Thee therefore, of the abundance of Thine immeasurable bounty, that Thou vouchsafe to heal my sickness, to wash my uncleanness, to enlighten my blindness, to enrich my poverty, and to clothe my nakedness; that I may receive the Bread of Angels, the King of kings and Lord of lords, with such reverence and humility, with such contrition and devotion, with such purity and faith, with such purpose and intention, as is expedient for the salvation of my soul.",
+    "text": "I beseech Thee therefore, of the abundance of Thine immeasurable bounty, that Thou vouchsafe to heal my sickness,",
     "start": 25.86,
+    "end": 33.28
+   },
+   {
+    "text": "to wash my uncleanness, to enlighten my blindness, to enrich my poverty, and to clothe my nakedness;",
+    "start": 33.48,
+    "end": 41.24
+   },
+   {
+    "text": "that I may receive the Bread of Angels, the King of kings and Lord of lords, with such reverence and humility,",
+    "start": 41.68,
+    "end": 49.38
+   },
+   {
+    "text": "with such contrition and devotion, with such purity and faith, with such purpose and intention, as is expedient for the salvation of my soul.",
+    "start": 49.64,
     "end": 60.06
    },
    {
@@ -433,14 +688,29 @@
     "end": 71.18
    },
    {
-    "text": "O most gentle God, grant me so to receive the Body of Thine only-begotten Son, our Lord Jesus Christ, which He took from the Virgin Mary, that I may be worthy to be incorporated into His mystical body, and to be numbered among His members.",
+    "text": "O most gentle God, grant me so to receive the Body of Thine only-begotten Son, our Lord Jesus Christ,",
     "start": 71.96,
+    "end": 79.38
+   },
+   {
+    "text": "which He took from the Virgin Mary, that I may be worthy to be incorporated into His mystical body, and to be numbered among His members.",
+    "start": 80.0,
     "end": 88.82
    },
    {
-    "text": "O most loving Father, grant me that Thy beloved Son, whom I now purpose to receive veiled upon the way, I may at last behold for ever with face unveiled: who with Thee liveth and reigneth in the unity of the Holy Ghost, God, world without end. Amen.",
+    "text": "O most loving Father, grant me that Thy beloved Son,",
     "start": 89.94,
-    "end": 109.6
+    "end": 94.34
+   },
+   {
+    "text": "whom I now purpose to receive veiled upon the way, I may at last behold for ever with face unveiled:",
+    "start": 94.34,
+    "end": 101.64
+   },
+   {
+    "text": "who with Thee liveth and reigneth in the unity of the Holy Ghost, God, world without end. Amen.",
+    "start": 102.04,
+    "end": 109.52
    }
   ]
  },
@@ -480,7 +750,7 @@
    {
     "text": "Praise to God the Father, honor to the Son, in the Holy Spirit, be the glory one. Amen.",
     "start": 50.94,
-    "end": 58.4
+    "end": 58.32
    }
   ]
  },
@@ -503,19 +773,29 @@
     "end": 25.66
    },
    {
-    "text": "Give me strength against thine enemies. Let us pray.",
+    "text": "Give me strength against thine enemies.",
     "start": 26.04,
+    "end": 28.62
+   },
+   {
+    "text": "Let us pray.",
+    "start": 29.42,
     "end": 30.46
    },
    {
-    "text": "Grant, O merciful God, to our weak natures Thy protection, that we who commemorate the holy Mother of God may, by the help of her intercession, rise again from our iniquities.",
+    "text": "Grant, O merciful God, to our weak natures Thy protection, that we who commemorate the holy Mother of God may,",
     "start": 31.22,
+    "end": 39.48
+   },
+   {
+    "text": "by the help of her intercession, rise again from our iniquities.",
+    "start": 39.74,
     "end": 44.12
    },
    {
     "text": "Through the same Christ our Lord. Amen.",
     "start": 44.4,
-    "end": 47.44
+    "end": 47.34
    }
   ]
  },
@@ -523,14 +803,104 @@
   "duration": 23.36,
   "lines": [
    {
-    "text": "Hail, true Body, born of the Virgin Mary, that truly suffered and was sacrificed upon the cross for man; Whose side, when it was pierced, flowed with water and with blood: be for us a foretaste in the trial of death.",
+    "text": "Hail, true Body, born of the Virgin Mary, that truly suffered and was sacrificed upon the cross for man;",
     "start": 0.0,
+    "end": 7.9
+   },
+   {
+    "text": "Whose side, when it was pierced, flowed with water and with blood: be for us a foretaste in the trial of death.",
+    "start": 7.96,
     "end": 16.08
    },
    {
     "text": "O sweet Jesus, O loving Jesus, O Jesus, Son of Mary.",
     "start": 17.36,
-    "end": 23.36
+    "end": 23.3
+   }
+  ]
+ },
+ "beati_quorum-fcc75f7e3c.mp3": {
+  "duration": 101.76,
+  "lines": [
+   {
+    "text": "Blessed are they whose iniquities are forgiven: and whose sins are covered.",
+    "start": 0.0,
+    "end": 4.76
+   },
+   {
+    "text": "Blessed is the man to whom the Lord hath not imputed sin, and in whose spirit there is no guile.",
+    "start": 5.32,
+    "end": 11.82
+   },
+   {
+    "text": "Because I was silent my bones grew old, whilst I cried out all the day long.",
+    "start": 12.26,
+    "end": 17.98
+   },
+   {
+    "text": "For day and night Thy hand was heavy upon me: I am turned in my anguish, whilst the thorn is fastened.",
+    "start": 18.38,
+    "end": 25.66
+   },
+   {
+    "text": "I have acknowledged my sin to Thee: and my injustice I have not concealed.",
+    "start": 26.72,
+    "end": 31.72
+   },
+   {
+    "text": "I said, I will confess against myself my injustice to the Lord: and Thou hast forgiven the wickedness of my sin.",
+    "start": 32.18,
+    "end": 40.08
+   },
+   {
+    "text": "For this shall every one that is holy pray to Thee, in a seasonable time.",
+    "start": 40.52,
+    "end": 45.22
+   },
+   {
+    "text": "And yet in a flood of many waters, they shall not come nigh unto him.",
+    "start": 45.68,
+    "end": 50.5
+   },
+   {
+    "text": "Thou art my refuge from the trouble which hath encompassed me: my joy, deliver me from them that surround me.",
+    "start": 51.32,
+    "end": 58.56
+   },
+   {
+    "text": "I will give thee understanding, and I will instruct thee in this way in which thou shalt go: I will fix my eyes upon thee.",
+    "start": 59.1,
+    "end": 67.02
+   },
+   {
+    "text": "Do not become like the horse and the mule, who have no understanding.",
+    "start": 67.42,
+    "end": 71.52
+   },
+   {
+    "text": "With bit and bridle bind fast their jaws, who come not near unto thee.",
+    "start": 71.92,
+    "end": 76.92
+   },
+   {
+    "text": "Many are the scourges of the sinner, but mercy shall encompass him that hopeth in the Lord.",
+    "start": 77.7,
+    "end": 83.48
+   },
+   {
+    "text": "Be glad in the Lord, and rejoice, ye just, and glory, all ye right of heart.",
+    "start": 83.96,
+    "end": 89.88
+   },
+   {
+    "text": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
+    "start": 90.76,
+    "end": 95.02
+   },
+   {
+    "text": "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+    "start": 95.34,
+    "end": 101.68
    }
   ]
  },
@@ -548,9 +918,14 @@
     "end": 17.04
    },
    {
-    "text": "Saviour of the world, O good Jesus, who didst give Thyself to the death of the Cross to save sinners, look upon me, most wretched of all sinners; have pity on me, and give me the light to know my sins, true sorrow for them, and a firm purpose of never committing them again. Amen.",
+    "text": "Saviour of the world, O good Jesus, who didst give Thyself to the death of the Cross to save sinners, look upon me, most wretched of all sinners;",
     "start": 17.98,
-    "end": 39.28
+    "end": 28.9
+   },
+   {
+    "text": "have pity on me, and give me the light to know my sins, true sorrow for them, and a firm purpose of never committing them again. Amen.",
+    "start": 29.32,
+    "end": 39.2
    }
   ]
  },
@@ -558,18 +933,48 @@
   "duration": 82.32,
   "lines": [
    {
-    "text": "Blessed be the Lord God of Israel; because He hath visited and wrought the redemption of His people: And hath raised up an horn of salvation to us, in the house of David His servant: As He spoke by the mouth of His holy prophets, who are from the beginning: Salvation from our enemies, and from the hand of all that hate us:",
+    "text": "Blessed be the Lord God of Israel; because He hath visited and wrought the redemption of His people:",
     "start": 0.0,
+    "end": 6.72
+   },
+   {
+    "text": "And hath raised up an horn of salvation to us, in the house of David His servant:",
+    "start": 6.74,
+    "end": 12.56
+   },
+   {
+    "text": "As He spoke by the mouth of His holy prophets, who are from the beginning: Salvation from our enemies, and from the hand of all that hate us:",
+    "start": 12.6,
     "end": 22.1
    },
    {
-    "text": "To perform mercy to our fathers, and to remember His holy testament, The oath, which He swore to Abraham our father, that He would grant to us, That being delivered from the hand of our enemies, we may serve Him without fear, In holiness and justice before Him, all our days.",
+    "text": "To perform mercy to our fathers, and to remember His holy testament, The oath, which He swore to Abraham our father, that He would grant to us,",
     "start": 22.88,
+    "end": 32.64
+   },
+   {
+    "text": "That being delivered from the hand of our enemies, we may serve Him without fear, In holiness and justice before Him, all our days.",
+    "start": 32.96,
     "end": 41.78
    },
    {
-    "text": "And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare His ways: To give knowledge of salvation to His people, unto the remission of their sins: Through the bowels of the mercy of our God, in which the Orient from on high hath visited us: To enlighten them that sit in darkness, and in the shadow of death: to direct our feet into the way of peace.",
+    "text": "And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare His ways:",
     "start": 42.48,
+    "end": 50.9
+   },
+   {
+    "text": "To give knowledge of salvation to His people, unto the remission of their sins:",
+    "start": 51.22,
+    "end": 56.16
+   },
+   {
+    "text": "Through the bowels of the mercy of our God, in which the Orient from on high hath visited us:",
+    "start": 56.5,
+    "end": 62.28
+   },
+   {
+    "text": "To enlighten them that sit in darkness, and in the shadow of death: to direct our feet into the way of peace.",
+    "start": 62.66,
     "end": 70.14
    },
    {
@@ -580,7 +985,7 @@
    {
     "text": "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
     "start": 75.88,
-    "end": 82.32
+    "end": 82.24
    }
   ]
  },
@@ -590,7 +995,7 @@
    {
     "text": "Blessed be the holy and Immaculate Conception of the Blessed Virgin Mary, Mother of God.",
     "start": 0.0,
-    "end": 6.16
+    "end": 6.1
    }
   ]
  },
@@ -608,13 +1013,23 @@
     "end": 11.08
    },
    {
-    "text": "And Thou shalt renew the face of the earth. Let us pray.",
+    "text": "And Thou shalt renew the face of the earth.",
     "start": 11.46,
+    "end": 13.96
+   },
+   {
+    "text": "Let us pray.",
+    "start": 14.58,
     "end": 15.6
    },
    {
-    "text": "O God, who didst instruct the hearts of the faithful by the light of the Holy Ghost, grant us in the same Spirit to be truly wise, and ever to rejoice in His consolation.",
+    "text": "O God, who didst instruct the hearts of the faithful by the light of the Holy Ghost,",
     "start": 16.42,
+    "end": 21.9
+   },
+   {
+    "text": "grant us in the same Spirit to be truly wise, and ever to rejoice in His consolation.",
+    "start": 22.02,
     "end": 28.26
    },
    {
@@ -628,8 +1043,13 @@
   "duration": 38.72,
   "lines": [
    {
-    "text": "I confess to almighty God, to blessed Mary ever Virgin, to blessed Michael the Archangel, to blessed John the Baptist, to the holy Apostles Peter and Paul, and to all the Saints, that I have sinned exceedingly in thought, word and deed:",
+    "text": "I confess to almighty God, to blessed Mary ever Virgin, to blessed Michael the Archangel, to blessed John the Baptist,",
     "start": 0.0,
+    "end": 9.31
+   },
+   {
+    "text": "to the holy Apostles Peter and Paul, and to all the Saints, that I have sinned exceedingly in thought, word and deed:",
+    "start": 9.32,
     "end": 17.98
    },
    {
@@ -638,9 +1058,14 @@
     "end": 23.26
    },
    {
-    "text": "Therefore I beseech blessed Mary ever Virgin, blessed Michael the Archangel, blessed John the Baptist, the holy Apostles Peter and Paul, and all the Saints, to pray to the Lord our God for me. Amen.",
+    "text": "Therefore I beseech blessed Mary ever Virgin, blessed Michael the Archangel, blessed John the Baptist,",
     "start": 23.84,
-    "end": 38.72
+    "end": 31.18
+   },
+   {
+    "text": "the holy Apostles Peter and Paul, and all the Saints, to pray to the Lord our God for me. Amen.",
+    "start": 31.32,
+    "end": 38.64
    }
   ]
  },
@@ -695,7 +1120,7 @@
    {
     "text": "And let perpetual light shine upon them.",
     "start": 45.88,
-    "end": 48.72
+    "end": 48.68
    }
   ]
  },
@@ -765,7 +1190,7 @@
    {
     "text": "Blessed be God in His Angels and in His Saints.",
     "start": 39.62,
-    "end": 43.2
+    "end": 43.16
    }
   ]
  },
@@ -773,14 +1198,34 @@
   "duration": 45.36,
   "lines": [
    {
-    "text": "Behold, O good and most sweet Jesus, I cast myself upon my knees in Thy sight, and with the most fervent desire of my soul I pray and beseech Thee that Thou wouldst impress upon my heart lively sentiments of faith, hope and charity, true repentance for my sins, and a most firm will to amend them; while with deep affection and grief of soul I consider within myself and contemplate in mind Thy five wounds, having before my eyes that which David the prophet long ago put in Thy mouth concerning Thee, O good Jesus:",
+    "text": "Behold, O good and most sweet Jesus, I cast myself upon my knees in Thy sight,",
     "start": 0.0,
+    "end": 7.33
+   },
+   {
+    "text": "and with the most fervent desire of my soul I pray and beseech Thee that Thou wouldst impress upon my heart lively sentiments of faith,",
+    "start": 7.34,
+    "end": 16.54
+   },
+   {
+    "text": "hope and charity, true repentance for my sins, and a most firm will to amend them;",
+    "start": 16.76,
+    "end": 23.38
+   },
+   {
+    "text": "while with deep affection and grief of soul I consider within myself and contemplate in mind Thy five wounds,",
+    "start": 23.86,
+    "end": 32.08
+   },
+   {
+    "text": "having before my eyes that which David the prophet long ago put in Thy mouth concerning Thee, O good Jesus:",
+    "start": 32.12,
     "end": 39.22
    },
    {
     "text": "They have dug My hands and feet; they have numbered all My bones.",
     "start": 40.34,
-    "end": 45.36
+    "end": 45.3
    }
   ]
  },
@@ -835,7 +1280,7 @@
    {
     "text": "Grant me, O Lord, the grace to amend my life, and to serve Thee better tomorrow. Amen.",
     "start": 46.38,
-    "end": 53.12
+    "end": 53.02
    }
   ]
  },
@@ -843,13 +1288,13 @@
   "duration": 296.0,
   "lines": [
    {
-    "text": "Ask the Holy Ghost for light, then go slowly; pause where a question touches you. I.",
+    "text": "Ask the Holy Ghost for light, then go slowly; pause where a question touches you.",
     "start": 0.0,
     "end": 6.78
    },
    {
-    "text": "I am the Lord thy God; thou shalt not have strange gods before Me.",
-    "start": 9.2,
+    "text": "I. I am the Lord thy God; thou shalt not have strange gods before Me.",
+    "start": 8.18,
     "end": 14.3
    },
    {
@@ -873,13 +1318,13 @@
     "end": 37.04
    },
    {
-    "text": "Have I received a sacrament unworthily, or treated holy things with irreverence? II.",
+    "text": "Have I received a sacrament unworthily, or treated holy things with irreverence?",
     "start": 37.46,
     "end": 42.54
    },
    {
-    "text": "Thou shalt not take the name of the Lord thy God in vain.",
-    "start": 44.58,
+    "text": "II. Thou shalt not take the name of the Lord thy God in vain.",
+    "start": 43.64,
     "end": 48.32
    },
    {
@@ -898,13 +1343,13 @@
     "end": 64.14
    },
    {
-    "text": "Have I broken a vow or a promise made to God? III.",
+    "text": "Have I broken a vow or a promise made to God?",
     "start": 64.48,
     "end": 67.66
    },
    {
-    "text": "Remember thou keep holy the Sabbath day.",
-    "start": 69.62,
+    "text": "III. Remember thou keep holy the Sabbath day.",
+    "start": 68.68,
     "end": 72.42
    },
    {
@@ -918,13 +1363,13 @@
     "end": 83.82
    },
    {
-    "text": "Have I done unnecessary servile work on Sunday, or kept others from keeping it holy? IV.",
+    "text": "Have I done unnecessary servile work on Sunday, or kept others from keeping it holy?",
     "start": 84.24,
     "end": 89.92
    },
    {
-    "text": "Honour thy father and thy mother.",
-    "start": 91.9,
+    "text": "IV. Honour thy father and thy mother.",
+    "start": 90.86,
     "end": 94.04
    },
    {
@@ -943,13 +1388,13 @@
     "end": 109.74
    },
    {
-    "text": "Have I disobeyed lawful authority, or neglected my duties as a citizen? V.",
+    "text": "Have I disobeyed lawful authority, or neglected my duties as a citizen?",
     "start": 110.2,
     "end": 114.94
    },
    {
-    "text": "Thou shalt not kill.",
-    "start": 116.9,
+    "text": "V. Thou shalt not kill.",
+    "start": 115.9,
     "end": 118.58
    },
    {
@@ -968,13 +1413,13 @@
     "end": 135.8
    },
    {
-    "text": "Have I led another into sin by my words or my example? VI.",
+    "text": "Have I led another into sin by my words or my example?",
     "start": 136.2,
     "end": 140.16
    },
    {
-    "text": "Thou shalt not commit adultery.",
-    "start": 142.16,
+    "text": "VI. Thou shalt not commit adultery.",
+    "start": 141.1,
     "end": 144.42
    },
    {
@@ -993,13 +1438,13 @@
     "end": 158.4
    },
    {
-    "text": "Have I put myself needlessly in the occasion of impurity? VII.",
+    "text": "Have I put myself needlessly in the occasion of impurity?",
     "start": 158.82,
     "end": 162.44
    },
    {
-    "text": "Thou shalt not steal.",
-    "start": 164.4,
+    "text": "VII. Thou shalt not steal.",
+    "start": 163.42,
     "end": 166.14
    },
    {
@@ -1023,13 +1468,18 @@
     "end": 181.66
    },
    {
-    "text": "Have I refused help to the poor when I was able to give it? VIII.",
+    "text": "Have I refused help to the poor when I was able to give it?",
     "start": 182.08,
     "end": 185.6
    },
    {
-    "text": "Thou shalt not bear false witness against thy neighbour. Have I lied?",
+    "text": "VIII. Thou shalt not bear false witness against thy neighbour.",
     "start": 186.64,
+    "end": 190.58
+   },
+   {
+    "text": "Have I lied?",
+    "start": 191.02,
     "end": 192.02
    },
    {
@@ -1043,13 +1493,13 @@
     "end": 199.42
    },
    {
-    "text": "Have I judged others rashly, or betrayed a secret entrusted to me? IX.",
+    "text": "Have I judged others rashly, or betrayed a secret entrusted to me?",
     "start": 199.72,
     "end": 204.08
    },
    {
-    "text": "Thou shalt not covet thy neighbour's wife.",
-    "start": 206.06,
+    "text": "IX. Thou shalt not covet thy neighbour's wife.",
+    "start": 204.98,
     "end": 208.64
    },
    {
@@ -1063,13 +1513,13 @@
     "end": 216.78
    },
    {
-    "text": "Have I been careless in guarding my eyes and my imagination? X.",
+    "text": "Have I been careless in guarding my eyes and my imagination?",
     "start": 217.08,
-    "end": 220.82
+    "end": 220.28
    },
    {
-    "text": "Thou shalt not covet thy neighbour's goods.",
-    "start": 222.56,
+    "text": "X. Thou shalt not covet thy neighbour's goods.",
+    "start": 220.28,
     "end": 225.18
    },
    {
@@ -1144,7 +1594,7 @@
    },
    {
     "text": "Envy: have I been saddened by another's good?",
-    "start": 282.1,
+    "start": 281.08,
     "end": 284.38
    },
    {
@@ -1155,7 +1605,7 @@
    {
     "text": "Then make an act of contrition, and resolve by God's grace to sin no more.",
     "start": 290.3,
-    "end": 296.0
+    "end": 295.96
    }
   ]
  },
@@ -1168,14 +1618,19 @@
     "end": 2.94
    },
    {
-    "text": "save us from the fires of hell, and lead all souls to heaven,",
+    "text": "save us from the fires of hell,",
     "start": 3.14,
+    "end": 5.48
+   },
+   {
+    "text": "and lead all souls to heaven,",
+    "start": 5.48,
     "end": 7.44
    },
    {
     "text": "especially those in most need of Thy mercy. Amen.",
     "start": 7.56,
-    "end": 11.6
+    "end": 11.5
    }
   ]
  },
@@ -1188,9 +1643,34 @@
     "end": 1.02
    },
    {
-    "text": "O God, the Creator and Redeemer of all the faithful, grant to the souls of Thy servants departed the remission of all their sins, that through pious supplications they may obtain the pardon which they have always desired. Who livest and reignest world without end. Amen.",
+    "text": "O God, the Creator and Redeemer of all the faithful, grant to the souls of Thy servants departed the remission of all their sins,",
     "start": 1.68,
-    "end": 20.48
+    "end": 11.18
+   },
+   {
+    "text": "that through pious supplications they may obtain the pardon which they have always desired.",
+    "start": 11.2,
+    "end": 16.19
+   },
+   {
+    "text": "Who livest and reignest world without end. Amen.",
+    "start": 16.2,
+    "end": 20.38
+   }
+  ]
+ },
+ "flos_carmeli-45e2446e1f.mp3": {
+  "duration": 18.56,
+  "lines": [
+   {
+    "text": "Flower of Carmel, vine in blossom, splendour of heaven, Virgin who didst bear a Son, none like to thee.",
+    "start": 0.0,
+    "end": 9.26
+   },
+   {
+    "text": "Mother most gentle, who knewest not man, to thy Carmelites be thou gracious, O Star of the Sea.",
+    "start": 10.46,
+    "end": 18.46
    }
   ]
  },
@@ -1204,13 +1684,23 @@
    }
   ]
  },
+ "glorious_1_1-72953a1712.mp3": {
+  "duration": 8.0,
+  "lines": [
+   {
+    "text": "And in the evening of the Sabboth which dawneth on the first of the Sabboth, came Mary Magdalene, and the other Mary to see the sepulchre.",
+    "start": 0.0,
+    "end": 7.94
+   }
+  ]
+ },
  "glorious_1_10-8261e2634f.mp3": {
   "duration": 8.16,
   "lines": [
    {
     "text": "Knowing that Christ rising again from the dead, now dieth no more, death shall no more have dominion over him.",
     "start": 0.0,
-    "end": 8.16
+    "end": 8.1
    }
   ]
  },
@@ -1225,7 +1715,7 @@
    {
     "text": "For an Angel of our Lord descended from Heaven: and coming, rolled back the stone, and sat upon it:",
     "start": 3.76,
-    "end": 10.64
+    "end": 10.54
    }
   ]
  },
@@ -1240,7 +1730,7 @@
    {
     "text": "For I know that you seek Jesus that was crucified.",
     "start": 4.18,
-    "end": 7.6
+    "end": 7.5
    }
   ]
  },
@@ -1255,7 +1745,7 @@
    {
     "text": "Come, and see the place where our Lord was laid.",
     "start": 3.96,
-    "end": 7.12
+    "end": 7.06
    }
   ]
  },
@@ -1265,7 +1755,7 @@
    {
     "text": "And when they feared and cast down their countenance toward the ground, they said unto them: Why seek you the living with the dead?",
     "start": 0.0,
-    "end": 8.08
+    "end": 8.0
    }
   ]
  },
@@ -1280,7 +1770,7 @@
    {
     "text": "She turning saith to him: Rabboni (which is to say, Master.)",
     "start": 3.02,
-    "end": 8.72
+    "end": 8.64
    }
   ]
  },
@@ -1288,9 +1778,19 @@
   "duration": 14.72,
   "lines": [
    {
-    "text": "Therefore when it was late that day, the first of the Sabboths, and the doors were shut, where the Disciples were gathered together for fear of the Jews, Jesus came and stood in the midst, and saith to them: Peace be to you.",
+    "text": "Therefore when it was late that day, the first of the Sabboths, and the doors were shut,",
     "start": 0.0,
-    "end": 14.72
+    "end": 5.4
+   },
+   {
+    "text": "where the Disciples were gathered together for fear of the Jews, Jesus came and stood in the midst, and saith to them:",
+    "start": 5.58,
+    "end": 12.94
+   },
+   {
+    "text": "Peace be to you.",
+    "start": 13.34,
+    "end": 14.68
    }
   ]
  },
@@ -1298,9 +1798,14 @@
   "duration": 12.0,
   "lines": [
    {
-    "text": "Then he saith to Thomas: Put in thy finger hither, and see my hands, and bring hither thy hand, and put it into my side; and be not incredulous but faithful.",
+    "text": "Then he saith to Thomas: Put in thy finger hither, and see my hands, and bring hither thy hand, and put it into my side;",
     "start": 0.0,
-    "end": 12.0
+    "end": 8.66
+   },
+   {
+    "text": "and be not incredulous but faithful.",
+    "start": 9.06,
+    "end": 11.9
    }
   ]
  },
@@ -1335,7 +1840,7 @@
    {
     "text": "If not, I would have told you, Because I go to prepare you a place.",
     "start": 3.02,
-    "end": 7.68
+    "end": 7.64
    }
   ]
  },
@@ -1345,7 +1850,7 @@
    {
     "text": "And so our Lord Jesus after he spake unto them, was assumpted into Heaven, and sat on the right hand of God.",
     "start": 0.0,
-    "end": 7.68
+    "end": 7.64
    }
   ]
  },
@@ -1355,7 +1860,7 @@
    {
     "text": "And if I go, and prepare you a place: I come again and will take you to myself, that where I am, you also may be.",
     "start": 0.0,
-    "end": 8.96
+    "end": 8.88
    }
   ]
  },
@@ -1385,7 +1890,7 @@
    {
     "text": "Teaching them to observe all things whatsoever I have commanded you: and behold I am with you all days, even to the consummation of the world.",
     "start": 0.0,
-    "end": 10.24
+    "end": 10.16
    }
   ]
  },
@@ -1395,7 +1900,7 @@
    {
     "text": "And he said to them: Going into the whole world preach the Gospel to all creatures.",
     "start": 0.02,
-    "end": 6.0
+    "end": 5.96
    }
   ]
  },
@@ -1415,7 +1920,7 @@
    {
     "text": "And when they beheld him going into Heaven, behold two men stood beside them in white garments,",
     "start": 0.0,
-    "end": 6.64
+    "end": 6.52
    }
   ]
  },
@@ -1440,7 +1945,17 @@
    {
     "text": "The Third Glorious Mystery: The Descent of the Holy Spirit",
     "start": 0.0,
-    "end": 4.64
+    "end": 4.6
+   }
+  ]
+ },
+ "glorious_3_1-953c9037f5.mp3": {
+  "duration": 6.96,
+  "lines": [
+   {
+    "text": "And I will ask the Father, and he will give you another Paraclete, that he may abide with you for ever,",
+    "start": 0.0,
+    "end": 6.86
    }
   ]
  },
@@ -1450,7 +1965,7 @@
    {
     "text": "And hope confoundeth not: because the charity of God is poured forth in our hearts, by the Holy Ghost which is given us.",
     "start": 0.0,
-    "end": 8.24
+    "end": 8.2
    }
   ]
  },
@@ -1458,8 +1973,13 @@
   "duration": 11.36,
   "lines": [
    {
-    "text": "But the Paraclete the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and suggest unto you all things whatsoever I shall say to you.",
+    "text": "But the Paraclete the Holy Ghost, whom the Father will send in my name,",
     "start": 0.0,
+    "end": 4.92
+   },
+   {
+    "text": "he shall teach you all things, and suggest unto you all things whatsoever I shall say to you.",
+    "start": 5.16,
     "end": 11.36
    }
   ]
@@ -1470,7 +1990,7 @@
    {
     "text": "All these were persevering with one mind in prayer with the women and Mary the mother of Jesus, and his brethren.",
     "start": 0.0,
-    "end": 7.2
+    "end": 7.14
    }
   ]
  },
@@ -1480,7 +2000,7 @@
    {
     "text": "And when the days of Pentecost were accomplished, they were all together in one place:",
     "start": 0.0,
-    "end": 5.2
+    "end": 5.14
    }
   ]
  },
@@ -1500,7 +2020,7 @@
    {
     "text": "And there appeared to them parted tongues as it were of fire, and it sat upon every one of them:",
     "start": 0.0,
-    "end": 6.56
+    "end": 6.5
    }
   ]
  },
@@ -1518,9 +2038,14 @@
   "duration": 11.92,
   "lines": [
    {
-    "text": "But Peter said to them, do penance, and be every one of you baptized in the name of Jesus Christ for remission of your sins; and you shall receive the gift of the Holy Ghost.",
+    "text": "But Peter said to them, do penance, and be every one of you baptized in the name of Jesus Christ for remission of your sins;",
     "start": 0.0,
-    "end": 11.92
+    "end": 8.91
+   },
+   {
+    "text": "and you shall receive the gift of the Holy Ghost.",
+    "start": 8.94,
+    "end": 11.86
    }
   ]
  },
@@ -1540,7 +2065,7 @@
    {
     "text": "The Fourth Glorious Mystery: The Assumption",
     "start": 0.0,
-    "end": 3.52
+    "end": 3.48
    }
   ]
  },
@@ -1550,7 +2075,7 @@
    {
     "text": "Behold my beloved speaketh to me: Arise, make haste my love, my dove, my beautiful one, and come.",
     "start": 0.02,
-    "end": 9.04
+    "end": 8.96
    }
   ]
  },
@@ -1558,9 +2083,14 @@
   "duration": 12.88,
   "lines": [
    {
-    "text": "And God shall wipe away all tears from their eyes: and death shall be no more, nor mourning, nor crying, neither shall there be sorrow any more, which first things, are gone.",
+    "text": "And God shall wipe away all tears from their eyes:",
     "start": 0.0,
-    "end": 12.88
+    "end": 3.5
+   },
+   {
+    "text": "and death shall be no more, nor mourning, nor crying, neither shall there be sorrow any more, which first things, are gone.",
+    "start": 3.8,
+    "end": 12.8
    }
   ]
  },
@@ -1570,7 +2100,7 @@
    {
     "text": "For winter is now past, the rain is gone, and departed.",
     "start": 0.0,
-    "end": 4.4
+    "end": 4.28
    }
   ]
  },
@@ -1580,7 +2110,7 @@
    {
     "text": "The flowers have appeared in our land, the time of pruning is come: the voice of the turtle-dove is heard in our land:",
     "start": 0.0,
-    "end": 8.16
+    "end": 8.06
    }
   ]
  },
@@ -1600,7 +2130,7 @@
    {
     "text": "Arise Lord into thy rest, thou, and the ark of thy sanctification.",
     "start": 0.0,
-    "end": 5.76
+    "end": 5.72
    }
   ]
  },
@@ -1620,7 +2150,7 @@
    {
     "text": "Because he hath regarded the humility of his handmaid; for behold from hence forth all generations shall call me blessed.",
     "start": 0.02,
-    "end": 8.88
+    "end": 8.82
    }
   ]
  },
@@ -1640,7 +2170,7 @@
    {
     "text": "And when this mortal hath done on immortality, then shall come to pass the saying that is written: Death is swallowed up in victory.",
     "start": 0.0,
-    "end": 9.52
+    "end": 9.48
    }
   ]
  },
@@ -1650,7 +2180,7 @@
    {
     "text": "The Fifth Glorious Mystery: The Coronation",
     "start": 0.0,
-    "end": 3.6
+    "end": 3.56
    }
   ]
  },
@@ -1660,7 +2190,7 @@
    {
     "text": "And a great sign appeared in heaven; a woman clothed with the sun, and the moon under her feet, and on her head a crown of twelve stars:",
     "start": 0.0,
-    "end": 10.32
+    "end": 10.26
    }
   ]
  },
@@ -1668,9 +2198,14 @@
   "duration": 10.64,
   "lines": [
    {
-    "text": "Blessed is the man that suffereth tentation: for when he hath been proved, he shall receive the crown of life, which God hath promised to them that love him.",
+    "text": "Blessed is the man that suffereth tentation:",
     "start": 0.0,
-    "end": 10.64
+    "end": 3.06
+   },
+   {
+    "text": "for when he hath been proved, he shall receive the crown of life, which God hath promised to them that love him.",
+    "start": 3.14,
+    "end": 10.58
    }
   ]
  },
@@ -1678,9 +2213,14 @@
   "duration": 14.08,
   "lines": [
    {
-    "text": "Come from Libanus my spouse, come from Libanus, come: thou shalt be crowned from the head of Amana, from the top of Sanir and Hermon, from the dens of lions, from the mountains of leopards.",
+    "text": "Come from Libanus my spouse, come from Libanus, come:",
     "start": 0.0,
-    "end": 14.08
+    "end": 4.72
+   },
+   {
+    "text": "thou shalt be crowned from the head of Amana, from the top of Sanir and Hermon, from the dens of lions, from the mountains of leopards.",
+    "start": 4.78,
+    "end": 14.04
    }
   ]
  },
@@ -1695,7 +2235,7 @@
    {
     "text": "Hear daughter, and see, and incline thine ear: and forget thy people, and the house of thy father.",
     "start": 5.88,
-    "end": 12.88
+    "end": 12.78
    }
   ]
  },
@@ -1705,7 +2245,7 @@
    {
     "text": "And the King will covet thy beauty: because he is the Lord thy God, and they shall adore him.",
     "start": 0.0,
-    "end": 6.88
+    "end": 6.8
    }
   ]
  },
@@ -1713,9 +2253,14 @@
   "duration": 13.28,
   "lines": [
    {
-    "text": "Who when she was come out to him, they all blessed her with one voice, saying: Thou art the glory of Jerusalem, thou the joy of Israel, thou the honour of our people:",
+    "text": "Who when she was come out to him, they all blessed her with one voice, saying:",
     "start": 0.0,
-    "end": 13.28
+    "end": 5.42
+   },
+   {
+    "text": "Thou art the glory of Jerusalem, thou the joy of Israel, thou the honour of our people:",
+    "start": 5.72,
+    "end": 13.22
    }
   ]
  },
@@ -1725,7 +2270,7 @@
    {
     "text": "I am exalted as a cedar in Libanus, and as a cypress tree in mount Sion.",
     "start": 0.0,
-    "end": 5.92
+    "end": 5.84
    }
   ]
  },
@@ -1745,7 +2290,7 @@
    {
     "text": "He that shall find me shall find life, and shall draw salvation of our Lord:",
     "start": 0.0,
-    "end": 5.68
+    "end": 5.62
    }
   ]
  },
@@ -1755,7 +2300,7 @@
    {
     "text": "He hath deposed the mighty from their seat, and hath exalted the humble.",
     "start": 0.0,
-    "end": 4.96
+    "end": 4.86
    }
   ]
  },
@@ -1763,14 +2308,19 @@
   "duration": 11.04,
   "lines": [
    {
-    "text": "Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be,",
+    "text": "Glory be to the Father, and to the Son, and to the Holy Spirit.",
     "start": 0.0,
+    "end": 4.76
+   },
+   {
+    "text": "As it was in the beginning, is now, and ever shall be,",
+    "start": 4.8,
     "end": 8.6
    },
    {
     "text": "world without end. Amen.",
     "start": 8.74,
-    "end": 11.04
+    "end": 11.0
    }
   ]
  },
@@ -1785,7 +2335,7 @@
    {
     "text": "May the souls of the faithful departed, through the mercy of God, rest in peace. Amen.",
     "start": 8.92,
-    "end": 15.28
+    "end": 15.2
    }
   ]
  },
@@ -1795,7 +2345,7 @@
    {
     "text": "Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord. Amen.",
     "start": 0.0,
-    "end": 8.48
+    "end": 8.42
    }
   ]
  },
@@ -1803,8 +2353,13 @@
   "duration": 36.88,
   "lines": [
    {
-    "text": "Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope.",
+    "text": "Hail, holy Queen, Mother of mercy,",
     "start": 0.0,
+    "end": 2.94
+   },
+   {
+    "text": "our life, our sweetness and our hope.",
+    "start": 3.6,
     "end": 6.24
    },
    {
@@ -1813,13 +2368,28 @@
     "end": 10.12
    },
    {
-    "text": "To thee do we send up our sighs, mourning and weeping in this valley of tears.",
+    "text": "To thee do we send up our sighs,",
     "start": 10.52,
+    "end": 12.58
+   },
+   {
+    "text": "mourning and weeping in this valley of tears.",
+    "start": 12.58,
     "end": 15.52
    },
    {
-    "text": "Turn, then, most gracious advocate, thine eyes of mercy toward us, and after this, our exile, show unto us the blessed fruit of thy womb, Jesus.",
+    "text": "Turn, then, most gracious advocate,",
     "start": 15.98,
+    "end": 18.37
+   },
+   {
+    "text": "thine eyes of mercy toward us,",
+    "start": 18.38,
+    "end": 20.78
+   },
+   {
+    "text": "and after this, our exile, show unto us the blessed fruit of thy womb, Jesus.",
+    "start": 20.82,
     "end": 26.32
    },
    {
@@ -1828,9 +2398,14 @@
     "end": 30.46
    },
    {
-    "text": "Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ.",
+    "text": "Pray for us, O holy Mother of God,",
     "start": 30.8,
-    "end": 36.88
+    "end": 33.14
+   },
+   {
+    "text": "that we may be made worthy of the promises of Christ.",
+    "start": 33.58,
+    "end": 36.82
    }
   ]
  },
@@ -1843,8 +2418,13 @@
     "end": 3.58
    },
    {
-    "text": "blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+    "text": "blessed art thou among women,",
     "start": 3.94,
+    "end": 5.56
+   },
+   {
+    "text": "and blessed is the fruit of thy womb, Jesus.",
+    "start": 5.92,
     "end": 8.8
    },
    {
@@ -1853,8 +2433,13 @@
     "end": 11.28
    },
    {
-    "text": "pray for us sinners, now and at the hour of our death. Amen.",
+    "text": "pray for us sinners,",
     "start": 11.36,
+    "end": 12.38
+   },
+   {
+    "text": "now and at the hour of our death. Amen.",
+    "start": 12.8,
     "end": 15.68
    }
   ]
@@ -1910,7 +2495,7 @@
    {
     "text": "Jesus, meek and humble of heart, make our hearts like unto Thine.",
     "start": 0.0,
-    "end": 5.76
+    "end": 5.7
    }
   ]
  },
@@ -1940,7 +2525,7 @@
    {
     "text": "Jesus, Mary and Joseph, may I breathe forth my soul in peace with you.",
     "start": 10.6,
-    "end": 16.48
+    "end": 16.42
    }
   ]
  },
@@ -1950,7 +2535,7 @@
    {
     "text": "The First Joyful Mystery: The Annunciation",
     "start": 0.02,
-    "end": 3.84
+    "end": 3.76
    }
   ]
  },
@@ -1960,7 +2545,7 @@
    {
     "text": "And in the sixth month, the Angel Gabriel was sent of God into a city of Galilee, called Nazareth,",
     "start": 0.02,
-    "end": 6.56
+    "end": 6.44
    }
   ]
  },
@@ -1975,7 +2560,7 @@
    {
     "text": "And the Angel departed from her.",
     "start": 7.04,
-    "end": 9.12
+    "end": 9.02
    }
   ]
  },
@@ -1985,7 +2570,7 @@
    {
     "text": "To a virgin despoused to a man whose name was Joseph, of the house of David; and the virgin's name was Mary.",
     "start": 0.0,
-    "end": 7.6
+    "end": 7.5
    }
   ]
  },
@@ -2005,7 +2590,7 @@
    {
     "text": "And the Angel said to her: Fear not Mary, for thou hast found grace with God.",
     "start": 0.0,
-    "end": 5.84
+    "end": 5.74
    }
   ]
  },
@@ -2025,7 +2610,7 @@
    {
     "text": "He shall be great, and shall be called the Son of the most High, and our Lord God shall give him the seat of David his father:",
     "start": 0.0,
-    "end": 8.8
+    "end": 8.74
    }
   ]
  },
@@ -2035,7 +2620,7 @@
    {
     "text": "And Mary said to the Angel: How shall this be done, because I know not man?",
     "start": 0.0,
-    "end": 5.44
+    "end": 5.4
    }
   ]
  },
@@ -2050,7 +2635,7 @@
    {
     "text": "And therefore also that which of thee shall be born Holy, shall be called the Son of God.",
     "start": 9.0,
-    "end": 15.12
+    "end": 15.04
    }
   ]
  },
@@ -2080,7 +2665,7 @@
    {
     "text": "And Mary rising up in those days, went unto the hill country with speed into a city of Juda.",
     "start": 0.0,
-    "end": 6.64
+    "end": 6.58
    }
   ]
  },
@@ -2105,7 +2690,7 @@
    {
     "text": "And Elizabeth was replenished with the Holy Ghost:",
     "start": 7.28,
-    "end": 10.48
+    "end": 10.44
    }
   ]
  },
@@ -2125,7 +2710,7 @@
    {
     "text": "And whence is this to me, that the mother of my Lord doth come to me?",
     "start": 0.0,
-    "end": 4.72
+    "end": 4.62
    }
   ]
  },
@@ -2135,7 +2720,7 @@
    {
     "text": "For behold as the voice of thy salutation sounded in mine ears, the infant in my womb did leap for joy.",
     "start": 0.0,
-    "end": 8.08
+    "end": 8.0
    }
   ]
  },
@@ -2145,7 +2730,7 @@
    {
     "text": "And Blessed is she that believed because those things shall be accomplished that were spoken to her by our Lord.",
     "start": 0.0,
-    "end": 6.88
+    "end": 6.82
    }
   ]
  },
@@ -2155,7 +2740,17 @@
    {
     "text": "And Mary said: MY Soul doth magnify our Lord:",
     "start": 0.0,
-    "end": 4.32
+    "end": 4.2
+   }
+  ]
+ },
+ "joyful_2_8-57750169e7.mp3": {
+  "duration": 3.76,
+  "lines": [
+   {
+    "text": "And my spirit hath rejoiced in God my Saviour.",
+    "start": 0.0,
+    "end": 3.7
    }
   ]
  },
@@ -2165,7 +2760,7 @@
    {
     "text": "Because he hath regarded the humility of his handmaid; for behold from hence forth all generations shall call me blessed.",
     "start": 0.02,
-    "end": 8.88
+    "end": 8.82
    }
   ]
  },
@@ -2175,7 +2770,7 @@
    {
     "text": "The Third Joyful Mystery: The Nativity",
     "start": 0.0,
-    "end": 3.36
+    "end": 3.32
    }
   ]
  },
@@ -2185,7 +2780,7 @@
    {
     "text": "And it came to pass, in those days there came forth an Edict from Cæsar Augustus that the whole world should be enrolled.",
     "start": 0.02,
-    "end": 7.92
+    "end": 7.86
    }
   ]
  },
@@ -2195,7 +2790,7 @@
    {
     "text": "But Mary kept all these words, conferring them in her heart.",
     "start": 0.0,
-    "end": 4.32
+    "end": 4.24
    }
   ]
  },
@@ -2203,9 +2798,14 @@
   "duration": 11.6,
   "lines": [
    {
-    "text": "And Joseph also went up from Galilee out of the city of Nazareth into Jewry, to the city of David that is called Beth-lehem: for because he was of the house and family of David,",
+    "text": "And Joseph also went up from Galilee out of the city of Nazareth into Jewry, to the city of David that is called Beth-lehem:",
     "start": 0.0,
-    "end": 11.6
+    "end": 8.14
+   },
+   {
+    "text": "for because he was of the house and family of David,",
+    "start": 8.48,
+    "end": 11.54
    }
   ]
  },
@@ -2215,7 +2815,7 @@
    {
     "text": "And it came to pass, when they were there, her days were fully come that she should be delivered.",
     "start": 0.0,
-    "end": 5.76
+    "end": 5.64
    }
   ]
  },
@@ -2223,8 +2823,13 @@
   "duration": 9.52,
   "lines": [
    {
-    "text": "And she brought forth her first begotten son, and swaddled him in cloths, and laid him down in a manger; because there was not place for them in the inn.",
+    "text": "And she brought forth her first begotten son, and swaddled him in cloths, and laid him down in a manger;",
     "start": 0.0,
+    "end": 6.74
+   },
+   {
+    "text": "because there was not place for them in the inn.",
+    "start": 6.98,
     "end": 9.52
    }
   ]
@@ -2235,7 +2840,7 @@
    {
     "text": "And there were in the same country shepherds watching, and keeping the night watches over their flock.",
     "start": 0.0,
-    "end": 6.08
+    "end": 6.0
    }
   ]
  },
@@ -2245,7 +2850,7 @@
    {
     "text": "And behold, an Angel of our Lord stood beside them, and the brightness of God did shine round about them, and they feared with a great fear.",
     "start": 0.0,
-    "end": 10.0
+    "end": 9.96
    }
   ]
  },
@@ -2255,7 +2860,7 @@
    {
     "text": "And the Angel said to them: Fear not; for behold I evangelize to you great joy, that shall be to all the people:",
     "start": 0.0,
-    "end": 8.8
+    "end": 8.76
    }
   ]
  },
@@ -2265,7 +2870,17 @@
    {
     "text": "Because this day is born to you a Saviour which is Christ our Lord, in the city of David.",
     "start": 0.02,
-    "end": 6.48
+    "end": 6.42
+   }
+  ]
+ },
+ "joyful_3_9-fbd8b5bd0b.mp3": {
+  "duration": 5.68,
+  "lines": [
+   {
+    "text": "Glory in the highest to God: and in earth peace to men of good will.",
+    "start": 0.0,
+    "end": 5.6
    }
   ]
  },
@@ -2285,7 +2900,7 @@
    {
     "text": "And after the days were fully ended of her purification according to the law of Moyses, they carried him into Jerusalem, to present him to our Lord",
     "start": 0.0,
-    "end": 9.28
+    "end": 9.24
    }
   ]
  },
@@ -2295,7 +2910,7 @@
    {
     "text": "And thine own soul shall a sword pierce, that out of many hearts cogitations may be revealed.",
     "start": 0.0,
-    "end": 6.8
+    "end": 6.7
    }
   ]
  },
@@ -2303,9 +2918,14 @@
   "duration": 11.6,
   "lines": [
    {
-    "text": "And behold there was a man in Jerusalem named Simeon, and this man was just and religious, expecting the consolation of Israel: and the Holy Ghost was in him.",
+    "text": "And behold there was a man in Jerusalem named Simeon, and this man was just and religious, expecting the consolation of Israel:",
     "start": 0.0,
-    "end": 11.6
+    "end": 9.3
+   },
+   {
+    "text": "and the Holy Ghost was in him.",
+    "start": 9.6,
+    "end": 11.52
    }
   ]
  },
@@ -2315,7 +2935,7 @@
    {
     "text": "And he had received an answer of the Holy Ghost, that he should not see death unless he saw first the Christ of our Lord.",
     "start": 0.0,
-    "end": 7.84
+    "end": 7.78
    }
   ]
  },
@@ -2350,7 +2970,7 @@
    {
     "text": "Now Thou doest dismiss thy servant O Lord, according to thy word in peace.",
     "start": 0.0,
-    "end": 5.52
+    "end": 5.46
    }
   ]
  },
@@ -2378,9 +2998,14 @@
   "duration": 12.88,
   "lines": [
    {
-    "text": "And Simeon blessed them, and said to Mary his mother: Behold this is set unto the ruin, and unto the resurrection of many in Israel, and for a sign which shall be contradicted,",
+    "text": "And Simeon blessed them, and said to Mary his mother:",
     "start": 0.0,
-    "end": 12.88
+    "end": 3.64
+   },
+   {
+    "text": "Behold this is set unto the ruin, and unto the resurrection of many in Israel, and for a sign which shall be contradicted,",
+    "start": 3.78,
+    "end": 12.8
    }
   ]
  },
@@ -2420,7 +3045,7 @@
    {
     "text": "And having ended the days, when they returned, the child Jesus remained in Jerusalem: and his parents knew it not.",
     "start": 0.0,
-    "end": 7.76
+    "end": 7.7
    }
   ]
  },
@@ -2430,7 +3055,7 @@
    {
     "text": "And not finding him, they returned into Jerusalem, seeking him.",
     "start": 0.0,
-    "end": 4.4
+    "end": 4.34
    }
   ]
  },
@@ -2440,7 +3065,7 @@
    {
     "text": "And it came to pass, after three days they found him in the temple sitting in the midst of the Doctors, hearing them and asking them.",
     "start": 0.0,
-    "end": 8.48
+    "end": 8.44
    }
   ]
  },
@@ -2450,7 +3075,7 @@
    {
     "text": "And all were astonished that heard him, upon his wisdom and answers.",
     "start": 0.0,
-    "end": 5.04
+    "end": 5.0
    }
   ]
  },
@@ -2470,7 +3095,7 @@
    {
     "text": "Behold thy father and I sorrowing did seek thee.",
     "start": 7.9,
-    "end": 11.52
+    "end": 11.48
    }
   ]
  },
@@ -2510,7 +3135,422 @@
    {
     "text": "And his mother kept all these words in her heart.",
     "start": 4.98,
-    "end": 8.16
+    "end": 8.12
+   }
+  ]
+ },
+ "litany_holy_name-811305415a.mp3": {
+  "duration": 348.32,
+  "lines": [
+   {
+    "text": "Lord, have mercy on us.",
+    "start": 0.0,
+    "end": 2.08
+   },
+   {
+    "text": "Christ, have mercy on us.",
+    "start": 2.32,
+    "end": 4.46
+   },
+   {
+    "text": "Lord, have mercy on us.",
+    "start": 4.64,
+    "end": 6.84
+   },
+   {
+    "text": "Jesus, hear us.",
+    "start": 7.16,
+    "end": 8.94
+   },
+   {
+    "text": "Jesus, graciously hear us.",
+    "start": 9.24,
+    "end": 11.74
+   },
+   {
+    "text": "God the Father of Heaven, have mercy on us.",
+    "start": 12.72,
+    "end": 15.9
+   },
+   {
+    "text": "God the Son, Redeemer of the world, have mercy on us.",
+    "start": 16.16,
+    "end": 20.28
+   },
+   {
+    "text": "God the Holy Ghost, have mercy on us.",
+    "start": 20.5,
+    "end": 23.56
+   },
+   {
+    "text": "Holy Trinity, One God, have mercy on us.",
+    "start": 23.74,
+    "end": 27.32
+   },
+   {
+    "text": "Jesus, Son of the living God, have mercy on us.",
+    "start": 28.22,
+    "end": 32.28
+   },
+   {
+    "text": "Jesus, splendor of the Father, have mercy on us.",
+    "start": 32.46,
+    "end": 36.42
+   },
+   {
+    "text": "Jesus, brightness of eternal light, have mercy on us.",
+    "start": 36.62,
+    "end": 40.94
+   },
+   {
+    "text": "Jesus, King of glory, have mercy on us.",
+    "start": 41.16,
+    "end": 45.0
+   },
+   {
+    "text": "Jesus, sun of justice, have mercy on us.",
+    "start": 45.22,
+    "end": 49.14
+   },
+   {
+    "text": "Jesus, Son of the Virgin Mary, have mercy on us.",
+    "start": 49.34,
+    "end": 53.6
+   },
+   {
+    "text": "Jesus, most amiable, have mercy on us.",
+    "start": 54.46,
+    "end": 57.96
+   },
+   {
+    "text": "Jesus, most admirable, have mercy on us.",
+    "start": 58.2,
+    "end": 61.86
+   },
+   {
+    "text": "Jesus, mighty God, have mercy on us.",
+    "start": 62.08,
+    "end": 65.64
+   },
+   {
+    "text": "Jesus, Father of the world to come, have mercy on us.",
+    "start": 65.86,
+    "end": 70.04
+   },
+   {
+    "text": "Jesus, angel of great counsel, have mercy on us.",
+    "start": 70.24,
+    "end": 74.56
+   },
+   {
+    "text": "Jesus, most powerful, have mercy on us.",
+    "start": 74.78,
+    "end": 78.28
+   },
+   {
+    "text": "Jesus, most patient, have mercy on us.",
+    "start": 78.48,
+    "end": 82.12
+   },
+   {
+    "text": "Jesus, most obedient, have mercy on us.",
+    "start": 82.32,
+    "end": 85.88
+   },
+   {
+    "text": "Jesus, meek and humble of heart, have mercy on us.",
+    "start": 86.08,
+    "end": 90.44
+   },
+   {
+    "text": "Jesus, lover of chastity, have mercy on us.",
+    "start": 91.32,
+    "end": 95.32
+   },
+   {
+    "text": "Jesus, lover of us, have mercy on us.",
+    "start": 95.5,
+    "end": 99.16
+   },
+   {
+    "text": "Jesus, God of peace, have mercy on us.",
+    "start": 99.36,
+    "end": 103.14
+   },
+   {
+    "text": "Jesus, author of life, have mercy on us.",
+    "start": 103.34,
+    "end": 107.18
+   },
+   {
+    "text": "Jesus, model of virtues, have mercy on us.",
+    "start": 107.4,
+    "end": 111.32
+   },
+   {
+    "text": "Jesus, lover of souls, have mercy on us.",
+    "start": 111.54,
+    "end": 115.48
+   },
+   {
+    "text": "Jesus, our God, have mercy on us.",
+    "start": 115.68,
+    "end": 119.16
+   },
+   {
+    "text": "Jesus, our refuge, have mercy on us.",
+    "start": 120.06,
+    "end": 123.48
+   },
+   {
+    "text": "Jesus, Father of the poor, have mercy on us.",
+    "start": 123.68,
+    "end": 127.56
+   },
+   {
+    "text": "Jesus, treasure of the faithful, have mercy on us.",
+    "start": 127.76,
+    "end": 131.72
+   },
+   {
+    "text": "Jesus, Good Shepherd, have mercy on us.",
+    "start": 131.94,
+    "end": 135.32
+   },
+   {
+    "text": "Jesus, true light, have mercy on us.",
+    "start": 135.52,
+    "end": 139.0
+   },
+   {
+    "text": "Jesus, eternal wisdom, have mercy on us.",
+    "start": 139.2,
+    "end": 142.98
+   },
+   {
+    "text": "Jesus, infinite goodness, have mercy on us.",
+    "start": 143.18,
+    "end": 147.06
+   },
+   {
+    "text": "Jesus, our way and our life, have mercy on us.",
+    "start": 147.28,
+    "end": 151.72
+   },
+   {
+    "text": "Jesus, joy of angels, have mercy on us.",
+    "start": 152.62,
+    "end": 156.66
+   },
+   {
+    "text": "Jesus, King of patriarchs, have mercy on us.",
+    "start": 156.86,
+    "end": 160.76
+   },
+   {
+    "text": "Jesus, master of Apostles, have mercy on us.",
+    "start": 160.96,
+    "end": 165.08
+   },
+   {
+    "text": "Jesus, teacher of Evangelists, have mercy on us.",
+    "start": 165.26,
+    "end": 169.48
+   },
+   {
+    "text": "Jesus, strength of martyrs, have mercy on us.",
+    "start": 169.68,
+    "end": 173.64
+   },
+   {
+    "text": "Jesus, light of confessors, have mercy on us.",
+    "start": 173.84,
+    "end": 177.88
+   },
+   {
+    "text": "Jesus, purity of virgins, have mercy on us.",
+    "start": 178.1,
+    "end": 182.12
+   },
+   {
+    "text": "Jesus, crown of all saints, have mercy on us.",
+    "start": 182.32,
+    "end": 186.6
+   },
+   {
+    "text": "Be merciful, spare us, O Jesus.",
+    "start": 187.48,
+    "end": 190.44
+   },
+   {
+    "text": "Be merciful, graciously hear us, O Jesus.",
+    "start": 190.66,
+    "end": 194.44
+   },
+   {
+    "text": "From all evil, Jesus, deliver us.",
+    "start": 195.34,
+    "end": 198.6
+   },
+   {
+    "text": "From all sin, Jesus, deliver us.",
+    "start": 198.84,
+    "end": 202.04
+   },
+   {
+    "text": "From Thy wrath, Jesus, deliver us.",
+    "start": 202.24,
+    "end": 205.48
+   },
+   {
+    "text": "From the snares of the devil, Jesus, deliver us.",
+    "start": 205.7,
+    "end": 209.32
+   },
+   {
+    "text": "From the spirit of fornication, Jesus, deliver us.",
+    "start": 209.54,
+    "end": 213.58
+   },
+   {
+    "text": "From everlasting death, Jesus, deliver us.",
+    "start": 213.8,
+    "end": 217.56
+   },
+   {
+    "text": "From the neglect of Thine inspirations, Jesus, deliver us.",
+    "start": 217.78,
+    "end": 222.22
+   },
+   {
+    "text": "Through the mystery of Thy holy Incarnation, Jesus, deliver us.",
+    "start": 223.12,
+    "end": 228.04
+   },
+   {
+    "text": "Through Thy nativity, Jesus, deliver us.",
+    "start": 228.1,
+    "end": 231.46
+   },
+   {
+    "text": "Through Thine infancy, Jesus, deliver us.",
+    "start": 231.66,
+    "end": 235.26
+   },
+   {
+    "text": "Through Thy most divine life, Jesus, deliver us.",
+    "start": 235.46,
+    "end": 239.4
+   },
+   {
+    "text": "Through Thy labors, Jesus, deliver us.",
+    "start": 239.6,
+    "end": 242.92
+   },
+   {
+    "text": "Through Thine agony and Passion, Jesus, deliver us.",
+    "start": 243.12,
+    "end": 247.42
+   },
+   {
+    "text": "Through Thy cross and dereliction, Jesus, deliver us.",
+    "start": 247.6,
+    "end": 251.82
+   },
+   {
+    "text": "Through Thy sufferings, Jesus, deliver us.",
+    "start": 252.0,
+    "end": 255.42
+   },
+   {
+    "text": "Through Thy death and burial, Jesus, deliver us.",
+    "start": 255.62,
+    "end": 259.66
+   },
+   {
+    "text": "Through Thy Resurrection, Jesus, deliver us.",
+    "start": 259.84,
+    "end": 263.46
+   },
+   {
+    "text": "Through Thine Ascension, Jesus, deliver us.",
+    "start": 263.66,
+    "end": 267.32
+   },
+   {
+    "text": "Through Thine institution of the most Holy Eucharist, Jesus, deliver us.",
+    "start": 267.52,
+    "end": 272.94
+   },
+   {
+    "text": "Through Thy joys, Jesus, deliver us.",
+    "start": 273.14,
+    "end": 276.58
+   },
+   {
+    "text": "Through Thy glory, Jesus, deliver us.",
+    "start": 276.76,
+    "end": 280.14
+   },
+   {
+    "text": "Lamb of God, Who takest away the sins of the world, spare us, O Jesus.",
+    "start": 281.48,
+    "end": 287.1
+   },
+   {
+    "text": "Lamb of God, Who takest away the sins of the world, graciously hear us, O Jesus.",
+    "start": 287.28,
+    "end": 293.6
+   },
+   {
+    "text": "Lamb of God, Who takest away the sins of the world, have mercy on us, O Jesus.",
+    "start": 293.78,
+    "end": 300.04
+   },
+   {
+    "text": "Jesus, hear us.",
+    "start": 301.46,
+    "end": 303.32
+   },
+   {
+    "text": "Jesus, graciously hear us.",
+    "start": 303.62,
+    "end": 306.2
+   },
+   {
+    "text": "Let us pray.",
+    "start": 307.3,
+    "end": 308.38
+   },
+   {
+    "text": "O Lord Jesus Christ, Who hast said: Ask and ye shall receive, seek and ye shall find, knock and it shall be opened unto you;",
+    "start": 309.6,
+    "end": 319.74
+   },
+   {
+    "text": "grant, we beseech Thee, to us who ask the gift of Thy divine love, that we may ever love Thee with all our hearts,",
+    "start": 320.16,
+    "end": 327.72
+   },
+   {
+    "text": "and in all our words and actions, and never cease from praising Thee.",
+    "start": 327.72,
+    "end": 332.44
+   },
+   {
+    "text": "Give us, O Lord, a perpetual fear and love of Thy holy Name;",
+    "start": 333.64,
+    "end": 338.64
+   },
+   {
+    "text": "for Thou never failest to govern those whom Thou dost solidly establish in Thy love, Who livest and reignest world without end.",
+    "start": 338.64,
+    "end": 347.08
+   },
+   {
+    "text": "Amen.",
+    "start": 347.48,
+    "end": 348.24
    }
   ]
  },
@@ -2828,18 +3868,38 @@
     "end": 203.3
    },
    {
-    "text": "Pray for us, O holy Mother of God, That we may be made worthy of the promises of Christ. Let us pray.",
+    "text": "Pray for us, O holy Mother of God, That we may be made worthy of the promises of Christ.",
     "start": 204.04,
+    "end": 210.24
+   },
+   {
+    "text": "Let us pray.",
+    "start": 211.06,
     "end": 212.18
    },
    {
-    "text": "Grant, we beseech Thee, O Lord God, unto us Thy servants, that we may rejoice in continual health of mind and body, and by the glorious intercession of Blessed Mary, ever virgin, may be delivered from present sadness, and enter into the joy of Thine eternal gladness.",
+    "text": "Grant, we beseech Thee, O Lord God, unto us Thy servants, that we may rejoice in continual health of mind and body,",
     "start": 212.5,
+    "end": 221.52
+   },
+   {
+    "text": "and by the glorious intercession of Blessed Mary, ever virgin,",
+    "start": 222.02,
+    "end": 225.8
+   },
+   {
+    "text": "may be delivered from present sadness, and enter into the joy of Thine eternal gladness.",
+    "start": 226.26,
     "end": 232.02
    },
    {
-    "text": "Through Christ Our Lord. Amen.",
+    "text": "Through Christ Our Lord.",
     "start": 232.28,
+    "end": 233.86
+   },
+   {
+    "text": "Amen.",
+    "start": 234.28,
     "end": 234.98
    }
   ]
@@ -3203,14 +4263,39 @@
     "end": 233.46
    },
    {
-    "text": "Make our hearts like unto Thine. Let us pray.",
+    "text": "Make our hearts like unto Thine.",
     "start": 233.72,
+    "end": 236.08
+   },
+   {
+    "text": "Let us pray.",
+    "start": 236.92,
     "end": 237.96
    },
    {
-    "text": "Almighty and everlasting God, look upon the Heart of Thy most beloved Son, and upon the praises and satisfactions which He hath rendered unto Thee in the name of sinners; and to those who seek Thy mercy do Thou, being appeased, grant pardon in the name of the same Thy Son Jesus Christ, Who liveth and reigneth with Thee world without end. Amen.",
+    "text": "Almighty and everlasting God, look upon the Heart of Thy most beloved Son,",
     "start": 238.94,
-    "end": 263.92
+    "end": 244.36
+   },
+   {
+    "text": "and upon the praises and satisfactions which He hath rendered unto Thee in the name of sinners;",
+    "start": 244.9,
+    "end": 250.4
+   },
+   {
+    "text": "and to those who seek Thy mercy do Thou, being appeased,",
+    "start": 250.42,
+    "end": 255.04
+   },
+   {
+    "text": "grant pardon in the name of the same Thy Son Jesus Christ, Who liveth and reigneth with Thee world without end.",
+    "start": 255.04,
+    "end": 262.64
+   },
+   {
+    "text": "Amen.",
+    "start": 263.14,
+    "end": 263.82
    }
   ]
  },
@@ -3408,14 +4493,34 @@
     "end": 130.72
    },
    {
-    "text": "He made him the lord of his house, And ruler of all his substance. Let us pray.",
+    "text": "He made him the lord of his house, And ruler of all his substance.",
     "start": 131.8,
+    "end": 136.46
+   },
+   {
+    "text": "Let us pray.",
+    "start": 137.5,
     "end": 138.58
    },
    {
-    "text": "O God, Who in Thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of Thy most holy Mother, grant, we beseech Thee, that we may be worthy to have him for our intercessor in heaven, whom we venerate as our protector on earth: Who livest and reignest world without end. Amen.",
+    "text": "O God, Who in Thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of Thy most holy Mother, grant,",
     "start": 139.7,
-    "end": 160.48
+    "end": 147.88
+   },
+   {
+    "text": "we beseech Thee, that we may be worthy to have him for our intercessor in heaven, whom we venerate as our protector on earth:",
+    "start": 147.98,
+    "end": 156.04
+   },
+   {
+    "text": "Who livest and reignest world without end.",
+    "start": 156.28,
+    "end": 159.26
+   },
+   {
+    "text": "Amen.",
+    "start": 159.68,
+    "end": 160.42
    }
   ]
  },
@@ -3435,7 +4540,7 @@
    {
     "text": "Then cometh Jesus from Galilee to Jordan, unto John, to be baptized of him.",
     "start": 0.0,
-    "end": 5.6
+    "end": 5.56
    }
   ]
  },
@@ -3443,9 +4548,14 @@
   "duration": 12.4,
   "lines": [
    {
-    "text": "Jesus of Nazareth how God anointed him with the Holy Ghost and with power, who went throughout doing good and healing all that were oppressed of the devil, because God was with him.",
+    "text": "Jesus of Nazareth how God anointed him with the Holy Ghost and with power,",
     "start": 0.0,
-    "end": 12.4
+    "end": 5.59
+   },
+   {
+    "text": "who went throughout doing good and healing all that were oppressed of the devil, because God was with him.",
+    "start": 5.6,
+    "end": 12.34
    }
   ]
  },
@@ -3455,7 +4565,7 @@
    {
     "text": "But John stayed him, saying: I ought to be baptized of thee, and comest thou to me?",
     "start": 0.0,
-    "end": 6.16
+    "end": 6.12
    }
   ]
  },
@@ -3475,7 +4585,7 @@
    {
     "text": "Then he suffered him.",
     "start": 8.52,
-    "end": 10.16
+    "end": 10.08
    }
   ]
  },
@@ -3483,9 +4593,14 @@
   "duration": 12.32,
   "lines": [
    {
-    "text": "And Jesus being baptized, forthwith came out of the water: and lo the Heavens were opened to him: and he saw the Spirit of God descending as a dove, and coming upon him.",
+    "text": "And Jesus being baptized, forthwith came out of the water: and lo the Heavens were opened to him:",
     "start": 0.0,
-    "end": 12.32
+    "end": 7.1
+   },
+   {
+    "text": "and he saw the Spirit of God descending as a dove, and coming upon him.",
+    "start": 7.62,
+    "end": 12.26
    }
   ]
  },
@@ -3505,7 +4620,7 @@
    {
     "text": "The next day John saw Jesus coming to him, and he saith: Behold the lamb of God, behold him that taketh away the sin of the world.",
     "start": 0.0,
-    "end": 10.32
+    "end": 10.2
    }
   ]
  },
@@ -3515,7 +4630,7 @@
    {
     "text": "And John gave testimony, saying: That I saw the Spirit descending as a dove from Heaven, and he remained upon him.",
     "start": 0.0,
-    "end": 8.32
+    "end": 8.28
    }
   ]
  },
@@ -3523,8 +4638,13 @@
   "duration": 13.28,
   "lines": [
    {
-    "text": "Behold my servant, I will receive him: mine elect, my soul hath pleased it-self in him: I have given my spirit upon him, he shall bring forth judgement to the Gentiles.",
+    "text": "Behold my servant, I will receive him: mine elect, my soul hath pleased it-self in him:",
     "start": 0.02,
+    "end": 7.32
+   },
+   {
+    "text": "I have given my spirit upon him, he shall bring forth judgement to the Gentiles.",
+    "start": 7.36,
     "end": 13.28
    }
   ]
@@ -3535,7 +4655,7 @@
    {
     "text": "Jesus answered: Amen, Amen I say to thee, unless a man be born again of water and the Spirit, he cannot enter into the Kingdom of God.",
     "start": 0.0,
-    "end": 10.88
+    "end": 10.84
    }
   ]
  },
@@ -3545,7 +4665,7 @@
    {
     "text": "The Second Luminous Mystery: The Wedding at Cana",
     "start": 0.0,
-    "end": 3.84
+    "end": 3.78
    }
   ]
  },
@@ -3565,7 +4685,7 @@
    {
     "text": "This beginning of miracles did Jesus in Cana of Galilee: and he manifested his glory, and his Disciples believed in him.",
     "start": 0.0,
-    "end": 8.8
+    "end": 8.76
    }
   ]
  },
@@ -3575,7 +4695,7 @@
    {
     "text": "And Jesus also was called, and his Disciples to the marriage.",
     "start": 0.0,
-    "end": 4.24
+    "end": 4.16
    }
   ]
  },
@@ -3585,7 +4705,7 @@
    {
     "text": "And the wine failing, the mother of Jesus saith to him: They have no wine.",
     "start": 0.0,
-    "end": 5.52
+    "end": 5.42
    }
   ]
  },
@@ -3610,7 +4730,7 @@
    {
     "text": "His mother saith to the ministers: Whatsoever he shall say to you, do ye.",
     "start": 0.0,
-    "end": 5.6
+    "end": 5.52
    }
   ]
  },
@@ -3620,7 +4740,7 @@
    {
     "text": "And there were set there six water-pots of stone, according to the purification of the Jews, holding every one two or three measures.",
     "start": 0.0,
-    "end": 8.64
+    "end": 8.6
    }
   ]
  },
@@ -3635,7 +4755,7 @@
    {
     "text": "And they filled them up to the top.",
     "start": 4.12,
-    "end": 6.08
+    "end": 6.02
    }
   ]
  },
@@ -3650,7 +4770,7 @@
    {
     "text": "And they carried it.",
     "start": 5.12,
-    "end": 6.32
+    "end": 6.26
    }
   ]
  },
@@ -3658,14 +4778,24 @@
   "duration": 21.12,
   "lines": [
    {
-    "text": "And after the chief steward tasted the water made wine, and knew not whence it was, but the ministers knew that had drawn the water; the chief steward calleth the bridegroom, and saith to him: Every man first setteth the good wine, and when they have well drunk, then that which is worse.",
+    "text": "And after the chief steward tasted the water made wine, and knew not whence it was, but the ministers knew that had drawn the water;",
     "start": 0.0,
+    "end": 8.04
+   },
+   {
+    "text": "the chief steward calleth the bridegroom, and saith to him:",
+    "start": 8.38,
+    "end": 11.8
+   },
+   {
+    "text": "Every man first setteth the good wine, and when they have well drunk, then that which is worse.",
+    "start": 12.08,
     "end": 17.92
    },
    {
     "text": "But thou hast kept the good wine until now.",
     "start": 18.3,
-    "end": 21.12
+    "end": 21.04
    }
   ]
  },
@@ -3675,7 +4805,7 @@
    {
     "text": "The Third Luminous Mystery: The Proclamation of the Kingdom",
     "start": 0.0,
-    "end": 4.56
+    "end": 4.5
    }
   ]
  },
@@ -3693,8 +4823,13 @@
   "duration": 10.72,
   "lines": [
    {
-    "text": "And Jesus went about all the cities, and towns, teaching in their Synagogues, and preaching the Gospel of the Kingdom, and curing every disease, and every infirmity.",
+    "text": "And Jesus went about all the cities, and towns, teaching in their Synagogues,",
     "start": 0.0,
+    "end": 4.86
+   },
+   {
+    "text": "and preaching the Gospel of the Kingdom, and curing every disease, and every infirmity.",
+    "start": 5.16,
     "end": 10.72
    }
   ]
@@ -3715,7 +4850,7 @@
    {
     "text": "Blessed are the poor in spirit: for theirs is the Kingdom of Heaven.",
     "start": 0.0,
-    "end": 5.04
+    "end": 4.98
    }
   ]
  },
@@ -3725,7 +4860,7 @@
    {
     "text": "Blessed are the clean of heart: for they shall see God.",
     "start": 0.0,
-    "end": 4.16
+    "end": 4.04
    }
   ]
  },
@@ -3750,7 +4885,7 @@
    {
     "text": "Which a man having found, did hide it, and for joy thereof goeth, and selleth all that he hath, and buyeth that field.",
     "start": 4.2,
-    "end": 12.56
+    "end": 12.44
    }
   ]
  },
@@ -3764,12 +4899,32 @@
    }
   ]
  },
+ "luminous_3_8-eed2c98dd1.mp3": {
+  "duration": 7.28,
+  "lines": [
+   {
+    "text": "Neither shall they say: Lo here, or lo there.",
+    "start": 0.0,
+    "end": 3.86
+   },
+   {
+    "text": "For lo the Kingdom of God is within you.",
+    "start": 4.24,
+    "end": 7.2
+   }
+  ]
+ },
  "luminous_3_9-417bac5358.mp3": {
   "duration": 11.6,
   "lines": [
    {
-    "text": "Again therefore Jesus spake to them, saying: I am the light of the world: he that followeth me, walketh not in darkness, but shall have the light of life.",
+    "text": "Again therefore Jesus spake to them, saying: I am the light of the world:",
     "start": 0.0,
+    "end": 5.56
+   },
+   {
+    "text": "he that followeth me, walketh not in darkness, but shall have the light of life.",
+    "start": 5.88,
     "end": 11.6
    }
   ]
@@ -3780,7 +4935,7 @@
    {
     "text": "The Fourth Luminous Mystery: The Transfiguration",
     "start": 0.0,
-    "end": 3.92
+    "end": 3.86
    }
   ]
  },
@@ -3798,8 +4953,13 @@
   "duration": 12.08,
   "lines": [
    {
-    "text": "And The Word Was Made Flesh, and dwelt in us (and we saw the glory of him, glory as it were of the Only-begotten of the Father) full of grace and verity.",
+    "text": "And The Word Was Made Flesh, and dwelt in us (and we saw the glory of him,",
     "start": 0.0,
+    "end": 5.82
+   },
+   {
+    "text": "glory as it were of the Only-begotten of the Father) full of grace and verity.",
+    "start": 6.0,
     "end": 12.08
    }
   ]
@@ -3815,7 +4975,7 @@
    {
     "text": "And his face did shine as the sun: and his garments became white as snow.",
     "start": 2.74,
-    "end": 8.48
+    "end": 8.42
    }
   ]
  },
@@ -3845,7 +5005,7 @@
    {
     "text": "And they told his decease that he should accomplish in Jerusalem.",
     "start": 2.42,
-    "end": 6.48
+    "end": 6.44
    }
   ]
  },
@@ -3853,8 +5013,13 @@
   "duration": 13.44,
   "lines": [
    {
-    "text": "And Peter answering, said to Jesus: Lord, it is good for us to be here: if thou wilt, let us make here three tabernacles, one for thee, and one for Moyses, and one for Elias.",
+    "text": "And Peter answering, said to Jesus: Lord, it is good for us to be here:",
     "start": 0.04,
+    "end": 5.68
+   },
+   {
+    "text": "if thou wilt, let us make here three tabernacles, one for thee, and one for Moyses, and one for Elias.",
+    "start": 6.02,
     "end": 13.44
    }
   ]
@@ -3870,7 +5035,7 @@
    {
     "text": "And lo a voice out of the cloud, saying: This is my wellbeloved Son, in whom I am well pleased: hear ye him.",
     "start": 5.46,
-    "end": 14.8
+    "end": 14.76
    }
   ]
  },
@@ -3880,7 +5045,7 @@
    {
     "text": "And the Disciples hearing it, fell upon their face, and were sore afraid.",
     "start": 0.0,
-    "end": 5.04
+    "end": 4.94
    }
   ]
  },
@@ -3890,7 +5055,7 @@
    {
     "text": "And Jesus came and touched them: and he said to them: Arise, and fear not.",
     "start": 0.04,
-    "end": 6.24
+    "end": 6.18
    }
   ]
  },
@@ -3898,8 +5063,13 @@
   "duration": 14.48,
   "lines": [
    {
-    "text": "For, he receiving from God his Father honour and glory, this manner of voice coming down to him from the magnifical glory, This is my beloved Son in whom I have pleased myself, hear him.",
-    "start": 0.84,
+    "text": "For, he receiving from God his Father honour and glory, this manner of voice coming down to him from the magnifical glory,",
+    "start": 0.0,
+    "end": 8.84
+   },
+   {
+    "text": "This is my beloved Son in whom I have pleased myself, hear him.",
+    "start": 9.14,
     "end": 14.48
    }
   ]
@@ -3918,8 +5088,13 @@
   "duration": 13.68,
   "lines": [
    {
-    "text": "And before the festival day of Pasch, Jesus knowing that his hour was come that he should pass out of this world to his Father: whereas he had loved his that were in the world, unto the end he loved them.",
+    "text": "And before the festival day of Pasch, Jesus knowing that his hour was come that he should pass out of this world to his Father:",
     "start": 0.0,
+    "end": 8.6
+   },
+   {
+    "text": "whereas he had loved his that were in the world, unto the end he loved them.",
+    "start": 8.66,
     "end": 13.68
    }
   ]
@@ -3955,7 +5130,7 @@
    {
     "text": "If any man eat of this bread, he shall live for ever: and the bread which I will give, is my flesh for the life of the world.",
     "start": 4.02,
-    "end": 12.48
+    "end": 12.44
    }
   ]
  },
@@ -3965,7 +5140,7 @@
    {
     "text": "For my flesh, is meat indeed: and my blood is drink indeed.",
     "start": 0.02,
-    "end": 5.36
+    "end": 5.3
    }
   ]
  },
@@ -3975,7 +5150,7 @@
    {
     "text": "As the living Father hath sent me, and I live by the Father: and he that eateth me, the same also shall live by me.",
     "start": 0.0,
-    "end": 8.72
+    "end": 8.68
    }
   ]
  },
@@ -3985,7 +5160,17 @@
    {
     "text": "And whiles they were at supper, Jesus took bread, and blessed, and brake: and he gave to his Disciples, and said: Take ye, and eat: This is my Body.",
     "start": 0.0,
-    "end": 11.76
+    "end": 11.7
+   }
+  ]
+ },
+ "luminous_5_7-bd982b8f86.mp3": {
+  "duration": 6.48,
+  "lines": [
+   {
+    "text": "And taking the chalice, he gave thanks: and gave to them, saying: Drink ye all of this.",
+    "start": 0.0,
+    "end": 6.4
    }
   ]
  },
@@ -3995,7 +5180,7 @@
    {
     "text": "For This is my Blood of The New Testament, Which Shall be Shed For Many Unto Remission of Sins.",
     "start": 0.0,
-    "end": 6.56
+    "end": 6.52
    }
   ]
  },
@@ -4010,7 +5195,7 @@
    {
     "text": "Do this for a commemoration of me.",
     "start": 8.64,
-    "end": 11.12
+    "end": 11.02
    }
   ]
  },
@@ -4075,7 +5260,7 @@
    {
     "text": "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
     "start": 60.46,
-    "end": 66.8
+    "end": 66.72
    }
   ]
  },
@@ -4083,19 +5268,84 @@
   "duration": 60.8,
   "lines": [
    {
-    "text": "O Mary, most holy Virgin Mother, behold, I have received thy most dear Son, whom thou didst conceive in thy immaculate womb, bring forth, nurse, and embrace most tenderly.",
+    "text": "O Mary, most holy Virgin Mother, behold, I have received thy most dear Son,",
     "start": 0.0,
+    "end": 6.7
+   },
+   {
+    "text": "whom thou didst conceive in thy immaculate womb, bring forth, nurse, and embrace most tenderly.",
+    "start": 7.26,
     "end": 14.24
    },
    {
-    "text": "Behold Him at whose sight thou didst rejoice and wast filled with all delight; Him do I humbly and lovingly present and offer to thee, to be clasped in thine arms, to be loved by thy heart, and to be offered up to the Most Holy Trinity in supreme worship of adoration, for thine own honour and glory, and for my needs and those of the whole world.",
+    "text": "Behold Him at whose sight thou didst rejoice and wast filled with all delight;",
     "start": 15.84,
+    "end": 20.88
+   },
+   {
+    "text": "Him do I humbly and lovingly present and offer to thee, to be clasped in thine arms, to be loved by thy heart,",
+    "start": 21.4,
+    "end": 29.1
+   },
+   {
+    "text": "and to be offered up to the Most Holy Trinity in supreme worship of adoration,",
+    "start": 29.52,
+    "end": 34.88
+   },
+   {
+    "text": "for thine own honour and glory, and for my needs and those of the whole world.",
+    "start": 34.9,
     "end": 40.22
    },
    {
-    "text": "I ask thee therefore, most loving Mother, to obtain for me the forgiveness of all my sins, and abundant grace to serve Him hereafter more faithfully; and lastly, the grace of final perseverance, that with thee I may praise Him for ever and ever. Amen.",
+    "text": "I ask thee therefore, most loving Mother, to obtain for me the forgiveness of all my sins, and abundant grace to serve Him hereafter more faithfully;",
     "start": 41.56,
-    "end": 60.8
+    "end": 52.0
+   },
+   {
+    "text": "and lastly, the grace of final perseverance, that with thee I may praise Him for ever and ever. Amen.",
+    "start": 52.38,
+    "end": 60.7
+   }
+  ]
+ },
+ "memorare-758c9a7515.mp3": {
+  "duration": 32.24,
+  "lines": [
+   {
+    "text": "Remember, O most gracious Virgin Mary,",
+    "start": 0.0,
+    "end": 2.96
+   },
+   {
+    "text": "that never was it known that anyone who fled to thy protection,",
+    "start": 3.22,
+    "end": 6.8
+   },
+   {
+    "text": "implored thy help, or sought thine intercession, was left unaided.",
+    "start": 6.8,
+    "end": 11.58
+   },
+   {
+    "text": "Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother;",
+    "start": 11.98,
+    "end": 18.48
+   },
+   {
+    "text": "to thee do I come, before thee I stand, sinful and sorrowful.",
+    "start": 18.52,
+    "end": 23.82
+   },
+   {
+    "text": "O Mother of the Word Incarnate, despise not my petitions,",
+    "start": 23.9,
+    "end": 28.29
+   },
+   {
+    "text": "but in thy mercy hear and answer me. Amen.",
+    "start": 28.3,
+    "end": 32.24
    }
   ]
  },
@@ -4105,7 +5355,7 @@
    {
     "text": "O Mary, conceived without sin, pray for us who have recourse to thee.",
     "start": 0.0,
-    "end": 5.36
+    "end": 5.28
    }
   ]
  },
@@ -4220,7 +5470,7 @@
    {
     "text": "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
     "start": 142.64,
-    "end": 148.8
+    "end": 148.76
    }
   ]
  },
@@ -4228,9 +5478,24 @@
   "duration": 25.92,
   "lines": [
    {
-    "text": "O Jesus, through the Immaculate Heart of Mary, I offer Thee my prayers, works, joys and sufferings of this day, for all the intentions of Thy Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, in reparation for my sins, for the intentions of all our associates, and in particular for the intention recommended this month by the Holy Father. Amen.",
+    "text": "O Jesus, through the Immaculate Heart of Mary, I offer Thee my prayers, works,",
     "start": 0.0,
-    "end": 25.92
+    "end": 6.08
+   },
+   {
+    "text": "joys and sufferings of this day, for all the intentions of Thy Sacred Heart,",
+    "start": 6.1,
+    "end": 11.48
+   },
+   {
+    "text": "in union with the Holy Sacrifice of the Mass throughout the world, in reparation for my sins,",
+    "start": 11.48,
+    "end": 17.58
+   },
+   {
+    "text": "for the intentions of all our associates, and in particular for the intention recommended this month by the Holy Father. Amen.",
+    "start": 17.8,
+    "end": 25.84
    }
   ]
  },
@@ -4240,7 +5505,7 @@
    {
     "text": "My Jesus, mercy.",
     "start": 0.02,
-    "end": 2.48
+    "end": 2.38
    }
   ]
  },
@@ -4253,8 +5518,13 @@
     "end": 8.78
    },
    {
-    "text": "And in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages; God of God, Light of Light, true God of true God; begotten, not made; of one substance with the Father; by whom all things were made.",
+    "text": "And in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages;",
     "start": 9.8,
+    "end": 17.26
+   },
+   {
+    "text": "God of God, Light of Light, true God of true God; begotten, not made; of one substance with the Father; by whom all things were made.",
+    "start": 17.58,
     "end": 29.0
    },
    {
@@ -4288,8 +5558,13 @@
     "end": 60.8
    },
    {
-    "text": "And in the Holy Ghost, the Lord and Giver of life, who proceedeth from the Father and the Son; who together with the Father and the Son is adored and glorified; who spoke by the Prophets.",
+    "text": "And in the Holy Ghost, the Lord and Giver of life, who proceedeth from the Father and the Son;",
     "start": 61.52,
+    "end": 67.76
+   },
+   {
+    "text": "who together with the Father and the Son is adored and glorified; who spoke by the Prophets.",
+    "start": 68.08,
     "end": 74.06
    },
    {
@@ -4305,7 +5580,7 @@
    {
     "text": "And I look for the resurrection of the dead, and the life of the world to come. Amen.",
     "start": 82.16,
-    "end": 87.6
+    "end": 87.56
    }
   ]
  },
@@ -4318,8 +5593,18 @@
     "end": 9.06
    },
    {
-    "text": "Now Thou dost dismiss Thy servant, O Lord, according to Thy word in peace; Because my eyes have seen Thy salvation, Which Thou hast prepared before the face of all peoples: A light to the revelation of the Gentiles, and the glory of Thy people Israel.",
+    "text": "Now Thou dost dismiss Thy servant, O Lord, according to Thy word in peace;",
     "start": 10.14,
+    "end": 15.56
+   },
+   {
+    "text": "Because my eyes have seen Thy salvation, Which Thou hast prepared before the face of all peoples:",
+    "start": 15.98,
+    "end": 22.4
+   },
+   {
+    "text": "A light to the revelation of the Gentiles, and the glory of Thy people Israel.",
+    "start": 22.42,
     "end": 28.32
    },
    {
@@ -4335,7 +5620,7 @@
    {
     "text": "Protect us, O Lord, while we are awake, and guard us while we sleep; that we may watch with Christ, and rest in peace.",
     "start": 41.0,
-    "end": 50.08
+    "end": 50.02
    }
   ]
  },
@@ -4343,14 +5628,19 @@
   "duration": 24.8,
   "lines": [
    {
-    "text": "My Queen, my Mother, I give myself entirely to thee; and to show my devotion to thee, I consecrate to thee this day my eyes, my ears, my mouth, my heart, my whole being without reserve.",
+    "text": "My Queen, my Mother, I give myself entirely to thee;",
     "start": 0.0,
+    "end": 4.9
+   },
+   {
+    "text": "and to show my devotion to thee, I consecrate to thee this day my eyes, my ears, my mouth, my heart, my whole being without reserve.",
+    "start": 5.2,
     "end": 15.76
    },
    {
     "text": "Wherefore, good Mother, as I am thine own, keep me, guard me, as thy property and possession. Amen.",
     "start": 16.2,
-    "end": 24.8
+    "end": 24.74
    }
   ]
  },
@@ -4358,14 +5648,19 @@
   "duration": 22.4,
   "lines": [
    {
-    "text": "O Jesus living in Mary, come and live in Thy servants, in the spirit of Thy holiness, in the fullness of Thy might, in the truth of Thy virtues, in the perfection of Thy ways, in the communion of Thy mysteries.",
+    "text": "O Jesus living in Mary, come and live in Thy servants, in the spirit of Thy holiness, in the fullness of Thy might,",
     "start": 0.0,
+    "end": 8.91
+   },
+   {
+    "text": "in the truth of Thy virtues, in the perfection of Thy ways, in the communion of Thy mysteries.",
+    "start": 8.92,
     "end": 15.94
    },
    {
     "text": "Subdue every hostile power in Thy Spirit, for the glory of the Father. Amen.",
     "start": 16.32,
-    "end": 22.4
+    "end": 22.32
    }
   ]
  },
@@ -4373,9 +5668,14 @@
   "duration": 13.44,
   "lines": [
    {
-    "text": "O sacred banquet, in which Christ is received, the memory of His Passion is renewed, the mind is filled with grace, and a pledge of future glory is given to us. Alleluia.",
+    "text": "O sacred banquet, in which Christ is received, the memory of His Passion is renewed,",
     "start": 0.0,
-    "end": 12.22
+    "end": 6.5
+   },
+   {
+    "text": "the mind is filled with grace, and a pledge of future glory is given to us. Alleluia.",
+    "start": 6.8,
+    "end": 13.4
    }
   ]
  },
@@ -4390,7 +5690,7 @@
    {
     "text": "To the Lord, One and Three, be glory everlasting; Who life without an end may grant us in our homeland. Amen.",
     "start": 10.12,
-    "end": 19.36
+    "end": 19.3
    }
   ]
  },
@@ -4423,8 +5723,13 @@
     "end": 11.66
    },
    {
-    "text": "and forgive us our trespasses as we forgive those who trespass against us;",
+    "text": "and forgive us our trespasses",
     "start": 11.82,
+    "end": 13.54
+   },
+   {
+    "text": "as we forgive those who trespass against us;",
+    "start": 14.0,
     "end": 16.92
    },
    {
@@ -4435,7 +5740,7 @@
    {
     "text": "but deliver us from evil. Amen.",
     "start": 19.52,
-    "end": 22.32
+    "end": 22.22
    }
   ]
  },
@@ -4450,7 +5755,7 @@
    {
     "text": "I ask pardon of Thee for those who do not believe, do not adore, do not hope and do not love Thee.",
     "start": 6.1,
-    "end": 13.28
+    "end": 13.18
    }
   ]
  },
@@ -4468,8 +5773,13 @@
     "end": 17.96
    },
    {
-    "text": "Delay not, O Blessed Lady, to rescue me whenever I call on thee; for in all my needs, in all my temptations, I shall never cease to call on thee, ever repeating thy sacred name, Mary, Mary.",
+    "text": "Delay not, O Blessed Lady, to rescue me whenever I call on thee;",
     "start": 18.34,
+    "end": 22.98
+   },
+   {
+    "text": "for in all my needs, in all my temptations, I shall never cease to call on thee, ever repeating thy sacred name, Mary, Mary.",
+    "start": 23.36,
     "end": 33.4
    },
    {
@@ -4485,7 +5795,7 @@
    {
     "text": "But I will not be content with merely pronouncing thy name: let my love for thee prompt me ever to hail thee Mother of Perpetual Help. Amen.",
     "start": 53.88,
-    "end": 64.0
+    "end": 63.94
    }
   ]
  },
@@ -4498,19 +5808,34 @@
     "end": 1.84
    },
    {
-    "text": "The Lord preserve him, and give him life, and make him blessed upon the earth, and deliver him not up to the will of his enemies. Let us pray.",
+    "text": "The Lord preserve him, and give him life, and make him blessed upon the earth, and deliver him not up to the will of his enemies.",
     "start": 2.36,
+    "end": 10.98
+   },
+   {
+    "text": "Let us pray.",
+    "start": 11.82,
     "end": 12.88
    },
    {
-    "text": "O God, the Shepherd and Ruler of all the faithful, look mercifully upon Thy servant, whom Thou hast set over Thy Church as its chief shepherd; grant him, we beseech Thee, by word and example to profit those over whom he is set, that together with the flock committed to him he may come to life everlasting.",
+    "text": "O God, the Shepherd and Ruler of all the faithful, look mercifully upon Thy servant, whom Thou hast set over Thy Church as its chief shepherd;",
     "start": 13.52,
+    "end": 23.92
+   },
+   {
+    "text": "grant him, we beseech Thee, by word and example to profit those over whom he is set,",
+    "start": 24.1,
+    "end": 30.55
+   },
+   {
+    "text": "that together with the flock committed to him he may come to life everlasting.",
+    "start": 30.58,
     "end": 35.54
    },
    {
     "text": "Through Christ our Lord. Amen.",
     "start": 35.86,
-    "end": 38.32
+    "end": 38.24
    }
   ]
  },
@@ -4533,19 +5858,34 @@
     "end": 13.66
    },
    {
-    "text": "Rejoice and be glad, O Virgin Mary, alleluia. For the Lord is truly risen, alleluia. Let us pray.",
+    "text": "Rejoice and be glad, O Virgin Mary, alleluia.",
     "start": 14.62,
+    "end": 18.54
+   },
+   {
+    "text": "For the Lord is truly risen, alleluia.",
+    "start": 18.54,
+    "end": 22.12
+   },
+   {
+    "text": "Let us pray.",
+    "start": 22.94,
     "end": 24.0
    },
    {
-    "text": "O God, who by the Resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the world; grant, we beseech Thee, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life.",
+    "text": "O God, who by the Resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the world;",
     "start": 25.06,
+    "end": 32.84
+   },
+   {
+    "text": "grant, we beseech Thee, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life.",
+    "start": 33.28,
     "end": 40.78
    },
    {
     "text": "Through the same Christ our Lord. Amen.",
     "start": 41.04,
-    "end": 44.08
+    "end": 44.0
    }
   ]
  },
@@ -4565,7 +5905,7 @@
    {
     "text": "May they rest in peace. Amen.",
     "start": 6.38,
-    "end": 9.28
+    "end": 9.2
    }
   ]
  },
@@ -4578,8 +5918,18 @@
     "end": 1.0
    },
    {
-    "text": "O God, whose only-begotten Son, by His life, death and resurrection, has purchased for us the rewards of eternal life;",
+    "text": "O God, whose only-begotten Son,",
     "start": 1.7,
+    "end": 4.28
+   },
+   {
+    "text": "by His life, death and resurrection,",
+    "start": 4.74,
+    "end": 7.3
+   },
+   {
+    "text": "has purchased for us the rewards of eternal life;",
+    "start": 7.92,
     "end": 11.1
    },
    {
@@ -4588,14 +5938,24 @@
     "end": 13.14
    },
    {
-    "text": "that meditating upon these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise,",
+    "text": "that meditating upon these mysteries of the most holy Rosary of the Blessed Virgin Mary,",
     "start": 13.32,
+    "end": 19.19
+   },
+   {
+    "text": "we may imitate what they contain",
+    "start": 19.22,
+    "end": 20.92
+   },
+   {
+    "text": "and obtain what they promise,",
+    "start": 20.92,
     "end": 23.26
    },
    {
     "text": "through the same Christ our Lord. Amen.",
     "start": 23.44,
-    "end": 26.48
+    "end": 26.44
    }
   ]
  },
@@ -4605,7 +5965,7 @@
    {
     "text": "The First Sorrow of Mary: The Prophecy of Simeon",
     "start": 0.0,
-    "end": 4.24
+    "end": 4.16
    }
   ]
  },
@@ -4613,9 +5973,14 @@
   "duration": 11.44,
   "lines": [
    {
-    "text": "And behold there was a man in Jerusalem named Simeon, and this man was just and religious, expecting the consolation of Israel: and the Holy Ghost was in him.",
+    "text": "And behold there was a man in Jerusalem named Simeon, and this man was just and religious, expecting the consolation of Israel:",
     "start": 0.0,
-    "end": 11.44
+    "end": 9.12
+   },
+   {
+    "text": "and the Holy Ghost was in him.",
+    "start": 9.4,
+    "end": 11.4
    }
   ]
  },
@@ -4625,7 +5990,7 @@
    {
     "text": "And he had received an answer of the Holy Ghost, that he should not see death unless he saw first the Christ of our Lord.",
     "start": 0.0,
-    "end": 7.92
+    "end": 7.86
    }
   ]
  },
@@ -4660,7 +6025,7 @@
    {
     "text": "And his father and mother were marveling upon those things which were spoken concerning him.",
     "start": 0.0,
-    "end": 5.28
+    "end": 5.22
    }
   ]
  },
@@ -4668,8 +6033,13 @@
   "duration": 12.96,
   "lines": [
    {
-    "text": "And Simeon blessed them, and said to Mary his mother: Behold this is set unto the ruin, and unto the resurrection of many in Israel, and for a sign which shall be contradicted,",
+    "text": "And Simeon blessed them, and said to Mary his mother:",
     "start": 0.02,
+    "end": 3.6
+   },
+   {
+    "text": "Behold this is set unto the ruin, and unto the resurrection of many in Israel, and for a sign which shall be contradicted,",
+    "start": 3.84,
     "end": 12.96
    }
   ]
@@ -4680,7 +6050,7 @@
    {
     "text": "And thine own soul shall a sword pierce, that out of many hearts cogitations may be revealed.",
     "start": 0.0,
-    "end": 6.72
+    "end": 6.6
    }
   ]
  },
@@ -4690,7 +6060,7 @@
    {
     "text": "The Second Sorrow of Mary: The Flight into Egypt",
     "start": 0.0,
-    "end": 3.92
+    "end": 3.88
    }
   ]
  },
@@ -4698,14 +6068,19 @@
   "duration": 19.12,
   "lines": [
    {
-    "text": "And after they were departed, Behold an Angel of our Lord appeared in sleep to Joseph, saying: Arise, and take the child and his mother, and fly into Ægypt; and be there until I shall tell thee.",
+    "text": "And after they were departed, Behold an Angel of our Lord appeared in sleep to Joseph, saying:",
     "start": 0.0,
+    "end": 6.8
+   },
+   {
+    "text": "Arise, and take the child and his mother, and fly into Ægypt; and be there until I shall tell thee.",
+    "start": 6.98,
     "end": 14.44
    },
    {
     "text": "For it will come to pass that Herod will seek the child to destroy him.",
     "start": 14.82,
-    "end": 19.12
+    "end": 19.06
    }
   ]
  },
@@ -4725,7 +6100,7 @@
    {
     "text": "That it might be fulfilled which was spoken of our Lord by the Prophet, saying: Out of Ægypt have I called my Son.",
     "start": 0.0,
-    "end": 7.76
+    "end": 7.68
    }
   ]
  },
@@ -4733,9 +6108,19 @@
   "duration": 17.76,
   "lines": [
    {
-    "text": "Then Herod perceiving that he was deluded by the Sages, was exceeding angry; and sending murdered all the men children that were in Bethlehem, and in all the borders thereof, from two year old and under, according to the time which he had diligently sought out of the Sages.",
+    "text": "Then Herod perceiving that he was deluded by the Sages, was exceeding angry;",
     "start": 0.0,
-    "end": 17.76
+    "end": 5.66
+   },
+   {
+    "text": "and sending murdered all the men children that were in Bethlehem, and in all the borders thereof,",
+    "start": 5.66,
+    "end": 11.58
+   },
+   {
+    "text": "from two year old and under, according to the time which he had diligently sought out of the Sages.",
+    "start": 11.6,
+    "end": 17.72
    }
   ]
  },
@@ -4765,7 +6150,7 @@
    {
     "text": "For they are dead that sought the life of the child.",
     "start": 13.36,
-    "end": 16.16
+    "end": 16.12
    }
   ]
  },
@@ -4775,7 +6160,7 @@
    {
     "text": "Who arose, and took the child and his mother, and came into the land of Israel.",
     "start": 0.0,
-    "end": 5.36
+    "end": 5.32
    }
   ]
  },
@@ -4825,7 +6210,7 @@
    {
     "text": "And it came to pass, after three days they found him in the temple sitting in the midst of the Doctors, hearing them and asking them.",
     "start": 0.0,
-    "end": 8.4
+    "end": 8.36
    }
   ]
  },
@@ -4885,7 +6270,7 @@
    {
     "text": "The Fourth Sorrow of Mary: Mary Meets Jesus Carrying the Cross",
     "start": 0.0,
-    "end": 5.28
+    "end": 5.24
    }
   ]
  },
@@ -4895,7 +6280,7 @@
    {
     "text": "And when they led him, they took one Simon of Cyrene coming from the country: and they laid the Cross upon him to carry after Jesus.",
     "start": 0.0,
-    "end": 8.72
+    "end": 8.68
    }
   ]
  },
@@ -4905,7 +6290,7 @@
    {
     "text": "And there followed him a great multitude of people, and of women which bewailed and lamented him.",
     "start": 0.0,
-    "end": 6.56
+    "end": 6.5
    }
   ]
  },
@@ -4923,9 +6308,14 @@
   "duration": 13.36,
   "lines": [
    {
-    "text": "O all ye that pass by the way, attend, and see if there be sorrow like to my sorrow: because he hath made vintage of me, as our Lord hath spoken in the day of the wrath of his fury.",
+    "text": "O all ye that pass by the way, attend, and see if there be sorrow like to my sorrow:",
     "start": 0.0,
-    "end": 13.36
+    "end": 6.68
+   },
+   {
+    "text": "because he hath made vintage of me, as our Lord hath spoken in the day of the wrath of his fury.",
+    "start": 7.02,
+    "end": 13.28
    }
   ]
  },
@@ -4933,9 +6323,14 @@
   "duration": 13.2,
   "lines": [
    {
-    "text": "Therefore am I weeping, and mine eye shedding tears: because a comforter is made far from me, converting my soul: my children are become desolate because the enemy hath prevailed.",
+    "text": "Therefore am I weeping, and mine eye shedding tears: because a comforter is made far from me, converting my soul:",
     "start": 0.0,
-    "end": 13.2
+    "end": 8.52
+   },
+   {
+    "text": "my children are become desolate because the enemy hath prevailed.",
+    "start": 9.1,
+    "end": 13.1
    }
   ]
  },
@@ -4955,7 +6350,7 @@
    {
     "text": "For great is thy destruction as the sea: who shall heal thee?",
     "start": 11.66,
-    "end": 16.24
+    "end": 16.14
    }
   ]
  },
@@ -4975,7 +6370,7 @@
    {
     "text": "The Fifth Sorrow of Mary: The Crucifixion",
     "start": 0.0,
-    "end": 3.6
+    "end": 3.56
    }
   ]
  },
@@ -4995,7 +6390,7 @@
    {
     "text": "And there stood beside the cross of Jesus, his mother, and his mother's sister, Mary of Cleophas, and Mary Magdalene.",
     "start": 0.0,
-    "end": 8.24
+    "end": 8.18
    }
   ]
  },
@@ -5005,7 +6400,7 @@
    {
     "text": "When Jesus therefore had seen his mother and the Disciple standing whom he loved, he saith to his mother: Woman, behold thy son.",
     "start": 0.0,
-    "end": 9.68
+    "end": 9.62
    }
   ]
  },
@@ -5020,7 +6415,7 @@
    {
     "text": "And from that hour the Disciple took her to his own.",
     "start": 4.74,
-    "end": 8.24
+    "end": 8.16
    }
   ]
  },
@@ -5030,7 +6425,7 @@
    {
     "text": "Afterward Jesus knowing that all things were now consummate, that the scripture might be fulfilled, he saith, I thirst.",
     "start": 0.0,
-    "end": 9.6
+    "end": 9.54
    }
   ]
  },
@@ -5045,7 +6440,7 @@
    {
     "text": "And bowing his head, he gave up the ghost.",
     "start": 5.54,
-    "end": 8.64
+    "end": 8.54
    }
   ]
  },
@@ -5070,7 +6465,7 @@
    {
     "text": "The Sixth Sorrow of Mary: Jesus Taken Down from the Cross",
     "start": 0.0,
-    "end": 4.88
+    "end": 4.82
    }
   ]
  },
@@ -5090,7 +6485,7 @@
    {
     "text": "But one of the soldiers with a spear opened his side, and incontinent there came forth blood and water.",
     "start": 0.0,
-    "end": 6.64
+    "end": 6.6
    }
   ]
  },
@@ -5100,7 +6495,32 @@
    {
     "text": "And again another scripture saith: They shall look on him whom they pierced.",
     "start": 0.0,
-    "end": 5.6
+    "end": 5.52
+   }
+  ]
+ },
+ "seven_sorrows_6_4-2a9a319b87.mp3": {
+  "duration": 16.8,
+  "lines": [
+   {
+    "text": "And after these things Joseph of Arimathæa (because he was a Disciple of Jesus,",
+    "start": 0.0,
+    "end": 5.14
+   },
+   {
+    "text": "but secret for fear of the Jews) desired Pilate that he might take away the body of Jesus.",
+    "start": 5.6,
+    "end": 11.44
+   },
+   {
+    "text": "And Pilate permitted.",
+    "start": 11.68,
+    "end": 12.96
+   },
+   {
+    "text": "He came therefore, and took away the body of Jesus.",
+    "start": 13.46,
+    "end": 16.8
    }
   ]
  },
@@ -5118,8 +6538,23 @@
   "duration": 22.8,
   "lines": [
    {
-    "text": "And I will pour out upon the house of David, and upon the inhabitants of Jerusalem the spirit of grace, and of prayers: and they shall look toward me, whom they pierced: and they shall lament him with lamentation as it were upon an only begotten, and they shall sorrow upon him, as the manner is to be sorrowful in the death of the first begotten.",
+    "text": "And I will pour out upon the house of David, and upon the inhabitants of Jerusalem the spirit of grace, and of prayers:",
     "start": 0.0,
+    "end": 8.14
+   },
+   {
+    "text": "and they shall look toward me, whom they pierced:",
+    "start": 8.54,
+    "end": 11.52
+   },
+   {
+    "text": "and they shall lament him with lamentation as it were upon an only begotten,",
+    "start": 11.82,
+    "end": 16.58
+   },
+   {
+    "text": "and they shall sorrow upon him, as the manner is to be sorrowful in the death of the first begotten.",
+    "start": 16.58,
     "end": 22.8
    }
   ]
@@ -5128,9 +6563,19 @@
   "duration": 14.64,
   "lines": [
    {
-    "text": "Mine eyes have failed for tears, my bowels are troubled: my liver is poured out on the earth, for the destruction of the daughter of my people, when the little one, and the sucking fainted in the streets of the town.",
+    "text": "Mine eyes have failed for tears, my bowels are troubled:",
     "start": 0.0,
-    "end": 14.64
+    "end": 4.64
+   },
+   {
+    "text": "my liver is poured out on the earth, for the destruction of the daughter of my people,",
+    "start": 4.74,
+    "end": 10.24
+   },
+   {
+    "text": "when the little one, and the sucking fainted in the streets of the town.",
+    "start": 10.44,
+    "end": 14.54
    }
   ]
  },
@@ -5150,7 +6595,7 @@
    {
     "text": "They took therefore the body of Jesus, and bound it in linen cloths with the spices, as the manner is with the Jews to bury.",
     "start": 0.0,
-    "end": 8.08
+    "end": 8.02
    }
   ]
  },
@@ -5160,7 +6605,7 @@
    {
     "text": "And there was in the place where he was crucified, a garden: and in the garden a new monument, wherein no man yet had been laid.",
     "start": 0.0,
-    "end": 8.72
+    "end": 8.62
    }
   ]
  },
@@ -5170,7 +6615,7 @@
    {
     "text": "There therefore because of the Parasceve of the Jews, they laid Jesus, because the monument was hard by.",
     "start": 0.0,
-    "end": 7.12
+    "end": 7.04
    }
   ]
  },
@@ -5185,7 +6630,7 @@
    {
     "text": "And he rolled a great stone to the door of the monument, and went his way.",
     "start": 4.7,
-    "end": 9.2
+    "end": 9.12
    }
   ]
  },
@@ -5195,7 +6640,7 @@
    {
     "text": "And there was there Mary Magdalene, and the other Mary, sitting over against the sepulchre.",
     "start": 0.0,
-    "end": 5.76
+    "end": 5.7
    }
   ]
  },
@@ -5205,7 +6650,7 @@
    {
     "text": "And the women that were come with him from Galilee, following after, saw the monument, and how his body was laid.",
     "start": 0.0,
-    "end": 7.12
+    "end": 7.02
    }
   ]
  },
@@ -5225,7 +6670,7 @@
    {
     "text": "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
     "start": 0.0,
-    "end": 4.96
+    "end": 4.92
    }
   ]
  },
@@ -5235,7 +6680,7 @@
    {
     "text": "The First Sorrowful Mystery: The Agony in the Garden",
     "start": 0.0,
-    "end": 4.24
+    "end": 4.2
    }
   ]
  },
@@ -5245,7 +6690,7 @@
    {
     "text": "Then Jesus cometh with them into a village called Gethsemani: and he said to his Disciples: Sit you here till I go yonder, and pray.",
     "start": 0.0,
-    "end": 9.44
+    "end": 9.36
    }
   ]
  },
@@ -5265,7 +6710,7 @@
    {
     "text": "And taking to him Peter and the two sons of Zebedee, he began to wax sorrowful and to be sad.",
     "start": 0.0,
-    "end": 6.72
+    "end": 6.6
    }
   ]
  },
@@ -5275,7 +6720,7 @@
    {
     "text": "Then he saith to them: My soul is sorrowful even unto death: stay here, and watch with me.",
     "start": 0.0,
-    "end": 7.68
+    "end": 7.64
    }
   ]
  },
@@ -5285,12 +6730,12 @@
    {
     "text": "And being gone forward a little, he fell upon his face, praying, and saying: My Father, if it be possible, let this chalice pass from me.",
     "start": 0.0,
-    "end": 10.72
+    "end": 10.44
    },
    {
     "text": "Nevertheless not as I will, but as thou.",
     "start": 10.96,
-    "end": 14.24
+    "end": 14.12
    }
   ]
  },
@@ -5305,7 +6750,22 @@
    {
     "text": "Could you not watch one hour with me?",
     "start": 7.0,
-    "end": 9.52
+    "end": 9.42
+   }
+  ]
+ },
+ "sorrowful_1_6-bf03b0a5d7.mp3": {
+  "duration": 8.32,
+  "lines": [
+   {
+    "text": "Watch ye, and pray that ye enter not into tentation.",
+    "start": 0.0,
+    "end": 4.1
+   },
+   {
+    "text": "The Spirit indeed is prompt, but the flesh weak.",
+    "start": 4.52,
+    "end": 8.28
    }
   ]
  },
@@ -5315,7 +6775,7 @@
    {
     "text": "Again the second time he went, and prayed, saying: My Father, if this chalice may not pass, but I must drink it, thy will be done.",
     "start": 0.0,
-    "end": 10.72
+    "end": 10.64
    }
   ]
  },
@@ -5325,12 +6785,12 @@
    {
     "text": "And there appeared to him an Angel from Heaven, strengthening him.",
     "start": 0.02,
-    "end": 4.48
+    "end": 4.2
    },
    {
     "text": "And being in an agony, he prayed the longer.",
     "start": 4.6,
-    "end": 7.84
+    "end": 7.78
    }
   ]
  },
@@ -5340,7 +6800,17 @@
    {
     "text": "And his sweat became as drops of blood trickling down upon the earth.",
     "start": 0.0,
-    "end": 4.64
+    "end": 4.58
+   }
+  ]
+ },
+ "sorrowful_2-d2b43cf10a.mp3": {
+  "duration": 4.24,
+  "lines": [
+   {
+    "text": "The Second Sorrowful Mystery: The Scourging at the Pillar",
+    "start": 0.0,
+    "end": 4.16
    }
   ]
  },
@@ -5350,7 +6820,7 @@
    {
     "text": "And Pilate said to the chief Priests and multitudes: I find no cause in this man.",
     "start": 0.02,
-    "end": 5.84
+    "end": 5.78
    }
   ]
  },
@@ -5365,7 +6835,7 @@
    {
     "text": "By whose stripes you are healed.",
     "start": 7.96,
-    "end": 10.4
+    "end": 10.28
    }
   ]
  },
@@ -5375,7 +6845,7 @@
    {
     "text": "I will chasten him therefore and dismiss him.",
     "start": 0.0,
-    "end": 3.12
+    "end": 3.04
    }
   ]
  },
@@ -5383,9 +6853,14 @@
   "duration": 13.84,
   "lines": [
    {
-    "text": "And Pilate seeing that he nothing prevailed, but rather tumult was toward; taking water he washed his hands before the People, saying: I am innocent of the blood of this just man: look you to it.",
+    "text": "And Pilate seeing that he nothing prevailed, but rather tumult was toward;",
     "start": 0.0,
-    "end": 13.84
+    "end": 5.0
+   },
+   {
+    "text": "taking water he washed his hands before the People, saying: I am innocent of the blood of this just man: look you to it.",
+    "start": 5.36,
+    "end": 13.8
    }
   ]
  },
@@ -5395,7 +6870,7 @@
    {
     "text": "Then he released to them Barabbas, and having scourged Jesus, delivered him unto them for to be crucified.",
     "start": 0.0,
-    "end": 7.2
+    "end": 7.14
    }
   ]
  },
@@ -5403,9 +6878,14 @@
   "duration": 12.8,
   "lines": [
    {
-    "text": "Despised, and most abject of men, a man of sorrows, and knowing infirmity: and his look as it were hid and despised, whereupon neither have we esteemed him.",
+    "text": "Despised, and most abject of men, a man of sorrows, and knowing infirmity:",
     "start": 0.02,
-    "end": 12.8
+    "end": 6.62
+   },
+   {
+    "text": "and his look as it were hid and despised, whereupon neither have we esteemed him.",
+    "start": 7.04,
+    "end": 12.74
    }
   ]
  },
@@ -5415,7 +6895,7 @@
    {
     "text": "He surely hath born our infirmities, and our sorrows he hath carried: and we have thought him as it were a leper, and strucken of God, and humbled.",
     "start": 0.0,
-    "end": 10.32
+    "end": 10.28
    }
   ]
  },
@@ -5423,9 +6903,14 @@
   "duration": 11.52,
   "lines": [
    {
-    "text": "But he was wounded for our iniquities, he was broken for our sins: the discipline of our peace upon him, and with the wail of his stripe we are healed.",
+    "text": "But he was wounded for our iniquities, he was broken for our sins:",
     "start": 0.0,
-    "end": 11.52
+    "end": 5.16
+   },
+   {
+    "text": "the discipline of our peace upon him, and with the wail of his stripe we are healed.",
+    "start": 5.6,
+    "end": 11.42
    }
   ]
  },
@@ -5443,9 +6928,24 @@
   "duration": 12.88,
   "lines": [
    {
-    "text": "He was offered because himself would, and opened not his mouth: as a sheep to slaughter shall he be led, and as a lamb before his shearer, he shall be dumb, and shall not open his mouth:",
+    "text": "He was offered because himself would, and opened not his mouth:",
     "start": 0.0,
+    "end": 4.3
+   },
+   {
+    "text": "as a sheep to slaughter shall he be led, and as a lamb before his shearer, he shall be dumb, and shall not open his mouth:",
+    "start": 4.76,
     "end": 12.68
+   }
+  ]
+ },
+ "sorrowful_3-cc2e58e3ad.mp3": {
+  "duration": 4.24,
+  "lines": [
+   {
+    "text": "The Third Sorrowful Mystery: The Crowning with Thorns",
+    "start": 0.0,
+    "end": 4.14
    }
   ]
  },
@@ -5455,7 +6955,7 @@
    {
     "text": "Then the President's soldiers taking Jesus into the Palace, gathered together unto him the whole band:",
     "start": 0.0,
-    "end": 6.56
+    "end": 6.52
    }
   ]
  },
@@ -5465,7 +6965,7 @@
    {
     "text": "And after they had mocked him, they took off the cloak from him, and put on him his own garments, and led him away to crucify him.",
     "start": 0.0,
-    "end": 8.64
+    "end": 8.6
    }
   ]
  },
@@ -5475,7 +6975,7 @@
    {
     "text": "And stripping him, put a scarlet cloak about him.",
     "start": 0.0,
-    "end": 3.36
+    "end": 3.3
    }
   ]
  },
@@ -5490,7 +6990,7 @@
    {
     "text": "And bowing the knee before him, they mocked him, saying: Hail King of the Jews.",
     "start": 5.86,
-    "end": 12.08
+    "end": 12.02
    }
   ]
  },
@@ -5500,7 +7000,7 @@
    {
     "text": "And spitting upon him, they took the reed, and smote his head.",
     "start": 0.0,
-    "end": 4.24
+    "end": 4.16
    }
   ]
  },
@@ -5510,7 +7010,7 @@
    {
     "text": "I have given my body to the strikers, and my cheeks to the pluckers: I have not turned away my face from the rebukers and spitters.",
     "start": 0.0,
-    "end": 8.96
+    "end": 8.88
    }
   ]
  },
@@ -5525,7 +7025,7 @@
    {
     "text": "And he saith to them: Lo the man.",
     "start": 5.72,
-    "end": 9.04
+    "end": 8.96
    }
   ]
  },
@@ -5545,7 +7045,37 @@
    {
     "text": "For I find no cause in him.",
     "start": 12.72,
-    "end": 14.8
+    "end": 14.74
+   }
+  ]
+ },
+ "sorrowful_3_8-9c4ccbbe6a.mp3": {
+  "duration": 7.6,
+  "lines": [
+   {
+    "text": "And it was the Parasceve of Pasch, about the sixth hour, and he saith to the Jews: Lo your King.",
+    "start": 0.02,
+    "end": 7.54
+   }
+  ]
+ },
+ "sorrowful_3_9-2ae5992b9d.mp3": {
+  "duration": 13.2,
+  "lines": [
+   {
+    "text": "But they cried: Away, away with him, crucify him.",
+    "start": 0.0,
+    "end": 4.34
+   },
+   {
+    "text": "Pilate saith to them: Shall I crucify your King?",
+    "start": 4.66,
+    "end": 8.48
+   },
+   {
+    "text": "The chief Priests answered: We have no King, but Cæsar.",
+    "start": 8.82,
+    "end": 13.1
    }
   ]
  },
@@ -5555,7 +7085,7 @@
    {
     "text": "The Fourth Sorrowful Mystery: The Carrying of the Cross",
     "start": 0.0,
-    "end": 4.4
+    "end": 4.36
    }
   ]
  },
@@ -5580,7 +7110,7 @@
    {
     "text": "For my yoke is sweet, and my burden light.",
     "start": 0.02,
-    "end": 3.68
+    "end": 3.6
    }
   ]
  },
@@ -5610,7 +7140,7 @@
    {
     "text": "And there followed him a great multitude of people, and of women which bewailed and lamented him.",
     "start": 0.0,
-    "end": 6.48
+    "end": 6.4
    }
   ]
  },
@@ -5620,7 +7150,7 @@
    {
     "text": "But Jesus turning to them, said: Daughters of Jerusalem, weep not upon me, but weep upon yourselves, and upon your children.",
     "start": 0.02,
-    "end": 9.68
+    "end": 9.6
    }
   ]
  },
@@ -5638,9 +7168,14 @@
   "duration": 13.44,
   "lines": [
    {
-    "text": "O all ye that pass by the way, attend, and see if there be sorrow like to my sorrow: because he hath made vintage of me, as our Lord hath spoken in the day of the wrath of his fury.",
+    "text": "O all ye that pass by the way, attend, and see if there be sorrow like to my sorrow:",
     "start": 0.0,
-    "end": 13.44
+    "end": 6.68
+   },
+   {
+    "text": "because he hath made vintage of me, as our Lord hath spoken in the day of the wrath of his fury.",
+    "start": 7.08,
+    "end": 13.36
    }
   ]
  },
@@ -5650,7 +7185,7 @@
    {
     "text": "And he said to all: If any man will come after me, let him deny himself, and take up his cross daily, and follow me.",
     "start": 0.0,
-    "end": 9.04
+    "end": 8.94
    }
   ]
  },
@@ -5660,7 +7195,7 @@
    {
     "text": "Take up my yoke upon you, and learn of me, because I am meek, and humble of heart: and you shall find rest to your souls.",
     "start": 0.0,
-    "end": 9.12
+    "end": 9.06
    }
   ]
  },
@@ -5670,7 +7205,7 @@
    {
     "text": "The Fifth Sorrowful Mystery: The Crucifixion",
     "start": 0.0,
-    "end": 3.84
+    "end": 3.76
    }
   ]
  },
@@ -5695,7 +7230,7 @@
    {
     "text": "And saying this, he gave up the ghost.",
     "start": 7.86,
-    "end": 10.64
+    "end": 10.54
    }
   ]
  },
@@ -5710,7 +7245,7 @@
    {
     "text": "But they dividing his garments, did cast lots.",
     "start": 6.0,
-    "end": 9.6
+    "end": 9.56
    }
   ]
  },
@@ -5730,7 +7265,7 @@
    {
     "text": "And Jesus said to him: Amen I say to thee; this day thou shalt be with me in Paradise.",
     "start": 0.0,
-    "end": 7.36
+    "end": 7.3
    }
   ]
  },
@@ -5740,7 +7275,7 @@
    {
     "text": "When Jesus therefore had seen his mother and the Disciple standing whom he loved, he saith to his mother: Woman, behold thy son.",
     "start": 0.0,
-    "end": 9.68
+    "end": 9.62
    }
   ]
  },
@@ -5755,7 +7290,22 @@
    {
     "text": "And from that hour the Disciple took her to his own.",
     "start": 4.92,
-    "end": 8.32
+    "end": 8.26
+   }
+  ]
+ },
+ "sorrowful_5_7-1e9c5658e2.mp3": {
+  "duration": 13.52,
+  "lines": [
+   {
+    "text": "And about the ninth hour Jesus cried with a mighty voice, saying: Eli, Eli, lamma-sabacthani?",
+    "start": 0.04,
+    "end": 8.2
+   },
+   {
+    "text": "that is, My God, my God, why hast thou forsaken me?",
+    "start": 8.66,
+    "end": 13.46
    }
   ]
  },
@@ -5765,7 +7315,7 @@
    {
     "text": "Afterward Jesus knowing that all things were now consummate, that the scripture might be fulfilled, he saith, I thirst.",
     "start": 0.0,
-    "end": 9.44
+    "end": 9.36
    }
   ]
  },
@@ -5780,7 +7330,7 @@
    {
     "text": "And bowing his head, he gave up the ghost.",
     "start": 5.54,
-    "end": 8.56
+    "end": 8.48
    }
   ]
  },
@@ -5793,24 +7343,44 @@
     "end": 3.2
    },
    {
-    "text": "that we may be made worthy of the promises of Christ. Let us pray.",
+    "text": "that we may be made worthy of the promises of Christ.",
     "start": 3.26,
+    "end": 6.5
+   },
+   {
+    "text": "Let us pray.",
+    "start": 6.94,
     "end": 7.96
    },
    {
-    "text": "Lord Jesus, we now implore, both for the present and for the hour of our death, the intercession of the most Blessed Virgin Mary, Thy Mother, whose holy soul was pierced at the time of Thy Passion by a sword of grief.",
+    "text": "Lord Jesus, we now implore, both for the present and for the hour of our death,",
     "start": 8.36,
+    "end": 13.68
+   },
+   {
+    "text": "the intercession of the most Blessed Virgin Mary, Thy Mother,",
+    "start": 13.68,
+    "end": 17.48
+   },
+   {
+    "text": "whose holy soul was pierced at the time of Thy Passion by a sword of grief.",
+    "start": 18.18,
     "end": 22.86
    },
    {
-    "text": "Grant us this favor, O Savior of the world, Who livest and reignest with the Father and the Holy Spirit,",
+    "text": "Grant us this favor, O Savior of the world,",
     "start": 23.26,
+    "end": 26.08
+   },
+   {
+    "text": "Who livest and reignest with the Father and the Holy Spirit,",
+    "start": 26.44,
     "end": 30.08
    },
    {
     "text": "world without end. Amen.",
     "start": 30.18,
-    "end": 32.48
+    "end": 32.4
    }
   ]
  },
@@ -5840,7 +7410,7 @@
    {
     "text": "Never permit me to be separated from Thee. Amen.",
     "start": 23.9,
-    "end": 27.68
+    "end": 27.64
    }
   ]
  },
@@ -5848,13 +7418,33 @@
   "duration": 23.68,
   "lines": [
    {
-    "text": "Saint Michael the Archangel, defend us in battle. Be our safeguard against the wickedness and snares of the devil.",
+    "text": "Saint Michael the Archangel, defend us in battle.",
     "start": 0.0,
+    "end": 4.0
+   },
+   {
+    "text": "Be our safeguard against the wickedness and snares of the devil.",
+    "start": 4.02,
     "end": 7.74
    },
    {
-    "text": "May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly hosts, by the power of God, cast into hell Satan and all the evil spirits, who prowl about the world seeking the ruin of souls. Amen.",
+    "text": "May God rebuke him, we humbly pray;",
     "start": 8.16,
+    "end": 10.58
+   },
+   {
+    "text": "and do thou, O Prince of the heavenly hosts,",
+    "start": 11.26,
+    "end": 13.92
+   },
+   {
+    "text": "by the power of God, cast into hell Satan and all the evil spirits,",
+    "start": 14.36,
+    "end": 18.86
+   },
+   {
+    "text": "who prowl about the world seeking the ruin of souls. Amen.",
+    "start": 18.86,
     "end": 23.68
    }
   ]
@@ -5863,9 +7453,24 @@
   "duration": 31.36,
   "lines": [
    {
-    "text": "Christ with me, Christ before me, Christ behind me, Christ within me, Christ beneath me, Christ above me, Christ at my right hand, Christ at my left, Christ as I lie down, Christ as I sit, Christ as I rise, Christ in the heart of all who think of me, Christ in the mouth of all who speak of me, Christ in every eye that looks on me, Christ in every ear that hears me.",
+    "text": "Christ with me, Christ before me, Christ behind me, Christ within me, Christ beneath me,",
     "start": 0.0,
-    "end": 31.36
+    "end": 8.04
+   },
+   {
+    "text": "Christ above me, Christ at my right hand, Christ at my left, Christ as I lie down, Christ as I sit,",
+    "start": 8.36,
+    "end": 17.26
+   },
+   {
+    "text": "Christ as I rise, Christ in the heart of all who think of me, Christ in the mouth of all who speak of me,",
+    "start": 17.66,
+    "end": 25.58
+   },
+   {
+    "text": "Christ in every eye that looks on me, Christ in every ear that hears me.",
+    "start": 25.82,
+    "end": 31.32
    }
   ]
  },
@@ -5880,7 +7485,7 @@
    {
     "text": "O most merciful Redeemer, Friend and Brother, may I know Thee more clearly, love Thee more dearly, and follow Thee more nearly, day by day. Amen.",
     "start": 10.42,
-    "end": 22.56
+    "end": 22.46
    }
   ]
  },
@@ -5985,7 +7590,7 @@
    {
     "text": "When my body dies, grant that to my soul be given the glory of paradise. Amen.",
     "start": 132.6,
-    "end": 139.2
+    "end": 139.14
    }
   ]
  },
@@ -5993,8 +7598,13 @@
   "duration": 12.48,
   "lines": [
    {
-    "text": "We fly to thy patronage, O holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin.",
+    "text": "We fly to thy patronage, O holy Mother of God;",
     "start": 0.0,
+    "end": 3.72
+   },
+   {
+    "text": "despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin.",
+    "start": 4.08,
     "end": 12.48
    }
   ]
@@ -6020,7 +7630,7 @@
    {
     "text": "Give me only the love of Thee, with Thy grace, and I am rich enough, nor do I ask for anything more. Amen.",
     "start": 18.04,
-    "end": 26.64
+    "end": 26.52
    }
   ]
  },
@@ -6035,7 +7645,7 @@
    {
     "text": "Sweet Heart of Mary, be my salvation.",
     "start": 3.38,
-    "end": 6.56
+    "end": 6.5
    }
   ]
  },
@@ -6043,13 +7653,23 @@
   "duration": 57.84,
   "lines": [
    {
-    "text": "So great a Sacrament, therefore, let us venerate, bowing low; and let the former teaching give way to the new rite; let faith provide its aid for the failing of the senses.",
+    "text": "So great a Sacrament, therefore, let us venerate, bowing low;",
     "start": 0.0,
+    "end": 5.66
+   },
+   {
+    "text": "and let the former teaching give way to the new rite; let faith provide its aid for the failing of the senses.",
+    "start": 5.7,
     "end": 12.98
    },
    {
-    "text": "To the Begetter and the Begotten be praise and jubilation, salvation, honour, and might also, and blessing be to Them; to Him Who proceedeth from Both be equal praise. Amen.",
+    "text": "To the Begetter and the Begotten be praise and jubilation, salvation, honour, and might also, and blessing be to Them;",
     "start": 13.96,
+    "end": 22.88
+   },
+   {
+    "text": "to Him Who proceedeth from Both be equal praise. Amen.",
+    "start": 23.24,
     "end": 27.82
    },
    {
@@ -6058,19 +7678,159 @@
     "end": 31.08
    },
    {
-    "text": "Containing in itself all delight. Let us pray.",
+    "text": "Containing in itself all delight.",
     "start": 31.2,
+    "end": 33.68
+   },
+   {
+    "text": "Let us pray.",
+    "start": 34.34,
     "end": 35.38
    },
    {
-    "text": "O God, Who under a wonderful Sacrament hast left us a memorial of Thy Passion, grant us, we beseech Thee, so to venerate the sacred mysteries of Thy Body and Blood, that we may continually feel within ourselves the fruit of Thy redemption.",
+    "text": "O God, Who under a wonderful Sacrament hast left us a memorial of Thy Passion, grant us, we beseech Thee,",
     "start": 36.28,
+    "end": 44.44
+   },
+   {
+    "text": "so to venerate the sacred mysteries of Thy Body and Blood, that we may continually feel within ourselves the fruit of Thy redemption.",
+    "start": 44.8,
     "end": 53.16
    },
    {
-    "text": "Who livest and reignest world without end. Amen.",
+    "text": "Who livest and reignest world without end.",
     "start": 53.56,
-    "end": 57.84
+    "end": 56.58
+   },
+   {
+    "text": "Amen.",
+    "start": 57.0,
+    "end": 57.76
+   }
+  ]
+ },
+ "te_deum-f72eb616c0.mp3": {
+  "duration": 126.64,
+  "lines": [
+   {
+    "text": "We praise Thee, O God: we acknowledge Thee to be the Lord.",
+    "start": 0.0,
+    "end": 4.36
+   },
+   {
+    "text": "Thee, the eternal Father, all the earth doth worship.",
+    "start": 4.74,
+    "end": 8.68
+   },
+   {
+    "text": "To Thee all the Angels, to Thee the heavens and all the Powers, to Thee the Cherubim and Seraphim cry out with unceasing voice:",
+    "start": 9.06,
+    "end": 19.01
+   },
+   {
+    "text": "Holy, Holy, Holy, Lord God of hosts.",
+    "start": 19.02,
+    "end": 23.12
+   },
+   {
+    "text": "The heavens and the earth are full of the majesty of Thy glory.",
+    "start": 23.46,
+    "end": 27.54
+   },
+   {
+    "text": "Thee the glorious choir of the Apostles, Thee the praiseworthy company of the Prophets, Thee the white-robed army of Martyrs doth praise.",
+    "start": 28.5,
+    "end": 38.5
+   },
+   {
+    "text": "Thee the holy Church throughout the whole world doth confess: the Father of boundless majesty;",
+    "start": 38.9,
+    "end": 45.48
+   },
+   {
+    "text": "Thine adorable, true and only Son; and the Holy Ghost, the Paraclete.",
+    "start": 45.76,
+    "end": 51.16
+   },
+   {
+    "text": "Thou, O Christ, art the King of glory.",
+    "start": 52.14,
+    "end": 55.26
+   },
+   {
+    "text": "Thou art the everlasting Son of the Father.",
+    "start": 55.62,
+    "end": 58.68
+   },
+   {
+    "text": "Thou, when Thou wouldst take manhood upon Thee to set man free, didst not shrink from the Virgin's womb.",
+    "start": 59.22,
+    "end": 66.06
+   },
+   {
+    "text": "Thou, having overcome the sting of death, didst open the kingdom of heaven to them that believe.",
+    "start": 66.6,
+    "end": 72.9
+   },
+   {
+    "text": "Thou sittest at the right hand of God, in the glory of the Father.",
+    "start": 73.42,
+    "end": 77.66
+   },
+   {
+    "text": "Thou art believed to be the Judge who shall come.",
+    "start": 78.08,
+    "end": 81.12
+   },
+   {
+    "text": "We beseech Thee, therefore, come to the help of Thy servants, whom Thou hast redeemed with Thy precious blood.",
+    "start": 82.04,
+    "end": 88.88
+   },
+   {
+    "text": "Make them to be numbered with Thy Saints in glory everlasting.",
+    "start": 89.4,
+    "end": 93.58
+   },
+   {
+    "text": "Save Thy people, O Lord, and bless Thine inheritance.",
+    "start": 94.54,
+    "end": 98.44
+   },
+   {
+    "text": "Rule them, and lift them up for ever.",
+    "start": 98.82,
+    "end": 101.36
+   },
+   {
+    "text": "Every day we bless Thee.",
+    "start": 101.82,
+    "end": 103.66
+   },
+   {
+    "text": "And we praise Thy name for ever, and for ever and ever.",
+    "start": 103.94,
+    "end": 107.94
+   },
+   {
+    "text": "Deign, O Lord, to keep us this day without sin.",
+    "start": 108.76,
+    "end": 112.3
+   },
+   {
+    "text": "Have mercy on us, O Lord, have mercy on us.",
+    "start": 112.84,
+    "end": 116.32
+   },
+   {
+    "text": "Let Thy mercy, O Lord, be upon us, as we have hoped in Thee.",
+    "start": 116.78,
+    "end": 121.02
+   },
+   {
+    "text": "In Thee, O Lord, have I hoped: let me not be confounded for ever.",
+    "start": 121.68,
+    "end": 126.54
    }
   ]
  },
@@ -6088,8 +7848,13 @@
     "end": 15.42
    },
    {
-    "text": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    "text": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
     "start": 16.2,
+    "end": 25.52
+   },
+   {
+    "text": "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    "start": 25.56,
     "end": 32.32
    },
    {
@@ -6150,7 +7915,7 @@
    {
     "text": "Thou art all fair, O Mary, and the original stain is not in thee.",
     "start": 0.0,
-    "end": 5.06
+    "end": 5.46
    },
    {
     "text": "Thou art the glory of Jerusalem, thou art the joy of Israel, thou art the honour of our people, thou art the advocate of sinners.",
@@ -6168,19 +7933,34 @@
     "end": 30.1
    },
    {
-    "text": "Pray for us to the Father, whose Son thou didst bring forth. Let us pray.",
+    "text": "Pray for us to the Father, whose Son thou didst bring forth.",
     "start": 30.54,
+    "end": 34.22
+   },
+   {
+    "text": "Let us pray.",
+    "start": 35.32,
     "end": 36.36
    },
    {
-    "text": "O God, who by the Immaculate Conception of the Virgin didst prepare a worthy dwelling for Thy Son; we beseech Thee that, as by the foreseen death of that same Son Thou didst preserve her from every stain, so Thou wouldst grant us also, made pure by her intercession, to come unto Thee.",
+    "text": "O God, who by the Immaculate Conception of the Virgin didst prepare a worthy dwelling for Thy Son;",
     "start": 37.44,
+    "end": 43.86
+   },
+   {
+    "text": "we beseech Thee that, as by the foreseen death of that same Son Thou didst preserve her from every stain,",
+    "start": 44.28,
+    "end": 51.6
+   },
+   {
+    "text": "so Thou wouldst grant us also, made pure by her intercession, to come unto Thee.",
+    "start": 51.6,
     "end": 57.5
    },
    {
     "text": "Through the same Christ our Lord. Amen.",
     "start": 57.86,
-    "end": 60.88
+    "end": 60.8
    }
   ]
  },
@@ -6190,7 +7970,7 @@
    {
     "text": "I am all Thine, and all that I have is Thine, O most loving Jesus, through Mary, Thy most holy Mother.",
     "start": 0.0,
-    "end": 8.4
+    "end": 8.36
    }
   ]
  },
@@ -6230,7 +8010,7 @@
    {
     "text": "Now to the Father and the Son, Who rose from death, be glory given, with Thou, O holy Comforter, henceforth by all in earth and heaven. Amen.",
     "start": 71.62,
-    "end": 83.28
+    "end": 83.18
    }
   ]
  },
@@ -6285,7 +8065,7 @@
    {
     "text": "Give the reward of virtue, give a saving end, give everlasting joy. Amen. Alleluia.",
     "start": 52.92,
-    "end": 60.0
+    "end": 61.1
    }
   ]
  },
@@ -6298,14 +8078,24 @@
     "end": 1.0
    },
    {
-    "text": "Visit, we beseech Thee, O Lord, this dwelling, and drive far from it all snares of the enemy; let Thy holy angels dwell herein to preserve us in peace; and may Thy blessing be upon us always.",
+    "text": "Visit, we beseech Thee, O Lord, this dwelling, and drive far from it all snares of the enemy;",
     "start": 2.08,
+    "end": 8.9
+   },
+   {
+    "text": "let Thy holy angels dwell herein to preserve us in peace; and may Thy blessing be upon us always.",
+    "start": 9.4,
     "end": 16.46
    },
    {
-    "text": "Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+    "text": "Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
     "start": 16.84,
-    "end": 26.8
+    "end": 25.72
+   },
+   {
+    "text": "Amen.",
+    "start": 26.0,
+    "end": 26.68
    }
   ]
  }
