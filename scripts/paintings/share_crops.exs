@@ -96,7 +96,8 @@ File.write!(
 
 # The novenas' own art, where it is none of the paintings above.
 novena_alts = %{
-  "our_lady_of_guadalupe_novena" => "Our Lady of Guadalupe, the image on St Juan Diego's tilma"
+  "our_lady_of_guadalupe_novena" => "Our Lady of Guadalupe, the image on St Juan Diego's tilma",
+  "our_mother_of_perpetual_help_novena" => "Our Mother of Perpetual Help, after the icon in Rome"
 }
 
 painted = MapSet.new(manifest["paintings"], & &1["name"])

@@ -11,8 +11,8 @@ defmodule LumenViae.Rosary.ExaminationOfConscienceTest do
   alias LumenViae.Rosary.PrayerBook.Spanish
 
   @id "examination_of_conscience"
-  @version 20_261_222_033_000
-  @path "priv/repo/migrations/20261222033000_print_the_1925_examination_of_conscience.exs"
+  @version 20_261_222_040_000
+  @path "priv/repo/migrations/20261222040000_print_the_1925_examination_of_conscience.exs"
 
   # The questions under each of the eleven headings, as the book prints them
   @questions [5, 13, 4, 3, 4, 6, 3, 7, 2, 6, 9]
