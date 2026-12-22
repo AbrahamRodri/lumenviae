@@ -249,7 +249,13 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
         </div>
       </.sheet>
 
-      <.sheet name="more" title={@heading} kicker={@author} open={@sheet}>
+      <%!-- A set named for its author (most are) says the name once. --%>
+      <.sheet
+        name="more"
+        title={@heading}
+        kicker={if(@author != @heading, do: @author)}
+        open={@sheet}
+      >
         <:subtitle :if={@subheading}>{@subheading}</:subtitle>
 
         <fieldset>
