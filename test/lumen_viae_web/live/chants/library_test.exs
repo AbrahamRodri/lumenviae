@@ -87,6 +87,14 @@ defmodule LumenViaeWeb.Live.Chants.LibraryTest do
       refute Library.says_setting?(named, ["Mass of the Angels", nil])
       assert Library.says_setting?(named, ["The Ordinary of the Mass"])
 
+      day = %{
+        english_title: "Hail, Star of the Sea",
+        latin_title: "Ave Maris Stella",
+        setting: "Saturday melody"
+      }
+
+      assert Library.setting_mid_line(day) == "Saturday melody"
+
       said = %{english_title: "The Creed", latin_title: "Credo III", setting: "Credo III"}
       assert Library.setting_mid_line(said) == nil
     end

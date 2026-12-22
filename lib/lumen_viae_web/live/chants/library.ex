@@ -467,8 +467,10 @@ defmodule LumenViaeWeb.Live.Chants.Library do
 
   @doc """
   The distinct setting after a "·": "simple melody", but a name keeps its
-  capitals ("Mass of the Angels").
+  capitals ("Mass of the Angels"), and so does a day ("Saturday melody").
   """
+  @days ~w(Monday Tuesday Wednesday Thursday Friday Saturday Sunday)
+
   def setting_mid_line(chant) do
     case distinct_setting(chant) do
       nil ->
@@ -481,7 +483,9 @@ defmodule LumenViaeWeb.Live.Chants.Library do
           |> Enum.drop(1)
           |> Enum.any?(&(&1 != "" and String.upcase(String.first(&1)) == String.first(&1)))
 
-        if named?, do: setting, else: String.downcase(setting)
+        day? = Enum.any?(@days, &String.starts_with?(setting, &1 <> " "))
+
+        if named? or day?, do: setting, else: String.downcase(setting)
     end
   end
 
