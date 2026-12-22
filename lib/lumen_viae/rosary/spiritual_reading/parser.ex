@@ -32,7 +32,7 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
 
   @doc """
   Cuts `text` by `info`'s rules (a catalogue book: `parsing`,
-  `chapter_titles`, `heading_overrides`). Answers
+  `chapter_titles`, `heading_overrides`, `title_overrides`). Answers
   `%{book_id:, chapters: [%{id:, part:, heading:, title:, paragraphs:, notes:}]}`,
   `id` the chapter's index from 0.
   """
@@ -151,7 +151,7 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
 
       # An edition that prints no titles takes the curated ones; a
       # misprinted heading its correction.
-      title = curated_title(info, index, title)
+      title = corrected_title(info, index, curated_title(info, index, title))
       heading = corrected_heading(info, index, heading)
 
       {prose, notes} = split_notes(paragraphs(lines), rules.note_pattern)
@@ -228,6 +228,14 @@ defmodule LumenViae.Rosary.SpiritualReading.Parser do
       titles when is_list(titles) -> Enum.at(titles, index)
       _none -> nil
     end
+  end
+
+  # A misprint in the edition's own title, put right by index. `Map.get`:
+  # a book cut by an older catalogue entry has no such list.
+  defp corrected_title(info, index, title) do
+    Enum.find_value(Map.get(info, :title_overrides) || [], title, fn override ->
+      if override.chapter == index, do: override.title
+    end)
   end
 
   defp corrected_heading(info, index, heading) do

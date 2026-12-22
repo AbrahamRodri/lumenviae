@@ -727,6 +727,10 @@ defmodule LumenViaeWeb.JsonApi.LibraryTest do
                %{"chapter" => 54, "heading" => "Meditations for the Feasts of Mary"}
              ]
 
+      assert glories["title_overrides"] == [
+               %{"chapter" => 9, "title" => "Mary, the Hope of Sinners"}
+             ]
+
       confessions = Enum.find(books, &(&1["id"] == "confessions-of-st-augustine"))
       assert length(confessions["chapter_titles"]) == 13
 

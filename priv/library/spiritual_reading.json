@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-14T02:45:00Z",
+  "updated_at": "2026-12-22T00:05:00Z",
   "books": [
     {
       "id": "imitation-of-christ",
@@ -28,7 +28,8 @@
         "maximum_title_length": 140
       },
       "chapter_titles": null,
-      "heading_overrides": []
+      "heading_overrides": [],
+      "title_overrides": []
     },
     {
       "id": "story-of-a-soul",
@@ -243,7 +244,8 @@
         "maximum_title_length": 140
       },
       "chapter_titles": null,
-      "heading_overrides": []
+      "heading_overrides": [],
+      "title_overrides": []
     },
     {
       "id": "confessions-of-st-augustine",
@@ -286,7 +288,8 @@
         "Heaven and earth unformed",
         "The Spirit, and the seventh day"
       ],
-      "heading_overrides": []
+      "heading_overrides": [],
+      "title_overrides": []
     },
     {
       "id": "glories-of-mary",
@@ -322,6 +325,12 @@
           "chapter": 54,
           "heading": "Meditations for the Feasts of Mary"
         }
+      ],
+      "title_overrides": [
+        {
+          "chapter": 9,
+          "title": "Mary, the Hope of Sinners"
+        }
       ]
     },
     {
@@ -351,7 +360,8 @@
         "maximum_title_length": 140
       },
       "chapter_titles": null,
-      "heading_overrides": []
+      "heading_overrides": [],
+      "title_overrides": []
     }
   ]
 }

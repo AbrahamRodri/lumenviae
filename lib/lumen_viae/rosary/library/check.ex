@@ -229,6 +229,7 @@ defmodule LumenViae.Rosary.Library.Check do
     parsing = book["parsing"] || %{}
     track = book["track_mapping"] || %{}
     overrides = list(book["heading_overrides"])
+    titles = list(book["title_overrides"])
 
     errors =
       required(book, ~w(id title author blurb)) ++
@@ -256,6 +257,17 @@ defmodule LumenViae.Rosary.Library.Check do
           do: "a heading override needs a chapter index from 0"
         ) ++
         for(override <- overrides, error <- required(override, ~w(heading)), do: error) ++
+        for(
+          override <- titles,
+          not (is_integer(override["chapter"]) and override["chapter"] >= 0),
+          do: "a title override needs a chapter index from 0"
+        ) ++
+        for(override <- titles, error <- required(override, ~w(title)), do: error) ++
+        for(
+          {chapter, count} <- Enum.frequencies(Enum.map(titles, & &1["chapter"])),
+          count > 1,
+          do: "chapter #{inspect(chapter)} has more than one title override"
+        ) ++
         for(
           {chapter, count} <- Enum.frequencies(Enum.map(overrides, & &1["chapter"])),
           count > 1,

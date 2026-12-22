@@ -157,6 +157,16 @@ defmodule LumenViae.Rosary.SpiritualReadingParserTest do
     assert second.title == "Curated Two"
   end
 
+  test "a title override corrects the printed title by index" do
+    info =
+      Map.put(info(), :title_overrides, [%{chapter: 1, title: "The Second Title, Corrected"}])
+
+    assert Enum.map(parse(info).chapters, & &1.title) == [
+             "The Dawn",
+             "The Second Title, Corrected"
+           ]
+  end
+
   test "a heading override replaces the printed heading by index" do
     info = %{info() | heading_overrides: [%{chapter: 1, heading: "Chapter LXI"}]}
     assert Enum.map(parse(info).chapters, & &1.heading) == ["Chapter I", "Chapter LXI"]
