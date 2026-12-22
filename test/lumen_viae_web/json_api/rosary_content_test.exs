@@ -193,7 +193,7 @@ defmodule LumenViaeWeb.JsonApi.RosaryContentTest do
         |> v2_response(200)
         |> get_in(["data", "attributes"])
 
-      assert length(attributes["quotes"]["items"]) == 16
+      assert length(attributes["quotes"]["items"]) == 17
       assert length(attributes["milestones"]) == 12
 
       assert Enum.map(attributes["reminders"]["groups"], &length(&1["messages"])) == [
@@ -384,13 +384,17 @@ defmodule LumenViaeWeb.JsonApi.RosaryContentTest do
       assert attributes["version"] == Current.stamp(Schedule.current_year(), [], "es").version
     end
 
-    test "no quote is Sheen's or marked for the credits only, in English and Spanish" do
+    test "credit_in_credits_only on Sheen's quote alone, in English and Spanish" do
       for query <- ["", "&lang=es"] do
         items = attributes(build_conn(), query)["quotes"]["items"]
+        {marked, others} = Enum.split_with(items, &Map.has_key?(&1, "credit_in_credits_only"))
 
-        assert length(items) == 16
-        refute Enum.any?(items, &Map.has_key?(&1, "credit_in_credits_only"))
-        refute Enum.any?(items, &(&1["author"] =~ "Sheen"))
+        assert [%{"credit_in_credits_only" => true, "text" => text}] = marked
+
+        assert text =~
+                 ~r/^(The Rosary is the book of the blind|El Rosario es el libro de los ciegos)/
+
+        assert length(others) == 16
       end
     end
   end

@@ -7,9 +7,9 @@ defmodule LumenViae.Rosary.RosaryContent.Quotes do
 
   A quote is a plain map, not its typed struct, so `ai_translated` is
   there only on a quote whose Spanish is the team's translation, and
-  `credit_in_credits_only` only on a quote credited in the app's credits
-  rather than under it (none today); every other quote reads exactly as
-  before.
+  `credit_in_credits_only` only on the one quote credited in the app's
+  credits rather than under it (Fulton J. Sheen's); every other quote
+  reads exactly as before.
   """
   use Ash.Resource.Calculation
 

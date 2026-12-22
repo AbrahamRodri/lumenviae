@@ -40,11 +40,11 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       saints: [
         {"augustine", "San Agustín"},
         {"aquinas", "Santo Tomás de Aquino"},
-        {"newman", "San John Henry Newman"},
+        {"sheen", "Beato Fulton J. Sheen"},
         {"ignatius", "San Ignacio de Loyola"},
         {"emmerich", "Beata Ana Catalina Emmerick"}
       ],
-      # Newman wrote in English, and a translation is never invented.
+      # Sheen wrote in English, and a translation is never invented.
       quote: nil,
       bands: [
         %{
@@ -132,17 +132,17 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       saints: [
         {"augustine", "St. Augustine"},
         {"aquinas", "St. Thomas Aquinas"},
-        {"newman", "St. John Henry Newman"},
+        {"sheen", "Bl. Fulton J. Sheen"},
         {"ignatius", "St. Ignatius of Loyola"},
         {"emmerich", "Bl. Anne Catherine Emmerich"}
       ],
-      # Verbatim from his meditation on the second Glorious Mystery, as the
-      # app shows it (Meditations and Devotions, 1893: public domain).
+      # Verbatim from his meditation on the fourth Sorrowful Mystery. His
+      # sets are archived; Abraham, 22 December 2026: "sheen quote and his
+      # image is fine".
       quote: %{
-        from: "The Ascension",
-        text:
-          "My Lord, I follow Thee up to heaven; as Thou goest up, my heart and mind go with Thee.",
-        by: "St. John Henry Newman"
+        from: "The Carrying of the Cross",
+        text: "Any cross would be easy to bear if we could only tailor it to fit ourselves.",
+        by: "Blessed Fulton J. Sheen"
       },
       bands: [
         %{
