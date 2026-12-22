@@ -1,8 +1,8 @@
 defmodule LumenViaeWeb.Live.Pray.AfterPrayerQuoteTest do
   @moduledoc """
-  The line for after praying shows its author under it, except one
-  marked `credit_in_credits_only`, which is credited in the app's credits.
-  No quote is marked today.
+  The line for after praying shows its author under it, except Fulton J.
+  Sheen's, which is credited in the app's credits only (Abraham, 5 November
+  2026: "keep it credit in the credit menu only").
   """
   use ExUnit.Case, async: true
 
@@ -11,6 +11,12 @@ defmodule LumenViaeWeb.Live.Pray.AfterPrayerQuoteTest do
   alias LumenViaeWeb.Live.Pray.Completion
   alias LumenViaeWeb.Live.Pray.Sequence
 
+  defp quote_on(pred) do
+    Date.range(~D[2026-01-01], ~D[2026-12-31])
+    |> Enum.map(&Sequence.quote_after_praying/1)
+    |> Enum.find(pred)
+  end
+
   defp render_quote(quote) do
     (&Completion.after_prayer_quote/1)
     |> render_component(quote: quote)
@@ -18,21 +24,18 @@ defmodule LumenViaeWeb.Live.Pray.AfterPrayerQuoteTest do
   end
 
   test "a credits-only quote shows its words and no author line" do
-    doc =
-      render_quote(%{
-        "text" => "Pray always.",
-        "author" => "An Author",
-        "source" => nil,
-        "credit_in_credits_only" => true
-      })
+    quote = quote_on(& &1["credit_in_credits_only"])
+    assert quote["author"] =~ "Sheen"
 
-    assert Floki.text(Floki.find(doc, "blockquote")) =~ "Pray always."
+    doc = render_quote(quote)
+
+    assert Floki.text(Floki.find(doc, "blockquote")) =~ String.slice(quote["text"], 0, 40)
     assert Floki.find(doc, "figcaption") == []
-    refute Floki.raw_html(doc) =~ "An Author"
+    refute Floki.raw_html(doc) =~ "Sheen"
   end
 
   test "every other quote keeps its author under it" do
-    quote = Sequence.quote_after_praying(~D[2026-12-21])
+    quote = quote_on(&(!&1["credit_in_credits_only"]))
 
     doc = render_quote(quote)
     assert Floki.text(Floki.find(doc, "figcaption")) =~ quote["author"]

@@ -3224,7 +3224,7 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
     background: var(--color-night);
   }
 
-  /* The saints: five gilded holy cards on a shallow arc, Newman in the
+  /* The saints: five gilded holy cards on a shallow arc, Sheen in the
      middle and in front. */
   .app-c__saints {
     position: relative;

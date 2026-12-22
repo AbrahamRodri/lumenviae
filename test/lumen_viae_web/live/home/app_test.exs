@@ -60,7 +60,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       assert Enum.flat_map(saints, &Floki.attribute(&1, "alt")) == [
                "St. Augustine",
                "St. Thomas Aquinas",
-               "St. John Henry Newman",
+               "Bl. Fulton J. Sheen",
                "St. Ignatius of Loyola",
                "Bl. Anne Catherine Emmerich"
              ]
@@ -78,7 +78,7 @@ defmodule LumenViaeWeb.Live.Home.AppTest do
       {:ok, _view, spanish} = live(conn, "/app?lang=es")
 
       assert english =~
-               "My Lord, I follow Thee up to heaven; as Thou goest up, my heart and mind go with Thee."
+               "Any cross would be easy to bear if we could only tailor it to fit ourselves."
 
       refute spanish =~ "app-quote"
     end

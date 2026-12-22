@@ -158,7 +158,7 @@ defmodule LumenViaeWeb.Graphql.RosaryContentTest do
                }
              end)
 
-    refute Enum.any?(content["quotes"]["items"], & &1["creditInCreditsOnly"])
+    assert Enum.count(content["quotes"]["items"], & &1["creditInCreditsOnly"]) == 1
     assert content["milestones"] == Content.milestones()
     assert content["labels"] == LabelsSection.section()
   end
