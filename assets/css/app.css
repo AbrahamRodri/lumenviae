@@ -9615,6 +9615,37 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
     border-top: 1px solid rgba(227, 188, 91, 0.08);
   }
 
+  /* A chapter that holds sections (the Glories of Mary's "Chapter III,
+     Hail, our hope"): its number and name over the rows that are its
+     sections. With every one of its rows folded into "earlier chapters",
+     it folds with them. */
+  .sr-group:not(:has([data-role="row-item"]:not([hidden]))) {
+    display: none;
+  }
+
+  .sr-group__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 1rem 0 0.375rem;
+  }
+
+  .sr-group__num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gilt);
+  }
+
+  .sr-group__name {
+    font-family: var(--font-garamond);
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+
   /* A row with its listen chip: the link takes the width, the chip (and
      where the voice was left) stand at its right. */
   .sr-rows__item {

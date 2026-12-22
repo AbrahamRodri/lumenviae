@@ -92,7 +92,8 @@ defmodule LumenViae.Rosary.LibraryTest do
     "spiritual_reading.json" => [
       {~U[2026-10-29 01:00:00Z], "f30d1197ef8ce10d"},
       {~U[2026-11-14 02:45:00Z], "5c1e4c10da5cd476"},
-      {~U[2026-12-22 00:05:00Z], "3f7c2bc2bc209c28"}
+      {~U[2026-12-22 00:05:00Z], "3f7c2bc2bc209c28"},
+      {~U[2026-12-22 00:40:00Z], "449771b2e6a2e739"}
     ]
   }
 

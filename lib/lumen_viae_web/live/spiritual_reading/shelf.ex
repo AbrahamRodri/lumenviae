@@ -186,6 +186,20 @@ defmodule LumenViaeWeb.Live.SpiritualReading.Shelf do
     runs
   end
 
+  @doc """
+  A run's chapters as the contents set them: each stretch of sections
+  under the chapter that holds them (the Glories of Mary's "Chapter III,
+  Hail, our hope" over its two sections), and the chapters that stand
+  alone as a stretch with no heading.
+  """
+  def groups(chapters) do
+    chapters
+    |> Enum.chunk_by(&Map.get(&1, :group))
+    |> Enum.map(fn [first | _rest] = set ->
+      %{heading: Map.get(first, :group), title: Map.get(first, :group_title), chapters: set}
+    end)
+  end
+
   @doc "Whether the book is printed in parts, so its page pins and indexes them."
   def parts?(runs), do: Enum.count(runs, & &1.title) > 1
 

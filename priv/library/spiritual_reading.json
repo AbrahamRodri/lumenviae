@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T00:05:00Z",
+  "updated_at": "2026-12-22T00:40:00Z",
   "books": [
     {
       "id": "imitation-of-christ",
@@ -23,6 +23,7 @@
         "stop_pattern": null,
         "note_pattern": "\\(\\d+\\)",
         "drop_pattern": null,
+        "group_pattern": null,
         "title_runs_to_blank_gap": false,
         "minimum_chapter_length": 500,
         "maximum_title_length": 140
@@ -239,6 +240,7 @@
         "stop_pattern": "^COUNSELS AND REMINISCENCES",
         "note_pattern": "\\[\\d+\\]",
         "drop_pattern": "^(END OF THE AUTOBIOGRAPHY|THE AUTOBIOGRAPHY OF SOEUR THÉRÈSE|HERSELF: \"THE STORY OF THE SPRINGTIME)",
+        "group_pattern": null,
         "title_runs_to_blank_gap": false,
         "minimum_chapter_length": 500,
         "maximum_title_length": 140
@@ -269,6 +271,7 @@
         "stop_pattern": null,
         "note_pattern": null,
         "drop_pattern": null,
+        "group_pattern": null,
         "title_runs_to_blank_gap": false,
         "minimum_chapter_length": 500,
         "maximum_title_length": 140
@@ -315,6 +318,7 @@
         "stop_pattern": "^FOOTNOTES$",
         "note_pattern": null,
         "drop_pattern": "^MEDITATION$",
+        "group_pattern": "^CHAPTER [IVX]+\\.$",
         "title_runs_to_blank_gap": false,
         "minimum_chapter_length": 500,
         "maximum_title_length": 140
@@ -355,6 +359,7 @@
         "stop_pattern": null,
         "note_pattern": null,
         "drop_pattern": null,
+        "group_pattern": null,
         "title_runs_to_blank_gap": false,
         "minimum_chapter_length": 500,
         "maximum_title_length": 140

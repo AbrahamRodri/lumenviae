@@ -242,10 +242,13 @@ defmodule LumenViae.Rosary.Library.Check do
         track_errors(track) ++
         archive_errors(book["archive_recording"]) ++
         required(parsing, ~w(chapter_pattern)) ++
-        optional(parsing, ~w(part_pattern start_pattern stop_pattern note_pattern drop_pattern)) ++
+        optional(
+          parsing,
+          ~w(part_pattern start_pattern stop_pattern note_pattern drop_pattern group_pattern)
+        ) ++
         for(
           key <-
-            ~w(chapter_pattern part_pattern start_pattern stop_pattern note_pattern drop_pattern),
+            ~w(chapter_pattern part_pattern start_pattern stop_pattern note_pattern drop_pattern group_pattern),
           is_binary(parsing[key]),
           match?({:error, _}, Regex.compile(parsing[key], "u")),
           do: "#{key} is not a regular expression"
