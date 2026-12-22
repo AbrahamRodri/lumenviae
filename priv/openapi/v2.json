@@ -5558,6 +5558,10 @@
                           "nullable": true,
                           "type": "string"
                         },
+                        "group_pattern": {
+                          "nullable": true,
+                          "type": "string"
+                        },
                         "maximum_title_length": {
                           "type": "integer"
                         },

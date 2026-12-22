@@ -50,7 +50,16 @@ defmodule LumenViae.Rosary.SpiritualReadingTextTest do
     book = Rosary.read_spiritual_book!("practice-of-the-presence-of-god")
     assert book.status == :ok
     assert length(book.contents) == 20
-    assert hd(book.contents) == %{id: 0, part: nil, heading: "Preface", title: nil}
+
+    assert hd(book.contents) == %{
+             id: 0,
+             part: nil,
+             group: nil,
+             group_title: nil,
+             heading: "Preface",
+             title: nil
+           }
+
     assert book.chapter == nil
     assert book.fingerprint =~ ~r/^[0-9a-f]{8}$/
 

@@ -32,6 +32,10 @@ defmodule LumenViae.Rosary.Types.SpiritualBookParsing do
     field :drop_pattern, :string,
       description: "Lines left out wherever they stand (printer's half-titles), or null."
 
+    field :group_pattern, :string,
+      description:
+        "A line that opens a chapter of sections (`^CHAPTER [IVX]+\\.$` where the sections are what `chapter_pattern` cuts), or null. The lines under it, up to the next cut, name it, and are no part of the section before; the sections that follow belong to it until a part, another such line, or a cut that this pattern also matches. A client that does not read it cuts the book as before."
+
     field :title_runs_to_blank_gap, :boolean,
       allow_nil?: false,
       description:

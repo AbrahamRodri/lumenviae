@@ -1374,7 +1374,17 @@ here, with a new `version`, instead of in an app release.
   - `parsing`: `chapter_pattern` (required), `part_pattern`,
     `start_pattern`, `stop_pattern`, `note_pattern`, `drop_pattern` (each
     a regular expression or null), `title_runs_to_blank_gap`,
-    `minimum_chapter_length` (500) and `maximum_title_length` (140). The
+    `minimum_chapter_length` (500) and `maximum_title_length` (140), and
+    `group_pattern` (a regular expression or null, added 22 December
+    2026): a line that opens a chapter of sections where the sections
+    are what `chapter_pattern` cuts (the Glories of Mary's `CHAPTER
+    III.`, over its `SECTION I.` and `SECTION II.`). The lines under it,
+    up to the next cut, name it (the last block: "Hail, our hope"), and
+    are no longer the tail of the section before; the sections after it
+    belong to it until a part, another such line, or a cut this pattern
+    also matches (that book's chapters IX and X, which have no sections).
+    No chapter is added, removed or renumbered. A client that does not
+    read it cuts the book as before. The
     patterns are ICU syntax, read the same by `java.util.regex`, each
     matched against one line at a time with its surrounding spaces
     trimmed. The cutting itself is the iOS app's `LibraryBookParser`;

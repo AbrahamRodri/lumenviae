@@ -64,7 +64,7 @@ defmodule LumenViae.Rosary.SpiritualReading.Text do
   def start_link(opts), do: GenServer.start_link(__MODULE__, opts, name: __MODULE__)
 
   @doc """
-  The book's contents, `{:ok, %{fingerprint:, chapters: [%{id:, part:, heading:, title:}]}}`,
+  The book's contents, `{:ok, %{fingerprint:, chapters: [%{id:, part:, group:, group_title:, heading:, title:}]}}`,
   or `{:error, :unreachable | :unreadable}`. `info` is the book's
   catalogue entry. With `fetch: false` a book this machine does not hold
   yet answers `{:error, :cold}` rather than being fetched.
@@ -177,7 +177,8 @@ defmodule LumenViae.Rosary.SpiritualReading.Text do
 
     contents = %{
       fingerprint: fingerprint,
-      chapters: Enum.map(chapters, &Map.take(&1, [:id, :part, :heading, :title]))
+      chapters:
+        Enum.map(chapters, &Map.take(&1, [:id, :part, :group, :group_title, :heading, :title]))
     }
 
     # The contents last: until they are stored the book reads as missing,
@@ -234,6 +235,13 @@ defmodule LumenViae.Rosary.SpiritualReading.Text do
                  |> Enum.sort_by(& &1.chapter)
                  |> Enum.map_join("\u0003", &"#{&1.chapter}=#{&1.title}"))
             ]
+      end
+
+    # And a rule for chapters of sections, "g" and the pattern.
+    parts =
+      case Map.get(rules, :group_pattern) do
+        nil -> parts
+        pattern -> parts ++ ["g" <> pattern]
       end
 
     parts
