@@ -99,6 +99,17 @@ defmodule LumenViaeWeb.Live.CreditsTest do
       assert has_element?(view, "#book-true-devotion", "Faber")
     end
 
+    test "every quotation shown without its author is credited here", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/credits")
+
+      quotes = LumenViae.Rosary.Content.quotes()["items"]
+      assert [quote] = Enum.filter(quotes, & &1["credit_in_credits_only"])
+
+      assert quote["author"] =~ "Fulton J. Sheen"
+      assert has_element?(view, "#book-worlds-first-love", "The World's First Love")
+      assert has_element?(view, "#book-worlds-first-love", "Fulton J. Sheen, 1952")
+    end
+
     test "the music beneath the Rosary credits each maker and licence", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/credits")
 
