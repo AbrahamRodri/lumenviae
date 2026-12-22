@@ -102,7 +102,7 @@ defmodule LumenViaeWeb.Live.CreditsTest do
     test "every quotation shown without its author is credited here", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/credits")
 
-      quotes = LumenViae.Rosary.{Categories, Content, PrayerAudio}.quotes()["items"]
+      quotes = LumenViae.Rosary.Content.quotes()["items"]
       assert [quote] = Enum.filter(quotes, & &1["credit_in_credits_only"])
 
       assert quote["author"] =~ "Fulton J. Sheen"
