@@ -2681,6 +2681,59 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+/* A short window (a laptop zoomed to 200%, a phone on its side): the bar's
+   two rows and the line about the keys took a third to nearly half of
+   it. There the bar is one row, 44px tall: Back, Play and Next, then the
+   sheets as their glyphs alone (each keeps its name for a screen reader).
+   Only where the window is also wide enough for the one row. */
+@media (max-height: 32em) and (min-width: 35em) {
+  .prayer-bottom-nav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .prayer-bottom-nav__steps {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .prayer-bottom-nav__steps > button {
+    min-height: 2.75rem;
+  }
+
+  /* Amen, in Next's place on the last bead, at the same height. */
+  .prayer-bottom-nav__steps > .btn-gold {
+    padding-block: 0.5rem;
+  }
+
+  .prayer-bottom-nav [data-play],
+  .prayer-bottom-nav [data-pause] {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  #prayer-sheet-row {
+    display: flex;
+    gap: 0.125rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  #prayer-sheet-row button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .prayer-sheet-label,
+  .prayer-key-hint {
+    display: none;
+  }
+}
+
 .prayer-bottom-nav::before {
   content: "";
   position: absolute;

@@ -432,7 +432,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       >
         Aa
       </span>
-      <span class="font-display text-xs uppercase tracking-[0.12em] leading-none">{@label}</span>
+      <span class="prayer-sheet-label font-display text-xs uppercase tracking-[0.12em] leading-none">
+        {@label}
+      </span>
     </button>
     """
   end
@@ -647,7 +649,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
   Back, Play and Next in one row, as the app has them: the three of equal
   weight, Play in the middle when there is a recording, and Amen (which
   completes the Rosary) in Next's place on the last bead. Under them, the
-  row of sheets (`sheet_row/1`).
+  row of sheets (`sheet_row/1`). In a short window the two rows are one,
+  44px tall, the sheets as glyphs without their names (app.css, "A short
+  window").
   """
   def bottom_nav(assigns) do
     ~H"""
@@ -658,7 +662,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
     >
       <.resume_banner :if={@resume} resume={@resume} />
       <div class={[
-        "grid gap-3 items-center max-w-[62ch] mx-auto",
+        "prayer-bottom-nav__steps grid gap-3 items-center max-w-[62ch] mx-auto",
         if(@play != [], do: "grid-cols-[1fr_auto_1fr]", else: "grid-cols-2")
       ]}>
         <button
@@ -695,7 +699,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
         </button>
       </div>
       <.sheet_row sheet={@sheet} read={@read} />
-      <p class="hidden md:block mt-1 text-center font-garamond text-base text-ink-muted">
+      <p class="prayer-key-hint hidden md:block mt-1 text-center font-garamond text-base text-ink-muted">
         Space, Enter or the arrow keys move a bead
       </p>
     </nav>
