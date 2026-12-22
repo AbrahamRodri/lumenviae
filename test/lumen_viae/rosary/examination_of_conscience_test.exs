@@ -80,9 +80,23 @@ defmodule LumenViae.Rosary.ExaminationOfConscienceTest do
     )
   end
 
+  # The version the apps ask for: the book is fetched again only when it moves
+  defp edition do
+    %{rows: rows} =
+      Repo.query!("SELECT version FROM library_editions WHERE document = 'prayer_book'")
+
+    rows
+  end
+
   test "the migration puts the file's words in the database, and down takes them back" do
     book = english()
     insert(book.english, book.origin, true, book.short_credit)
+
+    Repo.query!("""
+    INSERT INTO library_editions (document, version, updated_at)
+    VALUES ('prayer_book', 'before', '2026-12-22 00:00:00')
+    ON CONFLICT (document) DO UPDATE SET version = 'before'
+    """)
 
     migrate(:down)
     [old, "After the Ten Commandments", false, nil] = row()
@@ -90,11 +104,14 @@ defmodule LumenViae.Rosary.ExaminationOfConscienceTest do
 
     migrate(:up)
     assert row() == [book.english, book.origin, true, book.short_credit]
+    assert edition() == [["examination-1925-20261222"]]
   end
 
   test "the migration leaves words edited since alone" do
     insert("Edited in the console.", "Here", false, nil)
+    before = edition()
     migrate(:up)
+    assert edition() == before
     assert row() == ["Edited in the console.", "Here", false, nil]
   end
 end
