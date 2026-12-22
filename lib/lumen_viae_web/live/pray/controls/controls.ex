@@ -458,7 +458,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
         "flex flex-col justify-start text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors",
         if(@pressed,
           do: "border-gilt bg-gilt/15",
-          else: "border-night-border hover:border-night-line"
+          else: "border-night-line hover:border-gilt"
         )
       ]}
     >
