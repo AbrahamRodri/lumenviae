@@ -919,7 +919,8 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
   Text as the searches read it: case and accents let go, and the
   ligatures the Latin is printed with written out, so "regina caeli" finds
   the Regina Cæli, and the older "coel" read as "cael", so "coeli" finds it
-  too (SearchText.fold).
+  too (SearchText.fold). "St." loses its full stop, so "St Joseph" and
+  "St. Joseph" are one however either is written or typed.
   """
   def fold(text) do
     text
@@ -929,6 +930,7 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
     |> String.replace("æ", "ae")
     |> String.replace("œ", "oe")
     |> String.replace("coel", "cael")
+    |> String.replace(~r/\bst\./u, "st")
   end
 
   @doc "Whether two names are one, whatever their case, accents or leading article."

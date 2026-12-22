@@ -58,7 +58,7 @@ defmodule LumenViaeWeb.Live.CreditsTest do
       assert has_element?(view, ~s(#credit-memorare a[href="/prayers/memorare"]))
 
       assert view |> element("#credit-memorare [data-role=origin]") |> render() =~
-               "Attributed to St Bernard of Clairvaux · 12th century"
+               "Attributed to St. Bernard of Clairvaux · 12th century"
     end
 
     test "a novena's painting with its credit and licence pill", %{conn: conn} do

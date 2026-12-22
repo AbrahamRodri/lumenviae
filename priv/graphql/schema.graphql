@@ -73,6 +73,14 @@ type SpiritualBookParsing {
   chapterPattern: String!
 }
 
+type SpiritualBookTitle {
+  "The title shown instead."
+  title: String!
+
+  "The chapter, by index from 0."
+  chapter: Int!
+}
+
 type SpiritualBookTrackMapping {
   "For `sequential`: chapters, by index from 0, the recording passes over (read into another chapter's track); the count carries on past them. Empty otherwise."
   unread: [Int!]!
@@ -90,6 +98,9 @@ type SpiritualBook {
 
   "How the recording's tracks line up with the chapters."
   trackMapping: SpiritualBookTrackMapping!
+
+  "Chapters whose printed title is corrected, by their index from 0: a misprint in the edition's own text. Usually empty. A client that does not read it shows the title as printed."
+  titleOverrides: [SpiritualBookTitle]!
 
   "Its title."
   title: String!

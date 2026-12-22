@@ -59,7 +59,8 @@ defmodule LumenViae.Rosary.LibraryTest do
       {~U[2026-11-23 19:00:00Z], "9c3237fcf26f6dab"},
       {~U[2026-11-23 21:30:00Z], "11f89348aa13d9e8"},
       {~U[2026-12-01 22:20:00Z], "098e2af00e517154"},
-      {~U[2026-12-21 23:45:00Z], "98e03566f77b88dd"}
+      {~U[2026-12-21 23:45:00Z], "98e03566f77b88dd"},
+      {~U[2026-12-22 00:30:00Z], "59f3961be02e519f"}
     ],
     "chant_library.json" => [
       {~U[2026-10-14 02:17:43Z], "46475d99fa86b019"},
@@ -71,7 +72,8 @@ defmodule LumenViae.Rosary.LibraryTest do
       {~U[2026-11-17 18:30:00Z], "8b823ca989d49485"},
       {~U[2026-12-16 08:30:00Z], "18dccc65d7b2148b"},
       {~U[2026-12-16 15:47:32Z], "5f5fed06ba528056"},
-      {~U[2026-12-22 00:45:00Z], "89ded6874a83cec5"}
+      {~U[2026-12-22 00:30:00Z], "87b9bde4c2fd65d8"},
+      {~U[2026-12-22 01:05:00Z], "62bfc0b4ad6f2d69"}
     ],
     "consecration.json" => [
       {~U[2026-10-28 02:30:43Z], "fc067fd951512d2c"},
@@ -90,7 +92,8 @@ defmodule LumenViae.Rosary.LibraryTest do
     ],
     "spiritual_reading.json" => [
       {~U[2026-10-29 01:00:00Z], "f30d1197ef8ce10d"},
-      {~U[2026-11-14 02:45:00Z], "5c1e4c10da5cd476"}
+      {~U[2026-11-14 02:45:00Z], "5c1e4c10da5cd476"},
+      {~U[2026-12-22 00:05:00Z], "3f7c2bc2bc209c28"}
     ]
   }
 
@@ -258,7 +261,7 @@ defmodule LumenViae.Rosary.LibraryTest do
       assert @bridget in our_lord["prayer_ids"]
 
       prayer = Enum.find(book["prayers"], &(&1["id"] == @bridget))
-      assert prayer["origin"] == "Devotion attributed to St Bridget; Scripture Douay-Rheims."
+      assert prayer["origin"] == "Devotion attributed to St. Bridget; Scripture Douay-Rheims."
 
       for word <- ["bridget", "brigid", "birgitta", "twelve years", "precious blood"] do
         assert word in prayer["search_words"]

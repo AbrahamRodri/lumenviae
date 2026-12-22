@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T00:45:00Z",
+  "updated_at": "2026-12-22T01:05:00Z",
   "chants": [
     {
       "audio": {
@@ -4720,7 +4720,7 @@
         "sha256": "5b97fe2719018b1c675468c151e57adc734d23e59f011d0887a782d7a0372457",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/memorare-5b97fe271901.m4a"
       },
-      "detail": "St Bernard's prayer, set to chant",
+      "detail": "St. Bernard's prayer, set to chant",
       "duration": 128.3,
       "english_title": "Remember, O Most Gracious Virgin Mary",
       "group_id": "ourLady",
@@ -7051,7 +7051,7 @@
         "sha256": "0fb0d8b52eec72a57b402f5c8679f1c0ec75ac4fa44f311adceab3f80f55bb96",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/adoro_te-0fb0d8b52eec.m4a"
       },
-      "detail": "St Thomas Aquinas's hymn to the hidden God",
+      "detail": "St. Thomas Aquinas's hymn to the hidden God",
       "duration": 264,
       "english_title": "I Adore Thee Devoutly",
       "group_id": "hymns",
@@ -8096,7 +8096,7 @@
         "sha256": "c86a3bb8ea0ad441128cc41ea365a077d942fd099d174008d216a11c875ad2df",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/panis_angelicus-c86a3bb8ea0a.m4a"
       },
-      "detail": "From St Thomas's hymn for the night prayer of Corpus Christi",
+      "detail": "From St. Thomas's hymn for the night prayer of Corpus Christi",
       "duration": 87,
       "english_title": "Bread of Angels",
       "group_id": "hymns",
@@ -9449,7 +9449,7 @@
         "sha256": "a31a0102e17f26563f835aec5508515c88cfca2ebb7fbfd2e03e09858301358c",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/pange_lingua-a31a0102e17f.m4a"
       },
-      "detail": "St Thomas Aquinas's hymn for Corpus Christi, whose last two verses are the Tantum Ergo",
+      "detail": "St. Thomas Aquinas's hymn for Corpus Christi, whose last two verses are the Tantum Ergo",
       "duration": 219.8,
       "english_title": "Sing, My Tongue, the Saviour's Glory",
       "group_id": "benediction",
@@ -14919,7 +14919,7 @@
       },
       "detail": "Pope Leo XIII's prayer, set to chant",
       "duration": 90,
-      "english_title": "St Michael the Archangel",
+      "english_title": "St. Michael the Archangel",
       "group_id": "hymns",
       "id": "sancte_michael",
       "latin_title": "Sancte Michael Archangele",
@@ -15042,7 +15042,7 @@
         "sha256": "14b86fb7d00d351ec1d6e0d08c1a7c5e076e7a9cc1243432ca1c49df95e0169e",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/ut_queant_laxis-14b86fb7d00d.m4a"
       },
-      "detail": "The hymn of St John the Baptist on June 24, whose lines gave the notes their names: ut, re, mi",
+      "detail": "The hymn of St. John the Baptist on June 24, whose lines gave the notes their names: ut, re, mi",
       "duration": 175.1,
       "english_title": "That Thy Servants May Sing",
       "group_id": "hymns",
@@ -15243,7 +15243,7 @@
       },
       "detail": "For Wednesdays and the month of March",
       "duration": 470.1,
-      "english_title": "The Litany of St Joseph",
+      "english_title": "The Litany of St. Joseph",
       "group_id": "litanies",
       "id": "litany_st_joseph",
       "latin_title": "Litaniæ Sancti Joseph",
@@ -16016,7 +16016,7 @@
         "sha256": "cb12ce717505f79310c188e9140b7e8168871716664a4122cfb09f703ce59aaf",
         "url": "https://s3.us-east-2.amazonaws.com/lumenviae-images/chants/audio/te_joseph-cb12ce717505.m4a"
       },
-      "detail": "The evening hymn of St Joseph",
+      "detail": "The evening hymn of St. Joseph",
       "duration": 197.1,
       "english_title": "Let Heaven Sing Thee, Joseph",
       "group_id": "hymns",
@@ -26898,7 +26898,7 @@
     {
       "chant_id": "te_joseph",
       "id": "st_joseph",
-      "name": "St Joseph",
+      "name": "St. Joseph",
       "painting": "devotion_st_joseph",
       "rule": {
         "day": 19,
@@ -27006,7 +27006,7 @@
     {
       "chant_id": "ut_queant_laxis",
       "id": "st_john_baptist",
-      "name": "The Birth of St John the Baptist",
+      "name": "The Birth of St. John the Baptist",
       "painting": "saint_john_baptist_birth",
       "rule": {
         "day": 24,
@@ -27066,7 +27066,7 @@
     {
       "chant_id": "sancte_michael",
       "id": "st_michael",
-      "name": "St Michael",
+      "name": "St. Michael",
       "painting": "saint_michael",
       "rule": {
         "day": 29,
@@ -27251,7 +27251,7 @@
       "feast_id": "st_joseph",
       "month": 3,
       "occasion_id": null,
-      "title": "The Month of St Joseph"
+      "title": "The Month of St. Joseph"
     },
     {
       "chant_ids": [

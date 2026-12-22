@@ -306,20 +306,24 @@ do what" in docs/ARCHITECTURE.md before adding an action or a policy.
 
 ### Styling
 - Tailwind CSS v4 with a custom theme in `assets/css/app.css`
-- The public site is "Midnight Marian", the iOS app's Marian Blue theme:
-  every page is night (`bg-night`, cards `night-raised`), text `ink-light`
-  and `ink-muted`, one accent `gilt` (filled buttons are gilt with night
-  text), and `sky` for kickers and links.
+- The public site is "Candlelit", the iOS app's default theme: every page
+  is night (`bg-night`, cards `night-raised`), text `ink-light` and
+  `ink-muted`, one accent `gilt` for every label, kicker and action (the
+  filled button is gold with night text), and `sky` for links in running
+  text.
 - Vellum is for long-form reading only: the meditation on the prayer page
   (the reader can switch it to night in the settings pane), the Scripture
   passages on /mysteries and the privacy policy body. On vellum use only
   `vellum-ink`, `vellum-muted` and `vellum-gold`; never gilt, sky or ink.
-- Fonts: Cormorant Garamond (`font-display`) for headings in sentence
-  case; EB Garamond (`font-garamond`) for everything else, with `.kicker`
-  for small tracked-caps labels. No public text below 12px, every control
-  at least 44px. Cinzel, Ovo and Work Sans are admin-only. The two public
-  fonts are self-hosted in `priv/static/fonts` in weights 500 and 600 only
-  (and EB Garamond italic 500); see the fonts block in `app.css`.
+- Fonts: Cinzel (`font-display`) for every heading, label and button;
+  headings are written in title case and never uppercased, labels and
+  buttons are uppercase and tracked (`.kicker` is the small label). EB
+  Garamond (`font-garamond`) for everything read, its italic for every
+  quiet line. No public text below 12px, every control at least 44px.
+  Cinzel Decorative, Ovo and Work Sans are admin-only. The two public fonts
+  are self-hosted in `priv/static/fonts`: Cinzel 400 to 600, EB Garamond
+  500 and 600 and EB Garamond italic 500, and no other weight; see the
+  fonts block in `app.css`.
 - The logo is a gold lancet arch holding a four-pointed star, `<.logo />`
   (the header shows its `:lockup` with the LUMEN VIAE wordmark, the footer
   its `:symbol`). The art in `priv/static/images/logo/` is final: never

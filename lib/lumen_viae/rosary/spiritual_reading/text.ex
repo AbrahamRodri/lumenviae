@@ -219,6 +219,23 @@ defmodule LumenViae.Rosary.SpiritualReading.Text do
         do: parts ++ [Integer.to_string(rules.maximum_title_length)],
         else: parts
 
+    # A corrected title rides after it, again only when the book has one:
+    # "t" and the pairs, as the heading corrections are written.
+    parts =
+      case Map.get(info, :title_overrides) || [] do
+        [] ->
+          parts
+
+        titles ->
+          parts ++
+            [
+              "t" <>
+                (titles
+                 |> Enum.sort_by(& &1.chapter)
+                 |> Enum.map_join("\u0003", &"#{&1.chapter}=#{&1.title}"))
+            ]
+      end
+
     parts
     |> Enum.join("\u0001")
     |> fnv1a()

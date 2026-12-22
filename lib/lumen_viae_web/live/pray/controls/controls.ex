@@ -444,6 +444,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
   attr :title, :string, required: true
   attr :note, :string, default: nil
 
+  # A button centres what it holds; in a row of options with notes of
+  # different lengths the titles then sit at different heights, so each
+  # option is a column that starts at its top.
   defp choice(assigns) do
     ~H"""
     <button
@@ -452,7 +455,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       {%{"phx-value-#{@name}" => @value}}
       aria-pressed={to_string(@pressed)}
       class={[
-        "text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors",
+        "flex flex-col justify-start text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors",
         if(@pressed,
           do: "border-gilt bg-gilt/15",
           else: "border-night-border hover:border-night-line"
@@ -487,7 +490,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       data-display={@setting}
       data-value={@value}
       aria-pressed="false"
-      class="prayer-choice text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors"
+      class="prayer-choice flex flex-col justify-start text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors"
     >
       <span class="block kicker text-gilt">{@title}</span>
       <span class="prayer-choice__note block mt-1 font-garamond text-base text-ink-muted leading-snug">

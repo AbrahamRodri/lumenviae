@@ -1,4 +1,5 @@
 import UserTimezone from "./user_timezone"
+import OpensAtTop from "./opens_at_top"
 import AudioPlayer from "./audio_player"
 import FocalPoint from "./focal_point"
 import Tablist from "./tablist"
@@ -26,6 +27,7 @@ import AppRise from "./app_rise"
 
 export default {
   UserTimezone,
+  OpensAtTop,
   AudioPlayer,
   FocalPoint,
   Tablist,

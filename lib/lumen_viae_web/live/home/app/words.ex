@@ -83,7 +83,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"Un Rosario cantado", "Todas las oraciones del Rosario, cantadas en latín."},
         {"Novenas", "Un día a la vez; la app lleva tu día."},
         {"Consagración", "Los 33 días de san Luis María."},
-        {"Sin conexión, sin cuenta", "Reza sin internet. Todo queda en tu teléfono."}
+        {"Sin conexión, sin cuenta", "Reza sin internet y sin registrarte."}
       ],
       close_title: {"Comienza el Rosario", "de hoy"},
       close_body: "La app se abre en los misterios de hoy. Un toque, y estás rezando.",
@@ -180,7 +180,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"Learn a chant", "Listen, read along, sing along, then on your own."},
         {"A Sung Rosary", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
-        {"Consecration", "The 33 days of St Louis de Montfort."},
+        {"Consecration", "The 33 days of St. Louis de Montfort."},
         {"Offline, no account", "Pray without a connection, and with nothing to sign up for."}
       ],
       close_title: {"Begin today's", "Rosary"},
