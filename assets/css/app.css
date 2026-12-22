@@ -4492,6 +4492,8 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: 3rem;
+      /* The smaller Latin on the English line's baseline, not its top. */
+      align-items: baseline;
     }
 
     .book-line--paired + .book-line--paired {
