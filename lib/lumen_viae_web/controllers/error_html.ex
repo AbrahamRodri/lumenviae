@@ -41,7 +41,7 @@ defmodule LumenViaeWeb.ErrorHTML do
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#0A0A15" />
         <meta name="robots" content="noindex" />
-        <title>{@title} - Lumen Viae</title>
+        <title>{@title} | Lumen Viae</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="stylesheet" href={~p"/assets/css/app.css"} />
