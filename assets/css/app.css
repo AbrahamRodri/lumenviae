@@ -2665,9 +2665,15 @@ html[data-prayer-words="off"] #prayer:has([phx-hook="SpokenRosary"]) .prayer-wor
    that fade. The nav is sticky with a z-index, so the backdrop at -1 sits
    behind its buttons and over the text. */
 /* A control tabbed to near the bottom of the page scrolls clear of the
-   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11). */
-html:has(#prayer) {
-  scroll-padding-bottom: 8rem;
+   sticky Back and Next bar rather than stopping behind it (WCAG 2.4.11).
+   The room is asked for by the controls of the page, not by the page for
+   everything: the bar's own buttons are pinned in view already, and a
+   page-wide scroll padding made the browser scroll for each of them (Tab
+   to READ threw a long meditation to its foot). The sheets scroll
+   themselves, above the bar. The room is the bar at its tallest: Back and
+   Next, the row under them and, on a wide screen, the line about keys. */
+#prayer :is(a, button, summary, input, select, [tabindex]):not(.prayer-bottom-nav *, #prayer-sheets *) {
+  scroll-margin-bottom: 11.5rem;
 }
 
 .prayer-bottom-nav {
