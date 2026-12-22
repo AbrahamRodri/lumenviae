@@ -7,7 +7,7 @@ runs everywhere.
 | Tool | Where | Environments |
 | --- | --- | --- |
 | Tidewave | `/tidewave/mcp` on the dev server, and `.mcp.json` | dev |
-| LiveDebugger | its own server, `http://127.0.0.1:4007` (or the next free port) | dev |
+| LiveDebugger | its own server, `http://127.0.0.1:4007` (4007 + `PORT` - 8080 in a worktree) | dev |
 | Ecto Stats (ecto_psql_extras) | `/admin/live/ecto_stats` | every one |
 
 ## Tidewave
@@ -45,9 +45,11 @@ The two root layouts (`root.html.heex` and `root_admin.html.heex`) render
 when LiveDebugger is running and renders nothing otherwise. It adds a debug
 button to each page and the element inspector.
 
-`config/dev.exs` sets `auto_port: true`. With several worktrees each running
-a server, the second would otherwise fail to start LiveDebugger on 4007; it
-now takes 4008, and so on. The startup log names the port.
+`config/dev.exs` moves the debugger with the server's `PORT`: 4007 for 8080,
+4008 for 8081, and so on, so every worktree's server has a port of its own
+(a server on 8092 has its debugger on 4019). `auto_port: true` stays on and
+takes the next free port, of three tries, when something else holds that
+one. The startup log names the port.
 
 Compiling it prints a handful of `undefined attribute "type"` warnings from
 the library's own templates. They are in the dependency, not in this app,
