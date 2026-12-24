@@ -135,6 +135,10 @@ defmodule LumenViaeWeb.TogetherChannelTest do
       assert_reply ref, :error, %{reason: :invalid}
     end
 
+    # Not begun is where a Rosary starts, never where it goes back to
+    ref = push(host, "place", nil)
+    assert_reply ref, :error, %{reason: :invalid}
+
     # A clock far from ours is not believed
     {:ok, _, _guest} = follow(topic)
     before = Together.now()
@@ -170,9 +174,50 @@ defmodule LumenViaeWeb.TogetherChannelTest do
 
   test "the older of a host's two connections no longer leads", %{key: key, topic: topic} do
     {:ok, _, older} = lead(topic, key)
-    {:ok, _, _newer} = lead(topic, key)
+    {:ok, _, newer} = lead(topic, key)
     ref = push(older, "place", place())
     assert_reply ref, :error, %{reason: :refused}
+
+    # Its going is not the host's
+    {:ok, _, _guest} = follow(topic)
+    leave_quietly(older)
+    ref = push(newer, "place", place())
+    assert_reply ref, :ok
+    refute_push "host", %{here: false}
+  end
+
+  test "a key that takes the lead over and over is stopped", %{key: key} do
+    code = Together.code(key)
+    answers = for _ <- 1..245, do: Together.lead(code, key, @rosary, nil)
+    assert {:ok, _, _} = hd(answers)
+    assert {:error, :busy} in answers
+  end
+
+  test "a phone is told when the Rosary's process fails", %{key: key, topic: topic} do
+    {:ok, _, host} = lead(topic, key)
+    Process.unlink(host.channel_pid)
+    Process.exit(host.assigns.room, :kill)
+    assert_push "lost", %{}
+  end
+
+  test "a message Phoenix cannot read is taken as a heartbeat, unlogged", %{topic: topic} do
+    alias LumenViaeWeb.TogetherSerializer, as: Serializer
+    text = &Serializer.decode!(&1, opcode: :text)
+
+    assert %{topic: ^topic, event: "phx_join", payload: %{"key" => "k"}} =
+             text.(Jason.encode!(["1", "1", topic, "phx_join", %{key: "k"}]))
+
+    for wrong <- [
+          "{",
+          ~s({"key": "secret"}),
+          Jason.encode!(["1", "1", "rosary:1", "phx_join", %{}]),
+          Jason.encode!(["1", "1", topic, "phx_join", "secret"]),
+          Jason.encode!([%{}, "1", topic, "phx_join", %{}])
+        ] do
+      assert %{topic: "phoenix", event: "heartbeat"} = text.(wrong)
+    end
+
+    assert %{event: "heartbeat"} = Serializer.decode!(<<0, 1>>, opcode: :binary)
   end
 
   test "guests are counted as they come and go, up to twenty", %{key: key, topic: topic} do
@@ -206,13 +251,33 @@ defmodule LumenViaeWeb.TogetherChannelTest do
     # Twice the budget and a little more, so the clock's window turning
     # while this runs cannot let them all through
     answers =
-      for _ <- 1..125 do
+      for _ <- 1..65 do
         key = 32 |> :crypto.strong_rand_bytes() |> Base.url_encode64()
         Together.lead(Together.code(key), key, @rosary, nil, ip)
       end
 
     assert {:ok, _, _} = hd(answers)
     assert {:error, :busy} in answers
+  end
+
+  test "the limit is on the address the connection came from", %{key: key, topic: topic} do
+    info = %{
+      peer_data: %{address: {198, 51, 100, 9}, port: 1, ssl_cert: nil},
+      x_headers: [{"x-real-ip", "203.0.113.78"}]
+    }
+
+    {:ok, socket} = connect(TogetherSocket, %{}, connect_info: info)
+    assert socket.assigns.ip == "203.0.113.78"
+    {:ok, plain} = connect(TogetherSocket, %{}, connect_info: %{info | x_headers: []})
+    assert plain.assigns.ip == "198.51.100.9"
+
+    for _ <- 1..65 do
+      key = 32 |> :crypto.strong_rand_bytes() |> Base.url_encode64()
+      Together.lead(Together.code(key), key, @rosary, nil, "203.0.113.78")
+    end
+
+    assert {:error, %{reason: :busy}} =
+             subscribe_and_join(socket, topic, %{"key" => key, "rosary" => @rosary})
   end
 
   describe "a Rosary left behind" do
@@ -226,6 +291,12 @@ defmodule LumenViaeWeb.TogetherChannelTest do
       Process.exit(host, :kill)
       assert_receive {:together, "host", %{here: false}}
       assert_receive {:together, "ended", _}
+    end
+
+    test "and when nobody came to lead it" do
+      {:ok, room} = start_supervised({Room, host_away_ms: 20})
+      ref = Process.monitor(room)
+      assert_receive {:DOWN, ^ref, :process, ^room, :normal}
     end
 
     test "and after its longest, whoever is there" do

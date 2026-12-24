@@ -63,7 +63,7 @@ defmodule LumenViaeWeb.TogetherChannel do
 
   def handle_info({:DOWN, _ref, :process, room, why}, %{assigns: %{room: room}} = socket) do
     # Ended in the ordinary way, the Rosary has said so itself
-    if why != :normal, do: push(socket, "lost", %{})
+    if why not in [:normal, :noproc], do: push(socket, "lost", %{})
     {:stop, :normal, socket}
   end
 

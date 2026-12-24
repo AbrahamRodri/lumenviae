@@ -20,6 +20,7 @@ defmodule LumenViae.Together.Room do
   @impl true
   def init(opts) do
     Process.send_after(self(), :longest, opts[:longest_ms] || @longest_ms)
+    host_away_ms = opts[:host_away_ms] || @host_away_ms
 
     {:ok,
      %{
@@ -27,8 +28,9 @@ defmodule LumenViae.Together.Room do
        guests: %{},
        rosary: nil,
        place: nil,
-       host_away_ms: opts[:host_away_ms] || @host_away_ms,
-       away: nil
+       host_away_ms: host_away_ms,
+       # Away until it leads: a phone lost while opening leaves no Rosary
+       away: Process.send_after(self(), :host_away, host_away_ms)
      }}
   end
 
@@ -73,7 +75,7 @@ defmodule LumenViae.Together.Room do
 
   def handle_call({:move, pid, place}, _from, %{host: {pid, _}} = state) do
     state = %{state | place: place}
-    if place, do: tell_guests(state, "place", place)
+    tell_guests(state, "place", place)
     {:reply, :ok, state}
   end
 

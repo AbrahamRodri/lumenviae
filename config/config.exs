@@ -271,6 +271,9 @@ config :lumen_viae, :missal, base_url: "https://www.missalemeum.com"
 config :lumen_viae, LumenViaeWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
+  # What a websocket message sent in pieces may come to, held in memory
+  # until its last piece. Bandit's own is 8 MB; nothing here sends pieces.
+  http: [websocket_options: [max_fragmented_message_size: 1_000_000]],
   render_errors: [
     formats: [html: LumenViaeWeb.ErrorHTML, json: LumenViaeWeb.ErrorJSON],
     layout: false

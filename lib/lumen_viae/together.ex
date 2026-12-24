@@ -35,9 +35,12 @@ defmodule LumenViae.Together do
   @supervisor LumenViae.Together.Supervisor
 
   # Rosaries at once, on the whole machine: a ceiling on memory, far above
-  # what the app sees
-  @most_rooms 2_000
-  @opened_per_window 60
+  # what the app sees and what one address can open in a Rosary's six hours
+  @most_rooms 10_000
+  @opened_per_window 30
+  # Each time a host takes the lead every guest is told, so a phone that
+  # joins over and over is stopped
+  @led_per_window 120
   @window_ms :timer.minutes(10)
 
   @doc "The registry of open Rosaries and the supervisor they run under."
@@ -75,6 +78,7 @@ defmodule LumenViae.Together do
     with true <-
            (is_binary(key) and byte_size(key) in 32..128 and code(key) == code) ||
              {:error, :refused},
+         :ok <- within("together-lead:" <> code, @led_per_window),
          {:ok, rosary} <- Shape.rosary(rosary),
          {:ok, place} <- Shape.place(place, now()),
          {:ok, room} <- find_or_open(code, ip) do
@@ -97,7 +101,12 @@ defmodule LumenViae.Together do
 
   @doc "The host moved, paused, went on or finished."
   def move(room, place) do
-    with {:ok, place} <- Shape.place(place, now()), do: call(room, {:move, self(), place})
+    # A Rosary that has begun cannot go back to not having begun
+    with {:ok, %{} = place} <- Shape.place(place, now()) do
+      call(room, {:move, self(), place})
+    else
+      _ -> {:error, :invalid}
+    end
   end
 
   @doc "The host ends the Rosary for everyone."
@@ -114,9 +123,7 @@ defmodule LumenViae.Together do
   end
 
   defp open(code, ip) do
-    if over_limit?(ip) do
-      {:error, :busy}
-    else
+    with :ok <- opened(ip) do
       name = {:via, Registry, {@registry, code}}
 
       case DynamicSupervisor.start_child(@supervisor, {Room, name: name}) do
@@ -127,13 +134,14 @@ defmodule LumenViae.Together do
     end
   end
 
-  defp over_limit?(nil), do: false
+  defp opened(nil), do: :ok
+  defp opened(ip), do: within("together:" <> Limits.address(ip), @opened_per_window)
 
-  defp over_limit?(ip) do
-    match?(
-      {:deny, _},
-      Backend.hit("together:" <> Limits.address(ip), @window_ms, @opened_per_window)
-    )
+  defp within(name, most) do
+    case Backend.hit(name, @window_ms, most) do
+      {:deny, _} -> {:error, :busy}
+      _allowed -> :ok
+    end
   end
 
   # The Rosary may end between being found and being asked

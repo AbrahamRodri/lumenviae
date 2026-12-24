@@ -6,7 +6,7 @@ defmodule LumenViaeWeb.TogetherSocket do
   as its channel is joined.
 
   Nothing here is logged: a join's parameters would put the key in the
-  journal.
+  journal. `TogetherSerializer` keeps a malformed message from doing it.
   """
   use Phoenix.Socket, log: false
 

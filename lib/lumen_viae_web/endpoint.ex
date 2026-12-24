@@ -46,8 +46,14 @@ defmodule LumenViaeWeb.Endpoint do
 
   # A Rosary prayed together, for the apps (`LumenViaeWeb.TogetherSocket`).
   # The largest message is a host's choices, well under the frame limit.
+  # A message sent in pieces has its own limit, for the whole endpoint
+  # (`websocket_options` in config/config.exs).
   socket "/together", LumenViaeWeb.TogetherSocket,
-    websocket: [connect_info: [:peer_data, :x_headers], max_frame_size: 8_192],
+    websocket: [
+      connect_info: [:peer_data, :x_headers],
+      max_frame_size: 8_192,
+      serializer: [{LumenViaeWeb.TogetherSerializer, "~> 2.0.0"}]
+    ],
     longpoll: false
 
   # Serve at "/" the static files from "priv/static" directory.

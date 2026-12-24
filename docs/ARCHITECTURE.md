@@ -459,7 +459,7 @@ ever lets a caller put context after its dispatcher, move it.
 Claude calls to connect are AshAuthentication's own router.
 
 **Opening a Rosary prayed together** (`LumenViae.Together`) has no action
-to put a limit on, since nothing is stored: 60 per address in ten minutes,
+to put a limit on, since nothing is stored: 30 per address in ten minutes,
 on the same Hammer table, asked in the domain where the Rosary is opened.
 
 **A new limit** is a change (create, update, destroy) or a preparation (read)

@@ -27,7 +27,7 @@ the code in its fragment, which no server receives:
 
 A host opens the Rosary by joining it, and opens the same one again after a
 deploy or a lost connection by joining with its key. An error's `reason` is
-`refused` (not the key for this code), `invalid`, `busy` (too many opened),
+`refused` (not the key for this code), `invalid`, `busy` (too many opened, or joined too often),
 `full` (twenty guests) or `ended` (no such Rosary: ended, or not opened again
 yet after a deploy, so a guest already praying tries again for a while).
 
@@ -35,7 +35,12 @@ yet after a deploy, so a guest already praying tries again for a while).
 in the link); `voice`; `rate`, the prayers' speed; `extras`, the prayers
 after the Rosary.
 
-`place`, null until the host begins: `step`, the index in the script, with
+Limits: `rate` 0.5 to 2; at most twelve `extras`; `step` 0 to 999, `mystery`
+0 to 6, `bead` 0 to 11, `at` 0 to 7,200; `voice`, `kind` and each extra 1 to
+64 of `A-Z a-z 0-9 _ : . -`. Anything outside refuses the whole message with
+`invalid`; a field not named here is dropped. A message is at most 8 KB.
+
+`place`, null until the host begins (and never null again): `step`, the index in the script, with
 its `mystery`, `bead` and `kind`; `at`, seconds into that recording;
 `playing`; `finished`; and `as_of`, milliseconds on the server's clock when
 this was true. An `as_of` more than ten seconds from the server's clock is
@@ -51,7 +56,7 @@ replaced with the server's own.
 | host | `end` | none; the Rosary ends for everyone |
 | server, to guests | `place`, `rosary` | as the host sent them |
 | server, to guests | `host` | `here`: whether the host is connected |
-| server, to all | `ended` | none |
+| server, to all | `ended` | none; a host that sent `end` has its answer instead |
 | server, to all | `lost` | none: the Rosary's process failed; join again |
 | server, to the host | `people` | `count`: how many guests are connected |
 
@@ -71,5 +76,7 @@ opens its own again.
 A Rosary is held in memory: its code, the host's choices and place, and the
 connections. There are no names, and the intention is never sent. Nothing is
 written to the database or the logs, joins included. The privacy policy says
-this; change both together. The host's address is used once, for the limit on
-opening Rosaries (60 in ten minutes).
+this; change both together. A
+connection's address is held with it, for the limit on opening Rosaries (30
+in ten minutes), and goes when it closes. A key may take the lead 120 times
+in ten minutes. Past either limit a join is answered `busy`.
