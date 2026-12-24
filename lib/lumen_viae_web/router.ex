@@ -319,6 +319,13 @@ defmodule LumenViaeWeb.Router do
     end
   end
 
+  # Event registration (lib/signup_web): its own pages, layout and look,
+  # mounted here through its router seam. Public: /e/:slug, /t/:token and
+  # /retreat. Organizers, signed in with the console's login: /organize.
+  require SignupWeb.Router
+  SignupWeb.Router.public_routes(pipe_through: [:browser])
+  SignupWeb.Router.organizer_routes(pipe_through: [:browser, :admin])
+
   # AshAdmin: a generic browser over every Ash resource, for the cases the
   # console has no screen for, and Oban Web, the background jobs. Each
   # brings its own look and its own live_session, so each gets the

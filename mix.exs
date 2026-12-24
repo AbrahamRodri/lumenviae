@@ -96,6 +96,11 @@ defmodule LumenViae.MixProject do
       # its dashboard inside the console. See docs/ARCHITECTURE.md,
       # "Background jobs".
       {:oban, "~> 2.24"},
+      # The Signup module (lib/signup): QR codes on tickets and the flyer,
+      # as SVG, and the venue's time zone for check-in times. Tz is passed
+      # by name where it is used, never set as the app's zone database.
+      {:eqrcode, "~> 0.2"},
+      {:tz, "~> 0.28"},
       {:ash_oban, "~> 0.9"},
       {:oban_web, "~> 2.13"},
       {:igniter, "~> 0.8", only: [:dev, :test]},

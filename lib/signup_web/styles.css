@@ -1,0 +1,155 @@
+/* Signup's own stylesheet, inlined by SignupWeb.Layouts. Plain CSS, no
+   build step, nothing shared with the Lumen Viae pages. Cool neutrals,
+   one accent per palette, green and amber only for paid and held. */
+.su {
+  --bg: #F3F5F9; --accent: #1E3A6E; --soft: #E3E9F4; --soft-ink: #1E3A6E; --deep: #0D1730; --sel: #F2F5FB;
+  --ink: #0D1730; --muted: #55607A; --line: #DDE3EC; --field: #C9D1DE; --card: #FFFFFF;
+  --paid: #1F7A4D; --held: #8F5400; --danger: #B42318;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased;
+}
+.su[data-theme="vellum"] { --bg: #F5F1E8; --accent: #7A5A1E; --soft: #F3ECDD; --soft-ink: #5C4310; --deep: #2A211C; --sel: #FBF7EE; }
+.su[data-theme="blue"] { --bg: #F6F8FB; --accent: #1D4ED8; --soft: #E0E9FB; --soft-ink: #1E3A8A; --deep: #0F1E3D; --sel: #F2F6FE; }
+.su[data-theme="green"] { --bg: #F3F7F4; --accent: #1F5C45; --soft: #DDEBE3; --soft-ink: #174634; --deep: #0F2E24; --sel: #F1F7F3; }
+.su *, .su *::before, .su *::after { box-sizing: border-box; }
+.su a { color: var(--accent); }
+.su h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.2px; }
+.su h2 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; }
+.su p { margin: 0; }
+.su .muted { color: var(--muted); }
+.su .small { font-size: 13px; line-height: 20px; }
+.su .num { font-variant-numeric: tabular-nums; }
+.su .center { text-align: center; }
+.su .strong { font-weight: 600; }
+.su .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Phone pages: one column, the primary button at the foot. */
+.su-page { max-width: 440px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
+.su-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.su-foot { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.su-banner { height: 120px; background: var(--deep); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: Cinzel, Georgia, serif; font-size: 30px; line-height: 36px; letter-spacing: 6px; padding-left: 6px; text-transform: uppercase; }
+.su-back { align-self: flex-start; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted) !important; text-decoration: none; }
+.su-rule { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.su-stack { display: flex; flex-direction: column; gap: 12px; }
+.su-row { display: flex; gap: 12px; }
+.su-row > * { flex: 1; min-width: 0; }
+.su-mt8 { margin-top: 8px; } .su-mt12 { margin-top: 12px; } .su-mt16 { margin-top: 16px; } .su-mt24 { margin-top: 24px; } .su-mt32 { margin-top: 32px; }
+
+/* Cards and key-value lists */
+.su-card { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.su-card-pad { padding: 16px; }
+.su-kv { padding: 0 16px; }
+.su-kv > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.su-kv > div:last-child { border-bottom: 0; }
+.su-kv > div > :first-child { color: var(--muted); }
+.su-kv > div > :last-child { text-align: right; overflow-wrap: anywhere; }
+
+/* Buttons: one primary per screen */
+.su-btn { display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 10px; border: 0;
+  background: var(--accent); color: #fff !important; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+.su-btn[disabled], .su-btn.is-off { background: var(--line); color: var(--muted) !important; cursor: default; }
+.su-btn-soft { background: var(--soft); color: var(--soft-ink) !important; }
+.su-btn-line { background: var(--card); color: var(--ink) !important; border: 1px solid var(--field); }
+.su-btn-sm { height: 44px; width: auto; font-size: 15px; }
+.su-btn-xs { height: 32px; width: auto; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+.su-btn-danger { background: var(--card); color: var(--danger) !important; border: 1px solid var(--field); }
+.su-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+/* Ticket line with Add / stepper */
+.su-ticket { margin-top: 24px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.su-stepper { display: flex; align-items: center; height: 44px; border: 1px solid var(--field); border-radius: 10px; overflow: hidden; background: var(--card); }
+.su-stepper button { width: 44px; height: 42px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 18px; cursor: pointer; }
+.su-stepper button[disabled] { color: var(--line); cursor: default; }
+.su-stepper span { width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Forms */
+.su-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; font-weight: 500; }
+.su-field input, .su-field select, .su-field textarea { height: 44px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); color: var(--ink);
+  padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400; width: 100%; }
+.su-field textarea { height: auto; min-height: 88px; padding: 10px 12px; }
+.su-field input:focus, .su-field select:focus, .su-field textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.su-field .su-hint { font-weight: 400; color: var(--muted); }
+.su-error { color: var(--danger); font-size: 13px; line-height: 20px; font-weight: 500; }
+.su-check { display: flex; gap: 12px; align-items: center; font-size: 13px; line-height: 20px; }
+.su-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+
+/* Radio cards */
+.su-radios { overflow: hidden; }
+.su-radio { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.su-radio:last-child { border-bottom: 0; }
+.su-radio:has(input:checked) { background: var(--sel); }
+.su-radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+.su-seg { display: flex; border: 1px solid var(--field); border-radius: 10px; overflow: hidden; background: var(--card); }
+.su-seg label { flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; cursor: pointer; font-size: 15px; font-weight: 500; border-right: 1px solid var(--field); }
+.su-seg label:last-child { border-right: 0; }
+.su-seg label:has(input:checked) { background: var(--soft); color: var(--soft-ink); font-weight: 600; }
+.su-seg input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Status */
+.su-paid { color: var(--paid); font-weight: 500; }
+.su-held { color: var(--held); font-weight: 500; }
+.su-dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; margin-right: 8px; background: var(--line); vertical-align: 1px; }
+.su-dot.paid { background: var(--paid); } .su-dot.held { background: var(--held); } .su-dot.waitlisted { background: var(--accent); }
+.su-code { font-weight: 600; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+.su-qr { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.su-qr svg { width: 208px; height: 208px; display: block; }
+.su-flash { margin: 16px 24px 0; padding: 12px 16px; border-radius: 10px; background: var(--soft); color: var(--soft-ink); font-size: 13px; line-height: 20px; }
+.su-flash.error { background: #FEF3F2; color: var(--danger); }
+
+/* Organizer desktop page */
+.su-wide { max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; }
+.su-crumbs { font-size: 13px; line-height: 20px; color: var(--muted); }
+.su-crumbs a { color: var(--muted); }
+.su-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+.su-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.su-stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 24px; }
+.su-stats > div { padding: 16px 24px; border-right: 1px solid var(--line); }
+.su-stats > div:last-child { border-right: 0; }
+.su-stat { font-size: 22px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.su-stat span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.su-tablebar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.su-tabs { display: flex; gap: 4px; }
+.su-tabs button { height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; }
+.su-tabs button.on { background: var(--soft); color: var(--soft-ink); }
+.su-tabs button span { margin-left: 6px; font-variant-numeric: tabular-nums; }
+.su-search input { height: 36px; width: 280px; max-width: 100%; border: 1px solid var(--field); border-radius: 8px; padding: 0 12px; font: inherit; }
+.su-table { width: 100%; border-collapse: collapse; }
+.su-table th, .su-table td { padding: 12px 24px; text-align: left; vertical-align: middle; font-weight: 400; border-bottom: 1px solid var(--line); }
+.su-table thead th { font-size: 13px; color: var(--muted); padding-top: 10px; padding-bottom: 10px; }
+.su-table tbody tr:last-child th, .su-table tbody tr:last-child td { border-bottom: 0; }
+.su-table .right { text-align: right; }
+.su-empty { padding: 32px 24px; color: var(--muted); text-align: center; }
+@media (max-width: 860px) {
+  .su-wide { padding: 16px; }
+  .su-stats { grid-template-columns: repeat(2, 1fr); }
+  .su-stats > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .su-table .hide-sm { display: none; }
+  .su-table th, .su-table td { padding: 12px; }
+}
+
+/* Printable flyer: US Letter */
+.su-flyer { width: 8.5in; min-height: 11in; margin: 0 auto; background: #fff; color: #1A1410; padding: 0.7in 0.75in; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.su-flyer .kicker { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #55607A; }
+.su-flyer .word { font-family: Cinzel, Georgia, serif; font-size: 72px; line-height: 84px; letter-spacing: 10px; margin-top: 16px; color: var(--deep); text-transform: uppercase; }
+.su-flyer .tag { font-size: 24px; line-height: 32px; font-weight: 600; margin-top: 4px; }
+.su-flyer .sub { font-size: 16px; color: #55607A; margin-top: 8px; }
+.su-flyer .quote { font-family: Georgia, serif; font-style: italic; font-size: 17px; line-height: 26px; max-width: 5.5in; margin-top: 32px; }
+.su-flyer .ref { font-size: 11px; letter-spacing: 2px; color: #55607A; margin-top: 8px; text-transform: uppercase; }
+.su-flyer .grid { display: flex; gap: 40px; margin-top: 40px; text-align: left; align-items: center; }
+.su-flyer .facts { display: flex; flex-direction: column; gap: 20px; }
+.su-flyer .label { font-size: 11px; letter-spacing: 2px; color: #55607A; text-transform: uppercase; }
+.su-flyer .fact { font-size: 17px; line-height: 25px; margin-top: 2px; }
+.su-flyer .qr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.su-flyer .qr svg { width: 200px; height: 200px; }
+.su-flyer .scan { font-size: 11px; letter-spacing: 2px; color: #55607A; }
+.su-flyer .url { font-size: 16px; font-weight: 600; }
+.su-flyer .bottom { margin-top: auto; padding-top: 32px; font-size: 14px; line-height: 22px; color: #55607A; }
+.su-print-bar { max-width: 8.5in; margin: 16px auto; display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+@media print {
+  @page { size: letter; margin: 0; }
+  .su { background: #fff; }
+  .su-print-bar { display: none; }
+  .su-flyer { margin: 0; }
+}
