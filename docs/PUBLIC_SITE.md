@@ -1093,6 +1093,32 @@ action. When a page changes, check it beside the app's own screen. The
 tokens and the shared vocabulary are in the "Design tokens" section of
 `docs/ARCHITECTURE.md`.
 
+## The console's paintings
+
+The pages draw the paintings the site carries
+(`priv/static/images/paintings/`), and follow the console's painting
+library (`/admin/images`, `GET /api/v2/paintings`) the way the apps do,
+through `LumenViaeWeb.PaintingLibrary`:
+
+- **A newer picture under a painting's name** replaces the site's copy.
+  The served file is `paintings/<name>/<digest>.jpg`; when its digest is
+  not the one the iPhone app carries for that name
+  (`priv/static/images/paintings/app_digests.json`, copied from the app's
+  `BundledPaintings.swift`), `MysteryPainting` draws the served picture
+  and its variants in place of the copy, and `/credits` credits it. Copy
+  that file again whenever the app's bundled paintings change.
+- **A subject hung with a painting in the console** (`mystery:`,
+  `category:`, `prayer:`, `topic:`, `order:`, `chant:`, `chant_group:`)
+  shows that painting at the assignment's focal point, in place of the
+  one the page's code chooses.
+- Only published paintings count; an unpublished one, or a library that
+  cannot be read, leaves the site's own choice and copy.
+
+The library is read at most once a minute per machine and kept in an ETS
+table, so a change in the console shows within a minute. Tests read it
+per process (`:painting_library_ttl_ms` is 0 in `config/test.exs`).
+Share images (`PageMeta`) still use the site's copies.
+
 ## Rules for editing a public page
 
 - Go through `LumenViae.Rosary` and pass the actor

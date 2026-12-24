@@ -13,10 +13,12 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
   """
 
   alias LumenViae.Rosary
+  alias LumenViae.Rosary.Artwork
   alias LumenViaeWeb.Components.WoodcutPlate
   alias LumenViaeWeb.Live.Chants.Library
   alias LumenViaeWeb.Live.Prayers.Book
   alias LumenViaeWeb.Live.SpiritualReading.Shelf
+  alias LumenViaeWeb.PaintingLibrary
 
   @cc_by_sa %{label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
   @cc0 %{label: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
@@ -199,7 +201,10 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
   the artist, date and collection from the manifest.
   """
   def site_paintings do
+    replacements = PaintingLibrary.replacements()
+
     @site_paintings
+    |> Enum.reject(&Map.has_key?(replacements, &1["name"]))
     |> Enum.map(fn p ->
       %{
         title: p["title"],
@@ -216,7 +221,24 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
         licence: licence(p["licence"])
       }
     end)
-    |> Enum.sort_by(&String.downcase(String.replace_prefix(&1.title, "The ", "")))
+    |> Enum.concat(Enum.map(Map.values(replacements), &served_painting/1))
+    |> Enum.sort_by(&String.downcase(String.replace_prefix(&1.title || "", "The ", "")))
+  end
+
+  # A painting the console gave a newer picture, credited as it is served.
+  defp served_painting(record) do
+    %{
+      title: record.image_title || record.name,
+      src: Rosary.artwork_url(record),
+      srcset:
+        Enum.map_join(Rosary.artwork_variant_urls(record), ", ", fn {w, url} -> "#{url} #{w}w" end),
+      credit:
+        [record.image_artist, record.image_year]
+        |> Enum.reject(&(&1 in [nil, ""]))
+        |> Enum.join(", "),
+      source: record.image_source_url,
+      licence: licence(Artwork.license_label(record.image_license))
+    }
   end
 
   @doc """

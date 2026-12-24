@@ -22,6 +22,7 @@ defmodule LumenViaeWeb.Live.Prayers.Orders do
   alias LumenViae.LiturgicalCalendar
   alias LumenViaeWeb.Components.MysteryPainting
   alias LumenViaeWeb.Live.Prayers.Book
+  alias LumenViaeWeb.PaintingLibrary
 
   @morning "morning"
   @angelus "angelus"
@@ -274,16 +275,26 @@ defmodule LumenViaeWeb.Live.Prayers.Orders do
   its search row (PrayerBookPainting.order); the day's three hang their
   hour's.
   """
-  def painting(%{id: id}, _date) when id in ~w(before_mass after_mass),
+  def painting(%{id: id} = order, date),
+    do: PaintingLibrary.assigned("order:#{id}") || own_painting(order, date)
+
+  defp own_painting(%{id: id}, _date) when id in ~w(before_mass after_mass),
     do: {"luminous_eucharist", 0.5, 0.35}
 
-  def painting(%{id: "before_confession"}, _date), do: resolve({"saint_peter_tears", 0.5, 0.27})
-  def painting(%{id: "after_confession"}, _date), do: resolve({"topic_confession", 0.3, 0.32})
-  def painting(%{id: "visit"}, _date), do: resolve({"jesus_eucharist_saviour", 0.5, 0.3})
-  def painting(%{id: "holy_souls"}, _date), do: resolve({"order_raising_of_lazarus", 0.4, 0.45})
-  def painting(%{id: "trouble"}, _date), do: resolve({"jesus_good_shepherd", 0.4, 0.45})
-  def painting(%{id: "table"}, _date), do: resolve({"prayer_supper_emmaus", 0.5, 0.35})
-  def painting(order, date), do: hour_painting(order, date)
+  defp own_painting(%{id: "before_confession"}, _date),
+    do: resolve({"saint_peter_tears", 0.5, 0.27})
+
+  defp own_painting(%{id: "after_confession"}, _date),
+    do: resolve({"topic_confession", 0.3, 0.32})
+
+  defp own_painting(%{id: "visit"}, _date), do: resolve({"jesus_eucharist_saviour", 0.5, 0.3})
+
+  defp own_painting(%{id: "holy_souls"}, _date),
+    do: resolve({"order_raising_of_lazarus", 0.4, 0.45})
+
+  defp own_painting(%{id: "trouble"}, _date), do: resolve({"jesus_good_shepherd", 0.4, 0.45})
+  defp own_painting(%{id: "table"}, _date), do: resolve({"prayer_supper_emmaus", 0.5, 0.35})
+  defp own_painting(order, date), do: hour_painting(order, date)
 
   @doc """
   The painting at the head of an order's page (PrayerOrderView.painting):
@@ -314,7 +325,7 @@ defmodule LumenViaeWeb.Live.Prayers.Orders do
   # own where it names one (Morning's Presentation), else the Coronation,
   # which every page has.
   defp resolve({asset, _x, _y} = painting, fallback \\ {"glorious_coronation", 0.5, 0.12}) do
-    if MysteryPainting.for_name(asset), do: painting, else: fallback
+    if MysteryPainting.drawable?(asset), do: painting, else: fallback
   end
 
   ## Search (PrayerBook.searchOrders, AppSearch.orderHits)
