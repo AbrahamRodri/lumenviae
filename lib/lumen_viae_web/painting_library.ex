@@ -108,29 +108,42 @@ defmodule LumenViaeWeb.PaintingLibrary do
     end
   end
 
+  # A stale table is read again by the server alone, so one read at a time
+  # writes it, however many pages ask at once; the server checks again
+  # before it reads, so the pages queued behind a read do not read again.
   defp fresh(ttl) do
-    now = System.monotonic_time(:millisecond)
+    unless current?(ttl), do: GenServer.call(__MODULE__, {:refresh, ttl}, 15_000)
+    :ok
+  catch
+    :exit, _ -> :ok
+  end
 
+  defp current?(ttl) do
     case lookup(:read_at) do
-      read_at when is_integer(read_at) and now - read_at < ttl ->
-        :ok
-
-      _ ->
-        entries = read()
-        keep = MapSet.new(entries, &elem(&1, 0))
-        :ets.insert(@table, entries)
-
-        # Whatever the library no longer holds goes, after the new rows are
-        # in, so a page drawn meanwhile never finds a gap.
-        for {key, _value} <- :ets.tab2list(@table),
-            key != :read_at and not MapSet.member?(keep, key),
-            do: :ets.delete(@table, key)
-
-        :ets.insert(@table, {:read_at, now})
-        :ok
+      read_at when is_integer(read_at) -> System.monotonic_time(:millisecond) - read_at < ttl
+      _ -> false
     end
-  rescue
-    ArgumentError -> :ok
+  end
+
+  @impl true
+  def handle_call({:refresh, ttl}, _from, state) do
+    unless current?(ttl), do: refresh()
+    {:reply, :ok, state}
+  end
+
+  defp refresh do
+    now = System.monotonic_time(:millisecond)
+    entries = read()
+    keep = MapSet.new(entries, &elem(&1, 0))
+    :ets.insert(@table, entries)
+
+    # Whatever the library no longer holds goes, after the new rows are
+    # in, so a page drawn meanwhile never finds a gap.
+    for {key, _value} <- :ets.tab2list(@table),
+        key != :read_at and not MapSet.member?(keep, key),
+        do: :ets.delete(@table, key)
+
+    :ets.insert(@table, {:read_at, now})
   end
 
   defp lookup(key) do
@@ -161,8 +174,13 @@ defmodule LumenViaeWeb.PaintingLibrary do
         {painting.name, %{painting | assignments: []}}
       end
 
+    # An assignment counts only where the website can draw its painting:
+    # a newer picture it serves, or the website's own copy.
     assigned =
-      for painting <- published, assignment <- painting.assignments do
+      for painting <- published,
+          Map.has_key?(replacements, painting.name) or
+            LumenViaeWeb.Components.MysteryPainting.for_name(painting.name) != nil,
+          assignment <- painting.assignments do
         {{:assigned, assignment.subject},
          {painting.name, assignment.focal_x || painting.image_focal_x || 0.5,
           assignment.focal_y || painting.image_focal_y || 0.5}}

@@ -96,4 +96,26 @@ defmodule LumenViaeWeb.PaintingLibraryTest do
     assert "The Virgin of the Carthusians" in titles
     _ = conn
   end
+
+  test "a subject hung with a painting the website cannot draw keeps its own" do
+    # The app carries this one; the website has no copy of it.
+    name = "novena_undoer_of_knots"
+    painting(name, PaintingLibrary.app_digest(name))
+
+    {:ok, _} =
+      Rosary.assign_painting(%{subject: "topic:our_lady", painting_name: name}, actor: admin())
+
+    PaintingLibrary.reset()
+
+    assert PaintingLibrary.assigned("topic:our_lady") == nil
+  end
+
+  test "a newer picture is credited under the mysteries' figure" do
+    painting("joyful_annunciation", "708c35043e2786bd")
+
+    html = render_component(&LumenViaeWeb.Components.MysteryPainting.figure/1, category: "joyful")
+
+    assert html =~ "The Virgin of the Carthusians"
+    assert html =~ "paintings/joyful_annunciation/708c35043e2786bd"
+  end
 end

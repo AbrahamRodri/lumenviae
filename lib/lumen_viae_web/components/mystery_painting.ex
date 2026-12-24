@@ -172,10 +172,16 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   defp chosen(%{category: slug} = assigns),
     do: assigned("category:#{slug}", @cards[slug], assigns.style)
 
+  # The console's focal point is written after the page's own style, so it
+  # wins over a crop the page tuned for its own painting.
   defp assigned(subject, own, style) do
     case PaintingLibrary.assigned(subject) do
-      {name, x, y} -> {name, style || "object-position: #{Artwork.object_position(x, y)}"}
-      nil -> {own, style}
+      {name, x, y} ->
+        position = "object-position: #{Artwork.object_position(x, y)}"
+        {name, Enum.join(Enum.reject([style, position], &is_nil/1), "; ")}
+
+      nil ->
+        {own, style}
     end
   end
 
@@ -184,6 +190,20 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   or one the console serves under a name it has no copy of.
   """
   def drawable?(name), do: for_name(name) != nil or PaintingLibrary.replaced(name) != nil
+
+  # The credit of the painting the figure draws: the console's newer
+  # picture or assigned painting where there is one, else the site's copy.
+  defp caption(slug) do
+    {name, _style} = chosen(%{category: slug, style: nil})
+
+    case PaintingLibrary.replaced(name) do
+      %{} = record ->
+        %{title: record.image_title || name, artist: record.image_artist, date: record.image_year}
+
+      nil ->
+        for_name(name)
+    end
+  end
 
   defp static_picture(assigns) do
     ~H"""
@@ -213,7 +233,7 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   attr :class, :any, default: nil
 
   def figure(assigns) do
-    assigns = assign(assigns, :painting, for_category(assigns.category))
+    assigns = assign(assigns, :painting, caption(assigns.category))
 
     ~H"""
     <figure :if={@painting} class={["painting-figure", @class]}>

@@ -13,6 +13,7 @@ defmodule LumenViaeWeb.PaintingLibrarySharedTest do
   setup do
     Application.put_env(:lumen_viae, :painting_library_ttl_ms, 60_000)
     PaintingLibrary.reset()
+    Ecto.Adapters.SQL.Sandbox.allow(LumenViae.Repo, self(), Process.whereis(PaintingLibrary))
 
     on_exit(fn ->
       Application.put_env(:lumen_viae, :painting_library_ttl_ms, 0)

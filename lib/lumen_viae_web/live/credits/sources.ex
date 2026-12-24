@@ -237,9 +237,20 @@ defmodule LumenViaeWeb.Live.Credits.Sources do
         |> Enum.reject(&(&1 in [nil, ""]))
         |> Enum.join(", "),
       source: record.image_source_url,
-      licence: licence(Artwork.license_label(record.image_license))
+      licence: served_licence(record)
     }
   end
+
+  # The console records a licence without its version, so a Creative
+  # Commons pill names the licence and links the painting's own page, which
+  # states the version.
+  defp served_licence(%{image_license: "public_domain"}), do: @public_domain
+  defp served_licence(%{image_license: "cc0"}), do: @cc0
+
+  defp served_licence(%{image_license: slug} = record) when slug in ["cc_by", "cc_by_sa"],
+    do: %{label: Artwork.license_label(slug), url: record.image_source_url}
+
+  defp served_licence(_record), do: nil
 
   @doc """
   The Chant Library's credit and every chant with its source page,
