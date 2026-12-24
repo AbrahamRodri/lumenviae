@@ -56,6 +56,8 @@ defmodule LumenViae.Application do
       LumenViae.Rosary.page_view_buffer(),
       # The Rosaries being prayed together, held in memory alone.
       LumenViae.Together,
+      # Holds the console's painting library for the website's pages.
+      LumenViaeWeb.PaintingLibrary,
       # Start to serve requests, typically the last entry
       LumenViaeWeb.Endpoint
     ]

@@ -23,11 +23,16 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
       <MysteryPainting.picture category="glorious" sizes="50vw" class="..." />
 
   A key with no painting renders nothing.
+
+  A painting given a newer picture in the console, under the same name, is
+  drawn from that upload instead, and a mystery or a category hung with
+  another painting there shows that one (`LumenViaeWeb.PaintingLibrary`).
   """
   use Phoenix.Component
 
   alias LumenViae.Rosary.Artwork
   alias LumenViaeWeb.Components.ArtworkPicture
+  alias LumenViaeWeb.PaintingLibrary
 
   @dir Path.expand("../../../priv/static/images/paintings", __DIR__)
   @external_resource Path.join(@dir, "manifest.json")
@@ -132,15 +137,75 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   end
 
   def picture(assigns) do
-    painting =
-      cond do
-        assigns.name -> for_name(assigns.name)
-        assigns.key -> for_mystery(assigns.key)
-        true -> for_category(assigns.category)
-      end
+    {name, style} = chosen(assigns)
 
-    assigns = assign(assigns, :painting, painting)
+    case PaintingLibrary.replaced(name) do
+      nil ->
+        static_picture(assign(assigns, painting: for_name(name), style: style))
 
+      record ->
+        assigns = assign(assigns, record: record, style: style)
+
+        ~H"""
+        <ArtworkPicture.artwork_picture
+          record={@record}
+          alt={@alt || @record.image_alt}
+          sizes={@sizes}
+          class={@class}
+          style={@style}
+          loading={@loading}
+          fetchpriority={@fetchpriority}
+        />
+        """
+    end
+  end
+
+  # The painting's name and its crop. A mystery or a category hung with
+  # another painting in the console shows that one, framed where the
+  # console frames it (LumenViaeWeb.PaintingLibrary); a painting named by
+  # its asset name is the one asked for.
+  defp chosen(%{name: name, style: style}) when is_binary(name), do: {name, style}
+
+  defp chosen(%{key: key} = assigns) when is_binary(key),
+    do: assigned("mystery:" <> key, @mysteries[key], assigns.style)
+
+  defp chosen(%{category: slug} = assigns),
+    do: assigned("category:#{slug}", @cards[slug], assigns.style)
+
+  # The console's focal point is written after the page's own style, so it
+  # wins over a crop the page tuned for its own painting.
+  defp assigned(subject, own, style) do
+    case PaintingLibrary.assigned(subject) do
+      {name, x, y} ->
+        position = "object-position: #{Artwork.object_position(x, y)}"
+        {name, Enum.join(Enum.reject([style, position], &is_nil/1), "; ")}
+
+      nil ->
+        {own, style}
+    end
+  end
+
+  @doc """
+  Whether the website can draw a painting by its asset name: its own copy,
+  or one the console serves under a name it has no copy of.
+  """
+  def drawable?(name), do: for_name(name) != nil or PaintingLibrary.replaced(name) != nil
+
+  # The credit of the painting the figure draws: the console's newer
+  # picture or assigned painting where there is one, else the site's copy.
+  defp caption(slug) do
+    {name, _style} = chosen(%{category: slug, style: nil})
+
+    case PaintingLibrary.replaced(name) do
+      %{} = record ->
+        %{title: record.image_title || name, artist: record.image_artist, date: record.image_year}
+
+      nil ->
+        for_name(name)
+    end
+  end
+
+  defp static_picture(assigns) do
     ~H"""
     <picture :if={@painting}>
       <source type="image/webp" srcset={@painting.srcset} sizes={@sizes} />
@@ -168,7 +233,7 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   attr :class, :any, default: nil
 
   def figure(assigns) do
-    assigns = assign(assigns, :painting, for_category(assigns.category))
+    assigns = assign(assigns, :painting, caption(assigns.category))
 
     ~H"""
     <figure :if={@painting} class={["painting-figure", @class]}>
