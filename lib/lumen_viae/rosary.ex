@@ -26,7 +26,7 @@ defmodule LumenViae.Rosary do
       `LumenViae.Rosary.BookOrder`, `LumenViae.Rosary.BookAntiphon` and
       `LumenViae.Rosary.BookNovena`, the Prayer Book's entries, and
       `LumenViae.Rosary.LibraryEdition`, its version and date
-    * `LumenViae.Rosary.RemovedArtwork`
+    * `LumenViae.Rosary.RemovedArtwork` and `LumenViae.Rosary.ArtworkToReplace`
     * `LumenViae.Rosary.DevotionTally`
     * `LumenViae.Rosary.PageViewTally`
 
@@ -603,6 +603,16 @@ defmodule LumenViae.Rosary do
       description "Puts back a painting that was taken down, by its id in list_removed_artwork."
       annotations destructive_hint: false
     end
+
+    tool :mark_painting_to_replace, LumenViae.Rosary.ArtworkToReplace, :mark do
+      description "Marks a painting in use as one to find a better image for; it stays in use until a new one is uploaded. kind and record_id are as in list_paintings. list_paintings_to_replace lists the marked ones."
+      annotations destructive_hint: false, idempotent_hint: true
+    end
+
+    tool :unmark_painting_to_replace, LumenViae.Rosary.ArtworkToReplace, :unmark do
+      description "Takes the find-a-better-image mark off a painting, by the mark's id (mark_id in list_paintings_to_replace). Uploading a new painting clears the mark by itself."
+      annotations destructive_hint: false
+    end
   end
 
   resources do
@@ -807,6 +817,14 @@ defmodule LumenViae.Rosary do
       define :list_removed_artwork, action: :newest_first, functions: @read
       define :remove_artwork, action: :remove, args: [:kind, :record_id]
       define :restore_artwork, action: :restore
+    end
+
+    # The console's Images screen: a painting marked as one to find a
+    # better image for, while it stays in use.
+    resource LumenViae.Rosary.ArtworkToReplace do
+      define :list_artwork_marks, action: :newest_first, functions: @read
+      define :mark_artwork_to_replace, action: :mark, args: [:kind, :record_id]
+      define :unmark_artwork_to_replace, action: :unmark
     end
 
     resource LumenViae.Rosary.Narration
@@ -1396,9 +1414,14 @@ defmodule LumenViae.Rosary do
     * `:visible?` - for a set, whether the public sees the set at all
     * `:set_count` - for an author, how many sets name them
     * `:subjects` - for a painting of the library, what it is shown with
+    * `:to_replace` - the find-a-better-image mark on this painting, or
+      nil: a mark made on a painting since replaced does not count
   """
   def paintings_in_use(opts \\ []) do
     counts = meditation_set_counts_by_author(opts)
+
+    marks =
+      Map.new(list_artwork_marks!(opts), fn mark -> {{mark.kind, mark.record_id}, mark} end)
 
     sets =
       for set <- list_meditation_sets!(Keyword.put(opts, :load, [:visible?])),
@@ -1431,7 +1454,22 @@ defmodule LumenViae.Rosary do
         |> Map.put(:subjects, Enum.map(row.assignments, & &1.subject))
       end
 
-    sets ++ authors ++ mysteries ++ cards ++ library
+    for painting <- sets ++ authors ++ mysteries ++ cards ++ library do
+      mark = Map.get(marks, {painting.kind, painting.id})
+      to_replace = if mark && mark.image_key == painting.record.image_key, do: mark
+      Map.put(painting, :to_replace, to_replace)
+    end
+  end
+
+  @doc """
+  The paintings in use marked as ones to find a better image for, the
+  latest marked first (`paintings_in_use/1`'s maps).
+  """
+  def paintings_to_replace(opts \\ []) do
+    opts
+    |> paintings_in_use()
+    |> Enum.filter(& &1.to_replace)
+    |> Enum.sort_by(&{DateTime.to_unix(&1.to_replace.inserted_at), &1.to_replace.id}, :desc)
   end
 
   defp has_painting?(%{image_key: key}), do: is_binary(key) and key != ""

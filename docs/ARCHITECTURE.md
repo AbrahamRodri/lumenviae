@@ -255,7 +255,7 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | PageViewTally | nothing; its buffer writes with authorization off (see below) |
 | Office.Breviary | its generic actions |
 | Ops.Maintenance | nothing; its acts are an admin's (`test/lumen_viae/ops/ops_test.exs`) |
-| RemovedArtwork | nothing; the console's Images screen alone |
+| RemovedArtwork, ArtworkToReplace | nothing; the console's Images screen alone |
 | Console.Catalogue, Console.Recordings, Console.Reports | nothing; the MCP server's tools (docs/MCP.md) |
 | Admin, Token | nothing; AshAuthentication's own sign-in reads bypass |
 | OauthClient, OauthAuthorizationCode, OauthRefreshToken, OauthConsent | nothing, and nothing for an admin either: AshAuthentication's OAuth server alone (see "The Accounts domain") |
@@ -1760,6 +1760,14 @@ credit stays) and keeps them in `removed_artworks`. Removed, at the foot,
 lists those, and Restore writes the key back through `:record_artwork`.
 Nothing is deleted from S3, so a removal can always be undone; the
 clients fall back as for a record that never had a painting.
+
+Find better marks a painting that stays in use as one to replace
+(`ArtworkToReplace`'s `:mark`, one row per record in
+`artworks_to_replace`, holding the key of the painting marked). The To
+replace filter lists the marked ones (`Rosary.paintings_to_replace/1`), and
+so does the MCP's `list_paintings_to_replace`. A mark counts only while
+the record still shows that key, so uploading a new painting, or taking
+it down, clears it with nothing else to do; Keep it takes it off by hand.
 
 The App paintings tab is the painting library: every painting the apps
 show, by the name of the copy they carry (`LumenViae.Rosary.Painting`).

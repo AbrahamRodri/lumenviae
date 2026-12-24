@@ -63,10 +63,11 @@ defmodule LumenViaeWeb.McpToolsTest do
       create_meditation create_mystery create_novena create_set import_meditations list_authors
       list_book_orders list_book_prayers list_book_topics list_library_paintings
       list_marian_songs list_meditations list_mysteries list_novenas list_paintings
-      list_removed_artwork list_sets needs_attention read_book_prayer read_history
+      list_paintings_to_replace list_removed_artwork list_sets mark_painting_to_replace
+      needs_attention read_book_prayer read_history
       read_meditation read_novena read_set record_meditation recording_progress relabel_sets
       remove_artwork restore_artwork restore_version reword_novena_part spoken_rosary_coverage
-      unarchive_meditations unassign_painting update_author update_book_order
+      unarchive_meditations unassign_painting unmark_painting_to_replace update_author update_book_order
       update_book_prayer update_book_topic update_marian_song update_meditation update_mystery
       update_novena update_painting update_set
     )
@@ -357,7 +358,7 @@ defmodule LumenViaeWeb.McpToolsTest do
 
     test "every other read answers", %{token: token} do
       for tool <-
-            ~w(list_authors list_mysteries list_sets list_paintings list_removed_artwork spoken_rosary_coverage) do
+            ~w(list_authors list_mysteries list_sets list_paintings list_paintings_to_replace list_removed_artwork spoken_rosary_coverage) do
         assert {:ok, list} = Mcp.call_tool(token, tool)
         assert is_list(list), tool
       end
@@ -365,7 +366,7 @@ defmodule LumenViaeWeb.McpToolsTest do
   end
 
   describe "paintings" do
-    test "one is taken down and put back", %{token: token} do
+    test "one is marked to replace, taken down and put back", %{token: token} do
       {:ok, author} = Rosary.create_author(%{name: "Author #{unique()}"}, actor: admin())
 
       {:ok, author} =
@@ -384,6 +385,18 @@ defmodule LumenViaeWeb.McpToolsTest do
                Mcp.call_tool(token, "list_paintings")
 
       assert id == author.id
+
+      assert {:ok, _} =
+               Mcp.call_tool(token, "mark_painting_to_replace", %{
+                 input: %{kind: "author", record_id: id}
+               })
+
+      assert {:ok, [%{"record_id" => ^id, "mark_id" => mark}]} =
+               Mcp.call_tool(token, "list_paintings_to_replace")
+
+      assert {:ok, [%{"to_replace" => true}]} = Mcp.call_tool(token, "list_paintings")
+      assert {:ok, _} = Mcp.call_tool(token, "unmark_painting_to_replace", %{id: mark})
+      assert {:ok, []} = Mcp.call_tool(token, "list_paintings_to_replace")
 
       assert {:ok, _} =
                Mcp.call_tool(token, "remove_artwork", %{
