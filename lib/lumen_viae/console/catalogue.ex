@@ -84,6 +84,11 @@ defmodule LumenViae.Console.Catalogue do
       run &__MODULE__.paintings/2
     end
 
+    action :list_paintings_to_replace, {:array, :map} do
+      description "The paintings in use marked as needing a better image."
+      run &__MODULE__.paintings_to_replace/2
+    end
+
     action :read_history, {:array, :map} do
       description "A record's versions, newest first."
       argument :kind, :atom, allow_nil?: false, constraints: [one_of: @kinds]
@@ -168,9 +173,29 @@ defmodule LumenViae.Console.Catalogue do
     {:ok,
      for painting <- Rosary.paintings_in_use(actor: admin) do
        painting
-       |> Map.take([:kind, :label, :category, :url, :visible?, :set_count, :subjects])
-       |> Map.merge(Map.take(painting.record, @credit))
-       |> Map.merge(%{record_id: painting.id, served: painting.served?})
+       |> painting_map()
+       |> Map.put(:to_replace, painting.to_replace != nil)
+     end}
+  end
+
+  defp painting_map(painting) do
+    painting
+    |> Map.take([:kind, :label, :category, :url, :visible?, :set_count, :subjects])
+    |> Map.merge(Map.take(painting.record, @credit))
+    |> Map.merge(%{record_id: painting.id, served: painting.served?})
+  end
+
+  @doc false
+  def paintings_to_replace(_input, %{actor: admin}) do
+    {:ok,
+     for painting <- Rosary.paintings_to_replace(actor: admin) do
+       painting
+       |> painting_map()
+       |> Map.merge(%{
+         mark_id: painting.to_replace.id,
+         marked_by: painting.to_replace.marked_by,
+         marked_at: painting.to_replace.inserted_at
+       })
      end}
   end
 

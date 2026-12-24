@@ -11,6 +11,7 @@ defmodule LumenViae.Rosary.ResourcesTest do
   alias LumenViae.Rosary
 
   alias LumenViae.Rosary.{
+    ArtworkToReplace,
     Author,
     BookAntiphon,
     BookChapter,
@@ -44,6 +45,7 @@ defmodule LumenViae.Rosary.ResourcesTest do
                   [
                     CategoryCard,
                     RemovedArtwork,
+                    ArtworkToReplace,
                     DevotionTally,
                     PageViewTally,
                     Painting,
