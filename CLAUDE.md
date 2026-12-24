@@ -219,6 +219,11 @@ This is a Phoenix LiveView application for **Lumen Viae** - a traditional Rosary
 - The pre-Vatican II Divine Office under `/api/office`, assembled by the
   open-source Divinum Officium engine and cached - see docs/OFFICE_API.md
   and the Office domain section of docs/ARCHITECTURE.md
+- A Rosary prayed together live (`LumenViae.Together`, the Phoenix channel at
+  `/together/websocket`): the iPhone that leads sends its choices and its
+  place, the others play the same recordings in step. Held in memory alone,
+  never in the database or the logs. Its messages are a contract with
+  installed apps: docs/PRAY_TOGETHER.md
 - The website's Daily Missal reads Missale Meum's API
   (`https://www.missalemeum.com/en/api/v5`) from the server, as Hours of
   Prayer reads Divinum Officium; no visitor's browser calls it. One fetch per cold key in a task no page owns, cached a month,

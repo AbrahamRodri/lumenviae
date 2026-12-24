@@ -44,6 +44,12 @@ defmodule LumenViaeWeb.Endpoint do
     websocket: [compress: true, connect_info: @live_connect_info],
     longpoll: [connect_info: @live_connect_info]
 
+  # A Rosary prayed together, for the apps (`LumenViaeWeb.TogetherSocket`).
+  # The largest message is a host's choices, well under the frame limit.
+  socket "/together", LumenViaeWeb.TogetherSocket,
+    websocket: [connect_info: [:peer_data, :x_headers], max_frame_size: 8_192],
+    longpoll: false
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),
