@@ -116,6 +116,7 @@ path and the words below working.
 | `<form>` | `scriptural`, `aloud` (the Audio Rosary), `app` (the set the app carries itself), or a meditation set's id | the mysteries alone; so is a set that is hidden or of other mysteries |
 | `for` | the sender's intention, percent-encoded, only if they chose to send it. One line, at most 200 code points once control and format characters are out | not shown |
 | `at` | the hour to pray together, ten digits of Unix seconds, from a day ago to 366 days ahead | not shown |
+| `live` | the code of a Rosary being prayed live (`docs/PRAY_TOGETHER.md`), sixteen of `a-z2-7`. The app joins it; this page only hands it on to the app. An app that does not know it opens the same Rosary to pray alone | not handed on |
 
 - **The server never has the intention or the hour.** They are in the
   fragment, which a browser does not send. The page's one inline script reads

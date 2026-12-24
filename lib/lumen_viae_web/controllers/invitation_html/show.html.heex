@@ -162,7 +162,8 @@
           var open = document.getElementById("invitation-open");
           if (open && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
               (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
-            open.href = open.dataset.app + (words || time ? location.hash : "");
+            var live = /^[a-z2-7]{16}$/.test(found.live || "");
+            open.href = open.dataset.app + (words || time || live ? location.hash : "");
             open.hidden = false;
           }
         }

@@ -458,6 +458,10 @@ ever lets a caller put context after its dispatcher, move it.
 `Plugs.ThrottleOauth` is the other plug, for a like reason: the endpoints
 Claude calls to connect are AshAuthentication's own router.
 
+**Opening a Rosary prayed together** (`LumenViae.Together`) has no action
+to put a limit on, since nothing is stored: 30 per address in ten minutes,
+on the same Hammer table, asked in the domain where the Rosary is opened.
+
 **A new limit** is a change (create, update, destroy) or a preparation (read)
 on the action, built from `AshRateLimiter.BuiltinChanges.rate_limit/1`, with
 a key prefix of its own. Do not add a counter next to a surface.
@@ -1142,6 +1146,18 @@ the fallback controller for upstream trouble. See `docs/OFFICE_API.md`
 for the endpoint reference and docs/GRAPHQL.md for the queries.
 
 ---
+
+## Praying together
+
+`LumenViae.Together` is the live Rosary the iPhone app shares: one phone
+leads and the others follow. It is not an Ash domain, because it keeps no
+data: each Rosary is a process (`Together.Room`) under a dynamic supervisor,
+found by its code in a registry, and gone when it ends or on a deploy.
+`Together.Shape` checks every field a host sends. The phones reach it
+through `LumenViaeWeb.TogetherSocket` and `TogetherChannel` at
+`/together/websocket`, the only channel the app has besides LiveView's.
+Nothing about it is logged. The messages, and what an installed app depends
+on, are in [PRAY_TOGETHER.md](PRAY_TOGETHER.md).
 
 ## The Ops domain
 

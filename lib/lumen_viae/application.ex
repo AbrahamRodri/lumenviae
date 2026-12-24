@@ -54,6 +54,8 @@ defmodule LumenViae.Application do
       # the Repo and before the endpoint, so that a stop closes the endpoint
       # first and the last views are written while the Repo is still up.
       LumenViae.Rosary.page_view_buffer(),
+      # The Rosaries being prayed together, held in memory alone.
+      LumenViae.Together,
       # Start to serve requests, typically the last entry
       LumenViaeWeb.Endpoint
     ]
