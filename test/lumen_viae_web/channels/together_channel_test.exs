@@ -207,6 +207,10 @@ defmodule LumenViaeWeb.TogetherChannelTest do
     assert %{topic: ^topic, event: "phx_join", payload: %{"key" => "k"}} =
              text.(Jason.encode!(["1", "1", topic, "phx_join", %{key: "k"}]))
 
+    # Phoenix takes a number for a ref, so this does too
+    assert %{ref: 1, event: "phx_join"} =
+             text.(Jason.encode!([nil, 1, topic, "phx_join", %{}]))
+
     for wrong <- [
           "{",
           ~s({"key": "secret"}),

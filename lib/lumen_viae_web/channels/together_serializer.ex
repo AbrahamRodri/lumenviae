@@ -28,7 +28,7 @@ defmodule LumenViaeWeb.TogetherSerializer do
     end
   end
 
-  defp word?(ref), do: is_nil(ref) or is_binary(ref)
+  defp word?(ref), do: is_nil(ref) or is_binary(ref) or is_integer(ref)
 
   defp topic?("phoenix"), do: true
   defp topic?(topic), do: is_binary(topic) and topic =~ ~r/\Atogether:[a-z2-7]{16}\z/

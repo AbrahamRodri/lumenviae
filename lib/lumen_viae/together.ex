@@ -78,10 +78,12 @@ defmodule LumenViae.Together do
     with true <-
            (is_binary(key) and byte_size(key) in 32..128 and code(key) == code) ||
              {:error, :refused},
-         :ok <- within("together-lead:" <> code, @led_per_window),
          {:ok, rosary} <- Shape.rosary(rosary),
          {:ok, place} <- Shape.place(place, now()),
-         {:ok, room} <- find_or_open(code, ip) do
+         {:ok, room} <- find_or_open(code, ip),
+         # After opening, which has its own limit: counted before it, every
+         # refused key left a counter behind
+         :ok <- within("together-lead:" <> code, @led_per_window) do
       call(room, {:lead, self(), rosary, place})
     end
   end
