@@ -118,4 +118,22 @@ defmodule LumenViaeWeb.PaintingLibraryTest do
     assert html =~ "The Virgin of the Carthusians"
     assert html =~ "paintings/joyful_annunciation/708c35043e2786bd"
   end
+
+  test "the Angelus keeps the Queen of Heaven's painting in Eastertide" do
+    painting = painting("test_angelus_painting", "0123456789abcdef")
+
+    {:ok, _} =
+      Rosary.assign_painting(%{subject: "order:angelus", painting_name: painting.name},
+        actor: admin()
+      )
+
+    PaintingLibrary.reset()
+    angelus = %{id: "angelus"}
+
+    assert {"test_angelus_painting", _, _} =
+             LumenViaeWeb.Live.Prayers.Orders.painting(angelus, ~D[2026-12-24])
+
+    assert {"easter_appears_to_mary", _, _} =
+             LumenViaeWeb.Live.Prayers.Orders.painting(angelus, ~D[2027-04-04])
+  end
 end
