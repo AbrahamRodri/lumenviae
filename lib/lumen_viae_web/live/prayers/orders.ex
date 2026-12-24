@@ -275,6 +275,14 @@ defmodule LumenViaeWeb.Live.Prayers.Orders do
   its search row (PrayerBookPainting.order); the day's three hang their
   hour's.
   """
+  def painting(%{id: @angelus} = order, date) do
+    # In Eastertide the Angelus keeps the Queen of Heaven's painting, whatever
+    # the console hangs on it (PrayerBookPainting.hour).
+    if LiturgicalCalendar.eastertide?(date),
+      do: own_painting(order, date),
+      else: PaintingLibrary.assigned("order:#{@angelus}") || own_painting(order, date)
+  end
+
   def painting(%{id: id} = order, date),
     do: PaintingLibrary.assigned("order:#{id}") || own_painting(order, date)
 
