@@ -1635,7 +1635,9 @@ answers `201` with the completion's `id`, `completed_at` and
 Three more attributes are optional: `form` (`meditation_set`, the default;
 `scriptural`, `no_meditation`, `seven_sorrows`, `guided`), `category` (a
 category slug) and `app_version` (`"4.3"`). With any form but
-`meditation_set` the set may be left out, and is then null in the answer:
+`meditation_set` the set may be left out, and is then null in the answer. So
+it may with `form: "meditation_set"` and a `category` both sent: a set built
+into the app, which has no id here.
 
 ```
 {"data": {"type": "completion", "attributes": {"form": "scriptural", "category": "joyful", "prayed_aloud": false, "app_version": "4.3"}}}

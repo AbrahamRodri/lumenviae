@@ -6,8 +6,12 @@ defmodule LumenViae.Rosary.Completion.HowPrayed do
 
   A caller that names no form gets the default, a meditation set, so every
   client from before the forms existed records exactly what it always did.
-  That form needs its set; every other form may carry one (a set prayed as
-  the Scriptural Rosary keeps its set) and does not need to.
+  That form needs its set, with one exception: a set built into an app, which
+  this server has never had and so has no id for. It is recorded when the
+  caller says both `form: "meditation_set"` and the category; a caller that
+  says less has left its set out, and is told so. Every other form may carry
+  a set (a set prayed as the Scriptural Rosary keeps its set) and does not
+  need to.
 
   The category is kept only without a set, because a set has its own and the
   two could disagree. The chaplet of the Seven Sorrows has one category, so
@@ -34,15 +38,18 @@ defmodule LumenViae.Rosary.Completion.HowPrayed do
       app_version: AppVersion.clean(arg.(:app_version)),
       prayed_aloud: arg.(:prayed_aloud)
     })
-    |> require_set(form, set_id)
+    |> require_set(set_id, arg.(:form), arg.(:category))
   end
 
   defp category("seven_sorrows", nil, _any), do: "seven_sorrows"
   defp category(_form, nil, category), do: category
   defp category(_form, _set_id, _category), do: nil
 
-  defp require_set(changeset, form, nil) do
-    if form == CompletionForms.default() do
+  # Told apart by what the caller said, not by the default it was given.
+  defp require_set(changeset, nil, form, category) do
+    default = CompletionForms.default()
+
+    if is_nil(form) or (form == default and is_nil(category)) do
       Ash.Changeset.add_error(
         changeset,
         Required.exception(
@@ -56,5 +63,5 @@ defmodule LumenViae.Rosary.Completion.HowPrayed do
     end
   end
 
-  defp require_set(changeset, _form, _set_id), do: changeset
+  defp require_set(changeset, _set_id, _form, _category), do: changeset
 end

@@ -7,7 +7,8 @@ defmodule LumenViaeWeb.API.CompletionController do
   `{"meditation_set_id": <JSON integer>, "prayed_aloud": <JSON boolean>}`,
   and from the builds that count every form of the Rosary also `form`
   (`LumenViae.Rosary.CompletionForms`), `category` and `app_version`; with a
-  form other than `meditation_set` there may be no set.
+  form other than `meditation_set`, or with that form and a category (a set
+  built into the app), there may be no set.
   Builds 1.0 to 3.0 send only `meditation_set_id`. `prayed_aloud` says
   whether the spoken Rosary was on; it is a setting inside the app, so it
   needs no prompt, and it is dropped unless it is a real JSON boolean.
@@ -22,8 +23,8 @@ defmodule LumenViaeWeb.API.CompletionController do
   the dashboard has no use for. The address the request arrives from
   answers roughly where, without anybody being asked anything.
 
-  Everything but `meditation_set_id` (or a `form` that needs none) is optional in the strong sense: an
-  older build that sends nothing else still records a completion, and a
+  Everything but `meditation_set_id` (or what stands in for it) is optional
+  in the strong sense: an older build that sends nothing else still records a completion, and a
   client that sends a value of the wrong type records one with the value
   dropped here rather than a rejected request.
   """
@@ -44,15 +45,18 @@ defmodule LumenViaeWeb.API.CompletionController do
     record(conn, set_id, params)
   end
 
-  # Only a Rosary prayed some other way may come without a set. Anything
-  # else is told what it left out.
+  # A Rosary prayed some other way may come without a set, and so may one
+  # prayed with a set built into the app, which says its form and category.
+  # Anything else is told what it left out.
   #
   # Was a 404, which said "no such set" for a request that never named one.
   # Nothing consumes the status - APIService.send reads it and nothing else -
   # and the envelope is changing in this commit anyway, so it is worth
   # getting right while the window is open.
   def create(conn, params) do
-    if form_param(params) in [nil, CompletionForms.default()] do
+    form = form_param(params)
+
+    if is_nil(form) or (form == CompletionForms.default() and is_nil(category_param(params))) do
       {:error, {:bad_request, "meditation_set_id is required"}}
     else
       record(conn, nil, params)
@@ -62,7 +66,7 @@ defmodule LumenViaeWeb.API.CompletionController do
   defp record(conn, set_id, params) do
     context = %{
       form: form_param(params),
-      category: known(string_param(params, "category"), Categories.slugs()),
+      category: category_param(params),
       app_version: string_param(params, "app_version"),
       ip: ClientIP.from_conn(conn),
       test?: TestTraffic.test?(conn),
@@ -86,6 +90,8 @@ defmodule LumenViaeWeb.API.CompletionController do
   # A form or a category this server does not know is dropped, as any other
   # unusable optional value is: the completion is worth more than its detail.
   defp form_param(params), do: known(string_param(params, "form"), CompletionForms.slugs())
+
+  defp category_param(params), do: known(string_param(params, "category"), Categories.slugs())
 
   defp known(value, allowed), do: if(value in allowed, do: value)
 
