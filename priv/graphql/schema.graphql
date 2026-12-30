@@ -66,11 +66,22 @@ type SpiritualBookParsing {
   "The longest a chapter's title may be, in characters. 140 unless set."
   maximumTitleLength: Int!
 
+  "A line that opens a chapter of sections (`^CHAPTER [IVX]+\\.$` where the sections are what `chapter_pattern` cuts), or null. The lines under it, up to the next cut, name it, and are no part of the section before; the sections that follow belong to it until a part, another such line, or a cut that this pattern also matches. A client that does not read it cuts the book as before."
+  groupPattern: String
+
   "Lines left out wherever they stand (printer's half-titles), or null."
   dropPattern: String
 
   "A line that opens a chapter (`^CHAPTER [IVXLC]+$`)."
   chapterPattern: String!
+}
+
+type SpiritualBookTitle {
+  "The title shown instead."
+  title: String!
+
+  "The chapter, by index from 0."
+  chapter: Int!
 }
 
 type SpiritualBookTrackMapping {
@@ -90,6 +101,9 @@ type SpiritualBook {
 
   "How the recording's tracks line up with the chapters."
   trackMapping: SpiritualBookTrackMapping!
+
+  "Chapters whose printed title is corrected, by their index from 0: a misprint in the edition's own text. Usually empty. A client that does not read it shows the title as printed."
+  titleOverrides: [SpiritualBookTitle]!
 
   "Its title."
   title: String!

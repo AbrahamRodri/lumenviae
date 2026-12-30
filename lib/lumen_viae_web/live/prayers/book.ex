@@ -15,6 +15,7 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
   alias LumenViae.LiturgicalCalendar
   alias LumenViae.Rosary
   alias LumenViaeWeb.Components.MysteryPainting
+  alias LumenViaeWeb.PaintingLibrary
 
   defstruct chapters: [], prayers: %{}, antiphons: [], orders: [], novenas: %{}
 
@@ -505,6 +506,20 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
     "needs" => {"topic_needs", 0.5, 0.35}
   }
 
+  # Where a topic's painting sits, top to bottom, at the head of its page on
+  # a wide screen. The band there is three times as wide as it is tall, and
+  # the app's focal point, set for a phone's upright crop, leaves these
+  # seven without a face.
+  @wide_topic_focus %{
+    "day" => 0.12,
+    "our_lady" => 0.12,
+    "st_joseph" => 0.28,
+    "saints" => 0.16,
+    "short" => 0.1,
+    "thanks" => 0.08,
+    "departed" => 0.16
+  }
+
   # Over a prayer with no topic, as iOS hangs Our Lady at prayer.
   @saved {"glorious_assumption", 0.5, 0.3}
 
@@ -735,15 +750,24 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
           )
 
   @doc "A topic's painting, `{painting name, focal x, focal y}`, by the topic's id."
-  def topic_painting(chapter_id),
-    do: resolve(@topics[chapter_id] || @topics[@first_chapter])
+  def topic_painting(chapter_id) do
+    PaintingLibrary.assigned("topic:#{chapter_id}") ||
+      resolve(@topics[chapter_id] || @topics[@first_chapter])
+  end
+
+  @doc """
+  How far down its painting a topic's page opens on a wide screen (0 the
+  top, 1 the foot), or nil where the phone's focal point serves there too.
+  """
+  def topic_wide_focus(chapter_id), do: @wide_topic_focus[chapter_id]
 
   @doc """
   A prayer's painting on a row, a shelf or its page: its scene where the
   website has it, else its topic's painting.
   """
   def prayer_painting(%__MODULE__{} = book, prayer_id) do
-    with nil <- novena_scene(book, prayer_id),
+    with nil <- PaintingLibrary.assigned("prayer:#{prayer_id}"),
+         nil <- novena_scene(book, prayer_id),
          scene when not is_nil(scene) <- @scenes[prayer_id],
          painting when not is_nil(painting) <- resolve(scene) do
       painting
@@ -774,9 +798,9 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
   def antiphon_painting("easter"), do: resolve({"easter_appears_to_mary", 0.5, 0.55})
   def antiphon_painting(_begins), do: {"glorious_coronation", 0.5, 0.12}
 
-  # The asset itself where the website has it, else nil.
+  # The asset itself where the website can draw it, else nil.
   defp resolve({asset, _x, _y} = painting) do
-    if MysteryPainting.for_name(asset), do: painting
+    if MysteryPainting.drawable?(asset), do: painting
   end
 
   ## Search (PrayerBook.search, PrayerBook.topics(matching:))
@@ -899,7 +923,8 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
   Text as the searches read it: case and accents let go, and the
   ligatures the Latin is printed with written out, so "regina caeli" finds
   the Regina Cæli, and the older "coel" read as "cael", so "coeli" finds it
-  too (SearchText.fold).
+  too (SearchText.fold). "St." loses its full stop, so "St Joseph" and
+  "St. Joseph" are one however either is written or typed.
   """
   def fold(text) do
     text
@@ -909,6 +934,7 @@ defmodule LumenViaeWeb.Live.Prayers.Book do
     |> String.replace("æ", "ae")
     |> String.replace("œ", "oe")
     |> String.replace("coel", "cael")
+    |> String.replace(~r/\bst\./u, "st")
   end
 
   @doc "Whether two names are one, whatever their case, accents or leading article."

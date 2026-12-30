@@ -18,6 +18,12 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
   the server's. A fetch still on its way when the arrows move on is
   cancelled. A month
   that is not one, or that the Office does not serve, is a 404.
+
+  A day is named in English, as the landing names today and the Missal's
+  month names it: the title is the Missal's
+  (`LumenViae.Office.fetch_missal_calendar/1`, a year at a time, fetched
+  by the server), and the Office's own Latin title until it arrives or
+  when Missale Meum cannot be reached. The mark stays the Office's class.
   """
   use LumenViaeWeb, :live_view
 
@@ -32,7 +38,7 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
     {:ok,
      socket
      |> assign(:weekdays, @weekdays)
-     |> assign(:today, nil)}
+     |> assign(today: nil, names: %{}, names_year: nil)}
   end
 
   @impl true
@@ -58,7 +64,8 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
      |> assign(:cells, cells(year, month))
      |> assign(:previous, neighbour(year, month, -1))
      |> assign(:next, neighbour(year, month, 1))
-     |> load()}
+     |> load()
+     |> load_names()}
   end
 
   @impl true
@@ -84,6 +91,15 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
 
   def handle_async(:month, _failed, socket), do: {:noreply, assign(socket, :state, :failed)}
 
+  # The Missal's English names for the year; the Latin stands when it fails.
+  def handle_async(:names, {:ok, {year, {:ok, days}}}, socket) do
+    if year == socket.assigns.year,
+      do: {:noreply, assign(socket, names: days, names_year: year)},
+      else: {:noreply, socket}
+  end
+
+  def handle_async(:names, _failed, socket), do: {:noreply, socket}
+
   defp load(socket) do
     %{year: year, month: month} = socket.assigns
     socket = assign(socket, days: %{}, state: :loading)
@@ -92,6 +108,23 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
       socket
       |> cancel_async(:month)
       |> start_async(:month, fn -> Office.fetch_calendar(year, month) end)
+    else
+      socket
+    end
+  end
+
+  # The names come a year at a time: a month of the same year needs
+  # nothing fetched again.
+  defp load_names(%{assigns: %{year: year, names_year: year}} = socket), do: socket
+
+  defp load_names(socket) do
+    year = socket.assigns.year
+    socket = assign(socket, names: %{}, names_year: nil)
+
+    if connected?(socket) do
+      socket
+      |> cancel_async(:names)
+      |> start_async(:names, fn -> {year, Office.fetch_missal_calendar(year)} end)
     else
       socket
     end
@@ -116,7 +149,18 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
   end
 
   @doc false
-  # The calendar's own title for a day: its feast, or the season it falls
+  # A day's title: the Missal's English name where it has come, else the
+  # Office's own (below). `{title, lang}`, the lang for the Latin alone.
+  def day_name(day, name) do
+    cond do
+      name && present?(name.title) -> {name.title, nil}
+      title = day_title(day) -> {title, if(title != "Weekday", do: "la")}
+      true -> nil
+    end
+  end
+
+  @doc false
+  # The Office's own title for a day: its feast, or the season it falls
   # under, or Weekday; nil while the month is still on its way.
   def day_title(nil), do: nil
 
@@ -143,10 +187,10 @@ defmodule LumenViaeWeb.Live.Hours.Calendar do
   def mark(day), do: DayRank.mark(day.celebration && day.celebration.rank)
 
   @doc false
-  def spoken(date, day) do
-    case day_title(day) do
+  def spoken(date, day, name) do
+    case day_name(day, name) do
       nil -> CanonicalHours.long_date(date)
-      title -> "#{CanonicalHours.long_date(date)}. #{title}"
+      {title, _lang} -> "#{CanonicalHours.long_date(date)}. #{title}"
     end
   end
 end

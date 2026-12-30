@@ -62,6 +62,10 @@ config :lumen_viae, :sign_in_per_email, 1_000_000
 config :lumen_viae, :devotion_events_per_hour, 1_000_000
 config :lumen_viae, :page_views_per_hour, 1_000_000
 
+# The website holds the painting library per process in tests
+# (LumenViaeWeb.PaintingLibrary), so one test's rows never reach another.
+config :lumen_viae, :painting_library_ttl_ms, 0
+
 # The page view buffer never writes by itself: a write from its process
 # would be outside every test's sandbox. A test flushes it by hand.
 config :lumen_viae, :page_view_flush_interval, nil

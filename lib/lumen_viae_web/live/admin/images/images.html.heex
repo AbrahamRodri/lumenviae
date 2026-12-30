@@ -1,7 +1,7 @@
 <.admin_page
   active="images"
   title="Images"
-  subtitle="Every painting the server serves. Remove one that does not belong: it goes under Removed at the foot, and Restore puts it back."
+  subtitle="Every painting the server serves. Remove one that does not belong: it goes under Removed at the foot, and Restore puts it back. Find better marks one to replace while it stays in use."
   flash={@flash}
 >
   <:actions>
@@ -38,6 +38,16 @@
       ]}
     >
       {name} {count(@paintings, kind)}
+    </.link>
+    <.link
+      id="filter-to-replace"
+      patch={list_path(to_replace_filter(), @q)}
+      class={[
+        "admin-btn",
+        if(@kind == to_replace_filter(), do: "admin-btn-primary", else: "admin-btn-secondary")
+      ]}
+    >
+      To replace {count(@paintings, to_replace_filter())}
     </.link>
   </div>
 
@@ -89,6 +99,13 @@
           >
             Not served
           </.admin_badge>
+          <.admin_badge
+            :if={painting.to_replace}
+            tone="amber"
+            title={"Marked to find a better image#{if painting.to_replace.marked_by, do: " by #{painting.to_replace.marked_by}"}"}
+          >
+            To replace
+          </.admin_badge>
         </div>
         <p class="font-medium text-admin-ink text-sm leading-snug">{painting.label}</p>
         <p :if={credit(painting.record) != ""} class="text-admin-ink-soft text-xs leading-snug">
@@ -97,8 +114,30 @@
         <p class="text-admin-ink-faint text-xs leading-snug">
           {where_shown(painting, @subject_labels)}
         </p>
-        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+        <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2">
           <.link navigate={edit_path(painting)} class="admin-btn admin-btn-ghost">Edit</.link>
+          <button
+            :if={painting.to_replace == nil}
+            type="button"
+            phx-click="mark_to_replace"
+            phx-value-kind={painting.kind}
+            phx-value-id={painting.id}
+            title="Keep it in use, and mark it to find a better image"
+            class="admin-btn admin-btn-secondary"
+          >
+            Find better
+          </button>
+          <button
+            :if={painting.to_replace}
+            type="button"
+            phx-click="unmark_to_replace"
+            phx-value-kind={painting.kind}
+            phx-value-id={painting.id}
+            title="Take the mark off: this painting is good enough"
+            class="admin-btn admin-btn-secondary"
+          >
+            Keep it
+          </button>
           <button
             type="button"
             phx-click="remove"

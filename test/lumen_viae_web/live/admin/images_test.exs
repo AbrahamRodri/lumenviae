@@ -55,6 +55,29 @@ defmodule LumenViaeWeb.Live.Admin.ImagesTest do
     assert Rosary.get_meditation_set!(set.id, actor: admin()).image_key == set.image_key
   end
 
+  test "marks a painting to find a better one, lists it, and keeps it", %{conn: conn, set: set} do
+    {:ok, view, _html} = live(conn, "/admin/images")
+
+    html =
+      view
+      |> element("#painting-meditation_set-#{set.id} button", "Find better")
+      |> render_click()
+
+    assert html =~ "Marked the painting on #{set.name}"
+    assert has_element?(view, "#painting-meditation_set-#{set.id}", "To replace")
+    assert Rosary.get_meditation_set!(set.id, actor: admin()).image_key == set.image_key
+
+    {:ok, view, _html} = live(conn, "/admin/images?kind=to_replace")
+    assert has_element?(view, "#painting-meditation_set-#{set.id}")
+
+    view
+    |> element("#painting-meditation_set-#{set.id} button", "Keep it")
+    |> render_click()
+
+    refute has_element?(view, "#painting-meditation_set-#{set.id}")
+    assert Rosary.paintings_to_replace(actor: admin()) |> Enum.all?(&(&1.id != set.id))
+  end
+
   test "filters by kind", %{conn: conn, set: set} do
     {:ok, view, _html} = live(conn, "/admin/images?kind=author")
     refute has_element?(view, "#painting-meditation_set-#{set.id}")

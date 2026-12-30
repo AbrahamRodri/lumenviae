@@ -52,7 +52,7 @@
         data-role="chapter"
       >
         <summary class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 min-h-14 py-3 cursor-pointer select-none">
-          <span class="min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
+          <span class="flex-1 min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
             {entry.chapter.title}
           </span>
           <span class="shrink-0 flex items-center gap-1.5 font-garamond italic text-base text-ink-muted">
@@ -127,7 +127,7 @@
         class="credits-chapter border-t border-night-border"
       >
         <summary class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 min-h-14 py-3 cursor-pointer select-none">
-          <span class="min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
+          <span class="flex-1 min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
             The woodcuts of the mysteries
           </span>
           <span class="shrink-0 flex items-center gap-1.5 font-garamond italic text-base text-ink-muted">
@@ -170,7 +170,7 @@
         class="credits-chapter border-t border-night-border"
       >
         <summary class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 min-h-14 py-3 cursor-pointer select-none">
-          <span class="min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
+          <span class="flex-1 min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">
             All other paintings
           </span>
           <span class="shrink-0 flex items-center gap-1.5 font-garamond italic text-base text-ink-muted">
@@ -228,7 +228,7 @@
 
       <details id="chant-sources" class="credits-chapter border-t border-night-border">
         <summary class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 min-h-14 py-3 cursor-pointer select-none">
-          <span class="min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">Every chant's source</span>
+          <span class="flex-1 min-w-0 [overflow-wrap:anywhere] font-display text-lg md:text-xl text-ink-light">Every chant's source</span>
           <span class="shrink-0 flex items-center gap-1.5 font-garamond italic text-base text-ink-muted">
             {length(@chant.chants)} chants
             <span
@@ -330,6 +330,16 @@
             {@true_devotion.author}. {@true_devotion.translator}. {@true_devotion.source_note}
           </p>
           <p class="mt-2"><.licence_pill licence={Sources.licence("Public domain")} /></p>
+        </li>
+
+        <%!-- The one quotation shown without its author (the prayer page's
+        `after_prayer_quote/1`), so it is credited here. --%>
+        <li id="book-worlds-first-love" class="border-t border-night-border py-4" data-role="book">
+          <p class="font-garamond text-lg text-ink-light">The World's First Love</p>
+          <p class="font-garamond italic text-base text-ink-muted leading-snug mt-0.5">
+            Fulton J. Sheen, 1952. One line in the quotations shown after praying, the Rosary as "the book of the blind".
+          </p>
+          <p class="mt-2"><span class="credits-licence">Short quotation, credited</span></p>
         </li>
       </ul>
     </section>

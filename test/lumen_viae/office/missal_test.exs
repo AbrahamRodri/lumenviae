@@ -89,6 +89,18 @@ defmodule LumenViae.Office.MissalTest do
       assert Enum.any?(hd(sections).body, &match?([_rubric], &1))
     end
 
+    test "Missale Meum's known slips are mended as the text is read" do
+      stub_json(fixture("ordo.json"))
+
+      assert {:ok, sections} = Office.fetch_order_of_mass()
+      text = sections |> Enum.flat_map(& &1.body) |> List.flatten() |> Enum.join("\n")
+
+      assert text =~ "whilst the enemy afflicteth me?"
+      refute text =~ "afflictech"
+      assert text =~ "– Introit in today's Mass –"
+      refute text =~ "in today Mass"
+    end
+
     test "is cached: a second ask fetches nothing" do
       calls = stub_json(fixture("proper_2026-11-04.json"))
 

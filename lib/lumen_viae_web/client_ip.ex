@@ -117,6 +117,22 @@ defmodule LumenViaeWeb.ClientIP do
   def from_session(%{"client_ip" => ip}) when is_binary(ip), do: presence(ip)
   def from_session(_session), do: nil
 
+  @doc """
+  The client address of a socket other than LiveView's, which has no
+  session: the proxy's own header where it is one a socket is given
+  (`x-real-ip`; `:x_headers` holds only headers beginning with `x-`), else
+  the peer. Behind Cloudflare's proxy that is its edge, which many callers
+  share, so use it only for a limit that allows for that.
+  """
+  def from_connect_info(info) do
+    given =
+      Enum.find_value(info[:x_headers] || [], fn {name, value} ->
+        name == header() && presence(value)
+      end)
+
+    given || peer_address(info[:peer_data] && info.peer_data.address)
+  end
+
   # Lowercase, as Plug holds request headers.
   defp header,
     do: :lumen_viae |> Application.get_env(:client_ip_header, "x-real-ip") |> String.downcase()

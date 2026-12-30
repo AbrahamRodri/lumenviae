@@ -396,7 +396,7 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   see no change.
 - **Recorded** with `mix lumen_viae.generate_rosary_audio --kind book`
   (dry-run first; about 55,000 characters a voice). The longest prayers
-  (the Examination of Conscience, the Litany of the Holy Name) can take
+  (the Litany of the Holy Name) can take
   eleven_v3 longer than the default 120 s; record the stragglers with a
   longer receive timeout, e.g.
   `mix run -e 'Application.put_env(:lumen_viae, :eleven_labs_req_options, receive_timeout: 300_000); LumenViae.Curation.RosaryAudioGeneration.run(kinds: [:book])'`.
@@ -404,6 +404,12 @@ Memorare...) are not in it; the app plays their `prayers` clips.
   recorded before deploying, as with the Rosary's prayers. A prayer
   reworded in the console is served at once and is spoken with its old
   words until this is done; its page there says so.
+- **Not recorded**: the Examination of Conscience. Its words became
+  *Blessed Be God*'s (1925) on 22 December 2026, so its two recordings, of
+  the old words, were taken out of the catalogue; the apps say it has none
+  and pray it in silence. To record it, take it off the app's
+  `NOT_RECORDED` list and export again, with Abraham's go-ahead for the
+  cost.
 
 ---
 
@@ -444,21 +450,21 @@ clip, `reading`, recorded by Frederick alone (Dec 2026):
 
 Each clip's `lines` come from `priv/rosary_audio/lines/<voice>.json`, one
 file per voice that recorded, keyed by the recording's file name, with
-the recording's duration. `scripts/rosary_lines.py` makes them from the
+the recording's duration. `scripts/retime.py clips` makes them from the
 live recordings, fetched through the app's own signed URLs and checked
-against their ETags, the way `scripts/narration_lines.py` times the
-meditations (it imports that script): phrases split at the narrator's
-silences, heard by a local Whisper model, aligned word by word with the
-clip's text. A line ends at a line of the prayer or a sentence, and lines
-the narrator did not pause between are one, so the Hail Mary is four
-lines and the Creed eight to twelve rather than one block. A clip that
-fails a check (90% of its words heard, 70% of each line's, lines of 1 to
-45 seconds read at 6 to 25 characters a second) is left untimed, never
-guessed. Free and local: nothing is recorded or paid for.
+against their ETags, exactly as it times the meditations
+(docs/CSV_IMPORT_GUIDE.md, "Timing a new recording"). One rule cuts every
+text, by the text alone (`scripts/timed_pieces.py`): a piece ends at a
+line of the prayer or a sentence, and a piece over 150 characters is cut
+again at its marks, so every voice has the same pieces: the Hail Mary is
+six and the Creed twelve in each. Each piece is timed from its own words
+in the recording (`scripts/piece_timings.py`), its boundary the narrator's
+pause where there is one. A clip that fails a check is left as it was,
+never guessed. Free and local: nothing is recorded or paid for.
 
 ```
 mix run --no-start scripts/rosary_clips.exs > "$TMPDIR/rosary_clips.json"
-python3 scripts/rosary_lines.py --clips "$TMPDIR/rosary_clips.json"
+WHISPER_SMALL=<folder with small.pt> python3 scripts/retime.py clips --clips "$TMPDIR/rosary_clips.json" --voice <voice>
 ```
 
 A reworded or re-recorded clip has a new file name, so it is untimed until

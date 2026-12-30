@@ -93,20 +93,33 @@
                   </span>
                 </h3>
                 <ol class="sr-rows">
-                  <li :for={chapter <- run.chapters} class="sr-rows__item" data-role="row-item">
-                    <.chapter_row
+                  <%= for set <- Shelf.groups(run.chapters) do %>
+                    <li :if={set.heading} class="sr-group" data-role="group">
+                      <h4 class="sr-group__head">
+                        <span class="sr-group__num">{set.heading}</span>
+                        <span :if={set.title} class="sr-group__name">{set.title}</span>
+                      </h4>
+                      <ol class="sr-rows">
+                        <.chapter_item
+                          :for={chapter <- set.chapters}
+                          chapter={chapter}
+                          book={@book}
+                          runs={@runs}
+                          numbered?={@numbered?}
+                          recording={@recording}
+                        />
+                      </ol>
+                    </li>
+                    <.chapter_item
+                      :for={chapter <- set.chapters}
+                      :if={!set.heading}
                       chapter={chapter}
                       book={@book}
                       runs={@runs}
                       numbered?={@numbered?}
-                    />
-                    <.listen_chip
-                      :if={@recording}
-                      chapter={chapter}
-                      book={@book}
                       recording={@recording}
                     />
-                  </li>
+                  <% end %>
                 </ol>
               </section>
             </div>

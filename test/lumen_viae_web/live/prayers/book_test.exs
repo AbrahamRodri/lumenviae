@@ -29,6 +29,16 @@ defmodule LumenViaeWeb.Live.Prayers.BookTest do
     assert Enum.take(st, length(saint)) == saint
   end
 
+  test "St with or without its full stop finds the same prayers", %{book: book} do
+    plain = ids(Book.search(book, "st joseph"))
+
+    assert plain != []
+    assert ids(Book.search(book, "St. Joseph")) == plain
+    assert Book.fold("Prayer to St. Jude") == Book.fold("Prayer to St Jude")
+    # Only the abbreviation: a word that ends in "st" keeps its stop.
+    assert Book.fold("the first.") == "the first."
+  end
+
   test "accents and ligatures fold, and coel reads as cael", %{book: book} do
     assert "regina_caeli" in ids(Book.search(book, "regina coeli"))
     assert "regina_caeli" in ids(Book.search(book, "Regina Cæli"))

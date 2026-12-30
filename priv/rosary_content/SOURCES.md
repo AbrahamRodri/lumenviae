@@ -174,7 +174,9 @@ sources and credits, not under the quote: Abraham, 5 November 2026, "keep
 it credit in the credit menu only". *The World's First Love* (1952) is
 under copyright (Sheen died in 1979), quoted briefly with credit. Its
 entry in `quotes.json` carries `"credit_in_credits_only": true`, which
-the api serves on that quote in English and Spanish.
+the api serves on that quote in English and Spanish. It was taken out on
+21 December 2026 for want of permission and put back the next day:
+Abraham, 22 December 2026, "sheen quote and his image is fine".
 
 Noticed while sourcing, not changed in the English: 2 is
 elsewhere credited to Pius XI, 3 is Montfort's own words in *The Secret

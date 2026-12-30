@@ -488,7 +488,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
             %{
               id: "Introitus",
               label: "Introit",
-              body: [["*Ps 1:1*\nBlessed", "*Ps 1:1*\nBeatus"]]
+              body: [["*Ps 1:1.*\nBlessed", "*Ps 1:1.*\nBeatus"]]
             },
             %{id: "Prefatio", label: "Preface", body: [["It is truly meet", "Vere dignum"]]}
           ],
@@ -501,6 +501,7 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
       assert introit.proper?
       refute preface.proper?
 
+      # Served with a full stop, printed without.
       assert [{:paired, [{:citation, "Ps 1:1"}, {:versal_pair, _la, _en}]}] = introit.passages
     end
 
@@ -541,6 +542,21 @@ defmodule LumenViaeWeb.Live.Missal.MissalTest do
                MissalText.passage(["x", "S. Dóminus vobíscum."], "latin")
 
       assert Enum.map_join(runs, &elem(&1, 1)) == "P. Dóminus vobíscum."
+    end
+
+    test "the Order of Mass's speakers are marks, a day's own text is not" do
+      body = [["S. Judge me, O God.\nM. For Thou art my strength.", "x"]]
+
+      [%{passages: [{:single, :english, [{:line, first}, {:line, second}]}]}] =
+        MissalText.ordo_sections([%{id: nil, label: "Kyrie", body: body}], "english")
+
+      assert first == [{:glyph, "S."}, {:text, " Judge me, O God."}]
+      assert [{:glyph, "M."} | _] = second
+
+      [%{passages: [{:single, :english, [{_kind, own} | _]}]}] =
+        MissalText.day_sections([%{id: "Epistola", label: "Epistle", body: body}], "english")
+
+      assert own == [{:text, "S. Judge me, O God."}]
     end
 
     test "a Mass with no class says none, unless its title names a weekday" do

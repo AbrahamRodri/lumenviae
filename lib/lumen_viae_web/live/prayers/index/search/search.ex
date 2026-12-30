@@ -40,7 +40,7 @@ defmodule LumenViaeWeb.Live.Prayers.Index.Search do
           type="search"
           name="q"
           value={@query}
-          placeholder="Hail Mary, St Joseph…"
+          placeholder="Hail Mary, St. Joseph…"
           autocomplete="off"
           spellcheck="false"
           phx-debounce="200"

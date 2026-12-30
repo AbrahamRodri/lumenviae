@@ -9,7 +9,9 @@ defmodule LumenViae.Rosary.NarrationLinesDataTest do
     (`female_v3_meditations.csv`);
   - `frederick_meditative.json` and `female_meditative.json`: the 167
     meditative recordings of 2 Nov 2026, Frederick's 121 and Arabella's 46
-    (`*_meditative_recordings.csv`).
+    (`*_meditative_recordings.csv`);
+  - `frederick_december.json` and `female_december.json`: the 8 meditations
+    neither voice had timings for on 21 Dec 2026 (`december_recordings.csv`).
   """
   use ExUnit.Case, async: true
 
@@ -20,7 +22,9 @@ defmodule LumenViae.Rosary.NarrationLinesDataTest do
   @files [
     {"female.json", "female_v3_meditations.csv"},
     {"frederick_meditative.json", "frederick_meditative_recordings.csv"},
-    {"female_meditative.json", "female_meditative_recordings.csv"}
+    {"female_meditative.json", "female_meditative_recordings.csv"},
+    {"frederick_december.json", "december_recordings.csv"},
+    {"female_december.json", "december_recordings.csv"}
   ]
 
   for {file, list} <- @files do

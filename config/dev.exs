@@ -89,10 +89,14 @@ config :phoenix_live_view,
   # Enable helpful, but potentially expensive runtime checks
   enable_expensive_runtime_checks: true
 
-# LiveDebugger's own server. Every worktree runs a dev server, so take the
-# next free port from 4007 rather than failing to start on the second one.
-# See docs/DEV_TOOLS.md.
-config :live_debugger, auto_port: true
+# LiveDebugger's own server. Every worktree runs a dev server on its own
+# PORT (8080 here, 8081 and up from wt-env), so the debugger moves with it:
+# 4007 for 8080, 4008 for 8081 and so on. `auto_port` alone tries only three
+# ports from 4007, and the fifth server failed to start. It stays on for a
+# port something else holds. See docs/DEV_TOOLS.md.
+config :live_debugger,
+  port: 4007 + max(String.to_integer(System.get_env("PORT", "8080")) - 8080, 0),
+  auto_port: true
 
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false

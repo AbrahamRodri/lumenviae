@@ -209,6 +209,11 @@ form is used and the difference is listed.
 13. Dom Gaspar Lefebvre, *Misal diario y vesperal*, translated by P. Germán
     Prado and the monks of Silos (Desclée de Brouwer, 1962), on
     [archive.org](https://archive.org/details/misal-diario-y-vesperal-1962-gaspar-lefebvre).
+    Desclée De Brouwer gave permission on 15 December 2026, on condition of
+    its credit line, which each prayer taken from it prints: "Citas
+    extraídas del «Misal diario y vesperal» de Dom Gaspar Lefebvre, en la
+    traducción del P. Germán Prado. Desclée De Brouwer, Bilbao, España
+    1962". Do not reword it.
 14. P. Remigio Vilariño, S.J., *Devocionario completo (El Caballero
     Cristiano)* (El Mensajero del Corazón de Jesús, Bilbao, 1923, with
     imprimatur), p. 336, on
@@ -380,7 +385,7 @@ No good Spanish version was found, so the team translated these from the book's 
 - `mary_after_communion`: EWTN's and catholic.org's version says 'servirte' (serve Mary) where the Latin and our English say serve Him.
 - `suscipe`: Versions found had errors (archspm.org: "ya no desearán"; Wikipedia: "Vos me lo diste") or old spelling, and St Ignatius's own Spanish (Ejercicios 234) is shorter than our English.
 - `before_confession`: No Spanish source found.
-- `examination_of_conscience`: No Church Spanish text matches our guide.
+- `examination_of_conscience`: The team's translation of the 1925 English, below; no published Spanish of it was found.
 - `the_confession`: No Church Spanish text matches our guide.
 - `after_confession`: No Spanish text of this prayer-manual thanksgiving found.
 - `st_alphonsus_visit`: The only lead is a scanned book PDF with the text not confirmed on the page and no extractable copy.
@@ -673,6 +678,25 @@ team's, and it alone is marked:
   invocan tu ayuda": the team's, from the English; no published Spanish of
   it was found. That part alone is marked `ai_translated` in the novena.
 - The rubrics, the card sentence and the day titles are the team's.
+
+### `examination_of_conscience` (`ai_translated`)
+
+Changed on 22 December 2026 (Abraham: "Blessed Be God, 1925, word for
+word"). The English is now that of *Blessed Be God* (Callan and McHugh,
+P. J. Kenedy & Sons, New York, 1925, pp. 21 to 24, the Commandments' words
+from pp. xxii and xxiii; archive.org `blessedbegodcomp00call`, checked
+against a second scan, `blessed-be-god-a-complete-catholic-prayer-book`).
+The Spanish is the team's translation of it, question for question.
+
+- The apps cut both languages into steps at the bracketed headings and keep
+  a question by its place, so the two hold the same headings and the same
+  number of questions in each, and a heading is the name, a full stop, then
+  the Commandment.
+- The book runs its questions on from one verb ("Have you doubted in matters
+  of faith? consulted fortune-tellers?"); each stands on its own line here,
+  its small first letter kept, in Spanish too.
+- The Third Commandment is "Acuérdate de santificar el día de sábado", for
+  the English's "Remember that thou keep holy the Sabbath-day".
 
 ### `st_therese_novena`, and the novena `st_therese` (`ai_translated`)
 

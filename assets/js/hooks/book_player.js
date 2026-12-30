@@ -36,14 +36,13 @@ import {
   session as chantSession,
   subscribe as onChant
 } from "../chant_session"
+import { FOLLOW, pageScroll } from "../scroll"
 
 const LISTENING = "lv:spiritual-reading-listening:"
 const RATE = "lv:spiritual-reading-rate:"
 const RATES = [0.75, 1, 1.25, 1.5, 2]
 // A place this close to the start is not worth resuming (restingPosition).
 const RESUME_AFTER = 20
-// How long the page stays the reader's own after they move it.
-const FOLLOW_YIELDS_MS = 4000
 const FAILURE = "The recording couldn't be reached. Check your connection and try again."
 
 const storage = {
@@ -120,7 +119,10 @@ const session = {
     for (const event of ["play", "pause", "waiting", "playing", "durationchange", "ratechange"]) {
       audio.addEventListener(event, () => this.render())
     }
-    audio.addEventListener("pause", () => this.persist(true))
+    audio.addEventListener("pause", () => {
+      this.persist(true)
+      pageScroll().forget()
+    })
     // One voice at a time, as the app's one player: a reading puts the
     // chant away, and a chant pauses the reading (this <audio> is held
     // here, not in the page, so the chant's page-wide listener can't hear
@@ -340,16 +342,6 @@ export default {
       this.scrub.addEventListener("change", this.onScrubbed)
     }
 
-    // The reader's own hand on the page, which following stands aside for.
-    this.readerMovedAt = 0
-    this.onReaderMove = () => {
-      this.readerMovedAt = Date.now()
-    }
-    if (this.page === "chapter") {
-      for (const event of ["wheel", "touchmove", "keydown"]) {
-        window.addEventListener(event, this.onReaderMove, { passive: true })
-      }
-    }
     this.followTarget = null
 
     // A page of another book is not this reading's: it stops, and this book
@@ -365,9 +357,6 @@ export default {
     if (this.scrub) {
       this.scrub.removeEventListener("input", this.onScrub)
       this.scrub.removeEventListener("change", this.onScrubbed)
-    }
-    for (const event of ["wheel", "touchmove", "keydown"]) {
-      window.removeEventListener(event, this.onReaderMove)
     }
     // A full page change ends nothing until the next page has come; a
     // page of another kind ends the reading (checked at page-loading-stop).
@@ -426,7 +415,8 @@ export default {
     if (this.page !== "chapter" || !session.playing || session.book !== this.book) return
     const track = session.tracks[session.track]
     if (!track || track.chapter !== this.chapter) return
-    if (Date.now() - this.readerMovedAt < FOLLOW_YIELDS_MS) return
+    // The page is the reader's for a while after their hand moves it.
+    if (pageScroll().yielding(FOLLOW.reading)) return
     const duration = session.audio.duration
     const paragraphs = document.querySelectorAll("[data-role=chapter-text] [data-p]")
     if (!(duration > 0) || paragraphs.length === 0) return
@@ -434,8 +424,7 @@ export default {
     const target = Math.min(paragraphs.length - 1, Math.floor(fraction * paragraphs.length))
     if (target === this.followTarget) return
     this.followTarget = target
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    paragraphs[target].scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" })
+    pageScroll().follow(paragraphs[target], FOLLOW.reading)
   },
 
   render() {

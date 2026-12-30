@@ -6,6 +6,8 @@
   phx-hook="UserTimezone"
 >
   <Layouts.flash_group flash={@flash} variant={:public} />
+  <%!-- Each prayer opens at the top of the page, not where the last was left. --%>
+  <span id="pray-order-step" phx-hook="OpensAtTop" data-page={@step} hidden></span>
 
   <div :if={@step != :amen} class="pray-along__ground" aria-hidden="true">
     <.painting painting={@painting} sizes="100vw" loading="eager" />

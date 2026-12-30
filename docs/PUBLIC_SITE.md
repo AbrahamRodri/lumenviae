@@ -21,7 +21,7 @@ time, as its desktop version. The console
 | `/mysteries/:category/pray` | `LumenViaeWeb.Live.Pray.Index` | The same page, praying a category without a set. |
 | `/app` | `LumenViaeWeb.Live.Home.App.Index` | The iPhone app's page in the App Store art's style: paintings dissolving behind two-line headlines, the mystery cards in a fan, the authors as holy cards, short silent loops of the app in CSS-drawn phones, what it holds in the app's own names and true counts, and the App Store link. `?lang=es` in Spanish (unlinked, noindex). |
 | `/privacy-policy` | `LumenViaeWeb.Live.PrivacyPolicy.Index` | The privacy policy the App Store listing links to. |
-| `/credits` | `LumenViaeWeb.Live.Credits.Index` | Sources & Credits, linked from the footer and from the Source line at the foot of a prayer's page (`#prayers`): the jump pills, the Prayer Book's chapters folding open (the first open), each prayer once, in its home chapter, linked with its origin; the novenas' paintings and the mysteries' woodcuts with their credits and licence pills; the Chant Library's credit and every chant's Verbum Gloriae page; the Spiritual Reading books (the printed edition each text comes from, `Sources.printed_edition/1`; LibriVox; the Internet Archive recording) and True Devotion's edition. Shaped by `LumenViaeWeb.Live.Credits.Sources`. |
+| `/credits` | `LumenViaeWeb.Live.Credits.Index` | Sources & Credits, linked from the footer and from the Source line at the foot of a prayer's page (`#prayers`): the jump pills, the Prayer Book's chapters folding open (the first open), each prayer once, in its home chapter, linked with its origin; the novenas' paintings and the mysteries' woodcuts with their credits and licence pills; the Chant Library's credit and every chant's Verbum Gloriae page; the Spiritual Reading books (the printed edition each text comes from, `Sources.printed_edition/1`; LibriVox; the Internet Archive recording), True Devotion's edition, and the book Fulton J. Sheen's quotation comes from, which is shown without his name after praying. Shaped by `LumenViaeWeb.Live.Credits.Sources`. |
 | `/consecration` | `LumenViaeWeb.Live.Consecration.Index` | The 33-day Consecration to Jesus through Mary, as the app's Consecration tab: with no plan in this browser, the introduction (`?step=devotion`, `day`, `journey`, the welcome never written) and the feast chooser (`?step=choose`; where a visitor who has reached it before opens); a plan before its Day 1, the waiting page; a plan under way goes on to today's day; a finished one offers the feasts again under a note that it was made. |
 | `/consecration/days/:n` | `LumenViaeWeb.Live.Consecration.Day` | Day `n`, 1 to 34 (Consecration Day): the phase's painting in the arch with the badge, the title and Pray; the feast the plan ends on; the day's prayers (`?lang=`), readings and question; the journey; the book; Restart. `?step=` walks it a page a step, the prayers then the readings, with Amen on the last. Open to anyone, plan or none. |
 | `/consecration/act` | `LumenViaeWeb.Live.Consecration.Act` | The Act made, as the app's completion: the seal, "I am all yours", the way back, then the Act's own words to renew it, and Restart under a plan. |
@@ -116,6 +116,7 @@ path and the words below working.
 | `<form>` | `scriptural`, `aloud` (the Audio Rosary), `app` (the set the app carries itself), or a meditation set's id | the mysteries alone; so is a set that is hidden or of other mysteries |
 | `for` | the sender's intention, percent-encoded, only if they chose to send it. One line, at most 200 code points once control and format characters are out | not shown |
 | `at` | the hour to pray together, ten digits of Unix seconds, from a day ago to 366 days ahead | not shown |
+| `live` | the code of a Rosary being prayed live (`docs/PRAY_TOGETHER.md`), sixteen of `a-z2-7`. The app joins it; this page only hands it on to the app. An app that does not know it opens the same Rosary to pray alone | not handed on |
 
 - **The server never has the intention or the hour.** They are in the
   fragment, which a browser does not send. The page's one inline script reads
@@ -675,6 +676,13 @@ read); the week kept for offline and the calendar's Save the month.
 Missale Meum's English descriptions were empty on every day checked, so
 About This Day shows only where one is served.
 
+Two slips in Missale Meum's own text are mended as the server reads it
+(`LumenViae.Office.Missal`, `@errata`): "afflictech" for "afflicteth" in
+Psalm 42 at the foot of the altar, and the Order of Mass's placeholders,
+"– Introit in today Mass –", which read "in today's Mass". The apps read
+Missale Meum themselves, so this mends nothing there: the iOS app leaves
+the placeholders out and still shows "afflictech".
+
 There is no link in the header (its eight links fill it): the Missal is
 reached from Today's Prayer on Home, from Explore's Mass & Hours (The
 Mass, Daily Missal) and its search (Today's Mass, found by "missal"), as
@@ -925,8 +933,11 @@ on the site's own night and gilt:
   Joyful, Sorrowful, Glorious), the words, and one phone, the fan and the
   phone at equal distances from the words. Under 78em it is the words over
   the fan, and the phone is left to the first band.
-- **The saints.** The five core authors as gilded holy cards, Sheen in the
-  middle: Augustine, Aquinas, Sheen, Liguori, Emmerich. Their portraits are
+- **The saints.** Five authors as gilded holy cards, Sheen in the
+  middle: Augustine, Aquinas, Sheen, Liguori, Emmerich. Abraham chose to
+  keep Sheen's photograph and the Liguori portrait, whose painter is not
+  known (22 December 2026); the rest are from paintings in the public
+  domain. Their portraits are
   `priv/static/images/app/authors/<name>.webp` and `.jpg` (524x840, cut
   from the authors' own pictures in the console). The quotation under them
   is verbatim and English only: the Spanish page has none.
@@ -1081,6 +1092,32 @@ pictures, one gold pill per screen and quiet gold type for every other
 action. When a page changes, check it beside the app's own screen. The
 tokens and the shared vocabulary are in the "Design tokens" section of
 `docs/ARCHITECTURE.md`.
+
+## The console's paintings
+
+The pages draw the paintings the site carries
+(`priv/static/images/paintings/`), and follow the console's painting
+library (`/admin/images`, `GET /api/v2/paintings`) the way the apps do,
+through `LumenViaeWeb.PaintingLibrary`:
+
+- **A newer picture under a painting's name** replaces the site's copy.
+  The served file is `paintings/<name>/<digest>.jpg`; when its digest is
+  not the one the iPhone app carries for that name
+  (`priv/static/images/paintings/app_digests.json`, copied from the app's
+  `BundledPaintings.swift`), `MysteryPainting` draws the served picture
+  and its variants in place of the copy, and `/credits` credits it. Copy
+  that file again whenever the app's bundled paintings change.
+- **A subject hung with a painting in the console** (`mystery:`,
+  `category:`, `prayer:`, `topic:`, `order:`, `chant:`, `chant_group:`)
+  shows that painting at the assignment's focal point, in place of the
+  one the page's code chooses.
+- Only published paintings count; an unpublished one, or a library that
+  cannot be read, leaves the site's own choice and copy.
+
+The library is read at most once a minute per machine and kept in an ETS
+table, so a change in the console shows within a minute. Tests read it
+per process (`:painting_library_ttl_ms` is 0 in `config/test.exs`).
+Share images (`PageMeta`) still use the site's copies.
 
 ## Rules for editing a public page
 

@@ -87,6 +87,14 @@ defmodule LumenViaeWeb.Live.Chants.LibraryTest do
       refute Library.says_setting?(named, ["Mass of the Angels", nil])
       assert Library.says_setting?(named, ["The Ordinary of the Mass"])
 
+      day = %{
+        english_title: "Hail, Star of the Sea",
+        latin_title: "Ave Maris Stella",
+        setting: "Saturday melody"
+      }
+
+      assert Library.setting_mid_line(day) == "Saturday melody"
+
       said = %{english_title: "The Creed", latin_title: "Credo III", setting: "Credo III"}
       assert Library.setting_mid_line(said) == nil
     end
@@ -108,6 +116,16 @@ defmodule LumenViaeWeb.Live.Chants.LibraryTest do
     test "titles first, accents and ligatures aside", %{library: library, names: names} do
       assert [%{id: "regina_caeli_simple"} | _] = Library.search(library, "regina coeli", names)
       assert Library.search(library, "  ", names) == []
+    end
+
+    test "St typed with or without its full stop finds the same chants", %{
+      library: library,
+      names: names
+    } do
+      plain = library |> Library.search("st michael", names) |> Enum.map(& &1.id)
+
+      assert plain != []
+      assert library |> Library.search("St. Michael", names) |> Enum.map(& &1.id) == plain
     end
 
     test "by the prayer it sings, by its Prayer Book names, a work's settings together", %{

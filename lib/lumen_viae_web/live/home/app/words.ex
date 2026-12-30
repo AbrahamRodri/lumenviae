@@ -83,7 +83,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"Un Rosario cantado", "Todas las oraciones del Rosario, cantadas en latín."},
         {"Novenas", "Un día a la vez; la app lleva tu día."},
         {"Consagración", "Los 33 días de san Luis María."},
-        {"Sin conexión, sin cuenta", "Reza sin internet. Todo queda en tu teléfono."}
+        {"Sin conexión, sin cuenta", "Reza sin internet y sin registrarte."}
       ],
       close_title: {"Comienza el Rosario", "de hoy"},
       close_body: "La app se abre en los misterios de hoy. Un toque, y estás rezando.",
@@ -137,7 +137,8 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
         {"emmerich", "Bl. Anne Catherine Emmerich"}
       ],
       # Verbatim from his meditation on the fourth Sorrowful Mystery, as
-      # the app shows it.
+      # the app shows it. Abraham, 22 December 2026: "sheen quote and his
+      # image is fine".
       quote: %{
         from: "The Carrying of the Cross",
         text: "Any cross would be easy to bear if we could only tailor it to fit ourselves.",
@@ -169,7 +170,7 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
           body: "#{prayers} prayers, from the Angelus to the Litany of Loreto."
         }
       ],
-      hours: ~w(Matins Lauds Prime Terce Sext None Vespers Compline),
+      hours: ~w(Matins Lauds Prime Terce Sext Nones Vespers Compline),
       hours_label: "The eight hours of the day, from Matins to Compline",
       score_alt: "The Salve Regina's score in chant notation, with its Latin words.",
       tiles_kicker: "And around the Rosary",
@@ -177,9 +178,9 @@ defmodule LumenViaeWeb.Live.Home.App.Words do
       tiles: [
         {"The Scriptural Rosary", "A verse of Scripture before each Hail Mary."},
         {"Learn a chant", "Listen, read along, sing along, then on your own."},
-        {"A Rosary of chant", "Every prayer of the Rosary, sung in Latin."},
+        {"A Sung Rosary", "Every prayer of the Rosary, sung in Latin."},
         {"Novenas", "One day at a time; the app keeps your day."},
-        {"Consecration", "The 33 days of St Louis de Montfort."},
+        {"Consecration", "The 33 days of St. Louis de Montfort."},
         {"Offline, no account", "Pray without a connection, and with nothing to sign up for."}
       ],
       close_title: {"Begin today's", "Rosary"},

@@ -56,6 +56,11 @@ defmodule LumenViae.Rosary.Types.SpiritualBook do
       allow_nil?: false,
       description:
         "Chapters whose printed heading is replaced, by their index from 0. Usually empty."
+
+    field :title_overrides, {:array, Types.SpiritualBookTitle},
+      allow_nil?: false,
+      description:
+        "Chapters whose printed title is corrected, by their index from 0: a misprint in the edition's own text. Usually empty. A client that does not read it shows the title as printed."
   end
 
   use AshGraphql.Type

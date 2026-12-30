@@ -43,6 +43,11 @@ defmodule LumenViae.Console do
       annotations read_only_hint: true
     end
 
+    tool :list_paintings_to_replace, Catalogue, :list_paintings_to_replace do
+      description "Lists the paintings in use that an admin marked on the Images screen as needing a better image, the latest marked first: what each shows, its address and credit, and mark_id. Find a better public-domain painting for each; uploading it clears the mark."
+      annotations read_only_hint: true
+    end
+
     tool :read_history, Catalogue, :read_history do
       description "Reads the versions of a meditation, set, author, mystery, painting or entry of the Prayer Book, newest first: who changed it, when, and the record as it stood after."
       annotations read_only_hint: true

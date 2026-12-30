@@ -249,7 +249,13 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
         </div>
       </.sheet>
 
-      <.sheet name="more" title={@heading} kicker={@author} open={@sheet}>
+      <%!-- A set named for its author (most are) says the name once. --%>
+      <.sheet
+        name="more"
+        title={@heading}
+        kicker={if(@author != @heading, do: @author)}
+        open={@sheet}
+      >
         <:subtitle :if={@subheading}>{@subheading}</:subtitle>
 
         <fieldset>
@@ -426,7 +432,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       >
         Aa
       </span>
-      <span class="font-display text-xs uppercase tracking-[0.12em] leading-none">{@label}</span>
+      <span class="prayer-sheet-label font-display text-xs uppercase tracking-[0.12em] leading-none">
+        {@label}
+      </span>
     </button>
     """
   end
@@ -438,6 +446,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
   attr :title, :string, required: true
   attr :note, :string, default: nil
 
+  # A button centres what it holds; in a row of options with notes of
+  # different lengths the titles then sit at different heights, so each
+  # option is a column that starts at its top.
   defp choice(assigns) do
     ~H"""
     <button
@@ -446,10 +457,10 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       {%{"phx-value-#{@name}" => @value}}
       aria-pressed={to_string(@pressed)}
       class={[
-        "text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors",
+        "flex flex-col justify-start text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors",
         if(@pressed,
           do: "border-gilt bg-gilt/15",
-          else: "border-night-border hover:border-night-line"
+          else: "border-night-line hover:border-gilt"
         )
       ]}
     >
@@ -481,7 +492,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
       data-display={@setting}
       data-value={@value}
       aria-pressed="false"
-      class="prayer-choice text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors"
+      class="prayer-choice flex flex-col justify-start text-left rounded-xl border px-4 py-3 min-h-11 motion-safe:transition-colors"
     >
       <span class="block kicker text-gilt">{@title}</span>
       <span class="prayer-choice__note block mt-1 font-garamond text-base text-ink-muted leading-snug">
@@ -574,7 +585,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
           phx-click={JS.push("resume") |> JS.focus(to: "#prayer-next")}
           class="btn-gold !py-2.5 min-h-11"
         >
-          Continue where you left off
+          Continue
         </button>
         <button
           type="button"
@@ -638,7 +649,9 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
   Back, Play and Next in one row, as the app has them: the three of equal
   weight, Play in the middle when there is a recording, and Amen (which
   completes the Rosary) in Next's place on the last bead. Under them, the
-  row of sheets (`sheet_row/1`).
+  row of sheets (`sheet_row/1`). In a short window the two rows are one,
+  44px tall, the sheets as glyphs without their names (app.css, "A short
+  window").
   """
   def bottom_nav(assigns) do
     ~H"""
@@ -649,7 +662,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
     >
       <.resume_banner :if={@resume} resume={@resume} />
       <div class={[
-        "grid gap-3 items-center max-w-[62ch] mx-auto",
+        "prayer-bottom-nav__steps grid gap-3 items-center max-w-[62ch] mx-auto",
         if(@play != [], do: "grid-cols-[1fr_auto_1fr]", else: "grid-cols-2")
       ]}>
         <button
@@ -686,7 +699,7 @@ defmodule LumenViaeWeb.Live.Pray.Controls do
         </button>
       </div>
       <.sheet_row sheet={@sheet} read={@read} />
-      <p class="hidden md:block mt-1 text-center font-garamond text-base text-ink-muted">
+      <p class="prayer-key-hint hidden md:block mt-1 text-center font-garamond text-base text-ink-muted">
         Space, Enter or the arrow keys move a bead
       </p>
     </nav>

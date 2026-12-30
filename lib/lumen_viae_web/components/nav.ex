@@ -76,14 +76,14 @@ defmodule LumenViaeWeb.Components.Nav do
 
             <ul
               id="mysteries-menu"
-              class="hidden absolute right-0 top-full mt-3 w-72 bg-night-raised border border-night-line rounded-lg shadow-night py-2 z-50"
+              class="hidden absolute right-0 top-full mt-3 w-max min-w-72 bg-night-raised border border-night-line rounded-lg shadow-night py-2 z-50"
             >
               <li :for={{path, label} <- mystery_links()}>
                 <.link
                   navigate={path}
                   data-nav-link
                   aria-current={current(path, @current_path)}
-                  class="flex items-center min-h-11 px-5 py-2 font-display text-sm tracking-[0.12em] uppercase text-ink-light hover:bg-night aria-[current=page]:text-gilt aria-[current=page]:bg-night transition-colors"
+                  class="flex items-center min-h-11 px-5 py-2 whitespace-nowrap font-display text-sm tracking-[0.12em] uppercase text-ink-light hover:bg-night aria-[current=page]:text-gilt aria-[current=page]:bg-night transition-colors"
                 >
                   {label}
                 </.link>

@@ -363,7 +363,22 @@ defmodule LumenViae.Office.Missal do
         is_list(passage),
         texts = Enum.filter(passage, &is_binary/1),
         Enum.any?(texts, &(String.trim(&1) != "")),
-        do: Enum.take(texts, 2)
+        do: texts |> Enum.take(2) |> Enum.map(&corrected/1)
+  end
+
+  # Slips in Missale Meum's own text, mended as it is read: a misprint in
+  # Psalm 42 at the foot of the altar, and the Order of Mass's placeholders
+  # ("– Introit in today Mass –"). Each is the exact words and nothing
+  # wider, so a text Missale Meum mends itself passes through untouched.
+  @errata [
+    {"the enemy afflictech me", "the enemy afflicteth me"},
+    {" in today Mass –", " in today's Mass –"}
+  ]
+
+  defp corrected(text) do
+    Enum.reduce(@errata, text, fn {slip, mended}, text ->
+      String.replace(text, slip, mended)
+    end)
   end
 
   defp commemorations(list) when is_list(list) do

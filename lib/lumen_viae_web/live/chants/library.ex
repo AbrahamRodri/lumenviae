@@ -16,6 +16,7 @@ defmodule LumenViaeWeb.Live.Chants.Library do
   alias LumenViae.Rosary
   alias LumenViaeWeb.Components.MysteryPainting
   alias LumenViaeWeb.Live.Prayers.Book
+  alias LumenViaeWeb.PaintingLibrary
 
   defstruct groups: [], chants: [], occasions: [], by_id: %{}
 
@@ -330,8 +331,10 @@ defmodule LumenViaeWeb.Live.Chants.Library do
   ## Paintings
 
   @doc "A chant's painting, `{name, focal x, focal y}`: its own, else its section's."
-  def painting(%{id: id, group_id: group_id}),
-    do: framed(@chant_paintings[id] || @group_paintings[group_id] || @fallback)
+  def painting(%{id: id, group_id: group_id}) do
+    PaintingLibrary.assigned("chant:#{id}") ||
+      framed(@chant_paintings[id] || @group_paintings[group_id] || @fallback)
+  end
 
   @doc """
   A section's painting on its card and at the head of its shelf, cut where
@@ -341,7 +344,7 @@ defmodule LumenViaeWeb.Live.Chants.Library do
   def section_painting(group_id) do
     name = @section_paintings[group_id] || @group_paintings[group_id] || @fallback
 
-    case framed(name) do
+    case PaintingLibrary.assigned("chant_group:#{group_id}") || framed(name) do
       {"feast_all_saints", _x, _y} -> {"feast_all_saints", 0.5, 0.85}
       painting -> painting
     end
@@ -365,9 +368,10 @@ defmodule LumenViaeWeb.Live.Chants.Library do
     {name, x, y} = painting(chant)
 
     thumb =
-      case MysteryPainting.for_name(name) do
-        %{srcset: srcset} -> srcset |> String.split(" ") |> hd()
-        nil -> nil
+      case {PaintingLibrary.replaced(name), MysteryPainting.for_name(name)} do
+        {%{} = record, _} -> served_thumb(record)
+        {nil, %{srcset: srcset}} -> srcset |> String.split(" ") |> hd()
+        {nil, nil} -> nil
       end
 
     %{
@@ -377,6 +381,15 @@ defmodule LumenViaeWeb.Live.Chants.Library do
       thumb: thumb,
       position: "#{round(x * 100)}% #{round(y * 100)}%"
     }
+  end
+
+  # A painting given a newer picture in the console: its narrowest WebP,
+  # else the upload itself.
+  defp served_thumb(record) do
+    case Rosary.artwork_variant_urls(record) do
+      [{_width, url} | _] -> url
+      [] -> Rosary.artwork_url(record)
+    end
   end
 
   @doc "`player_facts/1` as JSON, for a disc or a chant's player to hand the mini player."
@@ -400,7 +413,7 @@ defmodule LumenViaeWeb.Live.Chants.Library do
   # The painting with its focal point; one the site does not have hangs
   # the fallback, so a card is never bare.
   defp framed(name) do
-    name = if MysteryPainting.for_name(name), do: name, else: @fallback
+    name = if MysteryPainting.drawable?(name), do: name, else: @fallback
     {x, y} = Map.get(@focal_points, name, {0.5, 0.5})
     {name, x, y}
   end
@@ -467,8 +480,10 @@ defmodule LumenViaeWeb.Live.Chants.Library do
 
   @doc """
   The distinct setting after a "·": "simple melody", but a name keeps its
-  capitals ("Mass of the Angels").
+  capitals ("Mass of the Angels"), and so does a day ("Saturday melody").
   """
+  @days ~w(Monday Tuesday Wednesday Thursday Friday Saturday Sunday)
+
   def setting_mid_line(chant) do
     case distinct_setting(chant) do
       nil ->
@@ -481,7 +496,9 @@ defmodule LumenViaeWeb.Live.Chants.Library do
           |> Enum.drop(1)
           |> Enum.any?(&(&1 != "" and String.upcase(String.first(&1)) == String.first(&1)))
 
-        if named?, do: setting, else: String.downcase(setting)
+        day? = Enum.any?(@days, &String.starts_with?(setting, &1 <> " "))
+
+        if named? or day?, do: setting, else: String.downcase(setting)
     end
   end
 

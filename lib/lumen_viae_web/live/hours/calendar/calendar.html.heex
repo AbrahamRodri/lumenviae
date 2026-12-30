@@ -60,7 +60,7 @@
             navigate={CanonicalHours.day_path(date)}
             class="hours-day"
             aria-current={if(date == @today, do: "date")}
-            aria-label={spoken(date, @days[date])}
+            aria-label={spoken(date, @days[date], @names[date])}
             data-role="day-cell"
             data-date={Date.to_iso8601(date)}
           >
@@ -72,8 +72,12 @@
               ]}
               aria-hidden="true"
             ></span>
-            <span :if={day_title(@days[date])} class="hours-day__title" aria-hidden="true">
-              {day_title(@days[date])}
+            <span
+              :if={day_name(@days[date], @names[date])}
+              class="hours-day__title"
+              aria-hidden="true"
+            >
+              {elem(day_name(@days[date], @names[date]), 0)}
             </span>
           </.link>
         </span>
@@ -86,7 +90,9 @@
       data-role="today-line"
     >
       <p class="kicker !text-[0.75rem] opacity-80">{CanonicalHours.long_date(@today)}</p>
-      <p class="hours-feast !text-lg" lang="la">{day_title(@days[@today])}</p>
+      <p class="hours-feast !text-lg" lang={elem(day_name(@days[@today], @names[@today]), 1)}>
+        {elem(day_name(@days[@today], @names[@today]), 0)}
+      </p>
     </div>
 
     <p class="hours-credit mt-10">{CanonicalHours.credit()}</p>

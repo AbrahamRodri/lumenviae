@@ -255,7 +255,7 @@ so an admin may do anything. Everyone else gets this, and nothing more:
 | PageViewTally | nothing; its buffer writes with authorization off (see below) |
 | Office.Breviary | its generic actions |
 | Ops.Maintenance | nothing; its acts are an admin's (`test/lumen_viae/ops/ops_test.exs`) |
-| RemovedArtwork | nothing; the console's Images screen alone |
+| RemovedArtwork, ArtworkToReplace | nothing; the console's Images screen alone |
 | Console.Catalogue, Console.Recordings, Console.Reports | nothing; the MCP server's tools (docs/MCP.md) |
 | Admin, Token | nothing; AshAuthentication's own sign-in reads bypass |
 | OauthClient, OauthAuthorizationCode, OauthRefreshToken, OauthConsent | nothing, and nothing for an admin either: AshAuthentication's OAuth server alone (see "The Accounts domain") |
@@ -457,6 +457,10 @@ ever lets a caller put context after its dispatcher, move it.
 
 `Plugs.ThrottleOauth` is the other plug, for a like reason: the endpoints
 Claude calls to connect are AshAuthentication's own router.
+
+**Opening a Rosary prayed together** (`LumenViae.Together`) has no action
+to put a limit on, since nothing is stored: 30 per address in ten minutes,
+on the same Hammer table, asked in the domain where the Rosary is opened.
 
 **A new limit** is a change (create, update, destroy) or a preparation (read)
 on the action, built from `AshRateLimiter.BuiltinChanges.rate_limit/1`, with
@@ -1143,6 +1147,18 @@ for the endpoint reference and docs/GRAPHQL.md for the queries.
 
 ---
 
+## Praying together
+
+`LumenViae.Together` is the live Rosary the iPhone app shares: one phone
+leads and the others follow. It is not an Ash domain, because it keeps no
+data: each Rosary is a process (`Together.Room`) under a dynamic supervisor,
+found by its code in a registry, and gone when it ends or on a deploy.
+`Together.Shape` checks every field a host sends. The phones reach it
+through `LumenViaeWeb.TogetherSocket` and `TogetherChannel` at
+`/together/websocket`, the only channel the app has besides LiveView's.
+Nothing about it is logged. The messages, and what an installed app depends
+on, are in [PRAY_TOGETHER.md](PRAY_TOGETHER.md).
+
 ## The Ops domain
 
 `LumenViae.Ops` is the app looking at itself, for whoever looks after it:
@@ -1760,6 +1776,14 @@ credit stays) and keeps them in `removed_artworks`. Removed, at the foot,
 lists those, and Restore writes the key back through `:record_artwork`.
 Nothing is deleted from S3, so a removal can always be undone; the
 clients fall back as for a record that never had a painting.
+
+Find better marks a painting that stays in use as one to replace
+(`ArtworkToReplace`'s `:mark`, one row per record in
+`artworks_to_replace`, holding the key of the painting marked). The To
+replace filter lists the marked ones (`Rosary.paintings_to_replace/1`), and
+so does the MCP's `list_paintings_to_replace`. A mark counts only while
+the record still shows that key, so uploading a new painting, or taking
+it down, clears it with nothing else to do; Keep it takes it off by hand.
 
 The App paintings tab is the painting library: every painting the apps
 show, by the name of the copy they carry (`LumenViae.Rosary.Painting`).

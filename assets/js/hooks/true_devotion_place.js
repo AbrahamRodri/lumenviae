@@ -18,6 +18,8 @@
 // scrolls, marks the chapter read at its foot or on stepping on, and
 // gives a paragraph Bookmark and Share.
 
+import { pageScroll } from "../scroll"
+
 const PLACE_KEY = "lv:true-devotion:place"
 const READ_KEY = "lv:true-devotion:read"
 const MARKS_KEY = "lv:true-devotion:marks"
@@ -175,7 +177,7 @@ export default {
     if (resume) {
       this.resumeFrame = requestAnimationFrame(() => {
         this.resumeFrame = requestAnimationFrame(() => {
-          resume.scrollIntoView({ block: "start" })
+          pageScroll().jump(resume)
           this.resumeFrame = requestAnimationFrame(() => {
             this.resumeFrame = null
             window.addEventListener("scroll", this.onScroll, { passive: true })

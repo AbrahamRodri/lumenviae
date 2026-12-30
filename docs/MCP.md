@@ -45,6 +45,7 @@ its next call.
 | `list_authors`, `create_author`, `update_author` | Authors |
 | `list_mysteries`, `create_mystery`, `update_mystery` | Mysteries |
 | `list_paintings`, `remove_artwork`, `list_removed_artwork`, `restore_artwork` | The Images screen |
+| `mark_painting_to_replace`, `list_paintings_to_replace`, `unmark_painting_to_replace` | The Images screen's Find better: paintings in use to find a better image for |
 | `list_library_paintings`, `update_painting`, `assign_painting`, `unassign_painting` | The apps' own paintings: their credit, and what each is shown with |
 | `list_book_prayers`, `read_book_prayer`, `create_book_prayer`, `update_book_prayer` | The Prayer Book's prayers |
 | `list_book_topics`, `update_book_topic`, `arrange_book_prayer` | Its topics, and which prayers stand under each |

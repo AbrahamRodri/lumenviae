@@ -515,6 +515,20 @@ defmodule LumenViaeWeb.Live.Hours.HoursTest do
       assert DayRank.mark("I. classis") == :first
     end
 
+    test "the month names a day in the Missal's English, in the Office's Latin without it" do
+      alias LumenViaeWeb.Live.Hours.Calendar
+
+      day = %{celebration: %{title: "S. Thomæ Apostoli"}, detail: nil}
+      feria = %{celebration: nil, detail: nil}
+
+      assert Calendar.day_name(day, %{title: "St. Thomas the Apostle"}) ==
+               {"St. Thomas the Apostle", nil}
+
+      assert Calendar.day_name(day, nil) == {"S. Thomæ Apostoli", "la"}
+      assert Calendar.day_name(feria, nil) == {"Weekday", nil}
+      assert Calendar.day_name(nil, nil) == nil
+    end
+
     # The calendar's own titles, ranks and season lines, as
     # /api/office/calendar answered them for these months, and the class
     # the iOS app says for each day.

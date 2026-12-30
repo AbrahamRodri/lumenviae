@@ -16,11 +16,27 @@ defmodule LumenViae.Accounts.Token do
     domain: LumenViae.Accounts,
     data_layer: AshPostgres.DataLayer,
     authorizers: [Ash.Policy.Authorizer],
-    extensions: [AshAuthentication.TokenResource]
+    extensions: [AshAuthentication.TokenResource, AshAdmin.Resource]
 
   postgres do
     table "admin_tokens"
     repo LumenViae.Repo
+  end
+
+  # The data browser at /admin/data shows what :sign_ins selects, who and
+  # when, and no more. A column there brings a filter box and a sort arrow,
+  # and filtering by a column the read leaves out (the token's id, its
+  # purpose, its expiry) would tell an admin what the read does not.
+  admin do
+    table_columns([:subject, :created_at])
+    read_actions([:sign_ins])
+
+    # Storing, revoking and expunging are AshAuthentication's, and the
+    # policies refuse them to an admin: on the page they could only fail.
+    create_actions([])
+    update_actions([])
+    destroy_actions([])
+    generic_actions([])
   end
 
   actions do

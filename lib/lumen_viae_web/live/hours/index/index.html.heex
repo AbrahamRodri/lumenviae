@@ -46,7 +46,12 @@
 
   <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 lg:items-start">
     <div class="pt-6 lg:pt-10" aria-live="polite" data-role="feast">
-      <p :if={@clock_known? or @fixed_date?} class="kicker !text-ink-muted" data-role="day-date">
+      <%!-- Another day's date is already over its hour, above. --%>
+      <p
+        :if={(@clock_known? or @fixed_date?) and not (@clock_known? and !@today?)}
+        class="kicker !text-ink-muted"
+        data-role="day-date"
+      >
         {if @today?, do: "Today · ", else: ""}{CanonicalHours.long_date(@date)}
       </p>
       <p :if={!@clock_known? and !@fixed_date?} class="kicker" aria-hidden="true">&nbsp;</p>
