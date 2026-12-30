@@ -1334,29 +1334,6 @@
   }
 }
 
-/* A category page's ledger: two columns from 640px, one wherever the
-   text is too large for two to hold a name. */
-.mysteries-section {
-  container-type: inline-size;
-}
-
-.mystery-ledger--paired {
-  display: grid;
-  column-gap: 2.5rem;
-}
-
-@media (min-width: 640px) {
-  .mystery-ledger--paired {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@container (max-width: 32rem) {
-  .mystery-ledger--paired {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* A category page's head: the picture beside the title, as the app heads
    a pushed page; at a large text size (the head under 18rem) the picture
    stands above the title, which takes the whole width. */

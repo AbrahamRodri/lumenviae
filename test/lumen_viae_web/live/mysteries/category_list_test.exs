@@ -53,12 +53,9 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
       end
     end
 
-    test "the Seven Sorrows list seven sorrows, with their painting", %{conn: conn} do
-      {:ok, view, html} = live(conn, "/mysteries/seven_sorrows")
+    test "the Seven Sorrows show their painting", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/mysteries/seven_sorrows")
 
-      assert has_element?(view, "h2#mysteries-heading", "The Seven Sorrows")
-      assert html =~ "The First Sorrow of Mary"
-      assert html =~ "The Seventh Sorrow of Mary"
       # The card's painting is the app's Pieta, until one is uploaded.
       assert has_element?(view, ~s(img[src="/images/paintings/seven_sorrows_pieta.jpg"]))
     end
