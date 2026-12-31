@@ -136,4 +136,51 @@ defmodule LumenViaeWeb.PaintingLibraryTest do
     assert {"easter_appears_to_mary", _, _} =
              LumenViaeWeb.Live.Prayers.Orders.painting(angelus, ~D[2027-04-04])
   end
+
+  test "the home page's arch keeps its own crop while the console hangs the site's painting" do
+    painting("glorious_resurrection", PaintingLibrary.app_digest("glorious_resurrection"))
+
+    {:ok, _} =
+      Rosary.assign_painting(
+        %{
+          subject: "category:glorious",
+          painting_name: "glorious_resurrection",
+          focal_x: 0.5,
+          focal_y: 0.22
+        },
+        actor: admin()
+      )
+
+    PaintingLibrary.reset()
+    picture = &LumenViaeWeb.Components.MysteryPainting.picture/1
+    hero = [category: "glorious", sizes: "92vw", style: "object-position: 50.0% 0.0%"]
+
+    arch = render_component(picture, Keyword.put(hero, :own_crop, true))
+    assert arch =~ "object-position: 50.0% 0.0%"
+    refute arch =~ "22.0%"
+
+    assert render_component(picture, hero) =~ "object-position: 50.0% 22.0%"
+  end
+
+  test "the arch takes the console's framing for another painting hung there" do
+    painting = painting("test_new_painting", "0123456789abcdef")
+
+    {:ok, _} =
+      Rosary.assign_painting(
+        %{subject: "category:glorious", painting_name: painting.name, focal_x: 0.3, focal_y: 0.7},
+        actor: admin()
+      )
+
+    PaintingLibrary.reset()
+
+    html =
+      render_component(&LumenViaeWeb.Components.MysteryPainting.picture/1,
+        category: "glorious",
+        sizes: "92vw",
+        style: "object-position: 50.0% 0.0%",
+        own_crop: true
+      )
+
+    assert html =~ "object-position: 30.0% 70.0%"
+  end
 end
