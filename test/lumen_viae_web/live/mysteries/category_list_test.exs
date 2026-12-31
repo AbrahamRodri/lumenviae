@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
   @moduledoc """
   `/mysteries/:category` is where a visitor chooses how to pray one
-  category: its header (painting, days, mysteries and fruits), the two
+  category: its header (painting and days), the two
   ways to pray it without a set, the shelf of its visible sets with
   filters and Divine Providence, and the "Your Rosary Today" choices that
   every Pray link carries.
@@ -53,12 +53,9 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
       end
     end
 
-    test "the Seven Sorrows list seven sorrows, with their painting", %{conn: conn} do
-      {:ok, view, html} = live(conn, "/mysteries/seven_sorrows")
+    test "the Seven Sorrows show their painting", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/mysteries/seven_sorrows")
 
-      assert has_element?(view, "h2#mysteries-heading", "The Seven Sorrows")
-      assert html =~ "The First Sorrow of Mary"
-      assert html =~ "The Seventh Sorrow of Mary"
       # The card's painting is the app's Pieta, until one is uploaded.
       assert has_element?(view, ~s(img[src="/images/paintings/seven_sorrows_pieta.jpg"]))
     end

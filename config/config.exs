@@ -81,9 +81,14 @@ config :lumen_viae,
     LumenViae.Console,
     LumenViae.Office,
     LumenViae.Ops,
-    LumenViae.Rosary
+    LumenViae.Rosary,
+    # Event registration, walled off from the rest: see lib/signup.ex.
+    Signup
   ],
   generators: [timestamp_type: :utc_datetime]
+
+# The event /retreat sends people to (SignupWeb.FeaturedController).
+config :lumen_viae, Signup, featured_slug: "unveiled-2027"
 
 # Where an admin's approval to use the MCP server may be sent: Claude's own
 # callback hosts, over https. The admin's own machine is always allowed, for

@@ -1,8 +1,9 @@
 defmodule LumenViaeWeb.Live.Mysteries.CategoryList.Header do
   @moduledoc """
   The category page's head (its painting beside the name, the days
-  it is prayed), as the app heads a pushed page, and beneath it its
-  mysteries with the fruit each is prayed for.
+  it is prayed), as the app heads a pushed page. The mysteries
+  themselves are not listed here: the page is for choosing how to pray
+  them, and the meditations follow the head at once.
   """
   use LumenViaeWeb, :html
 
@@ -65,44 +66,4 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryList.Header do
   defp focal_class("glorious"), do: "object-[50%_22%]"
   defp focal_class("seven_sorrows"), do: "object-[50%_30%]"
   defp focal_class(_category), do: "object-center"
-
-  attr :category, :string, required: true
-  attr :mysteries, :list, required: true
-
-  def mysteries_list(assigns) do
-    ~H"""
-    <section
-      class="mysteries-section max-w-5xl mx-auto px-4 sm:px-8 pt-8 md:pt-12"
-      aria-labelledby="mysteries-heading"
-    >
-      <h2 id="mysteries-heading" class="section-label">
-        {if @category == "seven_sorrows", do: "The Seven Sorrows", else: "The Mysteries"}
-      </h2>
-      <ol class="mystery-ledger mystery-ledger--paired">
-        <li :for={mystery <- @mysteries}>
-          <span class="mystery-ledger__numeral" aria-hidden="true">{roman(mystery.order)}</span>
-          <span class="mystery-thumb" aria-hidden="true">
-            <MysteryPainting.picture
-              key={mystery.key}
-              record={mystery.record}
-              sizes="44px"
-              alt=""
-              class="w-full h-full object-cover"
-            />
-          </span>
-          <p class="min-w-0">
-            <span class="block text-lg text-ink-light leading-snug">
-              {mystery.name || mystery.label}
-            </span>
-            <span :if={mystery.fruit} class="block italic text-base text-ink-muted">
-              <span class="sr-only">Fruit: </span>{mystery.fruit}
-            </span>
-          </p>
-        </li>
-      </ol>
-    </section>
-    """
-  end
-
-  defp roman(n), do: Enum.at(~w(I II III IV V VI VII), n - 1)
 end
