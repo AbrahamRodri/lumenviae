@@ -1642,8 +1642,8 @@ Shared vocabulary, each the public twin of an app component:
   ledger, rows on the page with gold hairlines between, a rounded picture
   (`.arch-thumb`, `<SetPortrait.set_portrait>`) or an arched icon frame
   (`.glyph-badge`), a Cinzel title, a tracked fact, a quiet chevron.
-- `.mystery-ledger`: a category's mysteries, a gilt numeral, the name and
-  the fruit in italic.
+- `.mystery-ledger`: today's mysteries on the home page, a gilt numeral,
+  the name and the fruit in italic.
 - `.paint-tile`: the app's mystery card and set tile, the picture
   full-bleed under a dark fall-off, the name in Cinzel on it, a gold rim.
 - `.lancet-hero`: the home hero, the app's `ArchHero`: today's painting

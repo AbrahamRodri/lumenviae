@@ -1,8 +1,8 @@
 defmodule LumenViaeWeb.Live.Mysteries.CategoryList do
   @moduledoc """
   `/mysteries/:category`: where a visitor chooses how to pray one
-  category's mysteries. The category's painting, days and mysteries with
-  their fruits; the two ways to pray it without a set; the shelf of its
+  category's mysteries. The category's painting and days (its mysteries
+  are not listed, so the meditations come straight after); the two ways to pray it without a set; the shelf of its
   meditation sets, filtered by kind or narration, or one chosen by Divine
   Providence; and the "Your Rosary Today" choices every Pray link carries
   (`PrayLinks`), which the `RosaryChoices` hook keeps in the browser.
@@ -41,7 +41,6 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryList do
        :days,
        LiturgicalCalendar.days_in_words(@calendar_categories[category], :traditional)
      )
-     |> assign(:mysteries, mystery_rows(category, mysteries))
      |> assign(:painting, painting(category, mysteries, actor))
      |> assign(:meditation_sets, sets)
      |> assign(:kinds_offered, Filtering.kinds_offered(sets))
@@ -116,25 +115,6 @@ defmodule LumenViaeWeb.Live.Mysteries.CategoryList do
       end
 
     push_patch(socket, to: path, replace: true)
-  end
-
-  # One row per mystery the category has, in prayer order: the mystery's
-  # own name and fruit where the table has them, its ordinal label always.
-  defp mystery_rows(category, mysteries) do
-    by_order = Map.new(mysteries, &{&1.order, &1})
-
-    for order <- 1..Categories.mystery_count(category) do
-      mystery = Map.get(by_order, order)
-
-      %{
-        order: order,
-        key: "#{category}_#{order}",
-        label: Categories.mystery_label(category, order),
-        name: mystery && mystery.name,
-        fruit: mystery && mystery.fruit,
-        record: mystery
-      }
-    end
   end
 
   # The painting the app's card shows for the category (its first
