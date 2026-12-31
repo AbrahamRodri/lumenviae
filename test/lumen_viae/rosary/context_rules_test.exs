@@ -296,10 +296,18 @@ defmodule LumenViae.Rosary.ContextRulesTest do
     ]
   }
 
+  # Signup, the event registration module, is an Ash domain of its own
+  # that lives outside lib/lumen_viae/ so it can move to its own app; its
+  # pages (lib/signup_web/) are held to rule 2 like any other. Its wall is
+  # test/signup/wall_test.exs.
+  defp in_signup_domain?(path),
+    do: path == "lib/signup.ex" or String.starts_with?(path, "lib/signup/")
+
   test "rule 2: nothing outside a domain calls Ash or builds an Ash form itself" do
     offenders =
       for {path, source} <- Enum.map(outside_domain(), &read/1),
           not Enum.any?(@own_domains, &in_domain?(path, &1)),
+          not in_signup_domain?(path),
           call <- ash_calls(source) -- Map.get(@ash_calls_allowed, path, []),
           do: "#{path} -> #{call}"
 
