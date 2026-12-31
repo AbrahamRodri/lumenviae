@@ -371,13 +371,12 @@ defmodule LumenViaeWeb.Live.Home.Index do
   end
 
   @doc """
-  Where the hero frames today's painting: an uploaded painting's own
-  focal point, else the app's framing of the card.
+  Where the hero frames today's painting: the app's framing of the arch
+  (`Categories.hero_focal_point/1`), whose point would lose a subject the
+  cards keep in view, for an uploaded painting as for the bundled one.
   """
-  def hero_position(%{painting: %{position: position}}), do: position
-
   def hero_position(%{slug: slug}) do
-    {x, y} = Categories.card_focal_point(slug)
+    {x, y} = Categories.hero_focal_point(slug)
     Artwork.object_position(x, y)
   end
 

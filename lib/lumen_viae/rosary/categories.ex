@@ -187,6 +187,16 @@ defmodule LumenViae.Rosary.Categories do
   def card_focal_point(_slug), do: {0.5, 0.5}
 
   @doc """
+  The point of the card's painting the home page's arch keeps in view
+  (MysteryCategory.heroFocalPoint). The arch narrows to a point, so the
+  Resurrection, whose risen Christ stands highest on the canvas, is
+  framed from the top there: at the card's framing his head was lost in
+  the point of the arch. The others keep the card's framing.
+  """
+  def hero_focal_point("glorious"), do: {0.5, 0.0}
+  def hero_focal_point(slug), do: card_focal_point(slug)
+
+  @doc """
   The graces promised to those who pray the category: the seven of the
   Seven Sorrows, and none for the others.
   """
