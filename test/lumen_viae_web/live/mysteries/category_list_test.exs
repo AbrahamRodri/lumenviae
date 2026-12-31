@@ -1,7 +1,7 @@
 defmodule LumenViaeWeb.Live.Mysteries.CategoryListTest do
   @moduledoc """
   `/mysteries/:category` is where a visitor chooses how to pray one
-  category: its header (painting, days, mysteries and fruits), the two
+  category: its header (painting and days), the two
   ways to pray it without a set, the shelf of its visible sets with
   filters and Divine Providence, and the "Your Rosary Today" choices that
   every Pray link carries.
