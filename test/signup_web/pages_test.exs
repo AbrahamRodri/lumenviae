@@ -114,10 +114,39 @@ defmodule SignupWeb.PagesTest do
       assert_raise SignupWeb.NotFound, fn -> live(conn, ~p"/t/nope") end
     end
 
-    test "organizer pages need a signed-in organizer", %{conn: conn} do
+    test "every organizer page needs a signed-in organizer", %{conn: conn} do
       event = event_fixture()
-      conn = get(conn, ~p"/organize/#{event.slug}")
-      assert redirected_to(conn) == "/admin/login"
+      {:ok, registration} = register(event)
+
+      paths =
+        for %{path: "/organize" <> _ = path} <- Phoenix.Router.routes(LumenViaeWeb.Router),
+            uniq: true do
+          path
+          |> String.replace(":slug", event.slug)
+          |> String.replace(":id", registration.id)
+          |> String.replace(":token", registration.token)
+        end
+
+      assert length(paths) >= 10
+
+      for path <- paths do
+        assert conn |> get(path) |> redirected_to() == "/admin/login", path
+      end
+    end
+
+    test "checkout names the ways to pay but not who to pay", %{conn: conn} do
+      event = event_fixture(%{venmo_name: "Rosa R."})
+      {:ok, _view, html} = live(conn, ~p"/e/#{event.slug}/register")
+      assert html =~ "once your spot is held"
+      refute html =~ "Rosa R."
+      refute html =~ "organizer-handle"
+    end
+
+    test "a closed event's checkout goes back to the event page", %{conn: conn} do
+      event = event_fixture(%{status: :closed})
+
+      assert {:error, {:live_redirect, %{to: to}}} = live(conn, ~p"/e/#{event.slug}/register")
+      assert to == "/e/#{event.slug}"
     end
 
     test "/retreat goes to the featured event, keeping src", %{conn: conn} do
@@ -151,6 +180,61 @@ defmodule SignupWeb.PagesTest do
       html = scan |> element("button", "Check in") |> render_click()
       assert html =~ "Checked in at"
       assert html =~ "1 of 1 here"
+    end
+
+    test "the events list and editing an event", %{conn: conn} do
+      event = event_fixture()
+
+      {:ok, view, html} = live(conn, ~p"/organize")
+      assert html =~ event.title
+      assert has_element?(view, ~s(a[href="/organize/#{event.slug}"]))
+
+      {:ok, view, _html} = live(conn, ~p"/organize/#{event.slug}/edit")
+
+      html =
+        view |> form("#event-form", event: %{price: ""}) |> render_submit()
+
+      assert html =~ "set a price before opening registration"
+
+      {:error, {:live_redirect, %{to: to}}} =
+        view
+        |> form("#event-form", event: %{title: "Unveiled 2027", price: "30"})
+        |> render_submit()
+
+      assert to == "/organize/#{event.slug}"
+      event = Signup.get_event!(event.id, actor: organizer())
+      assert event.title == "Unveiled 2027"
+      assert event.price_cents == 3000
+    end
+
+    test "the person page walks a spot from held to checked in and back", %{conn: conn} do
+      event = event_fixture(%{capacity: 1})
+      {:ok, registration} = register(event)
+      {:ok, waiting} = register(event)
+
+      {:ok, view, _html} = live(conn, ~p"/organize/#{event.slug}/r/#{registration.id}")
+      assert view |> element("button", "Paid: Cash") |> render_click() =~ "Paid · Cash"
+      assert view |> element("button", "Check in") |> render_click() =~ "Checked in."
+      assert view |> element("button", "Undo check-in") |> render_click() =~ "Check-in undone."
+      assert view |> element("button", "Undo paid") |> render_click() =~ "Back to held."
+      assert view |> element("button", "Cancel registration") |> render_click() =~ "Cancelled."
+
+      {:ok, view, _html} = live(conn, ~p"/organize/#{event.slug}/r/#{waiting.id}")
+      html = view |> element("button", "Move up from the waitlist") |> render_click()
+      assert html =~ "Moved up: the spot is held."
+    end
+
+    test "the person page says so when someone else changed the registration", %{conn: conn} do
+      event = event_fixture()
+      {:ok, registration} = register(event)
+
+      {:ok, view, _html} = live(conn, ~p"/organize/#{event.slug}/r/#{registration.id}")
+      {:ok, _} = Signup.cancel_registration(registration, actor: organizer())
+
+      html = view |> element("button", "Paid: Cash") |> render_click()
+      assert html =~ "Only a held spot can be marked paid"
+      assert html =~ "Cancelled"
+      assert Signup.get_registration!(registration.id, actor: organizer()).status == :cancelled
     end
 
     test "check-in search finds by code and takes cash at the door", %{conn: conn} do
@@ -222,6 +306,9 @@ defmodule SignupWeb.PagesTest do
       event = event_fixture(%{flyer_quote: "But we all beholding the glory of the Lord"})
       {:ok, _} = register(event, %{first_name: "=cmd", last_name: "Lopez, Jr."})
 
+      {:ok, _} =
+        register(event, %{first_name: "-2+3+cmd|' /C calc'!A0", phone: "+1 (559) 555-0142"})
+
       html = conn |> get(~p"/organize/#{event.slug}/flyer") |> html_response(200)
       assert html =~ "UNVEILED"
       assert html =~ "Intimacy with Jesus"
@@ -230,10 +317,12 @@ defmodule SignupWeb.PagesTest do
 
       conn = get(conn, ~p"/organize/#{event.slug}/export.csv")
       csv = response(conn, 200)
-      assert [header, row] = String.split(csv, "\r\n", trim: true)
+      assert [header, row, second] = String.split(csv, "\r\n", trim: true)
       assert header =~ "code,status,payment,first_name"
       assert row =~ "'=cmd"
       assert row =~ ~s("Lopez, Jr.")
+      assert second =~ "'-2+3+cmd"
+      assert second =~ ",+1 (559) 555-0142,"
     end
   end
 end

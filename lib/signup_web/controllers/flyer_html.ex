@@ -62,6 +62,9 @@ defmodule SignupWeb.Organizer.FlyerHTML do
   end
 
   defp pay_ways(event) do
-    event.payment_methods |> Enum.map_join(" or ", &Format.method_name/1) |> String.downcase()
+    Enum.map_join(event.payment_methods, " or ", &pay_way/1)
   end
+
+  defp pay_way(:cash), do: "cash"
+  defp pay_way(method), do: Format.method_name(method)
 end

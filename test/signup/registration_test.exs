@@ -128,6 +128,23 @@ defmodule Signup.RegistrationTest do
       assert registration.answers == %{"parish" => "Sacred Heart"}
     end
 
+    test "an answer that is not text counts as unanswered, and a long one is cut" do
+      required = [%{"key" => "parish", "label" => "Parish", "required" => true}]
+      event = event_fixture(%{questions: required})
+
+      assert {:error, error} = register(event, %{answers: %{"parish" => %{"x" => "1"}}})
+      assert Exception.message(error) =~ "Parish"
+
+      optional = event_fixture()
+      {:ok, registration} = register(optional, %{answers: %{"parish" => ["a", "b"]}})
+      assert registration.answers == %{}
+
+      {:ok, registration} =
+        register(optional, %{answers: %{"parish" => String.duplicate("a", 900)}})
+
+      assert String.length(registration.answers["parish"]) == 500
+    end
+
     test "the public can read a ticket by token but not list registrations" do
       event = event_fixture()
       {:ok, registration} = register(event)
@@ -156,6 +173,35 @@ defmodule Signup.RegistrationTest do
     test "the public cannot mark anything paid" do
       {:ok, registration} = register(event_fixture())
       assert {:error, %Ash.Error.Forbidden{}} = Signup.mark_paid(registration, :cash)
+    end
+
+    test "a page left open cannot act on a registration someone else changed" do
+      event = event_fixture(%{capacity: 1})
+      {:ok, stale} = register(event)
+      {:ok, _cancelled} = Signup.cancel_registration(stale, actor: organizer())
+      {:ok, taker} = register(event)
+      assert taker.status == :held
+
+      assert {:error, error} = Signup.mark_paid(stale, :cash, actor: organizer())
+      assert Exception.message(error) =~ "only a held spot"
+      assert {:error, _} = Signup.cancel_registration(stale, actor: organizer())
+
+      event = Signup.get_event!(event.id, actor: organizer(), load: [:spots_taken])
+      assert event.spots_taken == 1
+    end
+
+    test "a comp is paid but brings in no money" do
+      event = event_fixture()
+      {:ok, cash} = register(event)
+      {:ok, comp} = register(event)
+      {:ok, _} = Signup.mark_paid(cash, :cash, actor: organizer())
+      {:ok, _} = Signup.mark_paid(comp, :comp, actor: organizer())
+
+      event =
+        Signup.get_event!(event.id, actor: organizer(), load: [:paid_spots, :collected_cents])
+
+      assert event.paid_spots == 2
+      assert event.collected_cents == 2500
     end
 
     test "a waitlisted registration cannot be marked paid" do
@@ -239,8 +285,15 @@ defmodule Signup.RegistrationTest do
       assert {:error, error} = Signup.set_event_status(event, :open, actor: organizer())
       assert Exception.message(error) =~ "Venmo"
 
+      event = event_fixture(%{status: :draft, payment_methods: []})
+      assert {:error, error} = Signup.set_event_status(event, :open, actor: organizer())
+      assert Exception.message(error) =~ "cash or Venmo"
+
       event = event_fixture(%{status: :draft, venmo_handle: nil, payment_methods: [:cash]})
       assert {:ok, %{status: :open}} = Signup.set_event_status(event, :open, actor: organizer())
+
+      free = event_fixture(%{status: :draft, price_cents: 0, payment_methods: []})
+      assert {:ok, %{status: :open}} = Signup.set_event_status(free, :open, actor: organizer())
     end
 
     test "the public sees open and closed events only" do

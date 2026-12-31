@@ -46,16 +46,17 @@ defmodule SignupWeb.Organizer.PersonLive do
   defp act(socket, fun, message) do
     actor = SignupWeb.Host.actor(socket)
 
-    case fun.(socket.assigns.registration, actor: actor) do
-      {:ok, _} ->
-        registration =
-          Shared.registration!(socket.assigns.event, socket.assigns.registration.id, actor)
+    {kind, text} =
+      case fun.(socket.assigns.registration, actor: actor) do
+        {:ok, _} -> {:info, message}
+        {:error, error} -> {:error, Shared.error_message(error)}
+      end
 
-        {:noreply, socket |> assign(:registration, registration) |> put_flash(:info, message)}
+    # Reloaded either way: an error often means someone else changed it.
+    registration =
+      Shared.registration!(socket.assigns.event, socket.assigns.registration.id, actor)
 
-      {:error, error} ->
-        {:noreply, put_flash(socket, :error, Shared.error_message(error))}
-    end
+    {:noreply, socket |> assign(:registration, registration) |> put_flash(kind, text)}
   end
 
   defp name(registration),

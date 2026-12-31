@@ -15,6 +15,10 @@ defmodule Signup.Event.ReadyToOpen do
       is_nil(price) ->
         {:error, field: :price_cents, message: "set a price before opening registration"}
 
+      price > 0 and methods == [] ->
+        {:error,
+         field: :payment_methods, message: "offer cash or Venmo before opening registration"}
+
       price > 0 and :venmo in methods and blank?(handle) ->
         {:error,
          field: :venmo_handle, message: "set the Venmo handle before opening registration"}

@@ -1,7 +1,8 @@
 defmodule SignupWeb.Layouts do
   @moduledoc """
   Signup's own root layout: Inter for everything, Cinzel only for the
-  banner word, and the module's stylesheet inlined from `styles.css`, so
+  banner word (both self-hosted under `/fonts`, so no visitor's address
+  goes to a font service), and the module's stylesheet inlined from `styles.css`, so
   the pages carry no Lumen Viae CSS. The palette is the event's `theme`
   (`data-theme`), marian by default.
   """
@@ -23,12 +24,6 @@ defmodule SignupWeb.Layouts do
         <meta :if={assigns[:noindex]} name="robots" content="noindex, nofollow" />
         <title>{assigns[:page_title] || "Registration"}</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Inter:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <style>
           <%= raw(SignupWeb.Layouts.css()) %>
         </style>

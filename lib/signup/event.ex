@@ -256,7 +256,7 @@ defmodule Signup.Event do
 
     sum :collected_cents, :registrations, :amount_cents do
       authorize? false
-      filter expr(status == :paid)
+      filter expr(status == :paid and payment_method != :comp)
       default 0
     end
 

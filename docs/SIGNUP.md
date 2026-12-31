@@ -52,8 +52,22 @@ Organizers (the console's admin login), under `/organize`:
 - The check runs inside the action's transaction with the event row
   locked (`SELECT ... FOR UPDATE`, `Registration.Changes.TakeSpot`). 120
   parallel registrations for 60 spots gave exactly 60 held.
-- An event cannot open without a price, or without a Venmo handle when
-  Venmo is offered.
+- Checkout names the ways to pay but not who to pay: the Venmo handle and
+  the amount appear on the ticket page only once the spot is held.
+- An organizer's buttons (paid, undo, cancel, move up, check in) reread
+  the registration with its row locked before acting
+  (`Registration.Changes.Still`), so a page left open cannot mark paid a
+  spot someone else cancelled and gave away.
+- A comp counts as paid but adds nothing to Collected.
+- An event cannot open without a price, without a way to pay when the
+  price is above nothing, or without a Venmo handle when Venmo is offered.
+- Answers to the event's questions are kept as text, at most 500
+  characters each. The CSV export neutralises any cell a spreadsheet could
+  run as a formula.
+- The pages self-host their fonts (Inter in `priv/static/fonts/signup/`,
+  Cinzel from the site's own), so no visitor's address goes to a font
+  service. What registration collects is in the privacy policy's
+  "Registering for an Event"; change it with anything that widens that.
 - One email per event. Contacts are one row per email across events; the
   mailing-list box is unticked by default, a yes is kept with where it was
   given, and an unticked box never removes an earlier yes.

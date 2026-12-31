@@ -15,21 +15,25 @@ defmodule SignupWeb.RegisterLive do
   @impl true
   def mount(%{"slug" => slug} = params, _session, socket) do
     event = SignupWeb.Lookup.event!(slug, socket, [:spots_left, :waitlist_count])
+
+    if event.status == :open,
+      do: {:ok, checkout(socket, event, params)},
+      else: {:ok, push_navigate(socket, to: ~p"/e/#{event.slug}")}
+  end
+
+  defp checkout(socket, event, params) do
     full? = event.spots_left <= 0
     qty = if full?, do: 1, else: clamp(params["qty"], event)
 
-    socket =
-      socket
-      |> assign(:event, event)
-      |> assign(:theme, event.theme)
-      |> assign(:page_title, if(full?, do: "Waitlist: ", else: "Register: ") <> event.title)
-      |> assign(:full?, full?)
-      |> assign(:qty, qty)
-      |> assign(:source, if(params["src"] == "flyer", do: "flyer", else: "web"))
-      |> assign(:form, to_form(Signup.form_to_register(as: "registration")))
-      |> assign(:params, %{"preferred_method" => to_string(hd(event.payment_methods))})
-
-    {:ok, socket}
+    socket
+    |> assign(:event, event)
+    |> assign(:theme, event.theme)
+    |> assign(:page_title, if(full?, do: "Waitlist: ", else: "Register: ") <> event.title)
+    |> assign(:full?, full?)
+    |> assign(:qty, qty)
+    |> assign(:source, if(params["src"] == "flyer", do: "flyer", else: "web"))
+    |> assign(:form, to_form(Signup.form_to_register(as: "registration")))
+    |> assign(:params, %{"preferred_method" => to_string(List.first(event.payment_methods))})
   end
 
   defp clamp(value, event) do
@@ -121,7 +125,7 @@ defmodule SignupWeb.RegisterLive do
             </label>
           </div>
 
-          <%= unless @full? do %>
+          <%= if !@full? and @event.payment_methods != [] do %>
             <h2 class="su-mt24">Payment</h2>
             <div class="su-card su-radios su-mt8" role="radiogroup" aria-label="Payment">
               <label :for={method <- @event.payment_methods} class="su-radio">
@@ -174,8 +178,9 @@ defmodule SignupWeb.RegisterLive do
     """
   end
 
-  defp method_line(:venmo, event),
-    do: "To #{event.venmo_name || Format.handle(event.venmo_handle)} on Venmo"
+  # Who to pay is on the ticket page only, once the spot is held: nobody
+  # should pay for a spot they might still lose to the waitlist.
+  defp method_line(:venmo, _event), do: "On Venmo, once your spot is held"
 
   defp method_line(:cash, event),
     do: event.cash_instructions || "In person, before or at check-in"

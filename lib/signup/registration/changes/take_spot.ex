@@ -19,6 +19,8 @@ defmodule Signup.Registration.Changes.TakeSpot do
 
   require Ash.Query
 
+  @answer_max 500
+
   @impl true
   def change(changeset, opts, _context) do
     waitlist? = Keyword.get(opts, :waitlist?, true)
@@ -104,13 +106,14 @@ defmodule Signup.Registration.Changes.TakeSpot do
     end
   end
 
-  # Only the event's own questions are kept, trimmed; blanks are dropped.
+  # Only the event's own questions are kept, as trimmed text of at most
+  # @answer_max characters; blanks and anything that is not text are dropped.
   defp known_answers(answers, event) do
     keys = Enum.map(event.questions, & &1["key"])
 
-    for {key, value} <- answers,
+    for {key, value} when is_binary(value) <- answers,
         key in keys,
-        value = if(is_binary(value), do: String.trim(value), else: value),
+        value = value |> String.trim() |> String.slice(0, @answer_max),
         not blank?(value),
         into: %{},
         do: {key, value}
@@ -169,5 +172,5 @@ defmodule Signup.Registration.Changes.TakeSpot do
 
   defp blank?(nil), do: true
   defp blank?(value) when is_binary(value), do: String.trim(value) == ""
-  defp blank?(_value), do: false
+  defp blank?(_value), do: true
 end

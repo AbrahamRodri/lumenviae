@@ -109,6 +109,7 @@ defmodule Signup.Registration do
 
       require_atomic? false
       validate attribute_equals(:status, :held), message: "only a held spot can be marked paid"
+      change {Changes.Still, status: [:held], message: "only a held spot can be marked paid"}
 
       change set_attribute(:status, :paid)
       change set_attribute(:payment_method, arg(:payment_method))
@@ -119,6 +120,12 @@ defmodule Signup.Registration do
       require_atomic? false
       validate attribute_equals(:status, :paid), message: "this registration is not paid"
       validate absent(:checked_in_at), message: "undo the check-in first"
+
+      change {Changes.Still,
+              status: [:paid],
+              message: "this registration is not paid",
+              checked_in: false,
+              checked_in_message: "undo the check-in first"}
 
       change set_attribute(:status, :held)
       change set_attribute(:payment_method, nil)
@@ -132,6 +139,10 @@ defmodule Signup.Registration do
       validate attribute_in(:status, [:held, :paid, :waitlisted]),
         message: "this registration is already cancelled"
 
+      change {Changes.Still,
+              status: [:held, :paid, :waitlisted],
+              message: "this registration is already cancelled"}
+
       change set_attribute(:status, :cancelled)
       change set_attribute(:cancelled_at, &DateTime.utc_now/0)
     end
@@ -143,6 +154,9 @@ defmodule Signup.Registration do
       validate attribute_equals(:status, :waitlisted),
         message: "this registration is not waitlisted"
 
+      change {Changes.Still,
+              status: [:waitlisted], message: "this registration is not waitlisted"}
+
       change {Changes.TakeSpot, waitlist?: false}
     end
 
@@ -150,6 +164,13 @@ defmodule Signup.Registration do
       require_atomic? false
       validate attribute_equals(:status, :paid), message: "mark it paid before checking in"
       validate absent(:checked_in_at), message: "already checked in"
+
+      change {Changes.Still,
+              status: [:paid],
+              message: "mark it paid before checking in",
+              checked_in: false,
+              checked_in_message: "already checked in"}
+
       change set_attribute(:checked_in_at, &DateTime.utc_now/0)
     end
 

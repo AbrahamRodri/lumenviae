@@ -43,13 +43,17 @@ defmodule SignupWeb.Organizer.Export do
 
   defp line(cells), do: Enum.map_join(cells, ",", &cell/1) <> "\r\n"
 
-  # Quoted when it must be, and a leading = + - @ neutralised so a
-  # spreadsheet never runs a name as a formula.
+  # Quoted when it must be, and anything a spreadsheet could run as a
+  # formula neutralised with a leading apostrophe: a cell opening with
+  # = @ tab or CR, or with + or - followed by more than a phone number's
+  # digits, spaces, dots, dashes and brackets.
   defp cell(nil), do: ""
 
   defp cell(value) do
     text = to_string(value)
-    text = if String.match?(text, ~r/^(=|@|[+\-](?![\d\s(]))/), do: "'" <> text, else: text
+
+    text =
+      if String.match?(text, ~r/^([=@\t\r]|[+\-](?![\d\s().\-]*$))/), do: "'" <> text, else: text
 
     if String.contains?(text, [",", "\"", "\n", "\r"]),
       do: "\"" <> String.replace(text, "\"", "\"\"") <> "\"",
