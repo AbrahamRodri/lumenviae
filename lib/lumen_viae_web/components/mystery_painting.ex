@@ -114,6 +114,12 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   attr :alt, :string, default: nil, doc: "overrides the painting's own description"
   attr :loading, :string, default: "lazy"
 
+  attr :own_crop, :boolean,
+    default: false,
+    doc:
+      "keep `style` over the console's framing while the console hangs the site's own painting " <>
+        "(the home page's arch, whose point needs a crop of its own)"
+
   attr :fetchpriority, :string,
     default: nil,
     doc: "`high` for the painting a page opens on, so a phone fetches it first"
@@ -167,15 +173,23 @@ defmodule LumenViaeWeb.Components.MysteryPainting do
   defp chosen(%{name: name, style: style}) when is_binary(name), do: {name, style}
 
   defp chosen(%{key: key} = assigns) when is_binary(key),
-    do: assigned("mystery:" <> key, @mysteries[key], assigns.style)
+    do: assigned("mystery:" <> key, @mysteries[key], assigns.style, own_crop?(assigns))
 
   defp chosen(%{category: slug} = assigns),
-    do: assigned("category:#{slug}", @cards[slug], assigns.style)
+    do: assigned("category:#{slug}", @cards[slug], assigns.style, own_crop?(assigns))
+
+  defp own_crop?(assigns), do: Map.get(assigns, :own_crop, false)
 
   # The console's focal point is written after the page's own style, so it
-  # wins over a crop the page tuned for its own painting.
-  defp assigned(subject, own, style) do
+  # wins over a crop the page tuned for its own painting. A page that asks
+  # for its own crop keeps it while the console hangs that same painting
+  # (as iOS's MysteryCategory.heroFocalPoint does); another painting is
+  # still framed where the console frames it.
+  defp assigned(subject, own, style, own_crop) do
     case PaintingLibrary.assigned(subject) do
+      {^own, _x, _y} when own_crop and is_binary(style) ->
+        {own, style}
+
       {name, x, y} ->
         position = "object-position: #{Artwork.object_position(x, y)}"
         {name, Enum.join(Enum.reject([style, position], &is_nil/1), "; ")}

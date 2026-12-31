@@ -373,7 +373,9 @@ defmodule LumenViaeWeb.Live.Home.Index do
   @doc """
   Where the hero frames today's painting: the app's framing of the arch
   (`Categories.hero_focal_point/1`), whose point would lose a subject the
-  cards keep in view, for an uploaded painting as for the bundled one.
+  cards keep in view. It holds while the console hangs the site's own
+  painting there (`own_crop`); a painting uploaded on the card, or another
+  painting hung in the console, keeps its own focal point.
   """
   def hero_position(%{slug: slug}) do
     {x, y} = Categories.hero_focal_point(slug)
