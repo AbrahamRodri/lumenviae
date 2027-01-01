@@ -2,8 +2,9 @@ defmodule LumenViae.Rosary.Completion do
   @moduledoc """
   A record that someone finished praying a Rosary, in any of its forms
   (`LumenViae.Rosary.CompletionForms`), with the approximate place and the
-  surface it was prayed from. Analytics only. Only a Rosary prayed with a
-  meditation set has to have one; the other forms may have none.
+  surface it was prayed from. Analytics only. Only a Rosary prayed with one
+  of this server's meditation sets has a set; one built into an app is
+  recorded without, by its category, and the other forms may have none.
 
   ## What is deliberately not here
 
@@ -321,7 +322,7 @@ defmodule LumenViae.Rosary.Completion do
       description "Records a finished Rosary reported by the app over the public write API. The client says how it was prayed - the form, its meditation set or mysteries, whether aloud - and its app version, and nothing else: the surface is read from the request, and a set must be one the public can see."
 
       argument :meditation_set_id, :integer do
-        description "The meditation set prayed. Required unless `form` names another form."
+        description "The meditation set prayed. Required unless `form` names another form, or the set is one built into the app: then leave it out and send `form: meditation_set` with the `category`."
       end
 
       argument :form, :string do

@@ -63,12 +63,19 @@ defmodule LumenViaeWeb.API.CompletionFormsTest do
     test "is still told when it leaves the set out", %{conn: conn} do
       before = count()
 
-      for params <- [%{}, %{prayed_aloud: true}, %{form: "meditation_set"}, %{form: "novena"}] do
+      for params <- [
+            %{},
+            %{prayed_aloud: true},
+            %{form: "meditation_set"},
+            %{form: "meditation_set", category: "cheerful"},
+            %{category: "joyful"},
+            %{form: "novena", category: "joyful"}
+          ] do
         assert %{"error" => %{"message" => "meditation_set_id is required"}} =
                  conn |> post(~p"/api/completions", params) |> json_response(400)
       end
 
-      for attributes <- [%{}, %{form: "meditation_set"}] do
+      for attributes <- [%{}, %{form: "meditation_set"}, %{category: "joyful"}] do
         assert [
                  %{
                    "code" => "required",
@@ -76,6 +83,47 @@ defmodule LumenViaeWeb.API.CompletionFormsTest do
                  }
                ] = conn |> v2(attributes) |> v2_response(400) |> Map.fetch!("errors")
       end
+
+      assert count() == before
+    end
+  end
+
+  # What both apps send for one of the sets they carry themselves, whose
+  # negative id is not this server's.
+  describe "a set built into the app" do
+    @built_in %{
+      form: "meditation_set",
+      category: "joyful",
+      prayed_aloud: true,
+      app_version: "4.5"
+    }
+
+    test "is recorded by its category, with no set, over every API", %{conn: conn} do
+      assert %{"meditation_set_id" => nil} =
+               conn
+               |> post(~p"/api/completions", @built_in)
+               |> json_response(201)
+               |> Map.fetch!("data")
+
+      for completion <- [v1_stored(conn, @built_in), v2_stored(conn, @built_in)] do
+        assert %{
+                 form: "meditation_set",
+                 category: "joyful",
+                 meditation_set_id: nil,
+                 prayed_aloud: true,
+                 app_version: "4.5"
+               } = completion
+      end
+    end
+
+    test "is refused by its negative id, which is never stored", %{conn: conn} do
+      before = count()
+      attributes = Map.put(@built_in, :meditation_set_id, -1001)
+
+      assert conn |> post(~p"/api/completions", attributes) |> json_response(422)
+
+      assert [%{"source" => %{"pointer" => "/data/attributes/meditation_set_id"}}] =
+               conn |> v2(attributes) |> v2_response(400) |> Map.fetch!("errors")
 
       assert count() == before
     end
@@ -196,6 +244,9 @@ defmodule LumenViaeWeb.API.CompletionFormsTest do
 
     assert %{form: "scriptural", category: "joyful", app_version: "3.2"} =
              id |> String.to_integer() |> stored()
+
+    assert %{"result" => %{"meditationSetId" => nil}, "errors" => []} =
+             record.(%{form: "meditation_set", category: "joyful"})
 
     assert %{"result" => nil, "errors" => [%{"fields" => ["meditationSetId"]}]} =
              record.(%{prayedAloud: true})

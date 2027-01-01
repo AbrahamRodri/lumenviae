@@ -4,8 +4,10 @@ defmodule LumenViae.Rosary.CompletionForms do
   prayed, never who prayed it.
 
     * `meditation_set` - with a meditation set. The only form that needs a
-      set, and what a completion that names no form is, which is everything
-      the app builds from before the forms existed send.
+      set, or for a set built into an app, which has no id here, its
+      category (`LumenViae.Rosary.Completion.HowPrayed`). It is what a
+      completion that names no form is, which is everything the app builds
+      from before the forms existed send.
     * `scriptural` - a verse of Scripture before each Hail Mary.
     * `no_meditation` - the prayers alone: the apps' Audio Rosary, the
       website's Rosary with no meditation.

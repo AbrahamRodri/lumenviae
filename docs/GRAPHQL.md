@@ -335,8 +335,8 @@ mutation {
 
 The GraphQL twin of `POST /api/completions`, and the API's one write. The
 client says which set and whether it was prayed aloud, and may add `form`,
-`category` and `appVersion`; with a form other than `meditation_set` the set
-may be left out, and `meditationSetId` is then null in the result
+`category` and `appVersion`; with a form other than `meditation_set`, or with
+that form and a category (a set built into an app), the set may be left out, and `meditationSetId` is then null in the result
 (docs/COMPLETION_ANALYTICS.md, "The forms of the Rosary"). Nothing else is
 the client's to say:
 the source is `android` when the user agent names Android and `ios`
